@@ -1,0 +1,17 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="Node000000" href="$class_ogre_1_1_script_compiler_event.html" title="This struct is a base class for events which can be thrown by the compilers and caught by subscribers..." alt="" coords="5,222,199,250"/>
+<area shape="rect" id="Node000001" href="$class_ogre_1_1_create_compositor_script_compiler_event.html" title=" " alt="" coords="263,5,478,50"/>
+<area shape="poly" id="edge512_Node000000_Node000001" title=" " alt="" coords="116,207,167,134,203,94,245,60,271,49,267,52,248,65,207,98,171,137,121,210"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_create_gpu_program_script_compiler_event.html" title=" " alt="" coords="260,75,482,119"/>
+<area shape="poly" id="edge513_Node000000_Node000002" title=" " alt="" coords="128,210,181,169,245,129,277,118,273,122,248,134,184,173,132,213"/>
+<area shape="rect" id="Node000003" href="$class_ogre_1_1_create_gpu_shared_parameters_script_compiler_event.html" title=" " alt="" coords="247,144,495,189"/>
+<area shape="poly" id="edge514_Node000000_Node000003" title=" " alt="" coords="172,215,283,187,280,191,174,220"/>
+<area shape="rect" id="Node000004" href="$class_ogre_1_1_create_material_script_compiler_event.html" title=" " alt="" coords="274,213,468,258"/>
+<area shape="poly" id="edge515_Node000000_Node000004" title=" " alt="" coords="213,233,276,234,271,237,215,238"/>
+<area shape="rect" id="Node000005" href="$class_ogre_1_1_create_particle_system_script_compiler_event.html" title=" " alt="" coords="271,283,471,327"/>
+<area shape="poly" id="edge516_Node000000_Node000005" title=" " alt="" coords="173,251,284,281,279,283,173,257"/>
+<area shape="rect" id="Node000006" href="$class_ogre_1_1_process_name_exclusion_script_compiler_event.html" title=" " alt="" coords="265,352,476,397"/>
+<area shape="poly" id="edge517_Node000000_Node000006" title=" " alt="" coords="130,257,184,298,248,337,278,351,272,352,245,342,181,303,130,262"/>
+<area shape="rect" id="Node000007" href="$class_ogre_1_1_process_resource_name_script_compiler_event.html" title=" " alt="" coords="266,421,476,466"/>
+<area shape="poly" id="edge518_Node000000_Node000007" title=" " alt="" coords="119,260,171,334,207,374,248,407,271,421,266,421,245,411,203,377,167,338,118,265"/>
+</map>

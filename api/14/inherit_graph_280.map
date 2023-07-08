@@ -1,0 +1,23 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="Node000000" href="$class_ogre_bites_1_1_widget.html" title="Abstract base class for all widgets." alt="" coords="5,240,145,268"/>
+<area shape="rect" id="Node000001" href="$class_ogre_bites_1_1_button.html" title="Basic button class." alt="" coords="213,5,350,33"/>
+<area shape="poly" id="edge617_Node000000_Node000001" title=" " alt="" coords="82,224,97,184,119,135,151,86,191,44,215,31,212,36,194,48,155,89,124,138,102,186,87,226"/>
+<area shape="rect" id="Node000002" href="$class_ogre_bites_1_1_check_box.html" title="Basic check box widget." alt="" coords="202,57,360,85"/>
+<area shape="poly" id="edge618_Node000000_Node000002" title=" " alt="" coords="88,225,128,160,157,125,191,96,218,84,214,88,194,100,161,129,132,163,92,227"/>
+<area shape="rect" id="Node000003" href="$class_ogre_bites_1_1_decor_widget.html" title="Custom, decorative widget created from a template." alt="" coords="193,109,370,137"/>
+<area shape="poly" id="edge619_Node000000_Node000003" title=" " alt="" coords="96,227,138,186,191,148,222,136,218,139,194,152,142,190,101,230"/>
+<area shape="rect" id="Node000004" href="$class_ogre_bites_1_1_label.html" title="Basic label widget." alt="" coords="217,161,346,189"/>
+<area shape="poly" id="edge620_Node000000_Node000004" title=" " alt="" coords="117,231,192,199,231,188,227,191,194,204,121,235"/>
+<area shape="rect" id="Node000005" href="$class_ogre_bites_1_1_params_panel.html" title="Basic parameters panel widget." alt="" coords="193,213,370,241"/>
+<area shape="poly" id="edge621_Node000000_Node000005" title=" " alt="" coords="159,241,195,237,191,240,162,245"/>
+<area shape="rect" id="Node000006" href="$class_ogre_bites_1_1_progress_bar.html" title="Basic progress bar widget." alt="" coords="196,265,367,293"/>
+<area shape="poly" id="edge622_Node000000_Node000006" title=" " alt="" coords="159,262,198,267,193,270,161,267"/>
+<area shape="rect" id="Node000007" href="$class_ogre_bites_1_1_select_menu.html" title="Basic selection menu widget." alt="" coords="197,317,366,345"/>
+<area shape="poly" id="edge623_Node000000_Node000007" title=" " alt="" coords="120,272,194,302,232,316,227,318,192,307,120,277"/>
+<area shape="rect" id="Node000008" href="$class_ogre_bites_1_1_separator.html" title="Basic separator widget." alt="" coords="203,369,360,397"/>
+<area shape="poly" id="edge624_Node000000_Node000008" title=" " alt="" coords="99,277,142,317,194,354,223,368,218,369,191,359,139,321,99,282"/>
+<area shape="rect" id="Node000009" href="$class_ogre_bites_1_1_slider.html" title="Basic slider widget." alt="" coords="216,421,346,449"/>
+<area shape="poly" id="edge625_Node000000_Node000009" title=" " alt="" coords="91,279,133,344,161,378,194,406,218,421,213,421,191,411,157,381,128,347,89,284"/>
+<area shape="rect" id="Node000010" href="$class_ogre_bites_1_1_text_box.html" title="Scrollable text box widget." alt="" coords="209,473,354,501"/>
+<area shape="poly" id="edge626_Node000000_Node000010" title=" " alt="" coords="85,280,102,322,125,369,155,417,194,458,216,473,211,472,191,463,151,421,120,372,97,324,84,285"/>
+</map>

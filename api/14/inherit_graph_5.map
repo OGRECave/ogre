@@ -1,0 +1,451 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="Node000000" title=" " alt="" coords="248,203,420,231"/>
+<area shape="rect" id="Node000001" href="$class_ogre_1_1_static_geometry.html" title="Pre&#45;transforms and batches up meshes on the CPU for efficient use as static geometry in a scene." alt="" coords="538,143,701,171"/>
+<area shape="poly" id="edge30_Node000000_Node000001" title=" " alt="" coords="416,198,497,180,551,169,548,173,499,185,420,201"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_static_geometry_1_1_geometry_bucket.html" title="A GeometryBucket is a the lowest level bucket where geometry with the same vertex &amp; index format is s..." alt="" coords="538,625,701,670"/>
+<area shape="poly" id="edge31_Node000000_Node000002" title=" " alt="" coords="351,242,401,330,452,441,461,468,464,492,467,534,474,572,483,591,500,611,518,625,541,636,536,638,515,629,496,615,479,594,469,574,461,535,459,492,455,469,448,443,396,332,352,247"/>
+<area shape="rect" id="Node000213" href="$class_ogre_1_1_static_geometry_1_1_l_o_d_bucket.html" title="A LODBucket is a collection of smaller buckets with the same LOD." alt="" coords="538,195,701,239"/>
+<area shape="poly" id="edge32_Node000000_Node000213" title=" " alt="" coords="434,215,540,215,536,219,437,219"/>
+<area shape="rect" id="Node000214" href="$class_ogre_1_1_static_geometry_1_1_material_bucket.html" title="A MaterialBucket is a collection of smaller buckets with the same Material (and implicitly the same L..." alt="" coords="538,264,701,309"/>
+<area shape="poly" id="edge33_Node000000_Node000214" title=" " alt="" coords="407,233,540,265,536,268,410,237"/>
+<area shape="rect" id="Node000215" href="$class_ogre_1_1_static_geometry_1_1_optimised_sub_mesh_geometry.html" title="Struct holding geometry optimised per SubMesh / LOD level, ready for copying to instances." alt="" coords="510,333,730,378"/>
+<area shape="poly" id="edge34_Node000000_Node000215" title=" " alt="" coords="365,238,427,279,499,319,530,331,526,334,497,323,424,283,367,243"/>
+<area shape="rect" id="Node000216" href="$struct_ogre_1_1_static_geometry_1_1_queued_geometry.html" title="Structure recording a queued geometry for low level builds." alt="" coords="538,5,701,50"/>
+<area shape="poly" id="edge35_Node000000_Node000216" title=" " alt="" coords="353,190,413,125,453,90,497,60,540,43,537,47,499,65,456,94,417,128,358,192"/>
+<area shape="rect" id="Node000217" href="$struct_ogre_1_1_static_geometry_1_1_queued_sub_mesh.html" title="Structure recording a queued submesh for the build." alt="" coords="538,75,701,119"/>
+<area shape="poly" id="edge36_Node000000_Node000217" title=" " alt="" coords="370,193,429,161,497,129,540,116,536,120,499,134,431,165,374,196"/>
+<area shape="rect" id="Node000175" title=" " alt="" coords="275,4280,392,4308"/>
+<area shape="rect" id="Node000176" href="$class_ogre_1_1_controller.html" title=" " alt="" coords="528,4220,711,4248"/>
+<area shape="poly" id="edge37_Node000175_Node000176" title=" " alt="" coords="406,4276,497,4257,552,4248,547,4250,499,4262,409,4281"/>
+<area shape="rect" id="Node000177" href="$class_ogre_1_1_controller_function.html" title=" " alt="" coords="530,4272,709,4317"/>
+<area shape="poly" id="edge38_Node000175_Node000177" title=" " alt="" coords="408,4292,532,4293,527,4295,409,4297"/>
+<area shape="rect" id="Node000170" href="$class_ogre_1_1_controller_value.html" title=" " alt="" coords="540,4376,700,4421"/>
+<area shape="poly" id="edge44_Node000175_Node000170" title=" " alt="" coords="389,4311,558,4374,553,4376,388,4317"/>
+<area shape="rect" id="Node000183" href="$class_ogre_1_1_controller.html" title="Instances of this class &#39;control&#39; the value of another object in the system." alt="" coords="538,4444,701,4472"/>
+<area shape="poly" id="edge50_Node000175_Node000183" title=" " alt="" coords="358,4318,419,4376,457,4406,499,4431,541,4447,535,4447,497,4435,454,4410,415,4380,357,4323"/>
+<area shape="rect" id="Node000184" href="$class_ogre_1_1_controller_function.html" title="Subclasses of this class are responsible for performing a function on an input value for a Controller..." alt="" coords="511,4116,728,4144"/>
+<area shape="poly" id="edge51_Node000175_Node000184" title=" " alt="" coords="356,4267,416,4210,455,4180,497,4155,532,4143,528,4146,499,4159,458,4184,419,4214,360,4271"/>
+<area shape="rect" id="Node000185" href="$class_ogre_1_1_controller_manager.html" title="Class for managing Controller instances." alt="" coords="529,4496,710,4524"/>
+<area shape="poly" id="edge52_Node000175_Node000185" title=" " alt="" coords="351,4319,377,4357,410,4401,452,4445,499,4481,531,4497,526,4497,497,4486,448,4449,406,4405,372,4360,350,4324"/>
+<area shape="rect" id="Node000187" href="$class_ogre_1_1_controller_value.html" title="Can either be used as an input or output value." alt="" coords="520,4168,719,4196"/>
+<area shape="poly" id="edge53_Node000175_Node000187" title=" " alt="" coords="370,4270,428,4237,497,4206,541,4195,537,4198,499,4212,431,4242,373,4274"/>
+<area shape="rect" id="Node000178" href="$class_ogre_1_1_animation_controller_function.html" title="Predefined controller function for dealing with animation." alt="" coords="819,4065,1010,4110"/>
+<area shape="poly" id="edge39_Node000177_Node000178" title=" " alt="" coords="722,4270,739,4258,753,4241,759,4225,763,4191,766,4156,773,4138,788,4120,821,4102,816,4105,791,4124,778,4140,771,4157,768,4191,765,4226,757,4244,743,4262,725,4275"/>
+<area shape="rect" id="Node000179" href="$class_ogre_1_1_linear_controller_function.html" title="Predefined controller function based on linear function interpolation." alt="" coords="805,4203,1024,4231"/>
+<area shape="poly" id="edge40_Node000177_Node000179" title=" " alt="" coords="717,4265,740,4257,789,4240,837,4230,832,4232,790,4245,742,4262,719,4270"/>
+<area shape="rect" id="Node000180" href="$class_ogre_1_1_passthrough_controller_function.html" title="Predefined controller function which just passes through the original source directly to dest." alt="" coords="813,4324,1016,4369"/>
+<area shape="poly" id="edge41_Node000177_Node000180" title=" " alt="" coords="725,4310,815,4328,810,4329,725,4315"/>
+<area shape="rect" id="Node000181" href="$class_ogre_1_1_scale_controller_function.html" title="Predefined controller function which simply scales an input to an output value." alt="" coords="807,4014,1022,4042"/>
+<area shape="poly" id="edge42_Node000177_Node000181" title=" " alt="" coords="721,4272,739,4258,757,4233,764,4207,765,4182,762,4156,759,4129,760,4103,768,4077,787,4051,809,4039,805,4042,791,4055,773,4079,765,4104,764,4129,767,4155,770,4181,769,4208,762,4235,743,4261,724,4276"/>
+<area shape="rect" id="Node000182" href="$class_ogre_1_1_waveform_controller_function.html" title="Predefined controller function based on a waveform." alt="" coords="819,4255,1010,4299"/>
+<area shape="poly" id="edge43_Node000177_Node000182" title=" " alt="" coords="724,4286,821,4282,816,4283,726,4291"/>
+<area shape="rect" id="Node000171" href="$class_ogre_1_1_animation_state_controller_value.html" title="ControllerValue wrapper class for AnimationState." alt="" coords="802,4601,1027,4646"/>
+<area shape="poly" id="edge45_Node000170_Node000171" title=" " alt="" coords="715,4412,743,4431,758,4451,766,4471,768,4511,770,4550,777,4569,791,4587,807,4602,802,4600,787,4591,772,4571,765,4551,763,4511,761,4472,754,4454,740,4435,714,4417"/>
+<area shape="rect" id="Node000172" href="$class_ogre_1_1_float_gpu_parameter_controller_value.html" title="Predefined controller value for setting a single floating&#45; point value in a constant parameter of a v..." alt="" coords="789,4393,1040,4438"/>
+<area shape="poly" id="edge46_Node000170_Node000172" title=" " alt="" coords="715,4401,791,4408,786,4409,716,4407"/>
+<area shape="rect" id="Node000169" href="$class_ogre_1_1_frame_time_controller_value.html" title="Predefined controller value for getting the latest frame time." alt="" coords="815,4135,1014,4179"/>
+<area shape="poly" id="edge47_Node000170_Node000169" title=" " alt="" coords="691,4366,717,4349,739,4327,751,4309,757,4292,760,4258,765,4224,773,4207,788,4190,813,4176,817,4173,791,4194,778,4210,770,4226,766,4259,762,4293,756,4312,743,4331,720,4353,693,4371"/>
+<area shape="rect" id="Node000173" href="$class_ogre_1_1_tex_coord_modifier_controller_value.html" title="Predefined controller value for getting / setting a texture coordinate modifications (scales and tran..." alt="" coords="796,4463,1033,4507"/>
+<area shape="poly" id="edge48_Node000170_Node000173" title=" " alt="" coords="715,4422,742,4430,790,4448,831,4462,826,4462,788,4453,740,4436,714,4427"/>
+<area shape="rect" id="Node000174" href="$class_ogre_1_1_texture_frame_controller_value.html" title="Predefined controller value for getting / setting the frame number of a texture layer." alt="" coords="808,4532,1021,4577"/>
+<area shape="poly" id="edge49_Node000170_Node000174" title=" " alt="" coords="715,4415,743,4431,761,4453,768,4476,774,4497,791,4518,811,4532,806,4531,788,4522,770,4500,763,4477,756,4456,740,4435,714,4420"/>
+<area shape="rect" id="Node000146" title=" " alt="" coords="299,2188,369,2216"/>
+<area shape="rect" id="Node000147" href="$class_ogre_1_1_billboard.html" title="A billboard is a primitive which always faces the camera in every frame." alt="" coords="560,2266,679,2294"/>
+<area shape="poly" id="edge54_Node000146_Node000147" title=" " alt="" coords="382,2216,499,2250,562,2266,558,2269,497,2256,385,2221"/>
+<area shape="rect" id="Node000148" href="$class_ogre_1_1_particle.html" title="Class representing a single particle instance." alt="" coords="566,2214,674,2242"/>
+<area shape="poly" id="edge55_Node000146_Node000148" title=" " alt="" coords="383,2204,567,2221,563,2225,386,2209"/>
+<area shape="rect" id="Node000135" href="$class_ogre_1_1_particle_affector.html" title="Abstract class defining the interface to be implemented by particle affectors." alt="" coords="540,2008,699,2036"/>
+<area shape="poly" id="edge64_Node000146_Node000135" title=" " alt="" coords="368,2179,497,2096,597,2034,594,2039,499,2101,372,2182"/>
+<area shape="rect" id="Node000157" href="$class_ogre_1_1_particle_affector_factory.html" title="Abstract class defining the interface to be implemented by creators of ParticleAffector subclasses." alt="" coords="516,2318,723,2346"/>
+<area shape="poly" id="edge75_Node000146_Node000157" title=" " alt="" coords="364,2223,426,2264,499,2303,538,2316,533,2319,497,2307,423,2269,366,2228"/>
+<area shape="rect" id="Node000159" href="$class_ogre_1_1_particle_emitter_factory.html" title="Abstract class defining the interface to be implemented by creators of ParticleEmitter subclasses." alt="" coords="518,2162,721,2190"/>
+<area shape="poly" id="edge77_Node000146_Node000159" title=" " alt="" coords="383,2196,520,2183,516,2187,386,2200"/>
+<area shape="rect" id="Node000160" href="$class_ogre_1_1_particle_system_renderer.html" title="Abstract class defining the interface required to be implemented by classes which provide rendering c..." alt="" coords="512,2110,728,2138"/>
+<area shape="poly" id="edge78_Node000146_Node000160" title=" " alt="" coords="382,2184,497,2148,550,2136,546,2140,499,2153,386,2187"/>
+<area shape="rect" id="Node000149" href="$class_ogre_1_1_particle_emitter.html" title="Abstract class defining the interface to be implemented by particle emitters." alt="" coords="836,2268,993,2296"/>
+<area shape="poly" id="edge56_Node000148_Node000149" title=" " alt="" coords="688,2238,838,2266,834,2269,690,2243"/>
+<area shape="rect" id="Node000150" href="$class_ogre_1_1_area_emitter.html" title="Particle emitter which emits particles randomly from points inside an area (box, sphere,..." alt="" coords="1135,2294,1273,2322"/>
+<area shape="poly" id="edge57_Node000149_Node000150" title=" " alt="" coords="1007,2288,1137,2300,1132,2303,1009,2293"/>
+<area shape="rect" id="Node000156" href="$class_ogre_1_1_point_emitter.html" title="This emitter emits particles from a single point, which is it’s position." alt="" coords="1133,2242,1274,2270"/>
+<area shape="poly" id="edge63_Node000149_Node000156" title=" " alt="" coords="1007,2272,1135,2261,1130,2264,1010,2276"/>
+<area shape="rect" id="Node000151" href="$class_ogre_1_1_box_emitter.html" title="This emitter emits particles from a random location within a 3&#45;dimensional box." alt="" coords="1407,2367,1540,2395"/>
+<area shape="poly" id="edge58_Node000150_Node000151" title=" " alt="" coords="1268,2324,1369,2352,1417,2366,1412,2368,1367,2357,1270,2329"/>
+<area shape="rect" id="Node000152" href="$class_ogre_1_1_cylinder_emitter.html" title="This emitter emits particles in a random direction from within a cylinder area, where the cylinder is..." alt="" coords="1392,2211,1555,2239"/>
+<area shape="poly" id="edge59_Node000150_Node000152" title=" " alt="" coords="1286,2290,1319,2279,1343,2264,1367,2249,1406,2238,1401,2241,1369,2254,1345,2269,1321,2283,1289,2294"/>
+<area shape="rect" id="Node000153" href="$class_ogre_1_1_ellipsoid_emitter.html" title="Particle emitter which emits particles randomly from points inside an ellipsoid." alt="" coords="1392,2263,1555,2291"/>
+<area shape="poly" id="edge60_Node000150_Node000153" title=" " alt="" coords="1287,2296,1394,2285,1390,2288,1290,2300"/>
+<area shape="rect" id="Node000155" href="$class_ogre_1_1_ring_emitter.html" title="Particle emitter which emits particles randomly from points inside a ring (e.g." alt="" coords="1405,2315,1542,2343"/>
+<area shape="poly" id="edge62_Node000150_Node000155" title=" " alt="" coords="1287,2312,1407,2322,1402,2325,1290,2317"/>
+<area shape="rect" id="Node000154" href="$class_ogre_1_1_hollow_ellipsoid_emitter.html" title="Particle emitter which emits particles randomly from points inside a hollow ellipsoid." alt="" coords="1641,2263,1849,2291"/>
+<area shape="poly" id="edge61_Node000153_Node000154" title=" " alt="" coords="1570,2275,1643,2276,1638,2278,1572,2279"/>
+<area shape="rect" id="Node000136" href="$class_ogre_1_1_colour_fader_affector.html" title="This affector modifies the colour of particles in flight." alt="" coords="820,1612,1009,1640"/>
+<area shape="poly" id="edge65_Node000135_Node000136" title=" " alt="" coords="712,2013,740,1994,756,1973,767,1952,773,1931,775,1910,772,1868,763,1825,753,1782,750,1738,752,1716,759,1694,770,1673,787,1651,802,1639,822,1631,818,1635,805,1644,791,1655,775,1676,764,1696,758,1717,755,1738,758,1781,768,1824,777,1867,781,1910,778,1932,772,1954,760,1976,743,1998,716,2016"/>
+<area shape="rect" id="Node000137" href="$class_ogre_1_1_colour_fader_affector2.html" title=" " alt="" coords="816,1664,1013,1692"/>
+<area shape="poly" id="edge66_Node000135_Node000137" title=" " alt="" coords="712,2012,740,1994,753,1976,763,1959,771,1923,770,1887,763,1851,756,1814,754,1777,763,1740,773,1721,788,1703,817,1685,814,1689,791,1707,777,1724,768,1742,759,1777,761,1813,768,1850,775,1887,777,1924,768,1961,758,1979,743,1998,716,2015"/>
+<area shape="rect" id="Node000138" href="$class_ogre_1_1_colour_image_affector.html" title=" " alt="" coords="817,1768,1012,1796"/>
+<area shape="poly" id="edge67_Node000135_Node000138" title=" " alt="" coords="712,2011,740,1994,756,1972,764,1949,765,1926,762,1902,760,1878,762,1853,770,1829,788,1806,819,1788,816,1793,791,1810,774,1832,767,1854,766,1877,768,1901,770,1925,769,1950,761,1974,743,1998,716,2014"/>
+<area shape="rect" id="Node000139" href="$class_ogre_1_1_colour_interpolator_affector.html" title=" " alt="" coords="825,1820,1004,1865"/>
+<area shape="poly" id="edge68_Node000135_Node000139" title=" " alt="" coords="712,2010,740,1994,752,1980,759,1966,763,1936,767,1906,775,1890,788,1875,805,1863,826,1854,823,1858,807,1867,791,1879,779,1893,773,1907,768,1937,764,1968,756,1983,743,1998,716,2013"/>
+<area shape="rect" id="Node000140" href="$class_ogre_1_1_deflector_plane_affector.html" title="This affector defines a plane which deflects particles which collide with it." alt="" coords="811,1888,1018,1916"/>
+<area shape="poly" id="edge69_Node000135_Node000140" title=" " alt="" coords="712,2007,740,1994,755,1978,763,1960,771,1942,788,1926,813,1914,810,1919,791,1930,775,1945,768,1963,760,1981,743,1998,716,2011"/>
+<area shape="rect" id="Node000141" href="$class_ogre_1_1_direction_randomiser_affector.html" title="This affector applies randomness to the movement of the particles." alt="" coords="816,1940,1013,1985"/>
+<area shape="poly" id="edge70_Node000135_Node000141" title=" " alt="" coords="704,2003,817,1981,813,1984,708,2007"/>
+<area shape="rect" id="Node000142" href="$class_ogre_1_1_linear_force_affector.html" title="This affector applies a force vector to all particles to modify their trajectory." alt="" coords="821,2008,1008,2036"/>
+<area shape="poly" id="edge71_Node000135_Node000142" title=" " alt="" coords="713,2020,823,2021,819,2024,716,2025"/>
+<area shape="rect" id="Node000143" href="$class_ogre_1_1_rotation_affector.html" title="This affector rotates particles in flight." alt="" coords="831,2060,998,2088"/>
+<area shape="poly" id="edge72_Node000135_Node000143" title=" " alt="" coords="713,2037,834,2058,830,2061,716,2041"/>
+<area shape="rect" id="Node000144" href="$class_ogre_1_1_scale_affector.html" title="This affector scales particles in flight." alt="" coords="841,2112,988,2140"/>
+<area shape="poly" id="edge73_Node000135_Node000144" title=" " alt="" coords="712,2039,743,2052,758,2064,767,2076,776,2087,791,2097,843,2116,838,2119,788,2102,773,2091,763,2079,754,2067,740,2057,714,2044"/>
+<area shape="rect" id="Node000145" href="$class_ogre_1_1_texture_animator_affector.html" title="This affector makes it possible to have an animated texture for each individual particle." alt="" coords="805,2164,1024,2192"/>
+<area shape="poly" id="edge74_Node000135_Node000145" title=" " alt="" coords="713,2036,743,2052,755,2064,762,2077,768,2103,774,2127,780,2139,791,2150,812,2163,807,2165,788,2154,776,2142,769,2129,762,2104,757,2079,750,2068,740,2056,715,2041"/>
+<area shape="rect" id="Node000158" href="$class_ogre_1_1_texture_animator_affector_factory.html" title="Factory class for TextureAnimatorAffector." alt="" coords="805,2320,1024,2365"/>
+<area shape="poly" id="edge76_Node000157_Node000158" title=" " alt="" coords="737,2334,807,2337,802,2340,740,2338"/>
+<area shape="rect" id="Node000161" href="$class_ogre_1_1_billboard_particle_renderer.html" title="Specialisation of ParticleSystemRenderer to render particles using a BillboardSet." alt="" coords="802,2216,1027,2244"/>
+<area shape="poly" id="edge79_Node000160_Node000161" title=" " alt="" coords="727,2141,743,2148,759,2161,768,2176,776,2189,791,2201,819,2215,814,2217,788,2206,772,2193,763,2178,755,2165,740,2153,729,2146"/>
+<area shape="rect" id="Node000194" title=" " alt="" coords="33,703,142,731"/>
+<area shape="rect" id="Node000195" href="$class_ogre_1_1_manual_object_1_1_manual_object_section.html" title="Built, renderable section of geometry." alt="" coords="536,695,703,739"/>
+<area shape="poly" id="edge80_Node000194_Node000195" title=" " alt="" coords="156,715,537,715,534,719,159,719"/>
+<area shape="rect" id="Node000007" href="$class_ogre_1_1_movable_object.html" title="Abstract class defining a movable object in a scene." alt="" coords="255,971,413,999"/>
+<area shape="poly" id="edge81_Node000194_Node000007" title=" " alt="" coords="111,740,322,970,317,972,113,745"/>
+<area shape="rect" id="Node000196" href="$class_ogre_1_1_movable_object_factory.html" title="Interface definition for a factory class which produces a certain kind of MovableObject,..." alt="" coords="231,454,436,482"/>
+<area shape="poly" id="edge111_Node000194_Node000196" title=" " alt="" coords="111,691,320,479,318,484,116,693"/>
+<area shape="rect" id="Node000004" href="$class_ogre_1_1_billboard_chain.html" title="Allows the rendering of a chain of connected billboards." alt="" coords="542,1023,697,1051"/>
+<area shape="poly" id="edge82_Node000007_Node000004" title=" " alt="" coords="427,1000,544,1021,539,1024,430,1004"/>
+<area shape="rect" id="Node000008" href="$class_ogre_1_1_billboard_set.html" title="A collection of billboards (faces which are always facing the given direction) with the same (default..." alt="" coords="550,1075,689,1103"/>
+<area shape="poly" id="edge84_Node000007_Node000008" title=" " alt="" coords="373,1004,433,1033,499,1060,552,1075,547,1078,497,1065,431,1038,375,1009"/>
+<area shape="rect" id="Node000009" href="$class_ogre_1_1_entity.html" title="Defines an instance of a discrete, movable object based on a Mesh." alt="" coords="570,1592,669,1620"/>
+<area shape="poly" id="edge85_Node000007_Node000009" title=" " alt="" coords="354,1009,406,1090,432,1140,453,1194,460,1232,463,1280,465,1394,467,1451,472,1504,483,1547,500,1578,515,1590,532,1598,572,1607,568,1610,531,1603,512,1594,496,1581,478,1549,467,1505,462,1452,460,1394,458,1280,455,1232,447,1195,427,1143,401,1092,355,1014"/>
+<area shape="rect" id="Node000015" href="$class_ogre_1_1_frustum.html" title="A frustum represents a pyramid, capped at the near and far end which is used to represent either a vi..." alt="" coords="563,815,676,843"/>
+<area shape="poly" id="edge86_Node000007_Node000015" title=" " alt="" coords="357,959,417,905,456,877,497,853,529,841,564,834,561,838,531,846,499,858,458,881,420,909,361,961"/>
+<area shape="rect" id="Node000019" href="$class_ogre_1_1_instance_batch.html" title="InstanceBatch forms part of the new Instancing system This is an abstract class that must be derived ..." alt="" coords="544,971,696,999"/>
+<area shape="poly" id="edge90_Node000007_Node000019" title=" " alt="" coords="427,983,545,983,541,987,430,987"/>
+<area shape="rect" id="Node000025" href="$class_ogre_1_1_instanced_entity.html" title=" " alt="" coords="539,763,700,791"/>
+<area shape="poly" id="edge96_Node000007_Node000025" title=" " alt="" coords="349,957,374,921,407,879,449,837,497,801,540,785,537,789,499,806,452,841,411,882,378,924,354,959"/>
+<area shape="rect" id="Node000026" href="$class_ogre_1_1_light.html" title="Representation of a dynamic light source in the scene." alt="" coords="574,574,666,602"/>
+<area shape="poly" id="edge97_Node000007_Node000026" title=" " alt="" coords="336,955,350,884,378,791,399,741,425,693,458,649,496,611,514,600,533,592,575,586,571,589,535,597,516,605,500,615,462,653,430,696,404,744,383,793,355,886,342,956"/>
+<area shape="rect" id="Node000028" href="$class_ogre_1_1_manual_object.html" title="Class providing a much simplified interface to generating manual objects with custom geometry." alt="" coords="544,919,695,947"/>
+<area shape="poly" id="edge99_Node000007_Node000028" title=" " alt="" coords="426,966,546,945,542,949,430,970"/>
+<area shape="rect" id="Node000029" href="$class_ogre_1_1_movable_plane.html" title="Definition of a Plane that may be attached to a node, and the derived details of it retrieved simply." alt="" coords="544,1283,696,1311"/>
+<area shape="poly" id="edge100_Node000007_Node000029" title=" " alt="" coords="350,1010,436,1163,478,1235,500,1268,520,1280,545,1289,541,1292,518,1285,496,1272,473,1238,432,1166,351,1015"/>
+<area shape="rect" id="Node000032" href="$class_ogre_1_1_particle_system.html" title="Class defining particle system based special effects." alt="" coords="541,1748,698,1776"/>
+<area shape="poly" id="edge101_Node000007_Node000032" title=" " alt="" coords="354,1009,407,1090,432,1140,453,1194,462,1247,464,1315,460,1474,460,1555,464,1629,477,1690,487,1715,500,1734,519,1749,543,1758,538,1761,516,1753,496,1737,482,1717,472,1692,459,1629,454,1555,455,1474,458,1315,456,1247,447,1195,427,1142,402,1092,355,1014"/>
+<area shape="rect" id="Node000162" href="$class_ogre_1_1_portal_base.html" title="PortalBase &#45; Base class to Portal and AntiPortal classes." alt="" coords="554,867,685,895"/>
+<area shape="poly" id="edge102_Node000007_Node000162" title=" " alt="" coords="372,962,431,932,497,905,556,890,552,894,499,910,433,937,376,965"/>
+<area shape="rect" id="Node000165" href="$class_ogre_1_1_simple_renderable.html" title="Simple implementation of MovableObject and Renderable for single&#45;part custom objects." alt="" coords="530,1179,709,1207"/>
+<area shape="poly" id="edge105_Node000007_Node000165" title=" " alt="" coords="351,1009,378,1046,411,1088,452,1129,499,1164,532,1179,527,1181,497,1169,449,1133,407,1091,374,1049,352,1014"/>
+<area shape="rect" id="Node000192" href="$class_ogre_1_1_static_geometry_1_1_region.html" title="The details of a topological region which is the highest level of partitioning for this class." alt="" coords="538,505,701,550"/>
+<area shape="poly" id="edge109_Node000007_Node000192" title=" " alt="" coords="335,956,347,877,373,771,394,714,421,658,455,606,496,560,515,547,539,538,536,542,518,551,500,564,459,609,426,661,399,716,379,772,352,878,340,956"/>
+<area shape="rect" id="Node000193" href="$class_ogre_1_1_terrain_quad_tree_node.html" title="A node in a quad tree used to store a patch of terrain." alt="" coords="520,1231,719,1259"/>
+<area shape="poly" id="edge110_Node000007_Node000193" title=" " alt="" coords="346,1010,371,1057,403,1113,446,1169,472,1195,499,1216,525,1229,520,1232,497,1221,468,1199,442,1173,399,1116,366,1060,347,1016"/>
+<area shape="rect" id="Node000005" href="$class_ogre_1_1_ribbon_trail.html" title="Subclass of BillboardChain which automatically leaves a trail behind one or more Node instances." alt="" coords="848,1075,981,1103"/>
+<area shape="poly" id="edge83_Node000004_Node000005" title=" " alt="" coords="711,1051,850,1076,846,1079,714,1056"/>
+<area shape="rect" id="Node000016" href="$class_ogre_1_1_camera.html" title="A viewpoint from which the scene will be rendered." alt="" coords="859,763,970,791"/>
+<area shape="poly" id="edge87_Node000015_Node000016" title=" " alt="" coords="690,814,860,785,857,789,693,818"/>
+<area shape="rect" id="Node000017" href="$class_ogre_1_1_octree_camera.html" title="Specialized viewpoint from which an Octree can be rendered." alt="" coords="1127,738,1281,766"/>
+<area shape="poly" id="edge88_Node000016_Node000017" title=" " alt="" coords="984,769,1128,757,1124,760,987,773"/>
+<area shape="rect" id="Node000018" href="$class_ogre_1_1_p_c_z_camera.html" title="Specialized viewpoint from which an PCZone Scene can be rendered." alt="" coords="1135,790,1272,818"/>
+<area shape="poly" id="edge89_Node000016_Node000018" title=" " alt="" coords="984,781,1137,796,1132,799,987,786"/>
+<area shape="rect" id="Node000020" href="$class_ogre_1_1_base_instance_batch_v_t_f.html" title="Instancing implementation using vertex texture through Vertex Texture Fetch (VTF) This implementation..." alt="" coords="810,919,1019,947"/>
+<area shape="poly" id="edge91_Node000019_Node000020" title=" " alt="" coords="709,967,834,946,830,949,713,971"/>
+<area shape="rect" id="Node000023" href="$class_ogre_1_1_instance_batch_h_w.html" title="This is technique requires true instancing hardware support." alt="" coords="827,971,1002,999"/>
+<area shape="poly" id="edge94_Node000019_Node000023" title=" " alt="" coords="710,983,828,983,824,987,713,987"/>
+<area shape="rect" id="Node000024" href="$class_ogre_1_1_instance_batch_shader.html" title="Basically it creates a large vertex buffer with many repeating entities, and sends per instance data ..." alt="" coords="816,1023,1013,1051"/>
+<area shape="poly" id="edge95_Node000019_Node000024" title=" " alt="" coords="710,999,834,1021,830,1024,713,1003"/>
+<area shape="rect" id="Node000021" href="$class_ogre_1_1_instance_batch_h_w___v_t_f.html" title="Instancing implementation using vertex texture through Vertex Texture Fetch (VTF) and hardware instan..." alt="" coords="1100,894,1308,922"/>
+<area shape="poly" id="edge92_Node000020_Node000021" title=" " alt="" coords="1033,920,1102,915,1098,918,1036,925"/>
+<area shape="rect" id="Node000022" href="$class_ogre_1_1_instance_batch_v_t_f.html" title=" " alt="" coords="1115,946,1292,974"/>
+<area shape="poly" id="edge93_Node000020_Node000022" title=" " alt="" coords="1033,942,1117,950,1112,953,1036,946"/>
+<area shape="rect" id="Node000027" href="$class_ogre_1_1_p_c_z_light.html" title="Specialized version of Ogre::Light which caches which zones the light affects." alt="" coords="855,574,974,602"/>
+<area shape="poly" id="edge98_Node000026_Node000027" title=" " alt="" coords="679,586,857,586,853,589,683,590"/>
+<area shape="rect" id="Node000163" href="$class_ogre_1_1_anti_portal.html" title="AntiPortal datastructure for occlusion culling." alt="" coords="852,867,977,895"/>
+<area shape="poly" id="edge103_Node000162_Node000163" title=" " alt="" coords="699,879,854,879,850,883,702,883"/>
+<area shape="rect" id="Node000164" href="$class_ogre_1_1_portal.html" title="Portal datastructure for connecting zones." alt="" coords="865,815,964,843"/>
+<area shape="poly" id="edge104_Node000162_Node000164" title=" " alt="" coords="699,865,867,836,863,840,702,869"/>
+<area shape="rect" id="Node000166" href="$class_ogre_1_1_rectangle2_d.html" title="Allows the rendering of a simple 2D rectangle This class renders a simple 2D rectangle; this rectangl..." alt="" coords="843,1204,986,1232"/>
+<area shape="poly" id="edge106_Node000165_Node000166" title=" " alt="" coords="724,1200,844,1211,840,1214,727,1204"/>
+<area shape="rect" id="Node000167" href="$class_ogre_1_1_volume_1_1_chunk.html" title="A single volume chunk mesh." alt="" coords="835,2492,994,2520"/>
+<area shape="poly" id="edge107_Node000165_Node000167" title=" " alt="" coords="722,1202,743,1218,758,1250,768,1300,774,1367,777,1447,775,1637,768,1850,761,2062,759,2253,762,2333,768,2399,777,2448,791,2478,811,2494,837,2504,832,2506,809,2498,787,2481,772,2450,762,2400,756,2333,754,2253,756,2062,763,1850,770,1637,771,1447,769,1367,763,1301,753,1251,739,1221,724,1207"/>
+<area shape="rect" id="Node000191" href="$class_ogre_1_1_wire_bounding_box.html" title="Allows the rendering of a wireframe bounding box." alt="" coords="826,1152,1003,1180"/>
+<area shape="poly" id="edge108_Node000165_Node000191" title=" " alt="" coords="723,1181,828,1173,824,1176,726,1186"/>
+<area shape="rect" id="Node000197" href="$class_ogre_1_1_p_c_z_light_factory.html" title="Factory object for creating PCZLight instances." alt="" coords="537,454,702,482"/>
+<area shape="poly" id="edge112_Node000196_Node000197" title=" " alt="" coords="450,466,538,466,534,469,454,470"/>
+<area shape="rect" id="Node000198" href="$class_ogre_1_1_portal_base_factory.html" title="Factory object for creating Portal instances." alt="" coords="531,402,708,430"/>
+<area shape="poly" id="edge113_Node000196_Node000198" title=" " alt="" coords="427,449,541,428,538,432,431,452"/>
+<area shape="rect" id="Node000199" href="$class_ogre_1_1_anti_portal_factory.html" title="Factory object for creating AntiPortal instances." alt="" coords="829,376,1000,404"/>
+<area shape="poly" id="edge114_Node000198_Node000199" title=" " alt="" coords="722,405,831,396,827,399,725,409"/>
+<area shape="rect" id="Node000200" href="$class_ogre_1_1_portal_factory.html" title="Factory object for creating Portal instances." alt="" coords="842,428,987,456"/>
+<area shape="poly" id="edge115_Node000198_Node000200" title=" " alt="" coords="722,423,843,434,839,437,725,427"/>
+<area shape="rect" id="Node000201" href="$class_ogre_1_1_animable_object.html" title="Defines an interface to classes which have one or more AnimableValue instances to expose." alt="" coords="5,944,170,972"/>
+<area shape="poly" id="edge116_Node000201_Node000007" title=" " alt="" coords="183,967,256,975,252,978,187,971"/>
+<area shape="rect" id="Node000074" href="$class_ogre_1_1_animation_container.html" title="An animation container interface, which allows generic access to sibling animations." alt="" coords="524,2743,715,2771"/>
+<area shape="rect" id="Node000072" href="$class_ogre_1_1_mesh.html" title="Resource holding data about 3D mesh." alt="" coords="867,2700,962,2728"/>
+<area shape="poly" id="edge117_Node000074_Node000072" title=" " alt="" coords="729,2739,869,2719,864,2723,732,2743"/>
+<area shape="rect" id="Node000075" href="$class_ogre_1_1_scene_manager.html" title="Manages the organisation and rendering of a &#39;scene&#39;: a collection of objects and potentially world ge..." alt="" coords="836,2891,993,2919"/>
+<area shape="poly" id="edge119_Node000074_Node000075" title=" " alt="" coords="728,2774,743,2782,760,2799,768,2817,776,2835,791,2852,825,2873,862,2890,857,2892,822,2878,788,2856,772,2838,764,2819,756,2802,740,2786,730,2779"/>
+<area shape="rect" id="Node000111" href="$class_ogre_1_1_skeleton.html" title="A collection of Bone objects used to animate a skinned mesh." alt="" coords="856,2752,973,2780"/>
+<area shape="poly" id="edge123_Node000074_Node000111" title=" " alt="" coords="729,2758,858,2763,854,2766,732,2763"/>
+<area shape="rect" id="Node000073" href="$class_ogre_1_1_patch_mesh.html" title="Patch specialisation of Mesh." alt="" coords="1139,2700,1269,2728"/>
+<area shape="poly" id="edge118_Node000072_Node000073" title=" " alt="" coords="977,2712,1140,2713,1136,2716,979,2717"/>
+<area shape="rect" id="Node000076" href="$class_ogre_1_1_bsp_scene_manager.html" title="Specialisation of the SceneManager class to deal with indoor scenes based on a BSP tree." alt="" coords="1114,2916,1294,2944"/>
+<area shape="poly" id="edge120_Node000075_Node000076" title=" " alt="" coords="1007,2911,1116,2921,1111,2924,1009,2916"/>
+<area shape="rect" id="Node000077" href="$class_ogre_1_1_octree_scene_manager.html" title="Specialized SceneManager that divides the geometry into an octree in order to facilitate spatial quer..." alt="" coords="1104,2864,1304,2892"/>
+<area shape="poly" id="edge121_Node000075_Node000077" title=" " alt="" coords="1007,2894,1106,2886,1101,2889,1009,2899"/>
+<area shape="rect" id="Node000078" href="$class_ogre_1_1_p_c_z_scene_manager.html" title="Specialized SceneManager that uses Portal&#45;Connected&#45;Zones to divide the scene spatially." alt="" coords="1113,3086,1295,3114"/>
+<area shape="poly" id="edge122_Node000075_Node000078" title=" " alt="" coords="1007,2916,1041,2929,1092,2966,1137,3009,1172,3051,1196,3085,1190,3085,1168,3055,1133,3013,1089,2970,1038,2934,1009,2921"/>
+<area shape="rect" id="Node000112" href="$class_ogre_1_1_skeleton_instance.html" title="A SkeletonInstance is a single instance of a Skeleton used by a world object." alt="" coords="1118,2752,1290,2780"/>
+<area shape="poly" id="edge124_Node000111_Node000112" title=" " alt="" coords="987,2764,1120,2765,1115,2768,990,2769"/>
+<area shape="rect" id="Node000168" href="$class_ogre_1_1_frame_listener.html" title="A interface class defining a listener which can be used to receive notifications of frame events." alt="" coords="543,3823,696,3851"/>
+<area shape="poly" id="edge125_Node000168_Node000169" title=" " alt="" coords="711,3842,729,3850,743,3862,766,3894,775,3927,774,3960,769,3993,764,4025,763,4057,770,4089,791,4120,818,4141,812,4141,787,4124,766,4091,757,4058,758,4024,764,3992,769,3959,769,3928,761,3897,739,3865,726,3855,712,3847"/>
+<area shape="poly" id="edge126_Node000168_Node000167" title=" " alt="" coords="695,3815,720,3800,739,3780,751,3748,759,3698,766,3552,764,3363,758,3154,753,2944,752,2757,756,2678,762,2612,772,2562,787,2531,809,2514,837,2506,833,2509,811,2519,791,2535,777,2564,767,2613,761,2678,758,2757,758,2944,763,3153,769,3363,771,3552,764,3699,756,3750,744,3782,723,3804,699,3819"/>
+<area shape="rect" id="Node000188" href="$class_ogre_bites_1_1_application_context_base.html" title="Base class responsible for setting up a common context for applications." alt="" coords="790,3910,1039,3938"/>
+<area shape="poly" id="edge127_Node000168_Node000188" title=" " alt="" coords="711,3850,743,3861,767,3878,791,3895,828,3909,823,3910,788,3899,764,3883,740,3866,712,3856"/>
+<area shape="rect" id="Node000189" href="$class_ogre_bites_1_1_application_context_qt.html" title="Specialization for connecting with Qt." alt="" coords="1088,3936,1320,3964"/>
+<area shape="poly" id="edge128_Node000188_Node000189" title=" " alt="" coords="1054,3934,1090,3939,1085,3940,1055,3939"/>
+<area shape="rect" id="Node000089" href="$class_ogre_1_1_intersection_scene_query_listener.html" title="Alternative listener class for dealing with IntersectionSceneQuery." alt="" coords="807,3509,1022,3554"/>
+<area shape="rect" id="Node000084" href="$class_ogre_1_1_intersection_scene_query.html" title="Separate SceneQuery class to query for pairs of objects which are possibly intersecting one another." alt="" coords="1096,3518,1312,3546"/>
+<area shape="poly" id="edge129_Node000089_Node000084" title=" " alt="" coords="1037,3529,1098,3531,1093,3533,1039,3534"/>
+<area shape="rect" id="Node000085" href="$class_ogre_1_1_default_intersection_scene_query.html" title="Default implementation of IntersectionSceneQuery." alt="" coords="1381,3496,1566,3541"/>
+<area shape="poly" id="edge130_Node000084_Node000085" title=" " alt="" coords="1326,3523,1383,3522,1378,3524,1328,3528"/>
+<area shape="rect" id="Node000086" href="$class_ogre_1_1_bsp_intersection_scene_query.html" title="BSP specialisation of IntersectionSceneQuery." alt="" coords="1645,3489,1845,3534"/>
+<area shape="poly" id="edge131_Node000085_Node000086" title=" " alt="" coords="1581,3513,1647,3513,1642,3515,1582,3518"/>
+<area shape="rect" id="Node000087" href="$class_ogre_1_1_octree_intersection_scene_query.html" title="Octree implementation of IntersectionSceneQuery." alt="" coords="1655,3559,1835,3603"/>
+<area shape="poly" id="edge132_Node000085_Node000087" title=" " alt="" coords="1581,3541,1657,3560,1652,3561,1582,3546"/>
+<area shape="rect" id="Node000088" href="$class_ogre_1_1_p_c_z_intersection_scene_query.html" title="PCZ implementation of IntersectionSceneQuery." alt="" coords="1644,3420,1846,3465"/>
+<area shape="poly" id="edge133_Node000085_Node000088" title=" " alt="" coords="1569,3489,1665,3464,1660,3467,1572,3494"/>
+<area shape="rect" id="Node000066" href="$class_ogre_1_1_manual_resource_loader.html" title="Interface describing a manual resource loader." alt="" coords="514,2847,726,2875"/>
+<area shape="rect" id="Node000065" href="$class_ogre_1_1_font.html" title="Class representing a font in the system." alt="" coords="870,2815,959,2843"/>
+<area shape="poly" id="edge134_Node000066_Node000065" title=" " alt="" coords="740,2846,872,2832,868,2835,743,2850"/>
+<area shape="rect" id="Node000006" href="$class_ogre_1_1_node_1_1_listener.html" title="Listener which gets called back on Node events." alt="" coords="542,1127,697,1155"/>
+<area shape="poly" id="edge135_Node000006_Node000005" title=" " alt="" coords="710,1123,850,1099,846,1102,714,1127"/>
+<area shape="rect" id="Node000030" href="$class_ogre_1_1_plane.html" title="Defines a plane in 3D space." alt="" coords="286,1307,382,1335"/>
+<area shape="poly" id="edge136_Node000030_Node000029" title=" " alt="" coords="396,1314,545,1301,541,1305,399,1318"/>
+<area shape="rect" id="Node000031" href="$class_ogre_1_1_p_c_plane.html" title="Portal Culling Plane." alt="" coords="563,1488,676,1516"/>
+<area shape="poly" id="edge137_Node000030_Node000031" title=" " alt="" coords="395,1337,426,1351,452,1371,463,1385,470,1399,475,1425,481,1450,488,1462,500,1474,530,1490,565,1499,561,1502,528,1495,496,1478,484,1465,476,1452,470,1426,465,1400,458,1388,448,1375,423,1356,398,1342"/>
+<area shape="rect" id="Node000133" href="$class_ogre_1_1_pool.html" title=" " alt="" coords="236,3423,432,3451"/>
+<area shape="rect" id="Node000132" href="$class_ogre_1_1_resource_manager_1_1_resource_pool.html" title="Definition of a pool of resources, which users can use to reuse similar resources many times without ..." alt="" coords="531,3415,708,3459"/>
+<area shape="poly" id="edge138_Node000133_Node000132" title=" " alt="" coords="446,3435,533,3435,529,3439,449,3439"/>
+<area shape="rect" id="Node000095" href="$class_ogre_1_1_ray_scene_query_listener.html" title="Alternative listener class for dealing with RaySceneQuery." alt="" coords="807,3738,1022,3766"/>
+<area shape="rect" id="Node000090" href="$class_ogre_1_1_ray_scene_query.html" title="Specialises the SceneQuery class for querying along a ray." alt="" coords="1122,3679,1286,3707"/>
+<area shape="poly" id="edge139_Node000095_Node000090" title=" " alt="" coords="1000,3732,1134,3706,1129,3709,1002,3737"/>
+<area shape="rect" id="Node000091" href="$class_ogre_1_1_default_ray_scene_query.html" title="Default implementation of RaySceneQuery." alt="" coords="1368,3679,1579,3707"/>
+<area shape="poly" id="edge140_Node000090_Node000091" title=" " alt="" coords="1301,3690,1370,3692,1365,3694,1302,3696"/>
+<area shape="rect" id="Node000092" href="$class_ogre_1_1_bsp_ray_scene_query.html" title="BSP specialisation of RaySceneQuery." alt="" coords="1651,3679,1839,3707"/>
+<area shape="poly" id="edge141_Node000091_Node000092" title=" " alt="" coords="1594,3690,1653,3692,1648,3694,1595,3696"/>
+<area shape="rect" id="Node000093" href="$class_ogre_1_1_octree_ray_scene_query.html" title="Octree implementation of RaySceneQuery." alt="" coords="1642,3731,1848,3759"/>
+<area shape="poly" id="edge142_Node000091_Node000093" title=" " alt="" coords="1564,3708,1671,3730,1666,3731,1565,3713"/>
+<area shape="rect" id="Node000094" href="$class_ogre_1_1_p_c_z_ray_scene_query.html" title="PCZ implementation of RaySceneQuery." alt="" coords="1650,3627,1840,3655"/>
+<area shape="poly" id="edge143_Node000091_Node000094" title=" " alt="" coords="1564,3673,1671,3654,1666,3656,1565,3678"/>
+<area shape="rect" id="Node000003" href="$class_ogre_1_1_renderable.html" title="Abstract class defining the interface all renderable objects must implement." alt="" coords="267,1206,401,1234"/>
+<area shape="poly" id="edge157_Node000003_Node000002" title=" " alt="" coords="352,1192,401,1112,426,1062,447,1010,459,960,461,916,453,836,450,798,454,760,468,721,496,681,515,665,540,655,537,659,518,669,500,684,472,724,459,761,455,798,458,835,466,916,464,961,453,1011,431,1064,405,1115,357,1194"/>
+<area shape="poly" id="edge149_Node000003_Node000195" title=" " alt="" coords="351,1192,400,1112,426,1062,447,1009,457,971,460,936,457,872,456,842,460,812,473,782,496,750,514,735,537,726,534,730,517,740,500,753,477,784,465,814,461,843,462,872,466,936,463,972,453,1011,431,1064,404,1114,356,1194"/>
+<area shape="poly" id="edge144_Node000003_Node000004" title=" " alt="" coords="352,1192,412,1126,452,1091,497,1061,543,1045,540,1050,499,1066,455,1095,416,1129,357,1194"/>
+<area shape="poly" id="edge145_Node000003_Node000008" title=" " alt="" coords="363,1194,423,1152,497,1113,551,1098,548,1102,499,1118,426,1157,367,1197"/>
+<area shape="poly" id="edge148_Node000003_Node000019" title=" " alt="" coords="346,1191,370,1149,403,1100,446,1051,497,1009,519,998,545,991,542,995,521,1003,499,1014,449,1055,407,1103,374,1152,351,1193"/>
+<area shape="poly" id="edge156_Node000003_Node000165" title=" " alt="" coords="415,1210,532,1199,528,1203,419,1214"/>
+<area shape="poly" id="edge159_Node000003_Node000193" title=" " alt="" coords="415,1225,522,1234,518,1238,418,1229"/>
+<area shape="rect" id="Node000041" href="$class_ogre_1_1_border_renderable.html" title="Class for rendering the border of a BorderPanelOverlayElement." alt="" coords="531,1800,708,1828"/>
+<area shape="poly" id="edge146_Node000003_Node000041" title=" " alt="" coords="385,1238,423,1262,439,1277,452,1294,462,1315,468,1340,474,1401,471,1546,468,1621,470,1689,480,1746,488,1768,500,1786,514,1798,533,1807,529,1810,512,1802,496,1789,484,1771,475,1747,465,1690,463,1621,465,1546,468,1401,463,1341,457,1317,448,1297,435,1280,420,1266,387,1243"/>
+<area shape="rect" id="Node000063" href="$class_ogre_1_1_bsp_level.html" title="Holds all the data associated with a Binary Space Parition (BSP) based indoor level." alt="" coords="855,1716,974,1744"/>
+<area shape="poly" id="edge147_Node000003_Node000063" title=" " alt="" coords="369,1240,499,1320,535,1330,569,1334,630,1330,658,1330,687,1334,715,1347,743,1371,760,1392,771,1413,780,1455,777,1497,768,1539,759,1580,756,1621,765,1662,775,1682,791,1702,805,1713,820,1721,857,1730,852,1733,818,1726,802,1717,787,1706,771,1685,760,1664,751,1622,754,1579,763,1538,772,1496,775,1455,766,1415,755,1395,739,1375,712,1352,685,1340,658,1335,630,1336,569,1339,534,1336,497,1325,371,1245"/>
+<area shape="rect" id="Node000035" href="$class_ogre_1_1_overlay_element.html" title="Abstract definition of a 2D element to be displayed in an Overlay." alt="" coords="537,1956,702,1984"/>
+<area shape="poly" id="edge150_Node000003_Node000035" title=" " alt="" coords="385,1238,423,1262,439,1277,452,1294,464,1321,472,1354,478,1434,475,1527,469,1626,463,1724,464,1814,467,1854,474,1889,485,1919,500,1942,517,1956,539,1966,534,1968,514,1960,496,1945,480,1921,469,1890,462,1854,458,1814,458,1723,463,1625,470,1527,472,1434,467,1355,459,1323,448,1297,435,1280,420,1266,388,1243"/>
+<area shape="rect" id="Node000203" href="$class_ogre_1_1_shadow_renderable.html" title="Class which represents the renderable aspects of a set of shadow volume faces." alt="" coords="527,1384,712,1412"/>
+<area shape="poly" id="edge155_Node000003_Node000203" title=" " alt="" coords="375,1239,415,1263,452,1294,467,1314,475,1332,483,1348,500,1364,536,1383,531,1385,496,1369,479,1351,470,1334,462,1316,448,1298,412,1268,377,1244"/>
+<area shape="rect" id="Node000211" href="$class_ogre_1_1_sub_entity.html" title="Utility class which defines the sub&#45;parts of an Entity." alt="" coords="558,1436,681,1464"/>
+<area shape="poly" id="edge158_Node000003_Node000211" title=" " alt="" coords="380,1239,419,1262,452,1294,463,1312,470,1330,474,1362,479,1393,487,1407,500,1422,527,1438,560,1447,556,1450,525,1443,496,1426,482,1410,474,1394,468,1363,464,1331,459,1314,448,1297,416,1267,382,1243"/>
+<area shape="rect" id="Node000036" href="$class_ogre_1_1_overlay_container.html" title="A 2D element which contains other OverlayElement instances." alt="" coords="827,1508,1002,1536"/>
+<area shape="poly" id="edge151_Node000035_Node000036" title=" " alt="" coords="715,1960,739,1942,758,1918,770,1894,777,1869,780,1845,775,1796,763,1747,750,1697,746,1647,748,1622,755,1597,768,1572,787,1547,805,1533,829,1524,825,1529,808,1538,791,1551,773,1575,760,1599,753,1623,751,1647,756,1696,768,1746,780,1795,785,1845,782,1870,775,1895,762,1921,743,1946,719,1963"/>
+<area shape="rect" id="Node000039" href="$class_ogre_1_1_text_area_overlay_element.html" title="This class implements an overlay element which contains simple unformatted text." alt="" coords="803,1560,1026,1588"/>
+<area shape="poly" id="edge154_Node000035_Node000039" title=" " alt="" coords="714,1959,739,1942,756,1921,767,1900,773,1879,775,1858,772,1816,763,1773,753,1730,750,1686,752,1664,759,1642,770,1621,787,1599,806,1586,803,1591,791,1603,775,1624,764,1644,758,1665,755,1686,758,1729,768,1772,777,1815,781,1858,778,1880,772,1902,760,1924,743,1946,719,1963"/>
+<area shape="rect" id="Node000037" href="$class_ogre_1_1_panel_overlay_element.html" title="OverlayElement representing a flat, single&#45;material (or transparent) panel which can contain other el..." alt="" coords="1104,1508,1304,1536"/>
+<area shape="poly" id="edge152_Node000036_Node000037" title=" " alt="" coords="1016,1520,1105,1521,1101,1524,1019,1525"/>
+<area shape="rect" id="Node000038" href="$class_ogre_1_1_border_panel_overlay_element.html" title="A specialisation of the PanelOverlayElement to provide a panel with a border." alt="" coords="1379,1500,1568,1545"/>
+<area shape="poly" id="edge153_Node000037_Node000038" title=" " alt="" coords="1318,1520,1381,1521,1376,1524,1321,1525"/>
+<area shape="rect" id="Node000010" href="$class_ogre_1_1_resource_1_1_listener.html" title=" " alt="" coords="244,1619,424,1647"/>
+<area shape="poly" id="edge160_Node000010_Node000009" title=" " alt="" coords="438,1621,572,1609,568,1613,441,1625"/>
+<area shape="rect" id="Node000011" href="$class_ogre_1_1_gpu_program_usage.html" title="This class makes the usage of a vertex and fragment programs (low&#45;level or high&#45;level),..." alt="" coords="528,1644,711,1672"/>
+<area shape="poly" id="edge161_Node000010_Node000011" title=" " alt="" coords="438,1640,530,1649,526,1652,441,1644"/>
+<area shape="rect" id="Node000109" href="$class_ogre_1_1_scene_query_listener.html" title="This optional class allows you to receive per&#45;result callbacks from SceneQuery executions instead of ..." alt="" coords="819,3858,1010,3886"/>
+<area shape="rect" id="Node000096" href="$class_ogre_1_1_region_scene_query.html" title="Abstract class defining a query which returns single results from a region." alt="" coords="1112,3858,1296,3886"/>
+<area shape="poly" id="edge162_Node000109_Node000096" title=" " alt="" coords="1024,3869,1114,3871,1109,3873,1026,3874"/>
+<area shape="rect" id="Node000097" href="$class_ogre_1_1_axis_aligned_box_scene_query.html" title="Specialises the SceneQuery class for querying within an axis aligned box." alt="" coords="1373,3783,1574,3827"/>
+<area shape="poly" id="edge163_Node000096_Node000097" title=" " alt="" coords="1277,3851,1383,3827,1378,3829,1279,3856"/>
+<area shape="rect" id="Node000101" href="$class_ogre_1_1_plane_bounded_volume_list_scene_query.html" title="Specialises the SceneQuery class for querying within a plane&#45;bounded volume." alt="" coords="1372,3852,1575,3897"/>
+<area shape="poly" id="edge167_Node000096_Node000101" title=" " alt="" coords="1311,3870,1375,3873,1370,3874,1312,3875"/>
+<area shape="rect" id="Node000105" href="$class_ogre_1_1_sphere_scene_query.html" title="Specialises the SceneQuery class for querying within a sphere." alt="" coords="1382,3955,1565,3983"/>
+<area shape="poly" id="edge171_Node000096_Node000105" title=" " alt="" coords="1258,3888,1435,3954,1430,3955,1258,3894"/>
+<area shape="rect" id="Node000098" href="$class_ogre_1_1_default_axis_aligned_box_scene_query.html" title="Default implementation of AxisAlignedBoxSceneQuery." alt="" coords="1652,3783,1838,3827"/>
+<area shape="poly" id="edge164_Node000097_Node000098" title=" " alt="" coords="1589,3802,1654,3804,1649,3806,1590,3808"/>
+<area shape="rect" id="Node000099" href="$class_ogre_1_1_octree_axis_aligned_box_scene_query.html" title="Octree implementation of AxisAlignedBoxSceneQuery." alt="" coords="1922,3713,2128,3758"/>
+<area shape="poly" id="edge165_Node000098_Node000099" title=" " alt="" coords="1852,3776,1934,3758,1929,3759,1854,3781"/>
+<area shape="rect" id="Node000100" href="$class_ogre_1_1_p_c_z_axis_aligned_box_scene_query.html" title="PCZ implementation of AxisAlignedBoxSceneQuery." alt="" coords="1911,3783,2138,3827"/>
+<area shape="poly" id="edge166_Node000098_Node000100" title=" " alt="" coords="1853,3802,1913,3804,1908,3806,1854,3808"/>
+<area shape="rect" id="Node000102" href="$class_ogre_1_1_default_plane_bounded_volume_list_scene_query.html" title="Default implementation of PlaneBoundedVolumeListSceneQuery." alt="" coords="1644,3852,1846,3897"/>
+<area shape="poly" id="edge168_Node000101_Node000102" title=" " alt="" coords="1590,3872,1646,3874,1641,3875,1591,3877"/>
+<area shape="rect" id="Node000103" href="$class_ogre_1_1_octree_plane_bounded_volume_list_scene_query.html" title="Octree implementation of PlaneBoundedVolumeListSceneQuery." alt="" coords="1927,3852,2123,3897"/>
+<area shape="poly" id="edge169_Node000102_Node000103" title=" " alt="" coords="1860,3872,1929,3874,1923,3875,1861,3877"/>
+<area shape="rect" id="Node000104" href="$class_ogre_1_1_p_c_z_plane_bounded_volume_list_scene_query.html" title="PCZ implementation of PlaneBoundedVolumeListSceneQuery." alt="" coords="1911,3921,2139,3966"/>
+<area shape="poly" id="edge170_Node000102_Node000104" title=" " alt="" coords="1853,3898,1934,3921,1929,3921,1853,3904"/>
+<area shape="rect" id="Node000106" href="$class_ogre_1_1_default_sphere_scene_query.html" title="Default implementation of SphereSceneQuery." alt="" coords="1649,3981,1841,4026"/>
+<area shape="poly" id="edge172_Node000105_Node000106" title=" " alt="" coords="1581,3980,1651,3991,1646,3992,1581,3985"/>
+<area shape="rect" id="Node000107" href="$class_ogre_1_1_octree_sphere_scene_query.html" title="Octree implementation of SphereSceneQuery." alt="" coords="1912,3990,2138,4018"/>
+<area shape="poly" id="edge173_Node000106_Node000107" title=" " alt="" coords="1856,4001,1914,4003,1909,4004,1857,4006"/>
+<area shape="rect" id="Node000108" href="$class_ogre_1_1_p_c_z_sphere_scene_query.html" title="PCZ implementation of SphereSceneQuery." alt="" coords="1920,4042,2130,4070"/>
+<area shape="poly" id="edge174_Node000106_Node000108" title=" " alt="" coords="1857,4022,1949,4041,1944,4041,1857,4027"/>
+<area shape="rect" id="Node000046" href="$class_ogre_1_1_script_loader.html" title="Abstract class defining the interface used by classes which wish to perform script loading to define ..." alt="" coords="263,2776,404,2804"/>
+<area shape="rect" id="Node000047" href="$class_ogre_1_1_cg_fx_script_loader.html" title="Manages Overlay objects, parsing them from .overlay files and storing a lookup library of them." alt="" coords="532,2691,707,2719"/>
+<area shape="poly" id="edge175_Node000046_Node000047" title=" " alt="" coords="386,2769,497,2729,548,2718,544,2721,499,2734,390,2772"/>
+<area shape="rect" id="Node000045" href="$class_ogre_1_1_overlay_manager.html" title="Manages Overlay objects, parsing them from .overlay files and storing a lookup library of them." alt="" coords="536,2535,704,2563"/>
+<area shape="poly" id="edge176_Node000046_Node000045" title=" " alt="" coords="416,2769,448,2746,463,2725,469,2703,470,2660,471,2617,479,2595,496,2574,514,2561,537,2553,534,2557,517,2566,500,2578,484,2598,476,2618,475,2660,475,2704,468,2727,452,2750,421,2772"/>
+<area shape="rect" id="Node000054" href="$class_ogre_1_1_quake3_shader_manager.html" title="Class for managing Quake3 custom shaders." alt="" coords="514,3207,725,3235"/>
+<area shape="poly" id="edge177_Node000046_Node000054" title=" " alt="" coords="418,2794,437,2802,452,2814,470,2838,483,2862,490,2886,492,2910,488,2959,476,3006,465,3054,461,3101,463,3124,470,3148,482,3171,500,3194,516,3208,511,3209,496,3198,477,3174,465,3150,458,3125,455,3101,460,3053,471,3005,483,2958,487,2911,485,2887,478,2864,466,2841,448,2818,434,2806,420,2799"/>
+<area shape="rect" id="Node000116" href="$class_ogre_1_1_resource_manager.html" title="Defines a generic resource handler." alt="" coords="531,3087,708,3115"/>
+<area shape="poly" id="edge178_Node000046_Node000116" title=" " alt="" coords="418,2794,437,2802,452,2814,475,2847,483,2880,482,2913,476,2946,471,2979,470,3011,478,3043,500,3074,514,3085,533,3094,528,3096,512,3090,496,3078,473,3045,465,3012,466,2978,471,2945,477,2913,478,2880,470,2849,448,2817,435,2807,421,2799"/>
+<area shape="rect" id="Node000052" href="$class_ogre_1_1_script_compiler_manager.html" title="Manages threaded compilation of scripts." alt="" coords="513,2795,726,2823"/>
+<area shape="poly" id="edge187_Node000046_Node000052" title=" " alt="" coords="419,2794,515,2800,511,2804,422,2798"/>
+<area shape="rect" id="Node000117" href="$class_ogre_1_1_compositor_manager.html" title="Class for managing Compositor settings for Ogre." alt="" coords="818,2943,1011,2971"/>
+<area shape="poly" id="edge179_Node000116_Node000117" title=" " alt="" coords="721,3085,740,3074,750,3063,757,3052,763,3029,769,3005,776,2993,788,2982,820,2966,816,2970,791,2986,780,2996,774,3007,768,3030,762,3054,755,3067,743,3078,725,3089"/>
+<area shape="rect" id="Node000119" href="$class_ogre_1_1_font_manager.html" title="Manages Font resources, parsing .fontdef files and generally organising them." alt="" coords="842,2995,987,3023"/>
+<area shape="poly" id="edge180_Node000116_Node000119" title=" " alt="" coords="722,3081,740,3073,754,3064,763,3054,773,3043,788,3033,844,3016,840,3020,791,3038,777,3047,767,3057,758,3068,743,3078,725,3085"/>
+<area shape="rect" id="Node000121" href="$class_ogre_1_1_gpu_program_manager.html" title="This ResourceManager manages GPU shader programs." alt="" coords="815,3047,1014,3075"/>
+<area shape="poly" id="edge181_Node000116_Node000121" title=" " alt="" coords="722,3085,817,3073,813,3076,725,3089"/>
+<area shape="rect" id="Node000123" href="$class_ogre_1_1_material_manager.html" title="Class for managing Material settings for Ogre." alt="" coords="829,3099,1000,3127"/>
+<area shape="poly" id="edge182_Node000116_Node000123" title=" " alt="" coords="722,3103,831,3108,826,3111,725,3108"/>
+<area shape="rect" id="Node000125" href="$class_ogre_1_1_mesh_manager.html" title="Handles the management of mesh resources." alt="" coords="838,3151,991,3179"/>
+<area shape="poly" id="edge183_Node000116_Node000125" title=" " alt="" coords="705,3116,742,3124,790,3136,847,3149,842,3152,789,3141,741,3129,708,3121"/>
+<area shape="rect" id="Node000127" href="$class_ogre_1_1_skeleton_manager.html" title="Handles the management of skeleton resources." alt="" coords="828,3279,1001,3307"/>
+<area shape="poly" id="edge184_Node000116_Node000127" title=" " alt="" coords="722,3112,743,3124,756,3138,764,3153,769,3182,774,3212,780,3226,791,3240,820,3262,855,3278,850,3280,818,3266,787,3244,775,3229,769,3213,764,3183,759,3155,752,3141,740,3128,723,3117"/>
+<area shape="rect" id="Node000129" href="$class_ogre_1_1_texture_manager.html" title="Class for loading &amp; managing textures." alt="" coords="832,3379,997,3407"/>
+<area shape="poly" id="edge185_Node000116_Node000129" title=" " alt="" coords="722,3111,743,3124,762,3148,771,3172,773,3195,772,3219,771,3267,777,3291,791,3317,809,3336,830,3352,876,3378,871,3379,827,3357,806,3340,787,3320,772,3293,766,3267,767,3219,768,3195,766,3173,757,3151,740,3128,723,3116"/>
+<area shape="rect" id="Node000130" href="$class_ogre_1_1_default_texture_manager.html" title="Specialisation of TextureManager for offline processing. Cannot be used with an active RenderSystem." alt="" coords="1097,3379,1310,3407"/>
+<area shape="poly" id="edge186_Node000129_Node000130" title=" " alt="" coords="1012,3391,1099,3392,1094,3394,1014,3395"/>
+<area shape="rect" id="Node000202" href="$class_ogre_1_1_shadow_caster.html" title="This class defines the interface that must be implemented by shadow casters." alt="" coords="11,996,164,1024"/>
+<area shape="poly" id="edge188_Node000202_Node000007" title=" " alt="" coords="178,999,256,991,252,995,182,1003"/>
+<area shape="rect" id="Node000079" href="$struct_ogre_1_1_shadow_texture_listener.html" title=" " alt="" coords="809,3203,1020,3231"/>
+<area shape="poly" id="edge189_Node000079_Node000078" title=" " alt="" coords="1013,3196,1039,3188,1118,3150,1183,3112,1179,3116,1121,3154,1041,3193,1016,3201"/>
+<area shape="rect" id="Node000048" href="$class_ogre_1_1_singleton.html" title=" " alt="" coords="231,2691,437,2735"/>
+<area shape="poly" id="edge190_Node000048_Node000047" title=" " alt="" coords="451,2708,534,2706,530,2709,454,2712"/>
+<area shape="rect" id="Node000118" href="$class_ogre_1_1_singleton.html" title=" " alt="" coords="514,2899,725,2943"/>
+<area shape="poly" id="edge191_Node000118_Node000117" title=" " alt="" coords="739,2933,820,2944,816,2947,742,2938"/>
+<area shape="rect" id="Node000186" href="$class_ogre_1_1_singleton.html" title=" " alt="" coords="234,4488,434,4533"/>
+<area shape="poly" id="edge192_Node000186_Node000185" title=" " alt="" coords="450,4508,531,4510,526,4511,450,4513"/>
+<area shape="rect" id="Node000059" href="$class_ogre_1_1_singleton.html" title=" " alt="" coords="239,3484,429,3529"/>
+<area shape="rect" id="Node000058" href="$class_ogre_1_1_external_texture_source_manager.html" title="Singleton Class which handles the registering and control of texture plugins." alt="" coords="516,3484,723,3529"/>
+<area shape="poly" id="edge193_Node000059_Node000058" title=" " alt="" coords="443,3504,518,3505,514,3508,446,3509"/>
+<area shape="rect" id="Node000120" href="$class_ogre_1_1_singleton.html" title=" " alt="" coords="502,2967,738,2995"/>
+<area shape="poly" id="edge194_Node000120_Node000119" title=" " alt="" coords="752,2991,844,3001,839,3004,755,2996"/>
+<area shape="rect" id="Node000122" href="$class_ogre_1_1_singleton.html" title=" " alt="" coords="511,3019,728,3063"/>
+<area shape="poly" id="edge195_Node000122_Node000121" title=" " alt="" coords="743,3047,817,3053,813,3056,745,3052"/>
+<area shape="rect" id="Node000124" href="$class_ogre_1_1_singleton.html" title=" " alt="" coords="524,3139,715,3183"/>
+<area shape="poly" id="edge196_Node000124_Node000123" title=" " alt="" coords="729,3141,831,3125,826,3129,732,3145"/>
+<area shape="rect" id="Node000126" href="$class_ogre_1_1_singleton.html" title=" " alt="" coords="498,3552,741,3580"/>
+<area shape="poly" id="edge197_Node000126_Node000125" title=" " alt="" coords="738,3541,739,3539,756,3518,767,3497,774,3475,776,3454,773,3411,763,3367,753,3323,749,3279,752,3256,759,3234,770,3212,787,3190,810,3173,840,3165,836,3168,813,3178,791,3194,775,3215,764,3236,757,3257,755,3279,758,3322,768,3366,778,3410,782,3454,779,3477,772,3499,761,3521,743,3543,742,3544"/>
+<area shape="rect" id="Node000134" href="$class_ogre_1_1_singleton.html" title=" " alt="" coords="240,2527,428,2571"/>
+<area shape="poly" id="edge198_Node000134_Node000045" title=" " alt="" coords="442,2547,537,2547,533,2551,445,2551"/>
+<area shape="rect" id="Node000055" href="$class_ogre_1_1_singleton.html" title=" " alt="" coords="219,3199,449,3243"/>
+<area shape="poly" id="edge199_Node000055_Node000054" title=" " alt="" coords="463,3219,516,3219,511,3223,466,3223"/>
+<area shape="rect" id="Node000115" href="$class_ogre_1_1_singleton.html" title=" " alt="" coords="236,3867,432,3911"/>
+<area shape="rect" id="Node000114" href="$class_ogre_1_1_resource_group_manager.html" title="This singleton class manages the list of resource groups, and notifying the various resource managers..." alt="" coords="512,3875,728,3903"/>
+<area shape="poly" id="edge200_Node000115_Node000114" title=" " alt="" coords="446,3887,513,3888,509,3890,449,3891"/>
+<area shape="rect" id="Node000053" href="$class_ogre_1_1_singleton.html" title=" " alt="" coords="218,2828,450,2873"/>
+<area shape="poly" id="edge201_Node000053_Node000052" title=" " alt="" coords="464,2829,521,2822,517,2825,467,2833"/>
+<area shape="rect" id="Node000128" href="$class_ogre_1_1_singleton.html" title=" " alt="" coords="524,3604,716,3649"/>
+<area shape="poly" id="edge202_Node000128_Node000127" title=" " alt="" coords="727,3600,739,3590,759,3563,767,3536,769,3510,767,3483,764,3455,764,3427,771,3397,787,3366,805,3346,827,3329,874,3306,871,3309,830,3334,809,3350,792,3369,776,3399,769,3427,769,3455,772,3483,774,3510,772,3537,763,3565,743,3593,731,3604"/>
+<area shape="rect" id="Node000131" href="$class_ogre_1_1_singleton.html" title=" " alt="" coords="528,3673,712,3718"/>
+<area shape="poly" id="edge203_Node000131_Node000129" title=" " alt="" coords="723,3672,739,3659,755,3640,763,3621,767,3583,769,3542,775,3519,787,3496,810,3467,836,3442,890,3405,887,3409,840,3446,814,3471,792,3498,780,3521,775,3542,773,3583,768,3622,759,3643,743,3663,727,3675"/>
+<area shape="rect" id="Node000033" href="$class_ogre_1_1_string_interface.html" title="Class defining the common interface which classes can use to present a reflection&#45;style,..." alt="" coords="256,2008,412,2036"/>
+<area shape="poly" id="edge207_Node000033_Node000149" title=" " alt="" coords="426,2035,624,2068,704,2084,743,2096,759,2116,767,2136,768,2177,769,2217,776,2235,791,2254,812,2268,838,2277,833,2280,810,2272,788,2258,772,2238,764,2218,763,2177,762,2137,755,2118,740,2101,703,2090,623,2074,429,2039"/>
+<area shape="poly" id="edge206_Node000033_Node000135" title=" " alt="" coords="426,2020,542,2021,538,2024,429,2024"/>
+<area shape="poly" id="edge209_Node000033_Node000160" title=" " alt="" coords="378,2041,499,2089,559,2108,555,2111,497,2094,380,2045"/>
+<area shape="poly" id="edge208_Node000033_Node000032" title=" " alt="" coords="344,1994,366,1948,399,1891,442,1834,468,1809,497,1787,517,1776,542,1769,539,1773,519,1781,499,1791,472,1813,446,1838,403,1894,371,1950,349,1995"/>
+<area shape="poly" id="edge205_Node000033_Node000035" title=" " alt="" coords="425,2003,541,1983,538,1987,429,2007"/>
+<area shape="rect" id="Node000034" href="$class_ogre_1_1_external_texture_source.html" title="IMPORTANT: Plugins must override default dictionary name! Base class that texture plugins derive from..." alt="" coords="516,1904,723,1932"/>
+<area shape="poly" id="edge204_Node000033_Node000034" title=" " alt="" coords="372,1999,431,1970,497,1942,543,1931,539,1935,499,1948,433,1974,376,2002"/>
+<area shape="rect" id="Node000062" href="$class_ogre_1_1_resource.html" title="Abstract class representing a loadable resource." alt="" coords="560,2483,680,2511"/>
+<area shape="poly" id="edge210_Node000033_Node000062" title=" " alt="" coords="359,2045,409,2102,433,2138,452,2176,466,2219,469,2258,464,2327,461,2360,464,2392,476,2425,500,2459,527,2479,562,2491,557,2494,525,2484,496,2463,471,2427,459,2393,456,2360,458,2327,464,2258,460,2220,448,2178,428,2141,405,2106,361,2050"/>
+<area shape="poly" id="edge219_Node000062_Node000072" title=" " alt="" coords="694,2498,721,2507,743,2522,759,2542,767,2563,768,2606,769,2647,776,2667,791,2686,808,2697,827,2705,869,2714,864,2717,825,2711,805,2702,788,2690,771,2669,764,2648,763,2606,762,2564,755,2545,740,2526,719,2512,696,2503"/>
+<area shape="poly" id="edge220_Node000062_Node000111" title=" " alt="" coords="694,2498,721,2506,743,2522,763,2549,771,2577,771,2604,768,2632,764,2659,765,2686,772,2712,791,2738,805,2749,821,2756,859,2766,854,2768,820,2761,802,2753,787,2742,768,2715,760,2687,759,2659,763,2631,766,2604,766,2577,758,2551,739,2526,719,2511,696,2502"/>
+<area shape="poly" id="edge213_Node000062_Node000065" title=" " alt="" coords="694,2497,721,2506,743,2522,767,2555,776,2589,775,2623,769,2657,764,2690,762,2724,770,2757,791,2790,808,2804,828,2814,872,2826,867,2828,826,2819,805,2808,787,2793,765,2759,757,2724,758,2690,764,2656,769,2623,770,2590,762,2558,739,2526,719,2511,697,2502"/>
+<area shape="poly" id="edge211_Node000062_Node000063" title=" " alt="" coords="693,2488,719,2476,739,2459,754,2433,765,2400,771,2360,773,2316,770,2216,761,2108,752,2000,750,1900,753,1855,759,1816,771,1782,787,1755,801,1743,818,1734,856,1727,852,1730,820,1739,804,1747,791,1759,775,1784,764,1817,758,1856,755,1900,758,1999,766,2107,775,2216,778,2316,776,2361,770,2401,759,2435,743,2463,722,2481,697,2491"/>
+<area shape="rect" id="Node000064" href="$class_ogre_1_1_compositor.html" title="Class representing a Compositor object." alt="" coords="847,2648,982,2676"/>
+<area shape="poly" id="edge212_Node000062_Node000064" title=" " alt="" coords="694,2500,721,2508,743,2522,756,2535,763,2550,768,2579,773,2608,779,2621,791,2634,817,2649,849,2658,844,2661,815,2654,788,2638,775,2624,768,2609,763,2580,758,2552,751,2539,740,2526,718,2513,696,2504"/>
+<area shape="rect" id="Node000067" href="$class_ogre_1_1_gpu_program.html" title="Defines a program which runs on the GPU such as a vertex or fragment program." alt="" coords="844,2440,985,2468"/>
+<area shape="poly" id="edge214_Node000062_Node000067" title=" " alt="" coords="694,2484,845,2463,842,2466,697,2488"/>
+<area shape="rect" id="Node000071" href="$class_ogre_1_1_material.html" title="Class encapsulates rendering properties of an object." alt="" coords="857,2544,972,2572"/>
+<area shape="poly" id="edge218_Node000062_Node000071" title=" " alt="" coords="694,2510,859,2545,854,2548,696,2515"/>
+<area shape="rect" id="Node000113" href="$class_ogre_1_1_texture.html" title="Abstract class representing a Texture resource." alt="" coords="860,2596,969,2624"/>
+<area shape="poly" id="edge221_Node000062_Node000113" title=" " alt="" coords="694,2503,720,2510,743,2521,759,2537,768,2552,776,2568,791,2581,825,2596,863,2606,858,2608,823,2601,788,2586,772,2571,763,2555,755,2540,740,2526,718,2515,696,2508"/>
+<area shape="rect" id="Node000068" href="$class_ogre_1_1_high_level_gpu_program.html" title="Abstract base class representing a high&#45;level program (a vertex or fragment program)." alt="" coords="1101,2440,1307,2468"/>
+<area shape="poly" id="edge215_Node000067_Node000068" title=" " alt="" coords="999,2452,1103,2453,1098,2456,1002,2457"/>
+<area shape="rect" id="Node000069" href="$class_ogre_1_1_cg_program.html" title="Specialisation of HighLevelGpuProgram to provide support for nVidia&#39;s CG language." alt="" coords="1408,2430,1540,2458"/>
+<area shape="poly" id="edge216_Node000068_Node000069" title=" " alt="" coords="1321,2447,1409,2445,1405,2448,1324,2452"/>
+<area shape="rect" id="Node000070" href="$class_ogre_1_1_g_l_s_lang_program.html" title="Specialisation of HighLevelGpuProgram to provide support for the GLSLang compiler by Khronos." alt="" coords="1388,2482,1559,2510"/>
+<area shape="poly" id="edge217_Node000068_Node000070" title=" " alt="" coords="1313,2469,1390,2481,1385,2484,1315,2474"/>
+<area shape="rect" id="Node000040" title=" " alt="" coords="282,2370,386,2398"/>
+<area shape="poly" id="edge222_Node000040_Node000041" title=" " alt="" coords="358,2357,406,2300,429,2264,447,2227,456,2190,460,2142,461,2028,463,1970,468,1917,478,1872,496,1839,512,1826,532,1818,529,1822,514,1831,500,1843,483,1874,473,1918,468,1970,467,2028,465,2142,462,2191,453,2229,433,2267,410,2303,363,2359"/>
+<area shape="poly" id="edge225_Node000040_Node000035" title=" " alt="" coords="357,2357,404,2300,428,2264,448,2227,459,2193,462,2162,460,2105,459,2077,463,2050,474,2023,496,1995,515,1981,538,1973,535,1977,517,1986,500,1999,479,2026,468,2052,464,2078,465,2104,468,2162,464,2194,452,2229,432,2267,408,2303,362,2360"/>
+<area shape="poly" id="edge227_Node000040_Node000045" title=" " alt="" coords="357,2407,419,2465,458,2495,499,2520,537,2535,533,2537,497,2525,455,2499,416,2469,358,2412"/>
+<area shape="rect" id="Node000042" href="$class_ogre_1_1_overlay.html" title="Represents a layer which is rendered on top of the &#39;normal&#39; scene contents." alt="" coords="564,2422,675,2450"/>
+<area shape="poly" id="edge223_Node000040_Node000042" title=" " alt="" coords="400,2393,566,2424,561,2427,403,2398"/>
+<area shape="rect" id="Node000044" href="$class_ogre_1_1_overlay_element_factory.html" title="Defines the interface which all components wishing to supply OverlayElement subclasses must implement..." alt="" coords="514,2370,726,2398"/>
+<area shape="poly" id="edge226_Node000040_Node000044" title=" " alt="" coords="400,2382,515,2382,511,2385,403,2386"/>
+<area shape="rect" id="Node000043" href="$class_ogre_1_1_im_gui_overlay.html" title="Ogre&#39;s integrated support for Dear ImGui." alt="" coords="839,2388,990,2416"/>
+<area shape="poly" id="edge224_Node000042_Node000043" title=" " alt="" coords="690,2426,841,2409,837,2413,693,2430"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="293,1696,375,1724"/>
+<area shape="poly" id="edge228_Node000012_Node000011" title=" " alt="" coords="388,1698,541,1671,538,1675,392,1702"/>
+<area shape="rect" id="Node000013" href="$struct_ogre_1_1_illumination_pass.html" title="Struct recording a pass which can be used for a specific illumination stage." alt="" coords="536,1852,703,1880"/>
+<area shape="poly" id="edge229_Node000012_Node000013" title=" " alt="" coords="358,1733,420,1786,458,1814,499,1837,538,1852,533,1855,497,1842,456,1819,417,1791,360,1738"/>
+<area shape="rect" id="Node000014" href="$class_ogre_1_1_pass.html" title="Class defining a single pass of a Technique (of a Material): a single rendering call." alt="" coords="575,1696,664,1724"/>
+<area shape="poly" id="edge230_Node000012_Node000014" title=" " alt="" coords="389,1708,576,1709,572,1712,392,1712"/>
+<area shape="rect" id="Node000190" title=" " alt="" coords="878,3962,951,3990"/>
+<area shape="poly" id="edge231_Node000190_Node000189" title=" " alt="" coords="966,3969,1090,3960,1085,3961,967,3974"/>
+<area shape="rect" id="Node000056" title=" " alt="" coords="277,3311,390,3339"/>
+<area shape="poly" id="edge240_Node000056_Node000132" title=" " alt="" coords="374,3344,434,3372,499,3400,535,3413,530,3415,497,3405,431,3377,376,3349"/>
+<area shape="poly" id="edge236_Node000056_Node000054" title=" " alt="" coords="372,3302,431,3272,497,3245,543,3234,539,3237,499,3250,433,3277,376,3305"/>
+<area shape="poly" id="edge239_Node000056_Node000116" title=" " alt="" coords="383,3302,418,3281,448,3254,459,3237,465,3221,469,3188,474,3156,482,3140,496,3124,532,3106,529,3111,500,3128,486,3143,479,3158,474,3189,470,3222,464,3239,452,3257,421,3286,387,3306"/>
+<area shape="poly" id="edge233_Node000056_Node000058" title=" " alt="" coords="369,3345,411,3375,452,3410,466,3427,475,3442,484,3456,500,3469,522,3483,517,3484,496,3474,480,3459,470,3445,462,3430,448,3414,408,3379,371,3350"/>
+<area shape="poly" id="edge238_Node000056_Node000114" title=" " alt="" coords="379,3344,420,3372,438,3390,452,3410,466,3453,472,3508,470,3642,469,3710,472,3772,481,3824,489,3845,500,3861,515,3874,510,3875,496,3864,485,3847,476,3826,467,3773,464,3710,465,3642,466,3509,461,3454,448,3413,434,3393,416,3376,380,3349"/>
+<area shape="poly" id="edge237_Node000056_Node000062" title=" " alt="" coords="389,3303,422,3282,448,3254,461,3225,469,3189,476,3100,472,2996,463,2884,456,2773,455,2671,459,2625,466,2584,478,2550,496,2522,509,2510,525,2502,561,2494,557,2498,527,2507,512,2514,500,2525,483,2552,472,2586,464,2626,460,2671,461,2773,469,2884,477,2995,481,3100,475,3190,466,3227,452,3257,426,3286,394,3306"/>
+<area shape="rect" id="Node000057" href="$class_ogre_1_1_d3_d9_resource_manager.html" title=" " alt="" coords="513,3363,726,3391"/>
+<area shape="poly" id="edge232_Node000056_Node000057" title=" " alt="" coords="405,3336,542,3361,537,3364,407,3340"/>
+<area shape="rect" id="Node000060" href="$class_ogre_1_1_quake3_level.html" title="Support for loading and extracting data from a Quake3 level file." alt="" coords="548,3259,692,3287"/>
+<area shape="poly" id="edge234_Node000056_Node000060" title=" " alt="" coords="404,3310,549,3284,545,3288,407,3314"/>
+<area shape="rect" id="Node000061" href="$class_ogre_1_1_quake3_shader.html" title="Class for recording Quake3 shaders." alt="" coords="542,3311,697,3339"/>
+<area shape="poly" id="edge235_Node000056_Node000061" title=" " alt="" coords="405,3323,544,3323,540,3327,408,3327"/>
+<area shape="rect" id="Node000080" title=" " alt="" coords="561,3742,678,3770"/>
+<area shape="poly" id="edge243_Node000080_Node000075" title=" " alt="" coords="692,3753,719,3744,739,3729,757,3700,769,3662,776,3618,779,3568,774,3454,763,3331,751,3208,747,3094,749,3044,756,2999,769,2960,787,2930,809,2913,838,2904,834,2908,812,2918,791,2933,773,2963,761,3000,755,3044,752,3094,757,3208,768,3331,780,3454,784,3568,782,3618,775,3664,762,3702,743,3732,721,3749,695,3758"/>
+<area shape="rect" id="Node000081" href="$class_ogre_1_1_auto_param_data_source.html" title="This utility class is used to hold the information used to generate the matrices and other informatio..." alt="" coords="811,3686,1018,3714"/>
+<area shape="poly" id="edge241_Node000080_Node000081" title=" " alt="" coords="692,3739,840,3713,836,3716,695,3744"/>
+<area shape="rect" id="Node000082" href="$struct_ogre_1_1_intersection_scene_query_result.html" title="Holds the results of an intersection scene query (pair values)." alt="" coords="807,3789,1022,3834"/>
+<area shape="poly" id="edge242_Node000080_Node000082" title=" " alt="" coords="693,3767,809,3790,804,3792,694,3772"/>
+<area shape="rect" id="Node000083" href="$class_ogre_1_1_scene_query.html" title="A class for performing queries on a scene." alt="" coords="845,3634,984,3662"/>
+<area shape="poly" id="edge244_Node000080_Node000083" title=" " alt="" coords="692,3746,717,3739,740,3728,755,3715,763,3701,772,3686,788,3672,816,3659,848,3653,843,3656,817,3664,791,3677,776,3690,768,3704,759,3719,743,3733,719,3744,695,3750"/>
+<area shape="rect" id="Node000110" href="$struct_ogre_1_1_scene_query_result.html" title="Holds the results of a scene query." alt="" coords="825,3582,1004,3610"/>
+<area shape="poly" id="edge248_Node000080_Node000110" title=" " alt="" coords="692,3750,718,3741,740,3728,751,3716,758,3703,763,3676,768,3648,775,3634,788,3620,827,3602,823,3606,791,3624,779,3637,773,3649,768,3677,763,3705,756,3719,743,3732,720,3746,695,3754"/>
+<area shape="poly" id="edge245_Node000083_Node000084" title=" " alt="" coords="998,3631,1039,3619,1118,3581,1183,3544,1179,3548,1121,3586,1041,3623,1000,3636"/>
+<area shape="poly" id="edge246_Node000083_Node000090" title=" " alt="" coords="998,3658,1125,3679,1119,3681,1000,3663"/>
+<area shape="poly" id="edge247_Node000083_Node000096" title=" " alt="" coords="998,3655,1041,3672,1078,3705,1122,3758,1195,3857,1190,3857,1118,3761,1074,3709,1038,3677,999,3660"/>
+<area shape="rect" id="Node000049" title=" " alt="" coords="259,2639,408,2667"/>
+<area shape="poly" id="edge249_Node000049_Node000047" title=" " alt="" coords="422,2667,542,2689,537,2692,425,2672"/>
+<area shape="poly" id="edge252_Node000049_Node000052" title=" " alt="" coords="422,2661,452,2676,464,2689,471,2703,477,2730,482,2756,488,2768,500,2780,521,2794,516,2796,496,2784,484,2772,477,2758,471,2731,466,2704,460,2692,448,2680,424,2666"/>
+<area shape="rect" id="Node000050" href="$struct_ogre_1_1_concrete_node.html" title=" " alt="" coords="544,2639,696,2667"/>
+<area shape="poly" id="edge250_Node000049_Node000050" title=" " alt="" coords="422,2651,545,2651,541,2655,425,2655"/>
+<area shape="rect" id="Node000051" href="$class_ogre_1_1_script_compiler.html" title="This is the main class for the compiler." alt="" coords="542,2587,698,2615"/>
+<area shape="poly" id="edge251_Node000049_Node000051" title=" " alt="" coords="422,2635,543,2613,539,2617,425,2639"/>
+<area shape="rect" id="Node000204" title=" " alt="" coords="266,1384,402,1412"/>
+<area shape="poly" id="edge259_Node000204_Node000203" title=" " alt="" coords="416,1396,529,1397,525,1400,419,1400"/>
+<area shape="rect" id="Node000205" href="$class_ogre_1_1_shadow_camera_setup.html" title="This class allows you to plug in new ways to define the camera setup when rendering and projecting sh..." alt="" coords="520,1540,719,1568"/>
+<area shape="poly" id="edge253_Node000204_Node000205" title=" " alt="" coords="415,1405,452,1423,464,1436,471,1449,477,1476,482,1502,488,1514,500,1526,522,1539,517,1542,496,1530,484,1517,477,1504,471,1477,466,1451,460,1439,448,1427,417,1410"/>
+<area shape="rect" id="Node000206" href="$class_ogre_1_1_default_shadow_camera_setup.html" title="Implements default shadow camera setup." alt="" coords="809,1371,1020,1415"/>
+<area shape="poly" id="edge254_Node000205_Node000206" title=" " alt="" coords="731,1532,740,1526,751,1514,757,1503,763,1477,769,1451,776,1438,788,1426,811,1412,807,1417,791,1430,780,1441,774,1453,768,1479,762,1505,755,1517,743,1530,735,1535"/>
+<area shape="rect" id="Node000210" href="$class_ogre_1_1_plane_optimal_shadow_camera_setup.html" title="Implements the plane optimal shadow camera algorithm." alt="" coords="815,1440,1014,1485"/>
+<area shape="poly" id="edge258_Node000205_Node000210" title=" " alt="" coords="717,1534,740,1525,764,1510,788,1495,822,1483,818,1487,791,1499,767,1515,742,1530,721,1537"/>
+<area shape="rect" id="Node000207" href="$class_ogre_1_1_focused_shadow_camera_setup.html" title="Implements the uniform shadow mapping algorithm in focused mode." alt="" coords="1096,1371,1312,1415"/>
+<area shape="poly" id="edge255_Node000206_Node000207" title=" " alt="" coords="1034,1391,1098,1391,1094,1395,1037,1395"/>
+<area shape="rect" id="Node000208" href="$class_ogre_1_1_li_s_p_s_m_shadow_camera_setup.html" title="Implements the Light Space Perspective Shadow Mapping Algorithm wsp04." alt="" coords="1369,1371,1578,1415"/>
+<area shape="poly" id="edge256_Node000207_Node000208" title=" " alt="" coords="1325,1391,1371,1391,1366,1395,1328,1395"/>
+<area shape="rect" id="Node000209" href="$class_ogre_1_1_p_s_s_m_shadow_camera_setup.html" title="Parallel Split Shadow Map (PSSM) shadow camera setup." alt="" coords="1627,1379,1863,1407"/>
+<area shape="poly" id="edge257_Node000208_Node000209" title=" " alt="" coords="1593,1391,1629,1392,1625,1394,1596,1395"/>
+<area shape="rect" id="Node000212" title=" " alt="" coords="276,1436,392,1464"/>
+<area shape="poly" id="edge260_Node000212_Node000211" title=" " alt="" coords="406,1448,560,1449,556,1452,409,1452"/>
+</map>

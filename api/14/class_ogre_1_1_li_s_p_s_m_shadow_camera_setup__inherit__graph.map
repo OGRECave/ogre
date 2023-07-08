@@ -1,0 +1,13 @@
+<map id="Ogre::LiSPSMShadowCameraSetup" name="Ogre::LiSPSMShadowCameraSetup">
+<area shape="rect" id="Node000001" title="Implements the Light Space Perspective Shadow Mapping Algorithm wsp04." alt="" coords="18,342,228,387"/>
+<area shape="rect" id="Node000006" href="$class_ogre_1_1_p_s_s_m_shadow_camera_setup.html" title="Parallel Split Shadow Map (PSSM) shadow camera setup." alt="" coords="5,435,241,462"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="125,401,125,435,121,433,121,404"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_focused_shadow_camera_setup.html" title="Implements the uniform shadow mapping algorithm in focused mode." alt="" coords="15,249,231,294"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="124,307,126,343,120,341,122,312"/>
+<area shape="rect" id="Node000003" href="$class_ogre_1_1_default_shadow_camera_setup.html" title="Implements default shadow camera setup." alt="" coords="18,157,228,201"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="124,214,126,250,120,249,122,219"/>
+<area shape="rect" id="Node000004" href="$class_ogre_1_1_shadow_camera_setup.html" title="This class allows you to plug in new ways to define the camera setup when rendering and projecting sh..." alt="" coords="23,81,223,109"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="124,122,126,156,120,156,122,127"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="55,5,191,33"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="123,46,126,81,120,80,123,51"/>
+</map>

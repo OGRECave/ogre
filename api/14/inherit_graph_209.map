@@ -1,0 +1,67 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="Node000000" href="$class_ogre_1_1_singleton.html" title=" " alt="" coords="336,368,535,413"/>
+<area shape="rect" id="Node000001" href="$class_ogre_1_1_r_t_shader_1_1_hardware_skinning_factory.html" title="A factory that enables creation of HardwareSkinning instances." alt="" coords="638,359,831,403"/>
+<area shape="poly" id="edge519_Node000000_Node000001" title=" " alt="" coords="550,384,640,383,636,385,552,389"/>
+<area shape="rect" id="Node000021" href="$class_ogre_1_1_singleton.html" title=" " alt="" coords="40,5,232,50"/>
+<area shape="rect" id="Node000020" href="$class_ogre_1_1_r_t_shader_1_1_program_manager.html" title="A singleton manager class that manages shader based programs." alt="" coords="315,18,556,46"/>
+<area shape="poly" id="edge520_Node000021_Node000020" title=" " alt="" coords="246,27,316,28,312,32,248,31"/>
+<area shape="rect" id="Node000025" href="$class_ogre_1_1_singleton.html" title=" " alt="" coords="40,75,232,119"/>
+<area shape="rect" id="Node000024" href="$class_ogre_1_1_r_t_shader_1_1_program_writer_manager.html" title=" " alt="" coords="323,75,548,119"/>
+<area shape="poly" id="edge521_Node000025_Node000024" title=" " alt="" coords="246,95,325,95,321,99,249,99"/>
+<area shape="rect" id="Node000029" href="$class_ogre_1_1_singleton.html" title=" " alt="" coords="5,143,267,171"/>
+<area shape="rect" id="Node000028" href="$class_ogre_1_1_r_t_shader_1_1_shader_generator.html" title="Shader generator system main interface." alt="" coords="316,143,555,171"/>
+<area shape="poly" id="edge522_Node000029_Node000028" title=" " alt="" coords="281,155,317,155,313,159,284,159"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="54,436,218,464"/>
+<area shape="poly" id="edge539_Node000003_Node000020" title=" " alt="" coords="149,422,201,317,264,181,275,146,281,116,290,88,313,60,343,44,339,48,316,64,295,91,286,117,280,147,269,183,206,319,154,424"/>
+<area shape="poly" id="edge542_Node000003_Node000024" title=" " alt="" coords="147,421,222,265,270,183,292,151,313,130,334,118,331,122,316,134,296,155,274,186,227,267,152,423"/>
+<area shape="poly" id="edge545_Node000003_Node000028" title=" " alt="" coords="145,421,168,369,204,304,252,237,281,207,313,181,340,169,336,173,316,186,285,211,256,241,208,306,173,371,150,423"/>
+<area shape="rect" id="Node000004" href="$class_ogre_1_1_r_t_shader_1_1_function.html" title="A class that represents a shader based program function." alt="" coords="343,436,528,464"/>
+<area shape="poly" id="edge523_Node000003_Node000004" title=" " alt="" coords="232,448,345,449,341,452,234,453"/>
+<area shape="rect" id="Node000005" href="$class_ogre_1_1_r_t_shader_1_1_function_atom.html" title="A class that represents an atomic code section of shader based program function." alt="" coords="326,556,545,584"/>
+<area shape="poly" id="edge524_Node000003_Node000005" title=" " alt="" coords="172,470,238,507,316,543,354,555,348,557,314,547,236,512,172,475"/>
+<area shape="rect" id="Node000011" href="$class_ogre_1_1_r_t_shader_1_1_operand.html" title="A class that represents a function operand (its the combination of a parameter the in/out semantic an..." alt="" coords="343,656,528,684"/>
+<area shape="poly" id="edge530_Node000003_Node000011" title=" " alt="" coords="165,472,233,529,316,593,412,655,407,657,313,598,230,534,165,477"/>
+<area shape="rect" id="Node000016" href="$class_ogre_1_1_r_t_shader_1_1_parameter.html" title="A class that represents a shader based program parameter." alt="" coords="337,195,534,223"/>
+<area shape="poly" id="edge535_Node000003_Node000016" title=" " alt="" coords="150,422,175,379,212,328,258,276,313,233,343,221,339,225,316,238,262,280,216,331,180,382,154,424"/>
+<area shape="rect" id="Node000019" href="$class_ogre_1_1_r_t_shader_1_1_program.html" title="A class that represents a shader based program." alt="" coords="343,708,528,736"/>
+<area shape="poly" id="edge538_Node000003_Node000019" title=" " alt="" coords="149,476,175,525,211,584,259,644,286,670,316,693,345,709,340,709,313,698,283,675,255,647,207,587,171,527,149,481"/>
+<area shape="rect" id="Node000022" href="$class_ogre_1_1_r_t_shader_1_1_program_set.html" title="Container class for shader based programs." alt="" coords="333,760,538,788"/>
+<area shape="poly" id="edge540_Node000003_Node000022" title=" " alt="" coords="146,476,169,535,204,609,226,646,253,683,282,717,316,745,340,760,335,760,313,750,279,721,248,686,222,649,199,611,164,538,146,482"/>
+<area shape="rect" id="Node000023" href="$class_ogre_1_1_r_t_shader_1_1_program_writer.html" title="Base class interface for shader program writers." alt="" coords="323,812,548,840"/>
+<area shape="poly" id="edge541_Node000003_Node000023" title=" " alt="" coords="144,477,164,546,197,633,219,678,247,722,279,763,316,798,338,812,333,812,313,802,275,766,242,725,215,681,192,635,159,547,143,482"/>
+<area shape="rect" id="Node000026" href="$class_ogre_1_1_r_t_shader_1_1_render_state.html" title="This is a container class for sub render state class." alt="" coords="331,247,540,275"/>
+<area shape="poly" id="edge543_Node000003_Node000026" title=" " alt="" coords="155,423,220,353,264,315,313,284,344,274,340,277,316,289,268,320,224,357,160,426"/>
+<area shape="rect" id="Node000030" href="$class_ogre_1_1_r_t_shader_1_1_sub_render_state.html" title="This class is the base interface of sub part from a shader based rendering pipeline." alt="" coords="336,299,535,343"/>
+<area shape="poly" id="edge546_Node000003_Node000030" title=" " alt="" coords="172,426,237,389,314,353,349,342,345,346,316,358,239,394,175,430"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_r_t_shader_1_1_sub_render_state_factory.html" title="Abstract factory interface for creating SubRenderState implementation instances." alt="" coords="336,488,535,533"/>
+<area shape="poly" id="edge549_Node000003_Node000002" title=" " alt="" coords="223,465,337,489,333,492,224,470"/>
+<area shape="rect" id="Node000006" href="$class_ogre_1_1_r_t_shader_1_1_assignment_atom.html" title="shorthand for &quot;lhs = rhs;&quot; insted of using FFP_Assign(rhs, lhs)" alt="" coords="614,427,855,455"/>
+<area shape="poly" id="edge525_Node000005_Node000006" title=" " alt="" coords="548,547,554,543,571,525,577,505,585,485,602,466,629,454,624,457,606,470,589,488,582,507,575,528,558,547,551,552"/>
+<area shape="rect" id="Node000007" href="$class_ogre_1_1_r_t_shader_1_1_binary_op_atom.html" title="shorthand for &quot;dst = a OP b;&quot;" alt="" coords="622,479,847,507"/>
+<area shape="poly" id="edge526_Node000005_Node000007" title=" " alt="" coords="533,550,555,543,579,530,603,517,649,506,644,509,605,522,581,535,557,547,535,555"/>
+<area shape="rect" id="Node000008" href="$class_ogre_1_1_r_t_shader_1_1_builtin_function_atom.html" title="shorthand for &quot;dst = BUILTIN(args);&quot;" alt="" coords="604,531,865,559"/>
+<area shape="poly" id="edge527_Node000005_Node000008" title=" " alt="" coords="560,557,606,555,601,557,561,562"/>
+<area shape="rect" id="Node000009" href="$class_ogre_1_1_r_t_shader_1_1_function_invocation.html" title="A class that represents function invocation code from shader based program function." alt="" coords="642,583,827,627"/>
+<area shape="poly" id="edge528_Node000005_Node000009" title=" " alt="" coords="560,582,645,594,640,595,561,587"/>
+<area shape="rect" id="Node000010" href="$class_ogre_1_1_r_t_shader_1_1_sample_texture_atom.html" title="shorthand for &quot;dst = texture(sampler, uv);&quot; instead of using FFP_SampleTexture" alt="" coords="604,651,865,679"/>
+<area shape="poly" id="edge529_Node000005_Node000010" title=" " alt="" coords="480,588,539,614,605,637,649,650,644,651,603,642,537,619,480,594"/>
+<area shape="rect" id="Node000012" href="$struct_ogre_1_1_r_t_shader_1_1_at.html" title="shorthand for operator[] on preceding operand. e.g. myArray[p]" alt="" coords="663,807,806,835"/>
+<area shape="poly" id="edge531_Node000011_Node000012" title=" " alt="" coords="542,685,558,695,570,707,577,720,583,745,588,770,595,781,606,792,633,807,665,818,660,818,631,812,602,796,590,785,583,772,577,746,572,722,565,710,554,699,541,690"/>
+<area shape="rect" id="Node000013" href="$struct_ogre_1_1_r_t_shader_1_1_in.html" title=" " alt="" coords="664,859,805,887"/>
+<area shape="poly" id="edge532_Node000011_Node000013" title=" " alt="" coords="542,684,558,695,573,714,581,733,583,772,584,809,591,827,606,844,633,861,666,872,661,872,631,866,602,848,587,830,579,811,577,772,575,734,568,716,554,699,541,689"/>
+<area shape="rect" id="Node000014" href="$struct_ogre_1_1_r_t_shader_1_1_in_out.html" title=" " alt="" coords="652,703,817,731"/>
+<area shape="poly" id="edge533_Node000011_Node000014" title=" " alt="" coords="543,684,655,704,650,705,543,690"/>
+<area shape="rect" id="Node000015" href="$struct_ogre_1_1_r_t_shader_1_1_out.html" title=" " alt="" coords="658,755,811,783"/>
+<area shape="poly" id="edge534_Node000011_Node000015" title=" " alt="" coords="540,687,557,695,573,706,582,718,591,730,605,740,631,751,661,761,655,761,630,756,603,745,587,733,578,721,569,710,555,699,540,692"/>
+<area shape="rect" id="Node000017" href="$class_ogre_1_1_r_t_shader_1_1_const_parameter.html" title="Helper template which is the base for our ConstParameters." alt="" coords="618,119,851,163"/>
+<area shape="poly" id="edge536_Node000016_Node000017" title=" " alt="" coords="515,189,555,180,638,162,634,165,557,185,518,194"/>
+<area shape="rect" id="Node000018" href="$class_ogre_1_1_r_t_shader_1_1_uniform_parameter.html" title="Uniform parameter class." alt="" coords="610,187,859,215"/>
+<area shape="poly" id="edge537_Node000016_Node000018" title=" " alt="" coords="548,204,612,203,607,206,550,208"/>
+<area shape="rect" id="Node000027" href="$class_ogre_1_1_r_t_shader_1_1_target_render_state.html" title="This is the target render state." alt="" coords="627,239,842,283"/>
+<area shape="poly" id="edge544_Node000026_Node000027" title=" " alt="" coords="555,259,629,260,624,262,557,263"/>
+<area shape="rect" id="Node000031" href="$class_ogre_1_1_r_t_shader_1_1_f_f_p_texturing.html" title="Texturing sub render state implementation of the Fixed Function Pipeline." alt="" coords="628,307,841,335"/>
+<area shape="poly" id="edge547_Node000030_Node000031" title=" " alt="" coords="550,318,630,320,625,322,551,324"/>
+<area shape="rect" id="Node000032" href="$class_ogre_1_1_r_t_shader_1_1_layered_blending.html" title=" " alt="" coords="913,307,1152,335"/>
+<area shape="poly" id="edge548_Node000031_Node000032" title=" " alt="" coords="856,318,916,320,911,322,857,324"/>
+<area shape="poly" id="edge550_Node000002_Node000001" title=" " alt="" coords="547,478,554,474,569,459,578,444,586,429,602,413,640,398,636,400,606,418,591,432,582,447,574,463,558,478,550,483"/>
+</map>

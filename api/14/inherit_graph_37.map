@@ -1,0 +1,43 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="Node000000" title=" " alt="" coords="78,161,166,189"/>
+<area shape="rect" id="Node000001" href="$class_ogre_1_1_bsp_node.html" title="Encapsulates a node in a BSP tree." alt="" coords="335,161,453,189"/>
+<area shape="poly" id="edge356_Node000000_Node000001" title=" " alt="" coords="180,173,336,173,332,177,182,178"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_node.html" title="Class representing a general&#45;purpose node an articulated scene graph." alt="" coords="347,109,441,137"/>
+<area shape="poly" id="edge357_Node000000_Node000002" title=" " alt="" coords="179,162,348,130,345,134,182,167"/>
+<area shape="rect" id="Node000009" href="$class_ogre_1_1_octree.html" title="Octree datastructure for managing scene nodes." alt="" coords="342,213,446,241"/>
+<area shape="poly" id="edge364_Node000000_Node000009" title=" " alt="" coords="180,184,344,216,340,219,181,189"/>
+<area shape="rect" id="Node000003" href="$class_ogre_1_1_bone.html" title="A bone in a skeleton." alt="" coords="596,148,690,176"/>
+<area shape="poly" id="edge358_Node000002_Node000003" title=" " alt="" coords="456,130,599,154,594,156,457,135"/>
+<area shape="rect" id="Node000005" href="$class_ogre_1_1_scene_node.html" title="Class representing a node in the scene graph." alt="" coords="576,71,710,98"/>
+<area shape="poly" id="edge360_Node000002_Node000005" title=" " alt="" coords="456,111,578,94,574,96,457,116"/>
+<area shape="rect" id="Node000004" href="$class_ogre_1_1_tag_point.html" title="A tagged point on a skeleton, which can be used to attach entities to on specific other entities." alt="" coords="807,161,923,189"/>
+<area shape="poly" id="edge359_Node000003_Node000004" title=" " alt="" coords="705,163,809,171,804,172,706,168"/>
+<area shape="rect" id="Node000006" href="$class_ogre_1_1_bsp_scene_node.html" title="Specialisation of SceneNode for the BspSceneManager." alt="" coords="786,109,944,137"/>
+<area shape="poly" id="edge361_Node000005_Node000006" title=" " alt="" coords="725,96,789,109,783,110,725,101"/>
+<area shape="rect" id="Node000007" href="$class_ogre_1_1_octree_node.html" title="Specialized SceneNode that is customized for working within an Octree." alt="" coords="796,5,934,33"/>
+<area shape="poly" id="edge362_Node000005_Node000007" title=" " alt="" coords="707,63,818,32,813,35,709,68"/>
+<area shape="rect" id="Node000008" href="$class_ogre_1_1_p_c_z_scene_node.html" title="The PCZSceneNode is an extension used to store zone information and provide additional functionality ..." alt="" coords="785,57,945,85"/>
+<area shape="poly" id="edge363_Node000005_Node000008" title=" " alt="" coords="725,77,787,75,782,77,726,82"/>
+<area shape="rect" id="Node000018" href="$class_ogre_1_1_singleton.html" title=" " alt="" coords="5,253,239,298"/>
+<area shape="rect" id="Node000017" href="$class_ogre_1_1_p_c_zone_factory_manager.html" title=" " alt="" coords="287,265,501,293"/>
+<area shape="poly" id="edge365_Node000018_Node000017" title=" " alt="" coords="253,275,289,277,284,279,255,280"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="31,321,213,349"/>
+<area shape="poly" id="edge366_Node000010_Node000009" title=" " alt="" coords="226,314,237,308,252,295,260,281,269,266,285,252,312,239,344,232,339,235,314,244,288,256,273,269,265,283,256,298,240,312,229,318"/>
+<area shape="poly" id="edge373_Node000010_Node000017" title=" " alt="" coords="207,315,325,292,321,295,209,320"/>
+<area shape="rect" id="Node000011" href="$class_ogre_1_1_p_c_zone.html" title="Portal&#45;Connected Zone datastructure for managing scene nodes." alt="" coords="339,317,449,345"/>
+<area shape="poly" id="edge367_Node000010_Node000011" title=" " alt="" coords="228,331,341,331,336,333,229,336"/>
+<area shape="rect" id="Node000014" href="$class_ogre_1_1_p_c_zone_factory.html" title="Factory for PCZones." alt="" coords="315,369,472,397"/>
+<area shape="poly" id="edge370_Node000010_Node000014" title=" " alt="" coords="219,350,317,368,312,370,220,355"/>
+<area shape="rect" id="Node000019" href="$class_ogre_1_1_zone_data.html" title=" " alt="" coords="332,447,456,474"/>
+<area shape="poly" id="edge374_Node000010_Node000019" title=" " alt="" coords="169,353,364,445,359,448,167,359"/>
+<area shape="rect" id="Node000012" href="$class_ogre_1_1_default_zone.html" title=" " alt="" coords="572,265,714,293"/>
+<area shape="poly" id="edge368_Node000011_Node000012" title=" " alt="" coords="463,314,576,293,571,294,465,319"/>
+<area shape="rect" id="Node000013" href="$class_ogre_1_1_octree_zone.html" title=" " alt="" coords="575,317,711,345"/>
+<area shape="poly" id="edge369_Node000011_Node000013" title=" " alt="" coords="464,329,577,331,572,332,465,334"/>
+<area shape="rect" id="Node000015" href="$class_ogre_1_1_default_zone_factory.html" title=" " alt="" coords="549,369,737,397"/>
+<area shape="poly" id="edge371_Node000014_Node000015" title=" " alt="" coords="488,381,551,383,546,384,488,386"/>
+<area shape="rect" id="Node000016" href="$class_ogre_1_1_octree_zone_factory.html" title="Factory for OctreeZone." alt="" coords="552,421,735,449"/>
+<area shape="poly" id="edge372_Node000014_Node000016" title=" " alt="" coords="479,398,576,421,570,421,478,403"/>
+<area shape="rect" id="Node000020" href="$class_ogre_1_1_octree_zone_data.html" title=" " alt="" coords="560,473,727,501"/>
+<area shape="poly" id="edge375_Node000019_Node000020" title=" " alt="" coords="471,466,562,478,557,478,471,471"/>
+</map>
