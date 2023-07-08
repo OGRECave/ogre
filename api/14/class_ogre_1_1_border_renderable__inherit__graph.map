@@ -1,0 +1,7 @@
+<map id="Ogre::BorderRenderable" name="Ogre::BorderRenderable">
+<area shape="rect" id="Node000001" title="Class for rendering the border of a BorderPanelOverlayElement." alt="" coords="56,81,233,109"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_renderable.html" title="Abstract class defining the interface all renderable objects must implement." alt="" coords="5,5,140,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="97,42,134,80,129,81,95,47"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="164,5,269,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="196,43,159,83,156,78,191,45"/>
+</map>

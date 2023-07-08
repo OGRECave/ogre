@@ -1,0 +1,5 @@
+<map id="Ogre::PCPlane" name="Ogre::PCPlane">
+<area shape="rect" id="Node000001" title="Portal Culling Plane." alt="" coords="5,81,119,109"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_plane.html" title="Defines a plane in 3D space." alt="" coords="14,5,110,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="64,47,65,81,59,80,60,51"/>
+</map>

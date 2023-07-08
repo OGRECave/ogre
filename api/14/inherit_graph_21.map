@@ -1,0 +1,25 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="Node000000" title=" " alt="" coords="5,208,98,236"/>
+<area shape="rect" id="Node000001" href="$class_ogre_1_1_hardware_buffer.html" title="Abstract class defining common features of hardware buffers." alt="" coords="190,109,352,137"/>
+<area shape="poly" id="edge264_Node000000_Node000001" title=" " alt="" coords="97,199,239,135,238,140,100,203"/>
+<area shape="rect" id="Node000006" href="$class_ogre_1_1_hardware_buffer_manager_base.html" title="Base definition of a hardware buffer manager." alt="" coords="146,208,397,236"/>
+<area shape="poly" id="edge269_Node000000_Node000006" title=" " alt="" coords="112,219,148,220,143,223,114,224"/>
+<area shape="rect" id="Node000011" href="$class_ogre_1_1_vertex_cache_profiler.html" title="Vertex cache profiler." alt="" coords="177,260,366,288"/>
+<area shape="poly" id="edge273_Node000000_Node000011" title=" " alt="" coords="112,236,146,245,202,258,197,260,145,250,113,241"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_default_hardware_buffer.html" title="Specialisation of HardwareBuffer for emulation." alt="" coords="450,5,660,33"/>
+<area shape="poly" id="edge265_Node000001_Node000002" title=" " alt="" coords="313,100,374,71,444,43,489,32,484,35,446,48,376,76,316,104"/>
+<area shape="rect" id="Node000003" href="$class_ogre_1_1_hardware_index_buffer.html" title="Specialisation of HardwareBuffer for vertex index buffers, still abstract." alt="" coords="456,57,654,85"/>
+<area shape="poly" id="edge266_Node000001_Node000003" title=" " alt="" coords="365,103,477,84,473,87,367,108"/>
+<area shape="rect" id="Node000004" href="$class_ogre_1_1_hardware_pixel_buffer.html" title="Specialisation of HardwareBuffer for a pixel buffer." alt="" coords="458,109,651,137"/>
+<area shape="poly" id="edge267_Node000001_Node000004" title=" " alt="" coords="368,121,460,122,455,124,369,126"/>
+<area shape="rect" id="Node000005" href="$class_ogre_1_1_hardware_vertex_buffer.html" title="Specialisation of HardwareBuffer for a vertex buffer." alt="" coords="452,161,657,189"/>
+<area shape="poly" id="edge268_Node000001_Node000005" title=" " alt="" coords="366,138,478,160,473,161,366,143"/>
+<area shape="rect" id="Node000007" href="$class_ogre_1_1_default_hardware_buffer_manager_base.html" title="Specialisation of HardwareBufferManagerBase to emulate hardware buffers." alt="" coords="450,213,660,258"/>
+<area shape="poly" id="edge270_Node000006_Node000007" title=" " alt="" coords="412,226,452,230,446,231,413,231"/>
+<area shape="rect" id="Node000008" href="$class_ogre_1_1_hardware_buffer_manager.html" title="Singleton wrapper for hardware buffer manager." alt="" coords="445,295,664,322"/>
+<area shape="poly" id="edge271_Node000006_Node000008" title=" " alt="" coords="366,237,398,246,446,267,514,294,508,294,444,272,396,251,366,242"/>
+<area shape="rect" id="Node000009" href="$class_ogre_1_1_default_hardware_buffer_manager.html" title="DefaultHardwareBufferManager as a Singleton." alt="" coords="712,286,923,331"/>
+<area shape="poly" id="edge272_Node000008_Node000009" title=" " alt="" coords="680,306,715,308,709,309,680,311"/>
+<area shape="rect" id="Node000010" href="$class_ogre_1_1_singleton.html" title=" " alt="" coords="172,312,371,356"/>
+<area shape="poly" id="edge274_Node000010_Node000008" title=" " alt="" coords="387,321,442,319,447,318,387,326"/>
+</map>

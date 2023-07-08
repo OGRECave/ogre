@@ -1,0 +1,7 @@
+<map id="Ogre::FileNotFoundException" name="Ogre::FileNotFoundException">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,157,215,184"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_exception.html" title="When thrown, provides information about an error that has occurred inside the engine." alt="" coords="48,81,172,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="112,123,112,157,108,155,108,126"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="53,5,167,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="111,46,113,81,107,80,109,51"/>
+</map>

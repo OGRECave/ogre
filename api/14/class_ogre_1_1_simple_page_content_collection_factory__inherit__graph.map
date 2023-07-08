@@ -1,0 +1,7 @@
+<map id="Ogre::SimplePageContentCollectionFactory" name="Ogre::SimplePageContentCollectionFactory">
+<area shape="rect" id="Node000001" title="Factory class for SimplePageContentCollection." alt="" coords="5,174,258,218"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_page_content_collection_factory.html" title="Define the interface to a factory class that will create subclasses of PageContentCollection." alt="" coords="28,81,235,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="133,139,134,175,129,172,130,143"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="89,5,174,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="133,46,134,81,129,80,130,51"/>
+</map>

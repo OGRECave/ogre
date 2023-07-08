@@ -1,0 +1,5 @@
+<map id="Ogre::CompositorInstance" name="Ogre::CompositorInstance">
+<area shape="rect" id="Node000001" title="An instance of a Compositor object for one Viewport." alt="" coords="5,81,196,109"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="24,5,177,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="102,47,103,82,98,80,99,51"/>
+</map>

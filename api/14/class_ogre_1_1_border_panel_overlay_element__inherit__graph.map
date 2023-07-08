@@ -1,0 +1,15 @@
+<map id="Ogre::BorderPanelOverlayElement" name="Ogre::BorderPanelOverlayElement">
+<area shape="rect" id="Node000001" title="A specialisation of the PanelOverlayElement to provide a panel with a border." alt="" coords="158,308,348,353"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_panel_overlay_element.html" title="OverlayElement representing a flat, single&#45;material (or transparent) panel which can contain other el..." alt="" coords="153,232,353,260"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="255,274,255,309,251,306,251,278"/>
+<area shape="rect" id="Node000003" href="$class_ogre_1_1_overlay_container.html" title="A 2D element which contains other OverlayElement instances." alt="" coords="166,157,340,184"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="254,198,255,233,250,231,251,202"/>
+<area shape="rect" id="Node000004" href="$class_ogre_1_1_overlay_element.html" title="Abstract definition of a 2D element to be displayed in an Overlay." alt="" coords="170,81,336,109"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="254,122,255,157,250,155,252,127"/>
+<area shape="rect" id="Node000005" href="$class_ogre_1_1_string_interface.html" title="Class defining the common interface which classes can use to present a reflection&#45;style,..." alt="" coords="5,5,162,33"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="127,37,225,79,221,82,128,42"/>
+<area shape="rect" id="Node000006" href="$class_ogre_1_1_renderable.html" title="Abstract class defining the interface all renderable objects must implement." alt="" coords="186,5,320,33"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="254,46,255,81,250,80,252,51"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="345,5,449,33"/>
+<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="355,42,280,83,277,78,360,39"/>
+</map>

@@ -1,0 +1,11 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="Node000000" title=" " alt="" coords="5,84,147,112"/>
+<area shape="rect" id="Node000001" href="$class_ogre_1_1_queued_renderable_collection.html" title="Lowest level collection of renderables." alt="" coords="195,5,444,33"/>
+<area shape="poly" id="edge659_Node000000_Node000001" title=" " alt="" coords="118,74,194,43,242,32,237,35,196,48,120,79"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_render_priority_group.html" title="Collection of renderables by priority." alt="" coords="223,57,416,85"/>
+<area shape="poly" id="edge660_Node000000_Node000002" title=" " alt="" coords="161,86,225,81,220,83,162,91"/>
+<area shape="rect" id="Node000003" href="$class_ogre_1_1_render_queue.html" title="Class to manage the scene object rendering queue." alt="" coords="245,109,394,137"/>
+<area shape="poly" id="edge661_Node000000_Node000003" title=" " alt="" coords="162,104,247,114,242,116,162,109"/>
+<area shape="rect" id="Node000004" href="$class_ogre_1_1_render_queue_group.html" title="A grouping level underneath RenderQueue which groups renderables to be issued at coarsely the same ti..." alt="" coords="226,161,413,189"/>
+<area shape="poly" id="edge662_Node000000_Node000004" title=" " alt="" coords="120,116,196,146,243,161,238,161,194,151,119,121"/>
+</map>

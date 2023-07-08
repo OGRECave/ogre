@@ -1,0 +1,9 @@
+<map id="Ogre::ScriptCompilerManager" name="Ogre::ScriptCompilerManager">
+<area shape="rect" id="Node000001" title="Manages threaded compilation of scripts." alt="" coords="226,98,439,126"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_singleton.html" title=" " alt="" coords="5,5,238,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="192,53,301,97,296,98,191,59"/>
+<area shape="rect" id="Node000003" href="$class_ogre_1_1_script_loader.html" title="Abstract class defining the interface used by classes which wish to perform script loading to define ..." alt="" coords="262,14,403,42"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="334,56,334,99,330,96,330,59"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="427,14,576,42"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="463,48,360,100,358,95,458,49"/>
+</map>

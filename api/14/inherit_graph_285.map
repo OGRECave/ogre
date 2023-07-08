@@ -1,0 +1,23 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="Node000000" title=" " alt="" coords="5,213,99,241"/>
+<area shape="rect" id="Node000001" href="$class_ogre_1_1_plugin.html" title="Class defining a generic OGRE plugin." alt="" coords="147,213,247,241"/>
+<area shape="poly" id="edge645_Node000000_Node000001" title=" " alt="" coords="113,225,149,226,144,229,116,230"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_assimp_plugin.html" title=" " alt="" coords="331,5,479,33"/>
+<area shape="poly" id="edge646_Node000001_Node000002" title=" " alt="" coords="203,197,215,162,234,120,259,79,293,44,333,26,329,30,297,48,264,82,238,123,220,164,208,199"/>
+<area shape="rect" id="Node000003" href="$class_ogre_1_1_bsp_scene_manager_plugin.html" title="Plugin instance for BSPSceneManager." alt="" coords="295,57,515,85"/>
+<area shape="poly" id="edge647_Node000001_Node000003" title=" " alt="" coords="209,198,243,146,266,118,294,96,321,84,317,87,296,100,270,122,247,149,214,201"/>
+<area shape="rect" id="Node000004" href="$class_ogre_1_1_cg_plugin.html" title="Plugin instance for Cg Program Manager." alt="" coords="346,109,464,137"/>
+<area shape="poly" id="edge648_Node000001_Node000004" title=" " alt="" coords="221,201,254,173,294,147,348,131,344,134,296,152,257,177,225,204"/>
+<area shape="rect" id="Node000005" href="$class_ogre_1_1_dot_scene_plugin.html" title=" " alt="" coords="324,161,486,189"/>
+<area shape="poly" id="edge649_Node000001_Node000005" title=" " alt="" coords="261,208,294,199,347,188,342,191,296,204,263,213"/>
+<area shape="rect" id="Node000006" href="$class_ogre_1_1_g_l_s_lang_plugin.html" title="Plugin instance for Cg Program Manager." alt="" coords="327,213,483,241"/>
+<area shape="poly" id="edge650_Node000001_Node000006" title=" " alt="" coords="262,225,329,226,324,228,263,230"/>
+<area shape="rect" id="Node000007" href="$class_ogre_1_1_octree_plugin.html" title="Plugin instance for Octree Manager." alt="" coords="334,265,477,293"/>
+<area shape="poly" id="edge651_Node000001_Node000007" title=" " alt="" coords="262,241,296,250,347,264,342,265,294,255,262,247"/>
+<area shape="rect" id="Node000008" href="$class_ogre_1_1_octree_zone_plugin.html" title="Plugin instance for OctreeZone." alt="" coords="317,317,493,345"/>
+<area shape="poly" id="edge652_Node000001_Node000008" title=" " alt="" coords="223,249,257,277,296,302,329,317,324,317,294,307,254,282,222,254"/>
+<area shape="rect" id="Node000009" href="$class_ogre_1_1_p_c_z_plugin.html" title="Plugin instance for PCZ Manager." alt="" coords="342,369,468,397"/>
+<area shape="poly" id="edge653_Node000001_Node000009" title=" " alt="" coords="212,252,247,306,270,332,296,354,318,366,344,376,339,376,316,370,294,359,266,336,243,309,211,257"/>
+<area shape="rect" id="Node000010" href="$class_ogre_1_1_particle_f_x_plugin.html" title="Plugin instance for ParticleFX Manager." alt="" coords="322,421,488,449"/>
+<area shape="poly" id="edge654_Node000001_Node000010" title=" " alt="" coords="207,254,220,291,238,332,264,372,297,406,325,424,319,423,293,411,259,376,234,334,215,293,205,259"/>
+</map>

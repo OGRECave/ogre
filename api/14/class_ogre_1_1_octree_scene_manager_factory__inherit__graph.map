@@ -1,0 +1,5 @@
+<map id="Ogre::OctreeSceneManagerFactory" name="Ogre::OctreeSceneManagerFactory">
+<area shape="rect" id="Node000001" title="Factory for OctreeSceneManager." alt="" coords="7,81,207,126"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_scene_manager_factory.html" title="Class which will create instances of a given SceneManager." alt="" coords="5,5,209,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="109,47,109,81,105,79,105,51"/>
+</map>

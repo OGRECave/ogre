@@ -1,0 +1,7 @@
+<map id="Ogre::AnimationControllerFunction" name="Ogre::AnimationControllerFunction">
+<area shape="rect" id="Node000001" title="Predefined controller function for dealing with animation." alt="" coords="5,174,197,218"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_controller_function.html" title=" " alt="" coords="11,81,191,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="103,139,103,174,99,173,99,143"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="42,5,160,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="102,46,104,81,98,80,100,51"/>
+</map>

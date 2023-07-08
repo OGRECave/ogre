@@ -1,0 +1,7 @@
+<map id="Ogre::PixelBox" name="Ogre::PixelBox">
+<area shape="rect" id="Node000001" title="A primitive describing a volume (3D), image (2D) or line (1D) of pixels in memory." alt="" coords="46,81,162,109"/>
+<area shape="rect" id="Node000002" href="$struct_ogre_1_1_box.html" title="Structure used to define a box in a 3&#45;D integer space." alt="" coords="5,5,91,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="68,43,97,80,91,81,66,48"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="114,5,208,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="144,44,116,83,112,79,139,46"/>
+</map>

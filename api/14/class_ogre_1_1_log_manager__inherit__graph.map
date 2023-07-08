@@ -1,0 +1,7 @@
+<map id="Ogre::LogManager" name="Ogre::LogManager">
+<area shape="rect" id="Node000001" title="The log manager handles the creation and retrieval of logs for the application." alt="" coords="139,81,279,109"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_singleton.html" title=" " alt="" coords="5,5,237,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="149,41,196,80,191,81,147,46"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="260,5,336,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="273,42,226,83,224,78,268,44"/>
+</map>

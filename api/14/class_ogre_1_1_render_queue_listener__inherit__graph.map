@@ -1,0 +1,5 @@
+<map id="Ogre::RenderQueueListener" name="Ogre::RenderQueueListener">
+<area shape="rect" id="Node000001" title="Abstract interface which classes must implement if they wish to receive events from the render queue." alt="" coords="5,5,206,33"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_overlay_system.html" title="This class simplify initialization / finalization of the overlay system." alt="" coords="25,81,186,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="107,47,108,82,103,79,104,51"/>
+</map>

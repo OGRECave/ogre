@@ -1,0 +1,5 @@
+<map id="Ogre::OverlayElementFactory" name="Ogre::OverlayElementFactory">
+<area shape="rect" id="Node000001" title="Defines the interface which all components wishing to supply OverlayElement subclasses must implement..." alt="" coords="5,81,218,109"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="59,5,164,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="113,47,114,82,109,79,110,51"/>
+</map>

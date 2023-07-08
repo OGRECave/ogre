@@ -1,0 +1,9 @@
+<map id="Ogre::PCZone" name="Ogre::PCZone">
+<area shape="rect" id="Node000001" title="Portal&#45;Connected Zone datastructure for managing scene nodes." alt="" coords="102,81,212,109"/>
+<area shape="rect" id="Node000003" href="$class_ogre_1_1_default_zone.html" title=" " alt="" coords="5,157,147,184"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="134,118,92,158,89,154,129,120"/>
+<area shape="rect" id="Node000004" href="$class_ogre_1_1_octree_zone.html" title=" " alt="" coords="170,157,307,184"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="184,117,227,156,222,156,182,122"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="67,5,248,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="159,47,160,82,155,80,156,51"/>
+</map>

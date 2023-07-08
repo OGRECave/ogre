@@ -1,0 +1,5 @@
+<map id="OgreBites::TrayListener" name="OgreBites::TrayListener">
+<area shape="rect" id="Node000001" title="Listener class for responding to tray events." alt="" coords="8,5,180,33"/>
+<area shape="rect" id="Node000002" href="$class_ogre_bites_1_1_tray_manager.html" title="Main class to manage a cursor, backdrop, trays and widgets." alt="" coords="5,81,183,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="96,47,96,82,92,80,92,51"/>
+</map>

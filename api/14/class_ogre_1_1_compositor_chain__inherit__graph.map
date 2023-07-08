@@ -1,0 +1,9 @@
+<map id="Ogre::CompositorChain" name="Ogre::CompositorChain">
+<area shape="rect" id="Node000001" title="Chain of compositor effects applying to one viewport." alt="" coords="230,81,403,109"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_render_target_listener.html" title="A interface class defining a listener which can be used to receive notifications of RenderTarget even..." alt="" coords="5,5,204,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="157,36,281,79,276,82,156,41"/>
+<area shape="rect" id="Node000003" href="$class_ogre_1_1_viewport_1_1_listener.html" title="Listener interface so you can be notified of Viewport changes." alt="" coords="227,5,406,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="318,47,319,82,314,79,315,51"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="430,5,582,33"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="460,39,351,83,349,78,455,39"/>
+</map>

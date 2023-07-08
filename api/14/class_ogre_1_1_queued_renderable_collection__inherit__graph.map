@@ -1,0 +1,5 @@
+<map id="Ogre::QueuedRenderableCollection" name="Ogre::QueuedRenderableCollection">
+<area shape="rect" id="Node000001" title="Lowest level collection of renderables." alt="" coords="5,81,255,109"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="59,5,201,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="132,47,132,82,128,79,128,51"/>
+</map>

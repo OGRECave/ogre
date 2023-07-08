@@ -1,0 +1,11 @@
+<map id="Ogre::BspLevel" name="Ogre::BspLevel">
+<area shape="rect" id="Node000001" title="Holds all the data associated with a Binary Space Parition (BSP) based indoor level." alt="" coords="178,157,298,184"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_resource.html" title="Abstract class representing a loadable resource." alt="" coords="102,81,222,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="188,117,227,156,222,156,185,122"/>
+<area shape="rect" id="Node000003" href="$class_ogre_1_1_string_interface.html" title="Class defining the common interface which classes can use to present a reflection&#45;style,..." alt="" coords="5,5,162,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="109,41,151,80,146,81,108,47"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="186,5,299,33"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="219,42,178,83,175,78,214,45"/>
+<area shape="rect" id="Node000005" href="$class_ogre_1_1_renderable.html" title="Abstract class defining the interface all renderable objects must implement." alt="" coords="247,81,381,109"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="292,119,253,159,250,154,287,121"/>
+</map>

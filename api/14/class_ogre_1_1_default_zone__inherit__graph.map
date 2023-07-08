@@ -1,0 +1,7 @@
+<map id="Ogre::DefaultZone" name="Ogre::DefaultZone">
+<area shape="rect" id="Node000001" title=" " alt="" coords="25,157,167,184"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_p_c_zone.html" title="Portal&#45;Connected Zone datastructure for managing scene nodes." alt="" coords="41,81,151,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="98,123,98,157,94,155,94,126"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,5,187,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="97,46,99,81,93,80,95,51"/>
+</map>

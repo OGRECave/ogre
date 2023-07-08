@@ -1,0 +1,29 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="Node000000" href="$class_ogre_1_1_singleton.html" title=" " alt="" coords="5,5,186,50"/>
+<area shape="rect" id="Node000001" href="$class_ogre_1_1_terrain_global_options.html" title="Options class which just stores default options for the terrain." alt="" coords="250,14,446,42"/>
+<area shape="poly" id="edge560_Node000000_Node000001" title=" " alt="" coords="200,25,251,26,247,29,203,30"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="47,254,144,282"/>
+<area shape="poly" id="edge565_Node000002_Node000001" title=" " alt="" coords="104,239,122,196,149,145,186,94,208,71,232,51,256,40,252,44,235,55,211,75,190,97,154,148,127,199,109,241"/>
+<area shape="rect" id="Node000003" href="$class_ogre_1_1_terrain_1_1_gpu_buffer_allocator.html" title="Interface used to by the Terrain instance to allocate GPU buffers." alt="" coords="259,65,436,110"/>
+<area shape="poly" id="edge561_Node000002_Node000003" title=" " alt="" coords="113,239,162,179,195,147,232,120,261,108,257,111,235,125,199,152,166,183,117,242"/>
+<area shape="rect" id="Node000005" href="$class_ogre_1_1_terrain_auto_update_lod.html" title="Terrain automatic LOD loading." alt="" coords="246,134,450,162"/>
+<area shape="poly" id="edge563_Node000002_Node000005" title=" " alt="" coords="123,242,172,205,233,171,267,160,263,164,235,175,175,209,126,246"/>
+<area shape="rect" id="Node000007" href="$struct_ogre_1_1_terrain_group_1_1_terrain_slot.html" title="Slot for a terrain instance, together with its definition." alt="" coords="276,185,420,230"/>
+<area shape="poly" id="edge566_Node000002_Node000007" title=" " alt="" coords="158,250,277,223,274,227,160,255"/>
+<area shape="rect" id="Node000008" href="$class_ogre_1_1_terrain_layer_blend_map.html" title="Class exposing an interface to a blend map for a given layer." alt="" coords="245,254,450,282"/>
+<area shape="poly" id="edge567_Node000002_Node000008" title=" " alt="" coords="159,265,247,266,243,269,160,270"/>
+<area shape="rect" id="Node000009" href="$class_ogre_1_1_terrain_material_generator.html" title="Class that provides functionality to generate materials for use with a terrain." alt="" coords="236,306,460,334"/>
+<area shape="poly" id="edge568_Node000002_Node000009" title=" " alt="" coords="159,278,279,304,275,307,159,283"/>
+<area shape="rect" id="Node000011" href="$class_ogre_1_1_terrain_paged_world_section_1_1_terrain_definer.html" title=" " alt="" coords="234,357,462,402"/>
+<area shape="poly" id="edge570_Node000002_Node000011" title=" " alt="" coords="132,288,181,316,235,343,267,356,262,357,233,347,178,320,132,293"/>
+<area shape="rect" id="Node000012" href="$class_ogre_1_1_terrain_paging.html" title="This class is the &#39;core&#39; class for paging terrain, that will integrate with the larger paging system ..." alt="" coords="274,426,422,454"/>
+<area shape="poly" id="edge571_Node000002_Node000012" title=" " alt="" coords="115,292,165,354,198,386,235,412,276,430,271,430,232,417,194,390,161,357,114,297"/>
+<area shape="rect" id="Node000013" href="$struct_ogre_1_1_terrain_quad_tree_node_1_1_lod_level.html" title=" " alt="" coords="248,477,448,522"/>
+<area shape="poly" id="edge572_Node000002_Node000013" title=" " alt="" coords="109,293,131,333,158,378,193,424,235,463,256,477,251,476,232,467,189,427,154,381,126,335,109,299"/>
+<area shape="rect" id="Node000004" href="$class_ogre_1_1_terrain_1_1_default_gpu_buffer_allocator.html" title="Standard implementation of a buffer allocator which re&#45;uses buffers." alt="" coords="533,61,719,106"/>
+<area shape="poly" id="edge562_Node000003_Node000004" title=" " alt="" coords="452,84,535,84,530,86,453,89"/>
+<area shape="rect" id="Node000006" href="$class_ogre_1_1_terrain_auto_update_lod_by_distance.html" title="Class implementing TerrainAutoUpdateLod interface." alt="" coords="524,131,728,175"/>
+<area shape="poly" id="edge564_Node000005_Node000006" title=" " alt="" coords="465,147,526,150,521,152,467,152"/>
+<area shape="rect" id="Node000010" href="$class_ogre_1_1_terrain_material_generator_a.html" title="A TerrainMaterialGenerator which can cope with normal mapped, specular mapped terrain." alt="" coords="510,306,742,334"/>
+<area shape="poly" id="edge569_Node000009_Node000010" title=" " alt="" coords="475,317,512,319,507,320,476,322"/>
+</map>

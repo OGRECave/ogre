@@ -1,0 +1,13 @@
+<map id="Ogre::PCZRaySceneQuery" name="Ogre::PCZRaySceneQuery">
+<area shape="rect" id="Node000001" title="PCZ implementation of RaySceneQuery." alt="" coords="80,308,269,336"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_default_ray_scene_query.html" title="Default implementation of RaySceneQuery." alt="" coords="69,232,280,260"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="176,274,177,309,172,306,173,278"/>
+<area shape="rect" id="Node000003" href="$class_ogre_1_1_ray_scene_query.html" title="Specialises the SceneQuery class for querying along a ray." alt="" coords="93,157,256,184"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="176,198,177,233,172,231,173,202"/>
+<area shape="rect" id="Node000004" href="$class_ogre_1_1_scene_query.html" title="A class for performing queries on a scene." alt="" coords="5,81,144,109"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="105,115,159,155,154,157,104,121"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="16,5,133,33"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="75,46,77,81,72,80,74,51"/>
+<area shape="rect" id="Node000006" href="$class_ogre_1_1_ray_scene_query_listener.html" title="Alternative listener class for dealing with RaySceneQuery." alt="" coords="168,81,384,109"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="243,120,194,158,191,154,247,116"/>
+</map>

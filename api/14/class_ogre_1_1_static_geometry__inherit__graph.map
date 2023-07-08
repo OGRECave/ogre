@@ -1,0 +1,5 @@
+<map id="Ogre::StaticGeometry" name="Ogre::StaticGeometry">
+<area shape="rect" id="Node000001" title="Pre&#45;transforms and batches up meshes on the CPU for efficient use as static geometry in a scene." alt="" coords="10,81,172,109"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,177,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="93,47,93,82,89,80,89,51"/>
+</map>

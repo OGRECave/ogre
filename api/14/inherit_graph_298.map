@@ -1,0 +1,25 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="Node000000" title=" " alt="" coords="5,188,99,216"/>
+<area shape="rect" id="Node000001" href="$class_ogre_1_1_config_dialog.html" title="Defines the behaviour of an automatic renderer configuration dialog." alt="" coords="195,5,338,33"/>
+<area shape="poly" id="edge732_Node000000_Node000001" title=" " alt="" coords="60,172,73,142,91,107,115,72,145,44,168,31,196,24,192,27,170,36,148,48,119,76,95,109,77,144,65,174"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_volume_1_1_dual_grid_generator.html" title="Class for the generation of the DualGrid." alt="" coords="147,57,386,85"/>
+<area shape="poly" id="edge733_Node000000_Node000002" title=" " alt="" coords="68,173,101,133,122,112,145,96,175,84,172,88,148,100,125,117,105,136,73,176"/>
+<area shape="rect" id="Node000003" href="$class_ogre_1_1_volume_1_1_iso_surface.html" title="Abstract IsoSurface." alt="" coords="174,109,359,137"/>
+<area shape="poly" id="edge734_Node000000_Node000003" title=" " alt="" coords="86,177,146,147,188,136,184,139,148,152,90,182"/>
+<area shape="rect" id="Node000005" href="$class_ogre_1_1_volume_1_1_mesh_builder.html" title="Class to build up a mesh with vertices and indices." alt="" coords="167,161,366,189"/>
+<area shape="poly" id="edge736_Node000000_Node000005" title=" " alt="" coords="113,192,169,186,165,189,116,197"/>
+<area shape="rect" id="Node000006" href="$class_ogre_1_1_volume_1_1_octree_node.html" title="A node in the volume octree." alt="" coords="169,213,364,241"/>
+<area shape="poly" id="edge737_Node000000_Node000006" title=" " alt="" coords="114,207,171,214,167,217,115,212"/>
+<area shape="rect" id="Node000007" href="$class_ogre_1_1_work_queue.html" title="Interface to a general purpose task&#45;based background work queue." alt="" coords="199,265,334,293"/>
+<area shape="poly" id="edge738_Node000000_Node000007" title=" " alt="" coords="88,221,148,250,201,267,196,269,146,255,88,226"/>
+<area shape="rect" id="Node000010" href="$class_ogre_1_1_work_queue_1_1_request.html" title="Legacy request structure." alt="" coords="168,317,364,345"/>
+<area shape="poly" id="edge741_Node000000_Node000010" title=" " alt="" coords="71,226,105,267,125,286,148,302,177,316,172,317,145,307,122,290,101,270,70,231"/>
+<area shape="rect" id="Node000011" href="$struct_ogre_1_1_work_queue_1_1_response.html" title="Legacy response structure." alt="" coords="163,369,370,397"/>
+<area shape="poly" id="edge742_Node000000_Node000011" title=" " alt="" coords="64,228,95,293,119,327,148,354,172,369,166,369,145,359,115,330,91,296,62,233"/>
+<area shape="rect" id="Node000004" href="$class_ogre_1_1_volume_1_1_iso_surface_m_c.html" title="Marching Cubes implementation like at http://local.wasp.uwa.edu.au/~pbourke/geometry/polygonise/." alt="" coords="438,109,645,137"/>
+<area shape="poly" id="edge735_Node000003_Node000004" title=" " alt="" coords="374,121,441,122,436,124,375,126"/>
+<area shape="rect" id="Node000008" href="$class_ogre_1_1_default_work_queue_base.html" title="Base implementation of a general purpose task&#45;based background work queue." alt="" coords="434,265,649,293"/>
+<area shape="poly" id="edge739_Node000007_Node000008" title=" " alt="" coords="349,277,436,279,431,280,350,282"/>
+<area shape="rect" id="Node000009" href="$class_ogre_1_1_default_work_queue.html" title="Threaded implementation of a general purpose task&#45;based background work queue." alt="" coords="697,265,881,293"/>
+<area shape="poly" id="edge740_Node000008_Node000009" title=" " alt="" coords="665,277,700,279,694,279,665,282"/>
+</map>

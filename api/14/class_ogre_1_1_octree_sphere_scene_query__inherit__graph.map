@@ -1,0 +1,13 @@
+<map id="Ogre::OctreeSphereSceneQuery" name="Ogre::OctreeSphereSceneQuery">
+<area shape="rect" id="Node000001" title="Octree implementation of SphereSceneQuery." alt="" coords="55,325,281,353"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_default_sphere_scene_query.html" title="Default implementation of SphereSceneQuery." alt="" coords="72,232,264,277"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="170,291,170,326,166,323,166,295"/>
+<area shape="rect" id="Node000003" href="$class_ogre_1_1_sphere_scene_query.html" title="Specialises the SceneQuery class for querying within a sphere." alt="" coords="76,157,260,184"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="169,198,170,233,165,231,166,203"/>
+<area shape="rect" id="Node000004" href="$class_ogre_1_1_region_scene_query.html" title="Abstract class defining a query which returns single results from a region." alt="" coords="76,81,260,109"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="169,122,170,157,165,155,167,127"/>
+<area shape="rect" id="Node000005" href="$class_ogre_1_1_scene_query.html" title="A class for performing queries on a scene." alt="" coords="5,5,144,33"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="103,40,154,80,149,82,103,45"/>
+<area shape="rect" id="Node000007" href="$class_ogre_1_1_scene_query_listener.html" title="This optional class allows you to receive per&#45;result callbacks from SceneQuery executions instead of ..." alt="" coords="167,5,358,33"/>
+<area shape="poly" id="edge5_Node000004_Node000007" title=" " alt="" coords="232,45,186,82,183,79,235,41"/>
+</map>

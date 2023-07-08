@@ -1,0 +1,7 @@
+<map id="Ogre::ExternalTextureSourceManager" name="Ogre::ExternalTextureSourceManager">
+<area shape="rect" id="Node000001" title="Singleton Class which handles the registering and control of texture plugins." alt="" coords="85,98,292,143"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_singleton.html" title=" " alt="" coords="5,5,196,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="133,59,170,98,165,98,131,64"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="220,14,333,42"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="256,52,211,100,208,95,251,54"/>
+</map>

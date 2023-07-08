@@ -1,0 +1,7 @@
+<map id="Ogre::GpuProgramUsage" name="Ogre::GpuProgramUsage">
+<area shape="rect" id="Node000001" title="This class makes the usage of a vertex and fragment programs (low&#45;level or high&#45;level),..." alt="" coords="82,81,264,109"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_resource_1_1_listener.html" title=" " alt="" coords="5,5,186,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="121,41,162,80,156,81,119,46"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="210,5,293,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="229,43,188,83,185,78,224,45"/>
+</map>

@@ -1,0 +1,17 @@
+<map id="Ogre::SphereSceneQuery" name="Ogre::SphereSceneQuery">
+<area shape="rect" id="Node000001" title="Specialises the SceneQuery class for querying within a sphere." alt="" coords="147,232,330,260"/>
+<area shape="rect" id="Node000006" href="$class_ogre_1_1_default_sphere_scene_query.html" title="Default implementation of SphereSceneQuery." alt="" coords="142,308,335,353"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="240,274,241,309,236,306,237,278"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_region_scene_query.html" title="Abstract class defining a query which returns single results from a region." alt="" coords="147,157,330,184"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="240,198,241,233,236,231,237,203"/>
+<area shape="rect" id="Node000003" href="$class_ogre_1_1_scene_query.html" title="A class for performing queries on a scene." alt="" coords="76,81,214,109"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="174,116,225,155,219,157,174,121"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="86,5,204,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="146,46,148,81,143,80,145,51"/>
+<area shape="rect" id="Node000005" href="$class_ogre_1_1_scene_query_listener.html" title="This optional class allows you to receive per&#45;result callbacks from SceneQuery executions instead of ..." alt="" coords="238,81,428,109"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="302,120,257,158,254,154,306,117"/>
+<area shape="rect" id="Node000007" href="$class_ogre_1_1_octree_sphere_scene_query.html" title="Octree implementation of SphereSceneQuery." alt="" coords="5,401,232,428"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="197,361,139,402,137,398,192,362"/>
+<area shape="rect" id="Node000008" href="$class_ogre_1_1_p_c_z_sphere_scene_query.html" title="PCZ implementation of SphereSceneQuery." alt="" coords="255,401,464,428"/>
+<area shape="poly" id="edge7_Node000006_Node000008" title=" " alt="" coords="284,359,343,400,338,400,282,364"/>
+</map>

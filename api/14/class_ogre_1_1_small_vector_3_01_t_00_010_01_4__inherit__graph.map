@@ -1,0 +1,12 @@
+<map id="Ogre::SmallVector&lt; T, 0 &gt;" name="Ogre::SmallVector&lt; T, 0 &gt;">
+<area shape="rect" id="Node000001" title="Specialize SmallVector at N=0." alt="" coords="33,359,183,404"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_small_vector_impl.html" title="SmallVectorImpl &#45; This class consists of common code factored out of the SmallVector class to reduce ..." alt="" coords="5,283,211,311"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="101,324,102,359,97,357,98,329"/>
+<area shape="poly" id="edge5_Node000001_Node000002" title=" " alt="" coords="118,325,119,359,114,357,115,328"/>
+<area shape="rect" id="Node000003" href="$class_ogre_1_1_small_vector_template_base.html" title=" " alt="" coords="9,174,207,235"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="109,248,111,283,105,282,107,253"/>
+<area shape="rect" id="Node000004" href="$class_ogre_1_1_small_vector_template_common.html" title=" " alt="" coords="9,81,207,126"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="109,139,111,174,105,173,107,144"/>
+<area shape="rect" id="Node000005" href="$class_ogre_1_1_small_vector_base.html" title="SmallVectorBase &#45; This is all the non&#45;templated stuff common to all SmallVectors." alt="" coords="23,5,193,33"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="108,46,111,81,105,80,108,52"/>
+</map>

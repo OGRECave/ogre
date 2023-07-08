@@ -1,0 +1,5 @@
+<map id="Ogre::EdgeData" name="Ogre::EdgeData">
+<area shape="rect" id="Node000001" title="This class contains the information required to describe the edge connectivity of a given set of vert..." alt="" coords="5,81,129,109"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="9,5,125,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="69,47,70,81,64,80,65,51"/>
+</map>

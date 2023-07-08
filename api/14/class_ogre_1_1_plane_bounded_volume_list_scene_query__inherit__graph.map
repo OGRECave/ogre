@@ -1,0 +1,17 @@
+<map id="Ogre::PlaneBoundedVolumeListSceneQuery" name="Ogre::PlaneBoundedVolumeListSceneQuery">
+<area shape="rect" id="Node000001" title="Specialises the SceneQuery class for querying within a plane&#45;bounded volume." alt="" coords="640,40,843,85"/>
+<area shape="rect" id="Node000006" href="$class_ogre_1_1_default_plane_bounded_volume_list_scene_query.html" title="Default implementation of PlaneBoundedVolumeListSceneQuery." alt="" coords="891,40,1092,85"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="858,60,893,62,887,62,858,65"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_region_scene_query.html" title="Abstract class defining a query which returns single results from a region." alt="" coords="409,48,592,76"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="608,60,642,62,637,62,608,65"/>
+<area shape="rect" id="Node000003" href="$class_ogre_1_1_scene_query.html" title="A class for performing queries on a scene." alt="" coords="197,22,335,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="350,43,411,52,406,52,350,48"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="5,22,123,50"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="137,33,199,35,194,37,138,38"/>
+<area shape="rect" id="Node000005" href="$class_ogre_1_1_scene_query_listener.html" title="This optional class allows you to receive per&#45;result callbacks from SceneQuery executions instead of ..." alt="" coords="171,74,361,102"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="376,73,411,72,406,73,377,78"/>
+<area shape="rect" id="Node000007" href="$class_ogre_1_1_octree_plane_bounded_volume_list_scene_query.html" title="Octree implementation of PlaneBoundedVolumeListSceneQuery." alt="" coords="1156,5,1352,50"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="1107,44,1153,41,1158,40,1108,50"/>
+<area shape="rect" id="Node000008" href="$class_ogre_1_1_p_c_z_plane_bounded_volume_list_scene_query.html" title="PCZ implementation of PlaneBoundedVolumeListSceneQuery." alt="" coords="1140,75,1368,119"/>
+<area shape="poly" id="edge7_Node000006_Node000008" title=" " alt="" coords="1108,75,1142,82,1137,82,1107,80"/>
+</map>

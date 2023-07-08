@@ -1,0 +1,5 @@
+<map id="Ogre::DynLib" name="Ogre::DynLib">
+<area shape="rect" id="Node000001" title="Resource holding data about a dynamic library." alt="" coords="5,81,111,109"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="9,5,107,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="60,47,61,81,55,80,56,51"/>
+</map>

@@ -1,0 +1,7 @@
+<map id="Ogre::ShadowRenderable" name="Ogre::ShadowRenderable">
+<area shape="rect" id="Node000001" title="Class which represents the renderable aspects of a set of shadow volume faces." alt="" coords="58,81,244,109"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_renderable.html" title="Abstract class defining the interface all renderable objects must implement." alt="" coords="5,5,140,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="99,41,140,80,135,81,97,46"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="164,5,299,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="208,43,167,83,164,78,203,45"/>
+</map>

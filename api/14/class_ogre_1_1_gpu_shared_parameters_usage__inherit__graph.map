@@ -1,0 +1,5 @@
+<map id="Ogre::GpuSharedParametersUsage" name="Ogre::GpuSharedParametersUsage">
+<area shape="rect" id="Node000001" title="This class records the usage of a set of shared parameters in a concrete set of GpuProgramParameters." alt="" coords="5,81,211,126"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="44,5,172,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="110,47,110,81,106,79,106,51"/>
+</map>

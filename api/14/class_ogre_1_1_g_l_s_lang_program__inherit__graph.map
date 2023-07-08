@@ -1,0 +1,13 @@
+<map id="Ogre::GLSLangProgram" name="Ogre::GLSLangProgram">
+<area shape="rect" id="Node000001" title="Specialisation of HighLevelGpuProgram to provide support for the GLSLang compiler by Khronos." alt="" coords="76,308,248,336"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_high_level_gpu_program.html" title="Abstract base class representing a high&#45;level program (a vertex or fragment program)." alt="" coords="59,232,265,260"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="164,274,164,309,160,306,160,278"/>
+<area shape="rect" id="Node000003" href="$class_ogre_1_1_gpu_program.html" title="Defines a program which runs on the GPU such as a vertex or fragment program." alt="" coords="92,157,233,184"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="164,198,165,233,160,231,161,202"/>
+<area shape="rect" id="Node000004" href="$class_ogre_1_1_resource.html" title="Abstract class representing a loadable resource." alt="" coords="102,81,222,109"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="163,122,165,157,160,155,161,127"/>
+<area shape="rect" id="Node000005" href="$class_ogre_1_1_string_interface.html" title="Class defining the common interface which classes can use to present a reflection&#45;style,..." alt="" coords="5,5,162,33"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="109,41,151,80,146,81,109,47"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="186,5,299,33"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="215,46,178,82,174,79,218,42"/>
+</map>

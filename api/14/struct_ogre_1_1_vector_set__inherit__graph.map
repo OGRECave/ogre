@@ -1,0 +1,11 @@
+<map id="Ogre::VectorSet&lt; T, S &gt;" name="Ogre::VectorSet&lt; T, S &gt;">
+<area shape="rect" id="Node000001" title="VectorSet is basically a helper to use a vector as a small set container." alt="" coords="20,376,196,404"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_small_vector.html" title=" " alt="" coords="33,283,183,328"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="110,342,110,376,106,374,106,346"/>
+<area shape="rect" id="Node000003" href="$class_ogre_1_1_small_vector_impl.html" title="SmallVectorImpl &#45; This class consists of common code factored out of the SmallVector class to reduce ..." alt="" coords="5,208,211,235"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="109,249,111,283,105,282,107,254"/>
+<area shape="rect" id="Node000004" href="$class_ogre_1_1_small_vector_template_base.html" title=" " alt="" coords="9,98,207,160"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="109,173,111,208,105,207,107,178"/>
+<area shape="rect" id="Node000005" href="$class_ogre_1_1_small_vector_template_common.html" title=" " alt="" coords="9,5,207,50"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="108,63,111,98,105,97,108,68"/>
+</map>

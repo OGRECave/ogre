@@ -1,0 +1,19 @@
+<map id="Ogre::SimpleRenderable" name="Ogre::SimpleRenderable">
+<area shape="rect" id="Node000001" title="Simple implementation of MovableObject and Renderable for single&#45;part custom objects." alt="" coords="260,157,440,184"/>
+<area shape="rect" id="Node000007" href="$class_ogre_1_1_rectangle2_d.html" title="Allows the rendering of a simple 2D rectangle This class renders a simple 2D rectangle; this rectangl..." alt="" coords="104,232,247,260"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="307,190,207,234,205,229,302,191"/>
+<area shape="rect" id="Node000008" href="$class_ogre_1_1_volume_1_1_chunk.html" title="A single volume chunk mesh." alt="" coords="271,232,429,260"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="352,198,352,234,348,230,348,202"/>
+<area shape="rect" id="Node000009" href="$class_ogre_1_1_wire_bounding_box.html" title="Allows the rendering of a wireframe bounding box." alt="" coords="454,232,630,260"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="399,188,511,232,505,232,398,193"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_movable_object.html" title="Abstract class defining a movable object in a scene." alt="" coords="186,81,344,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="292,117,338,156,332,156,291,122"/>
+<area shape="rect" id="Node000003" href="$class_ogre_1_1_shadow_caster.html" title="This class defines the interface that must be implemented by shadow casters." alt="" coords="5,5,159,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="129,37,235,79,230,82,129,42"/>
+<area shape="rect" id="Node000004" href="$class_ogre_1_1_animable_object.html" title="Defines an interface to classes which have one or more AnimableValue instances to expose." alt="" coords="182,5,347,33"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="266,47,267,82,262,80,263,51"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="371,5,481,33"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="381,41,294,83,292,78,386,38"/>
+<area shape="rect" id="Node000006" href="$class_ogre_1_1_renderable.html" title="Abstract class defining the interface all renderable objects must implement." alt="" coords="368,81,502,109"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="411,118,367,159,364,154,406,120"/>
+</map>

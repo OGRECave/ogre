@@ -1,0 +1,5 @@
+<map id="OgreBites::Button" name="OgreBites::Button">
+<area shape="rect" id="Node000001" title="Basic button class." alt="" coords="7,81,143,109"/>
+<area shape="rect" id="Node000002" href="$class_ogre_bites_1_1_widget.html" title="Abstract base class for all widgets." alt="" coords="5,5,145,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="77,47,78,81,72,80,73,51"/>
+</map>

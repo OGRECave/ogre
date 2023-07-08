@@ -1,0 +1,17 @@
+<map id="Ogre::LodStrategy" name="Ogre::LodStrategy">
+<area shape="rect" id="Node000001" title="Strategy for determining level of detail." alt="" coords="130,88,268,116"/>
+<area shape="rect" id="Node000003" href="$class_ogre_1_1_distance_lod_strategy_base.html" title="Level of detail strategy based on distance from camera." alt="" coords="322,57,549,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="283,88,327,85,321,86,284,93"/>
+<area shape="rect" id="Node000006" href="$class_ogre_1_1_pixel_count_lod_strategy_base.html" title="Abstract base class for level of detail strategy based on pixel count approximations from bounding sp..." alt="" coords="316,117,555,145"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="283,110,321,116,316,117,284,115"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,88,82,116"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="96,99,132,100,127,103,98,104"/>
+<area shape="rect" id="Node000004" href="$class_ogre_1_1_distance_lod_box_strategy.html" title="Level of detail strategy based on distance from camera to an object&#39;s bounding box." alt="" coords="613,5,834,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="530,51,645,33,640,34,532,57"/>
+<area shape="rect" id="Node000005" href="$class_ogre_1_1_distance_lod_sphere_strategy.html" title="Level of detail strategy based on distance from camera to an object&#39;s bounding sphere." alt="" coords="603,57,844,85"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="565,69,605,71,600,72,565,74"/>
+<area shape="rect" id="Node000007" href="$class_ogre_1_1_absolute_pixel_count_lod_strategy.html" title=" " alt="" coords="630,109,817,154"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="571,129,633,131,627,131,571,134"/>
+<area shape="rect" id="Node000008" href="$class_ogre_1_1_screen_ratio_pixel_count_lod_strategy.html" title=" " alt="" coords="620,178,827,223"/>
+<area shape="poly" id="edge7_Node000006_Node000008" title=" " alt="" coords="512,147,631,178,625,178,511,152"/>
+</map>

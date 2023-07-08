@@ -1,0 +1,15 @@
+<map id="Ogre::OctreeCamera" name="Ogre::OctreeCamera">
+<area shape="rect" id="Node000001" title="Specialized viewpoint from which an Octree can be rendered." alt="" coords="188,308,342,336"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_camera.html" title="A viewpoint from which the scene will be rendered." alt="" coords="209,232,320,260"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="267,274,267,309,262,306,263,278"/>
+<area shape="rect" id="Node000003" href="$class_ogre_1_1_frustum.html" title="A frustum represents a pyramid, capped at the near and far end which is used to represent either a vi..." alt="" coords="208,157,321,184"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="266,198,267,233,262,231,263,202"/>
+<area shape="rect" id="Node000004" href="$class_ogre_1_1_movable_object.html" title="Abstract class defining a movable object in a scene." alt="" coords="186,81,344,109"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="266,122,267,157,262,155,263,127"/>
+<area shape="rect" id="Node000005" href="$class_ogre_1_1_shadow_caster.html" title="This class defines the interface that must be implemented by shadow casters." alt="" coords="5,5,159,33"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="129,37,235,79,230,82,129,42"/>
+<area shape="rect" id="Node000006" href="$class_ogre_1_1_animable_object.html" title="Defines an interface to classes which have one or more AnimableValue instances to expose." alt="" coords="182,5,347,33"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="266,46,267,81,262,80,264,51"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="371,5,481,33"/>
+<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="381,41,295,83,292,78,386,38"/>
+</map>

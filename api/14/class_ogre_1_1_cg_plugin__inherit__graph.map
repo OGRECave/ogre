@@ -1,0 +1,7 @@
+<map id="Ogre::CgPlugin" name="Ogre::CgPlugin">
+<area shape="rect" id="Node000001" title="Plugin instance for Cg Program Manager." alt="" coords="5,157,123,184"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_plugin.html" title="Class defining a generic OGRE plugin." alt="" coords="14,81,114,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="66,123,67,157,61,155,62,126"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="17,5,111,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="65,46,67,81,61,80,63,51"/>
+</map>

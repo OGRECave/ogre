@@ -1,0 +1,17 @@
+<map id="OgreBites::InputListener" name="OgreBites::InputListener">
+<area shape="rect" id="Node000001" title="the return values of the callbacks are ignored by ApplicationContext however they can be used to cont..." alt="" coords="5,178,184,206"/>
+<area shape="rect" id="Node000002" href="$class_ogre_bites_1_1_advanced_render_controls.html" title=" " alt="" coords="239,5,442,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="115,164,164,112,196,84,230,60,257,49,253,52,233,65,199,88,168,116,119,168"/>
+<area shape="rect" id="Node000003" href="$class_ogre_bites_1_1_camera_gizmo.html" title=" " alt="" coords="247,74,434,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="128,167,176,138,231,112,271,101,267,104,233,117,178,143,131,171"/>
+<area shape="rect" id="Node000004" href="$class_ogre_bites_1_1_camera_man.html" title="Utility class for controlling the camera in samples." alt="" coords="254,126,426,154"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="177,172,273,152,269,156,180,176"/>
+<area shape="rect" id="Node000005" href="$class_ogre_bites_1_1_gizmo.html" title="Class which applies a manipulable gizmo to a SceneNode." alt="" coords="273,178,408,206"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="199,189,275,190,270,193,200,194"/>
+<area shape="rect" id="Node000006" href="$struct_ogre_bites_1_1_im_gui_input_listener.html" title=" " alt="" coords="232,230,449,258"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="178,207,274,228,269,230,179,212"/>
+<area shape="rect" id="Node000007" href="$class_ogre_bites_1_1_input_listener_chain.html" title="Chain of multiple InputListeners that acts as a single InputListener." alt="" coords="251,281,430,326"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="131,211,179,240,233,267,264,281,259,281,231,271,177,244,130,217"/>
+<area shape="rect" id="Node000008" href="$class_ogre_bites_1_1_tray_manager.html" title="Main class to manage a cursor, backdrop, trays and widgets." alt="" coords="252,350,429,378"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="114,216,163,278,196,309,233,336,258,349,253,349,230,341,193,314,159,281,112,221"/>
+</map>

@@ -1,0 +1,67 @@
+<map id="Ogre::MovableObject" name="Ogre::MovableObject">
+<area shape="rect" id="Node000001" title="Abstract class defining a movable object in a scene." alt="" coords="218,344,376,372"/>
+<area shape="rect" id="Node000005" href="$class_ogre_1_1_billboard_chain.html" title="Allows the rendering of a chain of connected billboards." alt="" coords="446,5,601,33"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="299,327,309,268,331,192,347,151,367,112,392,76,422,44,448,30,444,34,426,48,396,79,372,115,352,154,336,193,315,269,304,329"/>
+<area shape="rect" id="Node000007" href="$class_ogre_1_1_billboard_set.html" title="A collection of billboards (faces which are always facing the given direction) with the same (default..." alt="" coords="454,57,593,85"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="302,327,315,277,338,215,374,151,396,121,422,96,456,80,452,83,426,100,400,125,378,154,343,217,320,279,306,330"/>
+<area shape="rect" id="Node000008" href="$class_ogre_1_1_entity.html" title="Defines an instance of a discrete, movable object based on a Mesh." alt="" coords="474,109,573,137"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="305,328,321,288,346,239,380,190,422,148,447,134,476,127,472,130,449,139,426,152,384,193,351,242,326,290,310,331"/>
+<area shape="rect" id="Node000009" href="$class_ogre_1_1_frustum.html" title="A frustum represents a pyramid, capped at the near and far end which is used to represent either a vi..." alt="" coords="467,161,580,189"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="311,329,355,264,386,229,423,200,444,189,469,182,465,185,446,194,425,204,390,233,359,267,315,332"/>
+<area shape="rect" id="Node000013" href="$class_ogre_1_1_instance_batch.html" title="InstanceBatch forms part of the new Instancing system This is an abstract class that must be derived ..." alt="" coords="448,213,600,241"/>
+<area shape="poly" id="edge12_Node000001_Node000013" title=" " alt="" coords="320,331,365,290,423,251,456,240,452,243,425,256,369,294,324,335"/>
+<area shape="rect" id="Node000019" href="$class_ogre_1_1_instanced_entity.html" title=" " alt="" coords="443,265,604,293"/>
+<area shape="poly" id="edge18_Node000001_Node000019" title=" " alt="" coords="342,335,423,303,467,292,462,295,425,308,345,340"/>
+<area shape="rect" id="Node000020" href="$class_ogre_1_1_light.html" title="Representation of a dynamic light source in the scene." alt="" coords="478,317,570,345"/>
+<area shape="poly" id="edge19_Node000001_Node000020" title=" " alt="" coords="391,344,479,335,475,338,393,349"/>
+<area shape="rect" id="Node000022" href="$class_ogre_1_1_manual_object.html" title="Class providing a much simplified interface to generating manual objects with custom geometry." alt="" coords="448,369,599,397"/>
+<area shape="poly" id="edge21_Node000001_Node000022" title=" " alt="" coords="391,366,451,374,446,376,392,371"/>
+<area shape="rect" id="Node000023" href="$class_ogre_1_1_movable_plane.html" title="Definition of a Plane that may be attached to a node, and the derived details of it retrieved simply." alt="" coords="448,421,600,449"/>
+<area shape="poly" id="edge22_Node000001_Node000023" title=" " alt="" coords="345,375,425,406,467,420,462,421,423,411,345,381"/>
+<area shape="rect" id="Node000024" href="$class_ogre_1_1_particle_system.html" title="Class defining particle system based special effects." alt="" coords="445,473,602,501"/>
+<area shape="poly" id="edge23_Node000001_Node000024" title=" " alt="" coords="322,380,369,420,425,458,457,472,452,473,423,463,365,425,322,385"/>
+<area shape="rect" id="Node000025" href="$class_ogre_1_1_portal_base.html" title="PortalBase &#45; Base class to Portal and AntiPortal classes." alt="" coords="458,525,589,553"/>
+<area shape="poly" id="edge24_Node000001_Node000025" title=" " alt="" coords="314,383,360,448,390,482,425,510,461,528,455,528,423,515,387,486,355,452,313,388"/>
+<area shape="rect" id="Node000028" href="$class_ogre_1_1_simple_renderable.html" title="Simple implementation of MovableObject and Renderable for single&#45;part custom objects." alt="" coords="434,577,613,605"/>
+<area shape="poly" id="edge27_Node000001_Node000028" title=" " alt="" coords="308,383,326,425,351,473,384,521,426,562,449,577,443,577,422,567,380,525,346,476,321,427,307,388"/>
+<area shape="rect" id="Node000032" href="$class_ogre_1_1_static_geometry_1_1_region.html" title="The details of a topological region which is the highest level of partitioning for this class." alt="" coords="442,629,605,674"/>
+<area shape="poly" id="edge31_Node000001_Node000032" title=" " alt="" coords="305,384,321,435,345,496,379,560,401,589,426,614,445,629,439,629,422,619,397,592,375,563,340,499,316,437,304,389"/>
+<area shape="rect" id="Node000033" href="$class_ogre_1_1_terrain_quad_tree_node.html" title="A node in a quad tree used to store a patch of terrain." alt="" coords="424,697,623,725"/>
+<area shape="poly" id="edge32_Node000001_Node000033" title=" " alt="" coords="302,385,313,449,333,529,349,572,370,613,395,651,426,684,443,697,438,696,422,688,391,654,365,615,345,574,328,531,307,450,300,390"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_shadow_caster.html" title="This class defines the interface that must be implemented by shadow casters." alt="" coords="11,292,164,320"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="160,322,240,342,236,345,162,327"/>
+<area shape="rect" id="Node000003" href="$class_ogre_1_1_animable_object.html" title="Defines an interface to classes which have one or more AnimableValue instances to expose." alt="" coords="5,344,170,372"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="184,355,219,356,215,359,186,360"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="33,396,142,424"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="156,390,240,370,236,374,159,395"/>
+<area shape="rect" id="Node000006" href="$class_ogre_1_1_ribbon_trail.html" title="Subclass of BillboardChain which automatically leaves a trail behind one or more Node instances." alt="" coords="710,5,842,33"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="616,17,712,18,707,20,618,22"/>
+<area shape="rect" id="Node000010" href="$class_ogre_1_1_camera.html" title="A viewpoint from which the scene will be rendered." alt="" coords="720,109,832,137"/>
+<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="594,158,722,133,718,136,596,163"/>
+<area shape="rect" id="Node000011" href="$class_ogre_1_1_octree_camera.html" title="Specialized viewpoint from which an Octree can be rendered." alt="" coords="955,57,1110,85"/>
+<area shape="poly" id="edge10_Node000010_Node000011" title=" " alt="" coords="845,107,963,85,958,87,847,111"/>
+<area shape="rect" id="Node000012" href="$class_ogre_1_1_p_c_z_camera.html" title="Specialized viewpoint from which an PCZone Scene can be rendered." alt="" coords="964,109,1101,137"/>
+<area shape="poly" id="edge11_Node000010_Node000012" title=" " alt="" coords="846,121,966,122,961,124,847,126"/>
+<area shape="rect" id="Node000014" href="$class_ogre_1_1_base_instance_batch_v_t_f.html" title="Instancing implementation using vertex texture through Vertex Texture Fetch (VTF) This implementation..." alt="" coords="671,161,881,189"/>
+<area shape="poly" id="edge13_Node000013_Node000014" title=" " alt="" coords="608,207,707,188,703,191,611,212"/>
+<area shape="rect" id="Node000017" href="$class_ogre_1_1_instance_batch_h_w.html" title="This is technique requires true instancing hardware support." alt="" coords="688,213,864,241"/>
+<area shape="poly" id="edge16_Node000013_Node000017" title=" " alt="" coords="615,225,690,226,685,228,616,230"/>
+<area shape="rect" id="Node000018" href="$class_ogre_1_1_instance_batch_shader.html" title="Basically it creates a large vertex buffer with many repeating entities, and sends per instance data ..." alt="" coords="677,265,875,293"/>
+<area shape="poly" id="edge17_Node000013_Node000018" title=" " alt="" coords="609,242,708,264,703,265,610,247"/>
+<area shape="rect" id="Node000015" href="$class_ogre_1_1_instance_batch_h_w___v_t_f.html" title="Instancing implementation using vertex texture through Vertex Texture Fetch (VTF) and hardware instan..." alt="" coords="929,161,1136,189"/>
+<area shape="poly" id="edge14_Node000014_Node000015" title=" " alt="" coords="896,173,931,174,926,176,897,178"/>
+<area shape="rect" id="Node000016" href="$class_ogre_1_1_instance_batch_v_t_f.html" title=" " alt="" coords="944,213,1121,241"/>
+<area shape="poly" id="edge15_Node000014_Node000016" title=" " alt="" coords="862,190,963,212,958,213,863,195"/>
+<area shape="rect" id="Node000021" href="$class_ogre_1_1_p_c_z_light.html" title="Specialized version of Ogre::Light which caches which zones the light affects." alt="" coords="717,317,835,345"/>
+<area shape="poly" id="edge20_Node000020_Node000021" title=" " alt="" coords="585,329,719,330,714,332,586,334"/>
+<area shape="rect" id="Node000026" href="$class_ogre_1_1_anti_portal.html" title="AntiPortal datastructure for occlusion culling." alt="" coords="714,473,838,501"/>
+<area shape="poly" id="edge25_Node000025_Node000026" title=" " alt="" coords="603,520,716,499,711,501,605,525"/>
+<area shape="rect" id="Node000027" href="$class_ogre_1_1_portal.html" title="Portal datastructure for connecting zones." alt="" coords="727,525,825,553"/>
+<area shape="poly" id="edge26_Node000025_Node000027" title=" " alt="" coords="604,537,729,539,724,540,605,542"/>
+<area shape="rect" id="Node000029" href="$class_ogre_1_1_rectangle2_d.html" title="Allows the rendering of a simple 2D rectangle This class renders a simple 2D rectangle; this rectangl..." alt="" coords="704,577,848,605"/>
+<area shape="poly" id="edge28_Node000028_Node000029" title=" " alt="" coords="629,589,707,591,701,591,629,594"/>
+<area shape="rect" id="Node000030" href="$class_ogre_1_1_volume_1_1_chunk.html" title="A single volume chunk mesh." alt="" coords="697,629,855,657"/>
+<area shape="poly" id="edge29_Node000028_Node000030" title=" " alt="" coords="610,606,708,629,702,629,609,611"/>
+<area shape="rect" id="Node000031" href="$class_ogre_1_1_wire_bounding_box.html" title="Allows the rendering of a wireframe bounding box." alt="" coords="688,681,864,709"/>
+<area shape="poly" id="edge30_Node000028_Node000031" title=" " alt="" coords="614,609,625,614,640,627,650,641,658,654,673,666,701,681,696,680,670,671,654,658,645,644,636,631,622,619,613,614"/>
+</map>

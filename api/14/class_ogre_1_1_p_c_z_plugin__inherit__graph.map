@@ -1,0 +1,7 @@
+<map id="Ogre::PCZPlugin" name="Ogre::PCZPlugin">
+<area shape="rect" id="Node000001" title="Plugin instance for PCZ Manager." alt="" coords="5,157,132,184"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_plugin.html" title="Class defining a generic OGRE plugin." alt="" coords="18,81,119,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="70,123,71,157,66,155,67,126"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="22,5,115,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="69,46,71,81,66,80,68,51"/>
+</map>

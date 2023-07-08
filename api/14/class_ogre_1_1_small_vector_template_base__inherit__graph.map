@@ -1,0 +1,7 @@
+<map id="Ogre::SmallVectorTemplateBase&lt; T, isPodLike &gt;" name="Ogre::SmallVectorTemplateBase&lt; T, isPodLike &gt;">
+<area shape="rect" id="Node000001" title="SmallVectorTemplateBase&lt;isPodLike = false&gt; &#45; This is where we put method implementations that are des..." alt="" coords="5,174,204,218"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_small_vector_template_common.html" title=" " alt="" coords="5,81,204,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="106,139,107,174,102,173,103,143"/>
+<area shape="rect" id="Node000003" href="$class_ogre_1_1_small_vector_base.html" title="SmallVectorBase &#45; This is all the non&#45;templated stuff common to all SmallVectors." alt="" coords="19,5,190,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="105,46,107,81,102,80,104,51"/>
+</map>

@@ -1,0 +1,5 @@
+<map id="Ogre::ResourceBackgroundQueue" name="Ogre::ResourceBackgroundQueue">
+<area shape="rect" id="Node000001" title="Performs resource operations on the shared background work queue." alt="" coords="5,98,203,143"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_singleton.html" title=" " alt="" coords="6,5,202,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="106,64,106,99,102,97,102,68"/>
+</map>

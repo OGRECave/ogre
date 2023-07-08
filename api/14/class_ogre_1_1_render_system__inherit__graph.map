@@ -1,0 +1,15 @@
+<map id="Ogre::RenderSystem" name="Ogre::RenderSystem">
+<area shape="rect" id="Node000001" title="Defines the functionality of a 3D API." alt="" coords="176,109,331,137"/>
+<area shape="rect" id="Node000003" href="$class_ogre_1_1_d3_d11_render_system.html" title="Implementation of DirectX11 as a rendering system." alt="" coords="379,5,578,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="285,98,328,70,378,43,416,32,411,35,380,48,331,74,288,102"/>
+<area shape="rect" id="Node000004" href="$class_ogre_1_1_d3_d9_render_system.html" title="Implementation of DirectX9 as a rendering system." alt="" coords="383,57,574,85"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="331,103,418,85,413,87,332,108"/>
+<area shape="rect" id="Node000005" href="$class_ogre_1_1_metal_render_system.html" title=" " alt="" coords="382,109,575,137"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="346,121,385,123,379,124,347,126"/>
+<area shape="rect" id="Node000006" href="$class_ogre_1_1_tiny_render_system.html" title="Software rasterizer Implementation as a rendering system." alt="" coords="387,161,570,189"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="332,138,418,160,413,161,331,144"/>
+<area shape="rect" id="Node000007" href="$class_ogre_1_1_vulkan_render_system.html" title=" " alt="" coords="380,213,578,241"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="287,144,331,172,380,198,416,213,411,213,378,203,328,177,286,149"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,109,128,137"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="143,121,178,122,173,124,144,126"/>
+</map>

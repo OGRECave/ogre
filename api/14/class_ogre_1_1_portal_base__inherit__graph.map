@@ -1,0 +1,15 @@
+<map id="Ogre::PortalBase" name="Ogre::PortalBase">
+<area shape="rect" id="Node000001" title="PortalBase &#45; Base class to Portal and AntiPortal classes." alt="" coords="200,157,330,184"/>
+<area shape="rect" id="Node000006" href="$class_ogre_1_1_anti_portal.html" title="AntiPortal datastructure for occlusion culling." alt="" coords="134,232,259,260"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="245,195,210,234,207,230,240,197"/>
+<area shape="rect" id="Node000007" href="$class_ogre_1_1_portal.html" title="Portal datastructure for connecting zones." alt="" coords="284,232,382,260"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="288,194,323,232,318,231,286,198"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_movable_object.html" title="Abstract class defining a movable object in a scene." alt="" coords="186,81,344,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="266,122,267,158,262,155,263,127"/>
+<area shape="rect" id="Node000003" href="$class_ogre_1_1_shadow_caster.html" title="This class defines the interface that must be implemented by shadow casters." alt="" coords="5,5,159,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="129,37,235,79,230,82,129,42"/>
+<area shape="rect" id="Node000004" href="$class_ogre_1_1_animable_object.html" title="Defines an interface to classes which have one or more AnimableValue instances to expose." alt="" coords="182,5,347,33"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="266,47,267,82,262,80,263,51"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="371,5,481,33"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="381,41,294,83,292,78,386,38"/>
+</map>

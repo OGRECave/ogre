@@ -1,0 +1,5 @@
+<map id="Ogre::ConfigDialog" name="Ogre::ConfigDialog">
+<area shape="rect" id="Node000001" title="Defines the behaviour of an automatic renderer configuration dialog." alt="" coords="5,81,149,109"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="30,5,124,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="79,47,80,81,74,80,75,51"/>
+</map>

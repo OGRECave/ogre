@@ -1,0 +1,15 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="Node000000" title=" " alt="" coords="5,59,120,86"/>
+<area shape="rect" id="Node000001" href="$class_ogre_1_1_material_serializer.html" title="Class for serializing Materials to a .material script." alt="" coords="168,32,343,60"/>
+<area shape="poly" id="edge666_Node000000_Node000001" title=" " alt="" coords="134,60,170,57,165,59,136,65"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_serializer.html" title="Generic class for serialising data to / from binary stream&#45;based files." alt="" coords="195,84,316,112"/>
+<area shape="poly" id="edge667_Node000000_Node000002" title=" " alt="" coords="135,79,196,89,192,91,135,85"/>
+<area shape="rect" id="Node000003" href="$class_ogre_1_1_gpu_named_constants_serializer.html" title="Simple class for loading / saving GpuNamedConstants." alt="" coords="391,5,650,33"/>
+<area shape="poly" id="edge668_Node000002_Node000003" title=" " alt="" coords="322,76,342,69,366,56,390,43,436,33,431,34,392,48,368,60,344,74,324,81"/>
+<area shape="rect" id="Node000004" href="$class_ogre_1_1_lod_config_serializer.html" title=" " alt="" coords="428,57,613,85"/>
+<area shape="poly" id="edge669_Node000002_Node000004" title=" " alt="" coords="331,88,430,80,425,81,332,93"/>
+<area shape="rect" id="Node000005" href="$class_ogre_1_1_mesh_serializer.html" title="Class for serialising mesh data to/from an OGRE .mesh file." alt="" coords="442,109,599,137"/>
+<area shape="poly" id="edge670_Node000002_Node000005" title=" " alt="" coords="331,102,445,115,439,116,331,108"/>
+<area shape="rect" id="Node000006" href="$class_ogre_1_1_skeleton_serializer.html" title="Class for serialising skeleton data to/from an OGRE .skeleton file." alt="" coords="432,161,609,189"/>
+<area shape="poly" id="edge671_Node000002_Node000006" title=" " alt="" coords="305,115,392,146,443,161,437,161,390,151,304,121"/>
+</map>

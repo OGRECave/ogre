@@ -1,0 +1,7 @@
+<map id="Ogre::LodConfigSerializer" name="Ogre::LodConfigSerializer">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,157,191,184"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_serializer.html" title="Generic class for serialising data to / from binary stream&#45;based files." alt="" coords="37,81,159,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="100,123,100,157,96,155,96,126"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="41,5,155,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="99,46,101,81,95,80,97,51"/>
+</map>

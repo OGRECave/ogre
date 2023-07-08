@@ -1,0 +1,5 @@
+<map id="Ogre::ColourInterpolatorAffector::CmdTimeAdjust" name="Ogre::ColourInterpolatorAffector::CmdTimeAdjust">
+<area shape="rect" id="Node000001" title="Command object for red adjust (see ParamCommand)." alt="" coords="5,81,190,126"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="13,5,182,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="99,47,100,81,95,79,96,51"/>
+</map>

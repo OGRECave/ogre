@@ -1,0 +1,7 @@
+<map id="Ogre::ParticleAffectorFactory" name="Ogre::ParticleAffectorFactory">
+<area shape="rect" id="Node000001" title="Abstract class defining the interface to be implemented by creators of ParticleAffector subclasses." alt="" coords="12,81,218,109"/>
+<area shape="rect" id="Node000003" href="$class_ogre_1_1_texture_animator_affector_factory.html" title="Factory class for TextureAnimatorAffector." alt="" coords="5,157,225,201"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="117,123,117,157,113,155,113,127"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="80,5,150,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="116,46,118,81,112,80,114,51"/>
+</map>

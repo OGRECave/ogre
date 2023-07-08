@@ -1,0 +1,7 @@
+<map id="Ogre::MeshSerializer" name="Ogre::MeshSerializer">
+<area shape="rect" id="Node000001" title="Class for serialising mesh data to/from an OGRE .mesh file." alt="" coords="5,157,162,184"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_serializer.html" title="Generic class for serialising data to / from binary stream&#45;based files." alt="" coords="23,81,144,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="85,123,86,157,81,155,82,126"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="26,5,141,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="85,46,86,81,81,80,82,51"/>
+</map>

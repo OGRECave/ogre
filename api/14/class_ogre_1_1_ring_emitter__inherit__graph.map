@@ -1,0 +1,13 @@
+<map id="Ogre::RingEmitter" name="Ogre::RingEmitter">
+<area shape="rect" id="Node000001" title="Particle emitter which emits particles randomly from points inside a ring (e.g." alt="" coords="92,308,230,336"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_area_emitter.html" title="Particle emitter which emits particles randomly from points inside an area (box, sphere,..." alt="" coords="92,232,230,260"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="163,274,163,309,159,306,159,278"/>
+<area shape="rect" id="Node000003" href="$class_ogre_1_1_particle_emitter.html" title="Abstract class defining the interface to be implemented by particle emitters." alt="" coords="83,157,239,184"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="162,198,163,233,158,231,159,202"/>
+<area shape="rect" id="Node000004" href="$class_ogre_1_1_string_interface.html" title="Class defining the common interface which classes can use to present a reflection&#45;style,..." alt="" coords="5,81,162,109"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="108,117,150,155,145,157,108,122"/>
+<area shape="rect" id="Node000005" href="$class_ogre_1_1_particle.html" title="Class representing a single particle instance." alt="" coords="185,81,294,109"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="212,121,177,158,173,154,216,118"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="204,5,275,33"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="241,46,242,81,237,80,238,51"/>
+</map>

@@ -1,0 +1,9 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="Node000000" href="$class_ogre_1_1_render_queue_listener.html" title="Abstract interface which classes must implement if they wish to receive events from the render queue." alt="" coords="5,5,206,33"/>
+<area shape="rect" id="Node000001" href="$class_ogre_1_1_overlay_system.html" title="This class simplify initialization / finalization of the overlay system." alt="" coords="254,65,414,93"/>
+<area shape="poly" id="edge503_Node000000_Node000001" title=" " alt="" coords="178,35,206,42,283,64,278,66,205,47,179,40"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_render_system_1_1_listener.html" title="Defines a listener on the custom events that this render system can raise." alt="" coords="28,57,183,102"/>
+<area shape="poly" id="edge504_Node000002_Node000001" title=" " alt="" coords="198,77,256,78,251,80,199,82"/>
+<area shape="rect" id="Node000003" href="$class_ogre_1_1_singleton.html" title=" " alt="" coords="12,126,199,171"/>
+<area shape="poly" id="edge505_Node000003_Node000001" title=" " alt="" coords="195,119,283,94,288,93,196,124"/>
+</map>

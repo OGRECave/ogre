@@ -1,0 +1,5 @@
+<map id="Ogre::BspSceneManagerFactory" name="Ogre::BspSceneManagerFactory">
+<area shape="rect" id="Node000001" title="Factory for BspSceneManager." alt="" coords="5,81,233,109"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_scene_manager_factory.html" title="Class which will create instances of a given SceneManager." alt="" coords="17,5,221,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="121,47,121,82,117,79,117,51"/>
+</map>

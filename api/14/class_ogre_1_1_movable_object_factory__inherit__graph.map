@@ -1,0 +1,13 @@
+<map id="Ogre::MovableObjectFactory" name="Ogre::MovableObjectFactory">
+<area shape="rect" id="Node000001" title="Interface definition for a factory class which produces a certain kind of MovableObject,..." alt="" coords="83,81,288,109"/>
+<area shape="rect" id="Node000003" href="$class_ogre_1_1_p_c_z_light_factory.html" title="Factory object for creating PCZLight instances." alt="" coords="5,157,171,184"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="154,120,107,158,104,154,158,116"/>
+<area shape="rect" id="Node000004" href="$class_ogre_1_1_portal_base_factory.html" title="Factory object for creating Portal instances." alt="" coords="195,157,373,184"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="216,115,269,156,264,157,214,121"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="131,5,240,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="186,46,188,81,183,80,184,51"/>
+<area shape="rect" id="Node000005" href="$class_ogre_1_1_anti_portal_factory.html" title="Factory object for creating AntiPortal instances." alt="" coords="106,232,278,260"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="258,193,210,234,207,230,253,195"/>
+<area shape="rect" id="Node000006" href="$class_ogre_1_1_portal_factory.html" title="Factory object for creating Portal instances." alt="" coords="302,232,447,260"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="313,192,361,232,356,231,311,197"/>
+</map>

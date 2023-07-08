@@ -1,0 +1,9 @@
+<map id="Ogre::RTShader::Parameter" name="Ogre::RTShader::Parameter">
+<area shape="rect" id="Node000001" title="A class that represents a shader based program parameter." alt="" coords="156,81,352,109"/>
+<area shape="rect" id="Node000003" href="$class_ogre_1_1_r_t_shader_1_1_const_parameter.html" title="Helper template which is the base for our ConstParameters." alt="" coords="5,157,239,201"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="222,117,158,158,156,154,217,118"/>
+<area shape="rect" id="Node000004" href="$class_ogre_1_1_r_t_shader_1_1_uniform_parameter.html" title="Uniform parameter class." alt="" coords="263,165,512,193"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="289,115,369,165,363,165,288,120"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="172,5,336,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="256,47,256,82,252,79,252,51"/>
+</map>

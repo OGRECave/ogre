@@ -1,0 +1,67 @@
+<map id="Ogre::VectorIteratorWrapper&lt; T, IteratorType &gt;" name="Ogre::VectorIteratorWrapper&lt; T, IteratorType &gt;">
+<area shape="rect" id="Node000001" title="Prepared IteratorWrapper for container like std::vector." alt="" coords="217,1045,421,1090"/>
+<area shape="rect" id="Node000003" href="$class_ogre_1_1_const_vector_iterator.html" title=" " alt="" coords="480,5,708,50"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="318,1029,324,829,331,689,344,539,363,389,389,252,405,191,423,138,444,94,467,61,484,48,481,53,471,64,448,97,428,140,410,193,394,253,368,390,349,539,337,690,329,829,323,1030"/>
+<area shape="rect" id="Node000004" href="$class_ogre_1_1_const_vector_iterator.html" title=" " alt="" coords="501,75,687,119"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="318,1030,326,842,335,712,348,573,367,434,393,307,408,251,425,202,445,161,467,130,482,117,502,108,499,112,485,121,471,133,450,164,430,204,413,253,398,308,372,435,353,573,340,713,331,843,324,1030"/>
+<area shape="rect" id="Node000005" href="$class_ogre_1_1_const_vector_iterator.html" title=" " alt="" coords="501,144,687,189"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="319,1029,328,854,338,734,353,605,372,478,397,361,428,265,447,228,467,199,482,186,502,177,499,181,485,191,471,203,451,231,433,267,402,363,377,479,358,606,344,734,334,854,324,1030"/>
+<area shape="rect" id="Node000006" href="$class_ogre_1_1_const_vector_iterator.html" title=" " alt="" coords="501,213,687,258"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="319,1029,331,867,357,639,376,522,401,416,431,329,448,295,467,269,482,256,503,247,499,251,485,260,471,272,453,297,436,331,406,418,381,524,362,640,336,867,325,1030"/>
+<area shape="rect" id="Node000007" href="$class_ogre_1_1_const_vector_iterator.html" title=" " alt="" coords="501,283,687,327"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="320,1029,334,879,361,672,381,567,405,471,433,392,449,361,467,338,482,325,502,316,499,320,485,330,471,341,454,364,438,394,410,473,386,568,367,673,339,880,325,1030"/>
+<area shape="rect" id="Node000008" href="$class_ogre_1_1_const_vector_iterator.html" title=" " alt="" coords="501,352,687,397"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="321,1029,337,892,366,706,385,612,409,526,436,456,451,428,467,407,482,395,502,386,499,390,485,399,471,411,455,431,441,458,414,528,391,613,371,707,342,893,326,1030"/>
+<area shape="rect" id="Node000009" href="$class_ogre_1_1_const_vector_iterator.html" title=" " alt="" coords="501,421,687,466"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="322,1029,340,905,370,740,390,657,413,581,439,519,467,477,482,464,502,455,499,459,485,469,471,480,443,522,418,583,395,658,376,741,345,906,327,1030"/>
+<area shape="rect" id="Node000010" href="$class_ogre_1_1_const_vector_iterator.html" title=" " alt="" coords="501,491,687,535"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="317,1030,321,934,328,871,340,804,359,734,386,666,421,602,467,546,502,525,499,529,471,550,426,605,390,668,364,736,345,805,333,872,326,934,322,1031"/>
+<area shape="rect" id="Node000011" href="$class_ogre_1_1_const_vector_iterator.html" title=" " alt="" coords="487,560,701,605"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="319,1030,327,945,336,891,349,833,368,774,394,716,426,663,467,615,488,602,485,606,471,619,431,666,398,719,373,776,354,835,341,892,332,946,324,1031"/>
+<area shape="rect" id="Node000012" href="$class_ogre_1_1_const_vector_iterator.html" title=" " alt="" coords="501,629,687,674"/>
+<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="321,1029,334,956,359,863,378,815,402,767,431,723,467,684,502,665,499,669,471,688,436,726,406,770,383,817,364,865,339,957,327,1030"/>
+<area shape="rect" id="Node000013" href="$class_ogre_1_1_const_vector_iterator.html" title=" " alt="" coords="469,699,719,743"/>
+<area shape="poly" id="edge12_Node000001_Node000013" title=" " alt="" coords="325,1029,341,969,369,895,388,856,410,819,437,784,467,754,488,742,485,746,471,758,441,788,414,822,392,859,374,897,346,971,330,1031"/>
+<area shape="rect" id="Node000014" href="$class_ogre_1_1_const_vector_iterator.html" title=" " alt="" coords="501,768,687,813"/>
+<area shape="poly" id="edge13_Node000001_Node000014" title=" " alt="" coords="330,1030,350,983,379,927,418,871,442,845,467,823,502,806,499,810,471,827,445,849,423,874,384,929,355,985,335,1032"/>
+<area shape="rect" id="Node000015" href="$class_ogre_1_1_const_vector_iterator.html" title=" " alt="" coords="486,837,702,882"/>
+<area shape="poly" id="edge14_Node000001_Node000015" title=" " alt="" coords="339,1031,392,960,427,923,468,892,493,881,490,885,470,897,431,927,396,963,344,1033"/>
+<area shape="rect" id="Node000016" href="$class_ogre_1_1_vector_iterator.html" title=" " alt="" coords="520,907,669,951"/>
+<area shape="poly" id="edge15_Node000001_Node000016" title=" " alt="" coords="357,1033,408,996,468,961,521,943,517,947,470,966,411,1000,361,1037"/>
+<area shape="rect" id="Node000017" href="$class_ogre_1_1_vector_iterator.html" title=" " alt="" coords="520,976,669,1021"/>
+<area shape="poly" id="edge16_Node000001_Node000017" title=" " alt="" coords="424,1039,521,1015,517,1019,427,1043"/>
+<area shape="rect" id="Node000018" href="$class_ogre_1_1_vector_iterator.html" title=" " alt="" coords="510,1045,679,1090"/>
+<area shape="poly" id="edge17_Node000001_Node000018" title=" " alt="" coords="435,1065,511,1066,507,1069,438,1070"/>
+<area shape="rect" id="Node000019" href="$class_ogre_1_1_vector_iterator.html" title=" " alt="" coords="520,1115,669,1159"/>
+<area shape="poly" id="edge18_Node000001_Node000019" title=" " alt="" coords="424,1092,521,1117,517,1120,426,1097"/>
+<area shape="rect" id="Node000020" href="$class_ogre_1_1_vector_iterator.html" title=" " alt="" coords="520,1184,669,1229"/>
+<area shape="poly" id="edge19_Node000001_Node000020" title=" " alt="" coords="358,1098,411,1135,470,1169,522,1189,517,1191,468,1174,408,1140,360,1103"/>
+<area shape="rect" id="Node000021" href="$class_ogre_1_1_vector_iterator.html" title=" " alt="" coords="520,1253,669,1298"/>
+<area shape="poly" id="edge20_Node000001_Node000021" title=" " alt="" coords="341,1101,396,1172,431,1208,470,1239,494,1251,522,1262,517,1264,492,1256,468,1243,427,1212,392,1175,342,1106"/>
+<area shape="rect" id="Node000022" href="$class_ogre_1_1_vector_iterator.html" title=" " alt="" coords="520,1323,669,1367"/>
+<area shape="poly" id="edge21_Node000001_Node000022" title=" " alt="" coords="333,1102,355,1150,384,1206,423,1261,445,1286,471,1308,494,1322,522,1333,517,1335,492,1327,467,1312,442,1290,418,1265,379,1209,350,1153,333,1107"/>
+<area shape="rect" id="Node000023" href="$class_ogre_1_1_vector_iterator.html" title=" " alt="" coords="520,1392,669,1437"/>
+<area shape="poly" id="edge22_Node000001_Node000023" title=" " alt="" coords="328,1103,346,1165,374,1239,392,1277,414,1314,441,1348,471,1378,494,1392,522,1404,517,1405,491,1397,467,1382,437,1351,410,1317,388,1279,369,1241,341,1166,327,1108"/>
+<area shape="rect" id="Node000024" href="$class_ogre_1_1_vector_iterator.html" title=" " alt="" coords="520,1461,669,1506"/>
+<area shape="poly" id="edge23_Node000001_Node000024" title=" " alt="" coords="324,1103,339,1178,364,1270,383,1318,406,1365,436,1409,471,1447,494,1462,522,1474,517,1476,491,1467,467,1451,431,1412,402,1368,378,1321,359,1272,334,1179,324,1108"/>
+<area shape="rect" id="Node000025" href="$class_ogre_1_1_vector_iterator.html" title=" " alt="" coords="520,1531,669,1575"/>
+<area shape="poly" id="edge24_Node000001_Node000025" title=" " alt="" coords="322,1103,332,1190,341,1243,354,1300,373,1359,398,1416,431,1470,471,1516,494,1532,522,1544,517,1546,491,1537,467,1520,426,1473,394,1419,368,1361,349,1302,336,1244,327,1190,321,1108"/>
+<area shape="rect" id="Node000026" href="$class_ogre_1_1_vector_iterator.html" title=" " alt="" coords="520,1600,669,1645"/>
+<area shape="poly" id="edge25_Node000001_Node000026" title=" " alt="" coords="320,1102,326,1201,333,1263,345,1330,364,1399,390,1467,426,1530,471,1586,493,1602,521,1614,516,1615,491,1607,467,1590,421,1533,386,1469,359,1401,340,1332,328,1264,321,1202,319,1108"/>
+<area shape="rect" id="Node000027" href="$class_ogre_1_1_vector_iterator.html" title=" " alt="" coords="510,1669,678,1714"/>
+<area shape="poly" id="edge26_Node000001_Node000027" title=" " alt="" coords="325,1103,345,1229,376,1395,395,1477,418,1553,443,1614,471,1655,489,1669,513,1681,508,1682,487,1674,467,1659,439,1616,413,1554,390,1479,370,1396,340,1230,324,1108"/>
+<area shape="rect" id="Node000028" href="$class_ogre_1_1_vector_iterator.html" title=" " alt="" coords="520,1739,669,1783"/>
+<area shape="poly" id="edge27_Node000001_Node000028" title=" " alt="" coords="324,1103,342,1242,371,1428,391,1522,414,1608,441,1677,455,1704,471,1724,493,1741,522,1753,516,1754,491,1746,467,1728,451,1707,436,1680,409,1609,385,1523,366,1429,337,1243,323,1108"/>
+<area shape="rect" id="Node000029" href="$class_ogre_1_1_vector_iterator.html" title=" " alt="" coords="494,1808,694,1853"/>
+<area shape="poly" id="edge28_Node000001_Node000029" title=" " alt="" coords="323,1103,339,1256,367,1462,386,1567,410,1663,438,1741,454,1771,471,1794,497,1814,492,1814,467,1798,449,1774,433,1743,405,1664,381,1568,361,1463,334,1256,322,1108"/>
+<area shape="rect" id="Node000030" href="$class_ogre_1_1_vector_iterator.html" title=" " alt="" coords="520,1877,669,1922"/>
+<area shape="poly" id="edge29_Node000001_Node000030" title=" " alt="" coords="323,1103,336,1268,362,1496,381,1612,406,1718,436,1805,453,1838,471,1863,493,1880,522,1893,517,1893,491,1885,467,1867,448,1841,431,1807,401,1719,376,1613,357,1496,331,1269,322,1108"/>
+<area shape="rect" id="Node000031" href="$class_ogre_1_1_vector_iterator.html" title=" " alt="" coords="502,1947,686,1991"/>
+<area shape="poly" id="edge30_Node000001_Node000031" title=" " alt="" coords="322,1103,334,1281,344,1401,358,1529,377,1657,402,1773,433,1868,451,1905,471,1933,486,1945,505,1957,499,1957,483,1949,467,1936,447,1907,428,1870,397,1774,372,1658,353,1530,338,1402,328,1282,321,1108"/>
+<area shape="rect" id="Node000032" href="$class_ogre_1_1_vector_iterator.html" title=" " alt="" coords="520,2016,669,2061"/>
+<area shape="poly" id="edge31_Node000001_Node000032" title=" " alt="" coords="321,1103,331,1293,340,1423,353,1562,372,1701,398,1827,413,1883,430,1931,450,1971,471,2002,493,2019,522,2032,516,2032,491,2024,467,2006,445,1974,425,1933,408,1884,393,1828,367,1701,348,1563,335,1423,326,1293,320,1108"/>
+<area shape="rect" id="Node000033" href="$class_ogre_1_1_vector_iterator.html" title=" " alt="" coords="504,2085,685,2130"/>
+<area shape="poly" id="edge32_Node000001_Node000033" title=" " alt="" coords="321,1103,329,1306,337,1446,349,1596,368,1745,394,1882,410,1942,428,1995,448,2038,471,2071,486,2084,506,2096,500,2096,483,2089,467,2075,444,2041,423,1997,405,1944,389,1883,363,1746,344,1596,331,1446,324,1306,320,1109"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_iterator_wrapper.html" title=" " alt="" coords="5,1037,169,1098"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="183,1066,218,1066,214,1069,186,1070"/>
+</map>

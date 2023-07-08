@@ -1,0 +1,7 @@
+<map id="Ogre::Octree" name="Ogre::Octree">
+<area shape="rect" id="Node000001" title="Octree datastructure for managing scene nodes." alt="" coords="76,81,179,109"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,93,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="75,41,116,80,111,81,73,46"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="117,5,298,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="185,43,143,83,140,78,180,45"/>
+</map>

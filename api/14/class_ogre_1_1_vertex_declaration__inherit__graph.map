@@ -1,0 +1,5 @@
+<map id="Ogre::VertexDeclaration" name="Ogre::VertexDeclaration">
+<area shape="rect" id="Node000001" title="This class declares the format of a set of vertex inputs, which can be issued to the rendering API th..." alt="" coords="5,81,183,109"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="31,5,157,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="96,47,96,82,92,80,92,51"/>
+</map>
