@@ -1,0 +1,7 @@
+<map id="Ogre::OctreeZoneFactory" name="Ogre::OctreeZoneFactory">
+<area shape="rect" id="Node000001" title="Factory for OctreeZone." alt="" coords="5,157,189,184"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_p_c_zone_factory.html" title="Factory for PCZones." alt="" coords="18,81,176,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="99,123,99,157,95,155,95,126"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="6,5,188,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="98,46,100,81,94,80,96,51"/>
+</map>

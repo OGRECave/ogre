@@ -1,0 +1,5 @@
+<map id="Ogre::HardwareOcclusionQuery" name="Ogre::HardwareOcclusionQuery">
+<area shape="rect" id="Node000001" title="Query how many pixels have passed the per&#45;fragment tests." alt="" coords="5,81,231,109"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="57,5,179,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="120,47,120,82,116,79,116,51"/>
+</map>

@@ -1,0 +1,25 @@
+<map id="Ogre::VectorBase&lt; dims, T &gt;" name="Ogre::VectorBase&lt; dims, T &gt;">
+<area shape="rect" id="Node000001" title="helper class to implement legacy API. Notably x, y, z access" alt="" coords="5,265,217,293"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_vector.html" title=" " alt="" coords="268,5,444,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="120,250,141,205,171,149,212,92,236,66,263,44,289,32,285,35,266,48,240,70,216,96,176,152,146,207,125,252"/>
+<area shape="rect" id="Node000003" href="$class_ogre_1_1_vector.html" title=" " alt="" coords="268,57,444,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="126,251,149,215,180,174,219,132,263,96,291,84,287,87,266,100,222,135,184,177,153,218,130,253"/>
+<area shape="rect" id="Node000004" href="$class_ogre_1_1_vector.html" title=" " alt="" coords="274,109,438,137"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="133,252,189,199,225,172,263,147,295,136,291,139,266,152,228,176,193,204,137,256"/>
+<area shape="rect" id="Node000005" href="$class_ogre_1_1_vector.html" title=" " alt="" coords="268,161,444,189"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="149,255,203,227,264,199,302,188,298,191,266,204,205,232,152,259"/>
+<area shape="rect" id="Node000006" href="$class_ogre_1_1_vector.html" title=" " alt="" coords="268,213,444,241"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="194,259,289,240,285,243,196,264"/>
+<area shape="rect" id="Node000007" href="$class_ogre_1_1_vector.html" title=" " alt="" coords="274,265,438,293"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="231,277,276,278,271,280,233,282"/>
+<area shape="rect" id="Node000008" href="$class_ogre_1_1_vector.html" title=" " alt="" coords="268,317,444,345"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="194,294,290,315,285,318,195,299"/>
+<area shape="rect" id="Node000009" href="$class_ogre_1_1_vector.html" title=" " alt="" coords="268,369,444,397"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="150,298,205,327,266,354,303,368,297,369,264,359,203,331,151,304"/>
+<area shape="rect" id="Node000010" href="$class_ogre_1_1_vector.html" title=" " alt="" coords="265,421,448,449"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="136,302,193,355,228,382,266,406,296,420,291,421,263,411,225,387,189,359,135,307"/>
+<area shape="rect" id="Node000011" href="$class_ogre_1_1_vector.html" title=" " alt="" coords="265,473,448,501"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="128,304,153,340,184,381,222,423,266,458,292,473,287,473,263,463,219,427,180,385,149,343,128,309"/>
+<area shape="rect" id="Node000012" href="$class_ogre_1_1_vector.html" title="Standard N&#45;dimensional vector." alt="" coords="267,525,446,553"/>
+<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="123,305,146,351,176,406,216,463,240,488,266,510,290,525,284,524,263,515,236,492,212,466,171,409,141,353,122,310"/>
+</map>

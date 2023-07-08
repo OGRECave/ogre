@@ -1,0 +1,29 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="Node000000" title=" " alt="" coords="5,136,126,164"/>
+<area shape="rect" id="Node000001" href="$class_ogre_1_1_animation.html" title="An animation sequence." alt="" coords="201,5,328,33"/>
+<area shape="poly" id="edge8_Node000000_Node000001" title=" " alt="" coords="85,122,123,82,172,44,203,32,199,35,175,48,127,85,90,125"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_animation_state.html" title="Represents the state of an animation and the weight of its influence." alt="" coords="184,57,346,85"/>
+<area shape="poly" id="edge9_Node000000_Node000002" title=" " alt="" coords="105,126,173,95,212,84,208,87,175,100,108,131"/>
+<area shape="rect" id="Node000003" href="$class_ogre_1_1_animation_state_set.html" title="Class encapsulating a set of AnimationState objects." alt="" coords="174,109,356,137"/>
+<area shape="poly" id="edge10_Node000000_Node000003" title=" " alt="" coords="140,137,175,134,171,137,142,142"/>
+<area shape="rect" id="Node000004" href="$class_ogre_1_1_animation_track.html" title="A &#39;track&#39; in an animation sequence, i.e." alt="" coords="184,161,346,189"/>
+<area shape="poly" id="edge11_Node000000_Node000004" title=" " alt="" coords="140,157,186,164,182,166,142,162"/>
+<area shape="rect" id="Node000008" href="$class_ogre_1_1_key_frame.html" title="A key frame in an animation sequence defined by an AnimationTrack." alt="" coords="202,240,328,268"/>
+<area shape="poly" id="edge15_Node000000_Node000008" title=" " alt="" coords="108,169,239,238,234,241,107,174"/>
+<area shape="rect" id="Node000013" href="$class_ogre_1_1_pose.html" title="A pose is a linked set of vertex offsets applying to one set of vertex data." alt="" coords="219,292,310,320"/>
+<area shape="poly" id="edge20_Node000000_Node000013" title=" " alt="" coords="83,175,122,228,147,254,175,277,197,288,221,298,216,298,195,293,172,281,143,258,118,231,82,180"/>
+<area shape="rect" id="Node000005" href="$class_ogre_1_1_node_animation_track.html" title="Specialised AnimationTrack for dealing with node transforms." alt="" coords="414,57,610,85"/>
+<area shape="poly" id="edge12_Node000004_Node000005" title=" " alt="" coords="343,153,354,146,369,134,378,121,387,108,403,96,434,84,429,87,405,100,391,112,382,124,373,138,358,151,346,157"/>
+<area shape="rect" id="Node000006" href="$class_ogre_1_1_numeric_animation_track.html" title="Specialised AnimationTrack for dealing with generic animable values." alt="" coords="404,109,620,137"/>
+<area shape="poly" id="edge13_Node000004_Node000006" title=" " alt="" coords="348,155,445,136,440,139,350,160"/>
+<area shape="rect" id="Node000007" href="$class_ogre_1_1_vertex_animation_track.html" title="Specialised AnimationTrack for dealing with changing vertex position information." alt="" coords="410,161,614,189"/>
+<area shape="poly" id="edge14_Node000004_Node000007" title=" " alt="" coords="361,173,413,174,408,176,362,178"/>
+<area shape="rect" id="Node000009" href="$class_ogre_1_1_numeric_key_frame.html" title="Specialised KeyFrame which stores any numeric value." alt="" coords="422,213,602,241"/>
+<area shape="poly" id="edge16_Node000008_Node000009" title=" " alt="" coords="342,243,424,236,419,238,344,248"/>
+<area shape="rect" id="Node000010" href="$class_ogre_1_1_transform_key_frame.html" title="Specialised KeyFrame which stores a full transform." alt="" coords="417,265,607,293"/>
+<area shape="poly" id="edge17_Node000008_Node000010" title=" " alt="" coords="343,259,419,269,414,270,343,264"/>
+<area shape="rect" id="Node000011" href="$class_ogre_1_1_vertex_morph_key_frame.html" title="Specialised KeyFrame which stores absolute vertex positions for a complete buffer,..." alt="" coords="408,317,616,345"/>
+<area shape="poly" id="edge18_Node000008_Node000011" title=" " alt="" coords="335,270,357,278,405,302,446,317,441,317,403,307,355,283,334,275"/>
+<area shape="rect" id="Node000012" href="$class_ogre_1_1_vertex_pose_key_frame.html" title="Specialised KeyFrame which references a Mesh::Pose at a certain influence level, which stores offsets..." alt="" coords="413,369,611,397"/>
+<area shape="poly" id="edge19_Node000008_Node000012" title=" " alt="" coords="342,269,358,278,375,298,382,318,390,337,406,354,429,369,424,368,402,359,385,340,377,320,370,301,354,283,341,274"/>
+</map>

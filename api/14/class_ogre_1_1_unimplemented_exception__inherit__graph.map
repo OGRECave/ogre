@@ -1,0 +1,7 @@
+<map id="Ogre::UnimplementedException" name="Ogre::UnimplementedException">
+<area shape="rect" id="Node000001" title="Template struct which creates a distinct type for each exception code." alt="" coords="5,157,235,184"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_exception.html" title="When thrown, provides information about an error that has occurred inside the engine." alt="" coords="58,81,182,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="122,123,122,157,118,155,118,126"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="63,5,177,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="121,46,123,81,117,80,119,51"/>
+</map>

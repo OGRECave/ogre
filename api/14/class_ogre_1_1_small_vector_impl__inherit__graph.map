@@ -1,0 +1,26 @@
+<map id="Ogre::SmallVectorImpl&lt; T &gt;" name="Ogre::SmallVectorImpl&lt; T &gt;">
+<area shape="rect" id="Node000001" title="SmallVectorImpl &#45; This class consists of common code factored out of the SmallVector class to reduce ..." alt="" coords="716,135,922,162"/>
+<area shape="rect" id="Node000005" href="$class_ogre_1_1_small_vector.html" title=" " alt="" coords="970,5,1132,33"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="848,122,902,82,968,42,994,34,999,33,971,47,905,87,850,127"/>
+<area shape="rect" id="Node000006" href="$class_ogre_1_1_small_vector.html" title=" " alt="" coords="976,57,1126,102"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="882,127,973,102,978,101,883,132"/>
+<area shape="rect" id="Node000008" href="$class_ogre_1_1_small_vector_3_01_t_00_010_01_4.html" title="Specialize SmallVector at N=0." alt="" coords="976,126,1126,171"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="937,155,978,157,973,157,938,160"/>
+<area shape="poly" id="edge12_Node000001_Node000008" title=" " alt="" coords="937,137,978,140,973,140,938,142"/>
+<area shape="rect" id="Node000009" href="$class_ogre_1_1_small_vector.html" title="SmallVector &#45; This is a &#39;vector&#39; (really, a variable&#45;sized array), optimized for the case when the ar..." alt="" coords="976,196,1126,240"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="883,165,979,196,973,195,882,170"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_small_vector_template_base.html" title=" " alt="" coords="470,118,668,179"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="684,146,719,148,713,149,684,151"/>
+<area shape="rect" id="Node000003" href="$class_ogre_1_1_small_vector_template_common.html" title=" " alt="" coords="224,126,422,171"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="437,146,472,148,467,149,438,151"/>
+<area shape="rect" id="Node000004" href="$class_ogre_1_1_small_vector_base.html" title="SmallVectorBase &#45; This is all the non&#45;templated stuff common to all SmallVectors." alt="" coords="5,135,176,162"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="191,146,226,147,221,150,192,151"/>
+<area shape="rect" id="Node000007" href="$struct_ogre_1_1_vector_set.html" title="VectorSet is basically a helper to use a vector as a small set container." alt="" coords="1192,65,1368,93"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="1141,77,1194,79,1189,79,1141,82"/>
+<area shape="rect" id="Node000010" href="$struct_ogre_1_1_vector_set.html" title=" " alt="" coords="1180,144,1380,172"/>
+<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="1140,191,1179,181,1219,173,1224,172,1181,186,1141,196"/>
+<area shape="rect" id="Node000011" href="$struct_ogre_1_1_vector_set.html" title=" " alt="" coords="1198,196,1362,240"/>
+<area shape="poly" id="edge10_Node000009_Node000011" title=" " alt="" coords="1141,215,1200,218,1195,218,1141,220"/>
+<area shape="rect" id="Node000012" href="$struct_ogre_1_1_vector_set.html" title=" " alt="" coords="1186,265,1374,310"/>
+<area shape="poly" id="edge11_Node000009_Node000012" title=" " alt="" coords="1140,242,1206,264,1201,264,1140,247"/>
+</map>

@@ -1,0 +1,9 @@
+<map id="Ogre::Quake3ShaderManager" name="Ogre::Quake3ShaderManager">
+<area shape="rect" id="Node000001" title="Class for managing Quake3 custom shaders." alt="" coords="180,98,391,126"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_script_loader.html" title="Abstract class defining the interface used by classes which wish to perform script loading to define ..." alt="" coords="5,14,147,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="124,45,254,96,250,99,123,50"/>
+<area shape="rect" id="Node000003" href="$class_ogre_1_1_singleton.html" title=" " alt="" coords="170,5,400,50"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="287,64,287,99,283,96,283,68"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="425,14,538,42"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="439,47,318,100,316,95,433,48"/>
+</map>

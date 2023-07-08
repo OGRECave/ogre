@@ -1,0 +1,9 @@
+<map id="Ogre::OverlayManager" name="Ogre::OverlayManager">
+<area shape="rect" id="Node000001" title="Manages Overlay objects, parsing them from .overlay files and storing a lookup library of them." alt="" coords="203,98,371,126"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_singleton.html" title=" " alt="" coords="5,5,193,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="163,54,259,97,254,98,162,59"/>
+<area shape="rect" id="Node000003" href="$class_ogre_1_1_script_loader.html" title="Abstract class defining the interface used by classes which wish to perform script loading to define ..." alt="" coords="216,14,358,42"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="289,56,289,99,285,96,285,59"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="382,14,486,42"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="399,49,311,100,310,95,394,50"/>
+</map>

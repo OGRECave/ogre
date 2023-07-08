@@ -1,0 +1,11 @@
+<map id="Ogre::SkeletonManager" name="Ogre::SkeletonManager">
+<area shape="rect" id="Node000001" title="Handles the management of skeleton resources." alt="" coords="169,174,343,201"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_resource_manager.html" title="Defines a generic resource handler." alt="" coords="63,90,241,117"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="182,125,242,173,237,173,180,130"/>
+<area shape="rect" id="Node000003" href="$class_ogre_1_1_script_loader.html" title="Abstract class defining the interface used by classes which wish to perform script loading to define ..." alt="" coords="5,5,147,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="99,42,143,89,137,90,98,47"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="171,5,285,33"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="208,43,166,91,162,87,204,46"/>
+<area shape="rect" id="Node000005" href="$class_ogre_1_1_singleton.html" title=" " alt="" coords="265,81,458,126"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="324,134,274,175,272,171,319,136"/>
+</map>

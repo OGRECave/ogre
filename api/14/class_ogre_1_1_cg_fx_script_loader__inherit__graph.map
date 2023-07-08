@@ -1,0 +1,9 @@
+<map id="Ogre::CgFxScriptLoader" name="Ogre::CgFxScriptLoader">
+<area shape="rect" id="Node000001" title="Manages Overlay objects, parsing them from .overlay files and storing a lookup library of them." alt="" coords="219,98,393,126"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_singleton.html" title=" " alt="" coords="5,5,212,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="175,54,277,97,272,98,174,59"/>
+<area shape="rect" id="Node000003" href="$class_ogre_1_1_script_loader.html" title="Abstract class defining the interface used by classes which wish to perform script loading to define ..." alt="" coords="235,14,376,42"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="308,56,308,99,304,96,304,59"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="400,14,550,42"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="437,48,334,100,332,95,432,49"/>
+</map>

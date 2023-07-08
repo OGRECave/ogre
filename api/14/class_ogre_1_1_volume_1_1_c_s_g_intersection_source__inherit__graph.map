@@ -1,0 +1,7 @@
+<map id="Ogre::Volume::CSGIntersectionSource" name="Ogre::Volume::CSGIntersectionSource">
+<area shape="rect" id="Node000001" title="Builds the intersection between two sources." alt="" coords="5,174,227,218"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_volume_1_1_c_s_g_operation_source.html" title="Abstract operation volume source holding two sources as operants." alt="" coords="12,81,220,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="118,139,118,175,114,172,114,143"/>
+<area shape="rect" id="Node000003" href="$class_ogre_1_1_volume_1_1_source.html" title="Abstract class defining the density function." alt="" coords="35,5,197,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="117,46,119,81,113,80,115,51"/>
+</map>

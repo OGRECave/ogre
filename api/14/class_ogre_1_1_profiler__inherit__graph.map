@@ -1,0 +1,7 @@
+<map id="Ogre::Profiler" name="Ogre::Profiler">
+<area shape="rect" id="Node000001" title="The profiler allows you to measure the performance of your code." alt="" coords="136,81,242,109"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_singleton.html" title=" " alt="" coords="5,5,203,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="132,41,177,80,172,81,130,46"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="226,5,326,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="252,42,206,83,203,78,247,44"/>
+</map>

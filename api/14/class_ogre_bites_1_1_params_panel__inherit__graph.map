@@ -1,0 +1,5 @@
+<map id="OgreBites::ParamsPanel" name="OgreBites::ParamsPanel">
+<area shape="rect" id="Node000001" title="Basic parameters panel widget." alt="" coords="5,81,182,109"/>
+<area shape="rect" id="Node000002" href="$class_ogre_bites_1_1_widget.html" title="Abstract base class for all widgets." alt="" coords="24,5,163,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="95,47,96,82,91,80,92,51"/>
+</map>

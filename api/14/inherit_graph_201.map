@@ -1,0 +1,9 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="Node000000" href="$class_ogre_1_1_scene_manager_factory.html" title="Class which will create instances of a given SceneManager." alt="" coords="5,65,209,93"/>
+<area shape="rect" id="Node000001" href="$class_ogre_1_1_bsp_scene_manager_factory.html" title="Factory for BspSceneManager." alt="" coords="258,5,485,33"/>
+<area shape="poly" id="edge509_Node000000_Node000001" title=" " alt="" coords="184,59,256,42,307,33,302,35,257,47,185,64"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_octree_scene_manager_factory.html" title="Factory for OctreeSceneManager." alt="" coords="272,57,471,102"/>
+<area shape="poly" id="edge510_Node000000_Node000002" title=" " alt="" coords="224,77,274,79,269,80,224,82"/>
+<area shape="rect" id="Node000003" href="$class_ogre_1_1_p_c_z_scene_manager_factory.html" title="Factory for PCZSceneManager." alt="" coords="257,125,486,153"/>
+<area shape="poly" id="edge511_Node000000_Node000003" title=" " alt="" coords="185,94,257,111,307,125,302,125,256,116,184,100"/>
+</map>

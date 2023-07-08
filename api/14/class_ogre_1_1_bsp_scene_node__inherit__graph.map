@@ -1,0 +1,9 @@
+<map id="Ogre::BspSceneNode" name="Ogre::BspSceneNode">
+<area shape="rect" id="Node000001" title="Specialisation of SceneNode for the BspSceneManager." alt="" coords="5,232,163,260"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_scene_node.html" title="Class representing a node in the scene graph." alt="" coords="17,157,151,184"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="86,198,87,233,81,231,82,202"/>
+<area shape="rect" id="Node000003" href="$class_ogre_1_1_node.html" title="Class representing a general&#45;purpose node an articulated scene graph." alt="" coords="37,81,131,109"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="85,122,87,157,81,156,83,127"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="40,5,128,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="85,46,87,81,81,80,83,51"/>
+</map>

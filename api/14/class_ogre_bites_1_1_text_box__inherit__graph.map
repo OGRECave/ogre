@@ -1,0 +1,5 @@
+<map id="OgreBites::TextBox" name="OgreBites::TextBox">
+<area shape="rect" id="Node000001" title="Scrollable text box widget." alt="" coords="5,81,151,109"/>
+<area shape="rect" id="Node000002" href="$class_ogre_bites_1_1_widget.html" title="Abstract base class for all widgets." alt="" coords="8,5,148,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="80,47,81,81,75,80,76,51"/>
+</map>

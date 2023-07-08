@@ -1,0 +1,5 @@
+<map id="OgreBites::DecorWidget" name="OgreBites::DecorWidget">
+<area shape="rect" id="Node000001" title="Custom, decorative widget created from a template." alt="" coords="5,81,183,109"/>
+<area shape="rect" id="Node000002" href="$class_ogre_bites_1_1_widget.html" title="Abstract base class for all widgets." alt="" coords="24,5,164,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="96,47,96,82,92,80,92,51"/>
+</map>

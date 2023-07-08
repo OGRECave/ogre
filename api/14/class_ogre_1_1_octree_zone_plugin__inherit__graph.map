@@ -1,0 +1,7 @@
+<map id="Ogre::OctreeZonePlugin" name="Ogre::OctreeZonePlugin">
+<area shape="rect" id="Node000001" title="Plugin instance for OctreeZone." alt="" coords="5,157,182,184"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_plugin.html" title="Class defining a generic OGRE plugin." alt="" coords="43,81,144,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="95,123,96,157,91,155,92,126"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="47,5,140,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="95,46,96,81,91,80,92,51"/>
+</map>

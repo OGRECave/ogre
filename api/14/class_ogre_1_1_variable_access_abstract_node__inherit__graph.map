@@ -1,0 +1,7 @@
+<map id="Ogre::VariableAccessAbstractNode" name="Ogre::VariableAccessAbstractNode">
+<area shape="rect" id="Node000001" title="This abstract node represents a variable assignment." alt="" coords="5,157,252,184"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_abstract_node.html" title=" " alt="" coords="54,81,203,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="130,123,131,157,126,155,127,126"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="58,5,199,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="130,47,131,81,126,80,127,51"/>
+</map>

@@ -1,0 +1,37 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="Node000000" title=" " alt="" coords="287,5,514,33"/>
+<area shape="rect" id="Node000001" href="$class_ogre_1_1_d3_d11_render_system.html" title="Implementation of DirectX11 as a rendering system." alt="" coords="565,48,764,76"/>
+<area shape="poly" id="edge301_Node000000_Node000001" title=" " alt="" coords="505,33,578,47,572,48,506,39"/>
+<area shape="rect" id="Node000012" href="$class_ogre_1_1_singleton.html" title=" " alt="" coords="5,57,237,102"/>
+<area shape="rect" id="Node000011" href="$class_ogre_1_1_render_system_capabilities_manager.html" title="Class for managing RenderSystemCapabilities database for Ogre." alt="" coords="285,57,517,102"/>
+<area shape="poly" id="edge302_Node000012_Node000011" title=" " alt="" coords="251,77,287,78,282,81,253,82"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="60,229,182,257"/>
+<area shape="poly" id="edge312_Node000007_Node000011" title=" " alt="" coords="145,217,205,164,243,136,283,111,313,100,309,104,286,116,246,140,208,168,149,220"/>
+<area shape="rect" id="Node000008" href="$class_ogre_1_1_depth_buffer.html" title="An abstract class that contains a depth/stencil buffer." alt="" coords="332,125,470,153"/>
+<area shape="poly" id="edge303_Node000007_Node000008" title=" " alt="" coords="160,220,218,191,284,163,334,151,329,154,286,168,220,195,163,224"/>
+<area shape="rect" id="Node000009" href="$class_ogre_1_1_hardware_occlusion_query.html" title="Query how many pixels have passed the per&#45;fragment tests." alt="" coords="288,177,514,205"/>
+<area shape="poly" id="edge304_Node000007_Node000009" title=" " alt="" coords="197,227,324,204,320,207,199,231"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_render_system.html" title="Defines the functionality of a 3D API." alt="" coords="323,229,478,257"/>
+<area shape="poly" id="edge305_Node000007_Node000002" title=" " alt="" coords="197,241,325,242,321,245,198,246"/>
+<area shape="rect" id="Node000010" href="$class_ogre_1_1_render_system_capabilities.html" title="This class stores the capabilities of the graphics card." alt="" coords="285,281,517,309"/>
+<area shape="poly" id="edge311_Node000007_Node000010" title=" " alt="" coords="197,255,325,279,320,282,198,260"/>
+<area shape="rect" id="Node000013" href="$class_ogre_1_1_render_system_capabilities_serializer.html" title="Class for serializing RenderSystemCapabilities to / from a .rendercaps script." alt="" coords="285,333,517,378"/>
+<area shape="poly" id="edge313_Node000007_Node000013" title=" " alt="" coords="163,262,221,290,286,318,321,332,315,333,284,323,219,295,163,267"/>
+<area shape="rect" id="Node000014" href="$class_ogre_1_1_render_target.html" title="A &#39;canvas&#39; which can receive the results of a rendering operation." alt="" coords="328,401,474,429"/>
+<area shape="poly" id="edge314_Node000007_Node000014" title=" " alt="" coords="144,266,204,329,243,361,286,387,330,405,324,405,283,392,240,365,201,332,143,272"/>
+<area shape="poly" id="edge306_Node000002_Node000001" title=" " alt="" coords="491,228,515,214,533,193,540,171,547,146,563,120,595,93,632,75,628,78,598,98,567,124,552,148,545,172,538,196,519,219,494,233"/>
+<area shape="rect" id="Node000003" href="$class_ogre_1_1_d3_d9_render_system.html" title="Implementation of DirectX9 as a rendering system." alt="" coords="569,133,760,161"/>
+<area shape="poly" id="edge307_Node000002_Node000003" title=" " alt="" coords="492,224,516,214,530,204,539,194,549,182,564,172,596,160,592,163,566,176,552,186,543,197,533,208,518,219,494,229"/>
+<area shape="rect" id="Node000004" href="$class_ogre_1_1_metal_render_system.html" title=" " alt="" coords="568,185,761,213"/>
+<area shape="poly" id="edge308_Node000002_Node000004" title=" " alt="" coords="493,225,580,213,575,215,495,230"/>
+<area shape="rect" id="Node000005" href="$class_ogre_1_1_tiny_render_system.html" title="Software rasterizer Implementation as a rendering system." alt="" coords="573,237,756,265"/>
+<area shape="poly" id="edge309_Node000002_Node000005" title=" " alt="" coords="494,243,575,248,570,249,495,249"/>
+<area shape="rect" id="Node000006" href="$class_ogre_1_1_vulkan_render_system.html" title=" " alt="" coords="566,289,764,317"/>
+<area shape="poly" id="edge310_Node000002_Node000006" title=" " alt="" coords="480,258,603,288,598,289,480,264"/>
+<area shape="rect" id="Node000015" href="$class_ogre_1_1_multi_render_target.html" title="This class represents a render target that renders to multiple RenderTextures at once." alt="" coords="575,349,754,377"/>
+<area shape="poly" id="edge315_Node000014_Node000015" title=" " alt="" coords="489,395,588,378,593,377,490,400"/>
+<area shape="rect" id="Node000016" href="$class_ogre_1_1_render_texture.html" title="This class represents a RenderTarget that renders to a Texture." alt="" coords="588,401,742,429"/>
+<area shape="poly" id="edge316_Node000014_Node000016" title=" " alt="" coords="490,413,590,415,584,415,490,418"/>
+<area shape="rect" id="Node000017" href="$class_ogre_1_1_render_window.html" title="Manages the target rendering window." alt="" coords="586,453,744,481"/>
+<area shape="poly" id="edge317_Node000014_Node000017" title=" " alt="" coords="490,430,593,453,588,453,489,435"/>
+</map>

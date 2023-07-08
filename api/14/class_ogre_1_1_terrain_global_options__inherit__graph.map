@@ -1,0 +1,7 @@
+<map id="Ogre::TerrainGlobalOptions" name="Ogre::TerrainGlobalOptions">
+<area shape="rect" id="Node000001" title="Options class which just stores default options for the terrain." alt="" coords="37,98,234,126"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,14,103,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="79,50,125,97,120,98,77,55"/>
+<area shape="rect" id="Node000003" href="$class_ogre_1_1_singleton.html" title=" " alt="" coords="126,5,307,50"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="187,60,150,100,147,95,182,62"/>
+</map>

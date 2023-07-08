@@ -1,0 +1,9 @@
+<map id="Ogre::WorkQueue" name="Ogre::WorkQueue">
+<area shape="rect" id="Node000001" title="Interface to a general purpose task&#45;based background work queue." alt="" coords="45,81,181,109"/>
+<area shape="rect" id="Node000003" href="$class_ogre_1_1_default_work_queue_base.html" title="Base implementation of a general purpose task&#45;based background work queue." alt="" coords="5,157,221,184"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="114,122,116,157,110,155,112,127"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="66,5,160,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="114,46,116,81,110,80,112,51"/>
+<area shape="rect" id="Node000004" href="$class_ogre_1_1_default_work_queue.html" title="Threaded implementation of a general purpose task&#45;based background work queue." alt="" coords="21,232,205,260"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="115,198,115,233,111,231,111,202"/>
+</map>

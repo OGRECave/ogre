@@ -1,0 +1,7 @@
+<map id="Ogre::DynLibManager" name="Ogre::DynLibManager">
+<area shape="rect" id="Node000001" title="Manager for Dynamic&#45;loading Libraries." alt="" coords="151,81,313,109"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_singleton.html" title=" " alt="" coords="5,5,259,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="163,40,217,80,212,81,161,45"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="283,5,381,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="305,42,251,83,249,78,299,43"/>
+</map>

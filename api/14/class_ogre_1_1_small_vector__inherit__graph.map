@@ -1,0 +1,17 @@
+<map id="Ogre::SmallVector&lt; T, N &gt;" name="Ogre::SmallVector&lt; T, N &gt;">
+<area shape="rect" id="Node000001" title="SmallVector &#45; This is a &#39;vector&#39; (really, a variable&#45;sized array), optimized for the case when the ar..." alt="" coords="970,57,1119,102"/>
+<area shape="rect" id="Node000006" href="$struct_ogre_1_1_vector_set.html" title=" " alt="" coords="1167,5,1367,33"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="1133,51,1166,42,1206,34,1211,33,1168,47,1134,56"/>
+<area shape="rect" id="Node000007" href="$struct_ogre_1_1_vector_set.html" title=" " alt="" coords="1185,57,1349,102"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="1134,77,1187,79,1182,79,1135,82"/>
+<area shape="rect" id="Node000008" href="$struct_ogre_1_1_vector_set.html" title=" " alt="" coords="1173,126,1361,171"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="1133,104,1195,126,1190,125,1132,109"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_small_vector_impl.html" title="SmallVectorImpl &#45; This class consists of common code factored out of the SmallVector class to reduce ..." alt="" coords="716,65,922,93"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="937,77,972,79,967,79,937,82"/>
+<area shape="rect" id="Node000003" href="$class_ogre_1_1_small_vector_template_base.html" title=" " alt="" coords="470,48,668,110"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="684,77,719,79,713,79,684,82"/>
+<area shape="rect" id="Node000004" href="$class_ogre_1_1_small_vector_template_common.html" title=" " alt="" coords="224,57,422,102"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="438,77,472,79,467,79,438,82"/>
+<area shape="rect" id="Node000005" href="$class_ogre_1_1_small_vector_base.html" title="SmallVectorBase &#45; This is all the non&#45;templated stuff common to all SmallVectors." alt="" coords="5,65,176,93"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="191,77,226,78,221,80,192,82"/>
+</map>

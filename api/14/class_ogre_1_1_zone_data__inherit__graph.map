@@ -1,0 +1,7 @@
+<map id="Ogre::ZoneData" name="Ogre::ZoneData">
+<area shape="rect" id="Node000001" title=" " alt="" coords="34,81,158,109"/>
+<area shape="rect" id="Node000003" href="$class_ogre_1_1_octree_zone_data.html" title=" " alt="" coords="12,157,180,184"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="98,123,98,157,94,155,94,126"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,187,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="97,46,99,81,93,80,95,51"/>
+</map>

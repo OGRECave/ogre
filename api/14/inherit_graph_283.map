@@ -1,0 +1,37 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="Node000000" title=" " alt="" coords="5,256,90,284"/>
+<area shape="rect" id="Node000001" href="$class_ogre_1_1_page_content.html" title="Interface definition for a unit of content within a page." alt="" coords="182,5,324,33"/>
+<area shape="poly" id="edge627_Node000000_Node000001" title=" " alt="" coords="49,240,57,197,72,144,98,90,115,65,136,44,157,30,184,23,180,27,160,35,139,48,119,69,102,92,77,145,62,198,54,241"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_page_content_collection.html" title="Definition of the interface for a collection of PageContent instances." alt="" coords="150,57,357,85"/>
+<area shape="poly" id="edge628_Node000000_Node000002" title=" " alt="" coords="53,240,64,206,80,166,104,127,136,94,158,83,154,88,139,99,108,131,85,169,69,208,58,241"/>
+<area shape="rect" id="Node000004" href="$class_ogre_1_1_page_content_collection_factory.html" title="Define the interface to a factory class that will create subclasses of PageContentCollection." alt="" coords="150,109,357,154"/>
+<area shape="poly" id="edge630_Node000000_Node000004" title=" " alt="" coords="63,242,94,201,114,181,136,164,161,152,158,156,139,168,117,185,98,205,68,244"/>
+<area shape="rect" id="Node000006" href="$class_ogre_1_1_page_content_factory.html" title="Define the interface to a factory class that will create subclasses of PageContent." alt="" coords="159,177,348,205"/>
+<area shape="poly" id="edge632_Node000000_Node000006" title=" " alt="" coords="80,245,137,215,178,204,174,207,139,220,84,249"/>
+<area shape="rect" id="Node000007" href="$class_ogre_1_1_page_manager.html" title="The PageManager is the entry point through which you load all PagedWorld instances,..." alt="" coords="179,229,328,257"/>
+<area shape="poly" id="edge633_Node000000_Node000007" title=" " alt="" coords="104,260,181,251,177,255,106,265"/>
+<area shape="rect" id="Node000008" href="$class_ogre_1_1_page_strategy.html" title="Defines the interface to a strategy class which is responsible for deciding when Page instances are r..." alt="" coords="180,281,326,309"/>
+<area shape="poly" id="edge634_Node000000_Node000008" title=" " alt="" coords="104,274,182,284,178,288,105,279"/>
+<area shape="rect" id="Node000011" href="$class_ogre_1_1_page_strategy_data.html" title="Abstract marker class representing the data held against the PagedWorldSection which is specifically ..." alt="" coords="165,333,342,361"/>
+<area shape="poly" id="edge637_Node000000_Node000011" title=" " alt="" coords="82,289,139,318,178,332,174,334,137,323,83,295"/>
+<area shape="rect" id="Node000014" href="$class_ogre_1_1_paged_world.html" title="This class represents a collection of pages which make up a world." alt="" coords="185,385,322,413"/>
+<area shape="poly" id="edge640_Node000000_Node000014" title=" " alt="" coords="65,294,98,335,117,354,139,370,161,381,187,390,182,391,159,386,136,375,114,358,94,338,65,300"/>
+<area shape="rect" id="Node000015" href="$class_ogre_1_1_paged_world_section.html" title="Represents a section of the PagedWorld which uses a given PageStrategy, and which is made up of a gen..." alt="" coords="161,437,346,465"/>
+<area shape="poly" id="edge641_Node000000_Node000015" title=" " alt="" coords="57,296,71,327,88,361,111,395,139,422,164,437,158,438,136,427,107,398,84,364,66,329,57,301"/>
+<area shape="rect" id="Node000017" href="$class_ogre_1_1_paged_world_section_factory.html" title="A factory class for creating types of world section." alt="" coords="138,489,369,517"/>
+<area shape="poly" id="edge643_Node000000_Node000017" title=" " alt="" coords="53,296,64,339,80,386,105,434,121,456,139,474,160,489,155,489,136,479,117,459,100,437,75,388,59,340,53,302"/>
+<area shape="rect" id="Node000003" href="$class_ogre_1_1_simple_page_content_collection.html" title="Specialisation of PageContentCollection which just provides a simple list of PageContent instances." alt="" coords="417,57,669,85"/>
+<area shape="poly" id="edge629_Node000002_Node000003" title=" " alt="" coords="372,69,419,70,414,72,374,74"/>
+<area shape="rect" id="Node000005" href="$class_ogre_1_1_simple_page_content_collection_factory.html" title="Factory class for SimplePageContentCollection." alt="" coords="417,109,669,154"/>
+<area shape="poly" id="edge631_Node000004_Node000005" title=" " alt="" coords="372,129,419,130,414,132,373,134"/>
+<area shape="rect" id="Node000009" href="$class_ogre_1_1_grid2_d_page_strategy.html" title="Page strategy which loads new pages based on a regular 2D grid." alt="" coords="448,229,639,257"/>
+<area shape="poly" id="edge635_Node000008_Node000009" title=" " alt="" coords="341,277,464,256,459,259,343,282"/>
+<area shape="rect" id="Node000010" href="$class_ogre_1_1_grid3_d_page_strategy.html" title="Page strategy which loads new pages based on a regular 3D grid." alt="" coords="448,281,639,309"/>
+<area shape="poly" id="edge636_Node000008_Node000010" title=" " alt="" coords="342,293,450,294,445,296,343,298"/>
+<area shape="rect" id="Node000012" href="$class_ogre_1_1_grid2_d_page_strategy_data.html" title="Specialisation of PageStrategyData for Grid2DPageStrategy." alt="" coords="432,333,654,361"/>
+<area shape="poly" id="edge638_Node000011_Node000012" title=" " alt="" coords="357,345,434,346,429,348,358,350"/>
+<area shape="rect" id="Node000013" href="$class_ogre_1_1_grid3_d_page_strategy_data.html" title="Specialisation of PageStrategyData for Grid3DPageStrategy." alt="" coords="432,385,654,413"/>
+<area shape="poly" id="edge639_Node000011_Node000013" title=" " alt="" coords="349,362,464,384,459,385,349,367"/>
+<area shape="rect" id="Node000016" href="$class_ogre_1_1_terrain_paged_world_section.html" title="A world section which includes paged terrain." alt="" coords="429,437,657,465"/>
+<area shape="poly" id="edge642_Node000015_Node000016" title=" " alt="" coords="361,449,431,451,426,451,361,454"/>
+</map>

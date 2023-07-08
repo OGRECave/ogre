@@ -1,0 +1,7 @@
+<map id="Ogre::RTShader::ProgramManager" name="Ogre::RTShader::ProgramManager">
+<area shape="rect" id="Node000001" title="A singleton manager class that manages shader based programs." alt="" coords="80,98,322,126"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_singleton.html" title=" " alt="" coords="5,5,197,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="140,57,188,97,182,98,138,62"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="221,14,384,42"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="277,51,218,100,216,95,272,52"/>
+</map>

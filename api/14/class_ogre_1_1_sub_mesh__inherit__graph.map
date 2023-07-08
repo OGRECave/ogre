@@ -1,0 +1,5 @@
+<map id="Ogre::SubMesh" name="Ogre::SubMesh">
+<area shape="rect" id="Node000001" title="Defines a part of a complete mesh." alt="" coords="5,81,125,109"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="9,5,121,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="67,47,68,81,62,80,63,51"/>
+</map>

@@ -1,0 +1,7 @@
+<map id="Ogre::Grid2DPageStrategy" name="Ogre::Grid2DPageStrategy">
+<area shape="rect" id="Node000001" title="Page strategy which loads new pages based on a regular 2D grid." alt="" coords="5,157,197,184"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_page_strategy.html" title="Defines the interface to a strategy class which is responsible for deciding when Page instances are r..." alt="" coords="28,81,174,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="103,123,103,157,99,155,99,126"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="59,5,143,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="102,46,104,81,98,80,100,51"/>
+</map>

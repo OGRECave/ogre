@@ -1,0 +1,9 @@
+<map id="Ogre::PageStrategyData" name="Ogre::PageStrategyData">
+<area shape="rect" id="Node000001" title="Abstract marker class representing the data held against the PagedWorldSection which is specifically ..." alt="" coords="150,81,328,109"/>
+<area shape="rect" id="Node000003" href="$class_ogre_1_1_grid2_d_page_strategy_data.html" title="Specialisation of PageStrategyData for Grid2DPageStrategy." alt="" coords="5,157,228,184"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="207,116,139,159,137,154,202,117"/>
+<area shape="rect" id="Node000004" href="$class_ogre_1_1_grid3_d_page_strategy_data.html" title="Specialisation of PageStrategyData for Grid3DPageStrategy." alt="" coords="252,157,474,184"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="275,114,344,156,339,156,274,120"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="197,5,281,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="241,47,242,82,237,79,238,51"/>
+</map>

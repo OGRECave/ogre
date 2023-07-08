@@ -1,0 +1,5 @@
+<map id="Ogre::RenderPriorityGroup" name="Ogre::RenderPriorityGroup">
+<area shape="rect" id="Node000001" title="Collection of renderables by priority." alt="" coords="5,81,198,109"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="31,5,172,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="103,47,104,82,99,80,100,51"/>
+</map>

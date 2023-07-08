@@ -1,0 +1,15 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="Node000000" title=" " alt="" coords="5,84,99,112"/>
+<area shape="rect" id="Node000001" href="$class_ogre_1_1_codec.html" title="Abstract class that defines a &#39;codec&#39;." alt="" coords="147,84,247,112"/>
+<area shape="poly" id="edge275_Node000000_Node000001" title=" " alt="" coords="114,95,149,97,144,99,115,100"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_image_codec.html" title="Codec specialized in images." alt="" coords="295,84,436,112"/>
+<area shape="poly" id="edge276_Node000001_Node000002" title=" " alt="" coords="263,95,297,97,292,98,263,100"/>
+<area shape="rect" id="Node000003" href="$class_ogre_1_1_e_x_r_codec.html" title=" " alt="" coords="506,5,633,33"/>
+<area shape="poly" id="edge277_Node000002_Node000003" title=" " alt="" coords="410,75,483,43,517,34,522,33,485,48,411,80"/>
+<area shape="rect" id="Node000004" href="$class_ogre_1_1_free_image_codec.html" title=" " alt="" coords="485,57,654,85"/>
+<area shape="poly" id="edge278_Node000002_Node000004" title=" " alt="" coords="451,84,487,82,482,83,452,89"/>
+<area shape="rect" id="Node000005" href="$class_ogre_1_1_rs_image_codec.html" title=" " alt="" coords="491,109,648,137"/>
+<area shape="poly" id="edge279_Node000002_Node000005" title=" " alt="" coords="452,106,493,113,488,113,452,111"/>
+<area shape="rect" id="Node000006" href="$class_ogre_1_1_s_t_b_i_image_codec.html" title=" " alt="" coords="484,161,655,189"/>
+<area shape="poly" id="edge280_Node000002_Node000006" title=" " alt="" coords="412,116,485,146,523,161,517,160,483,151,411,121"/>
+</map>

@@ -1,0 +1,5 @@
+<map id="Ogre::RotationAffector::CmdRotationSpeedRangeEnd" name="Ogre::RotationAffector::CmdRotationSpeedRangeEnd">
+<area shape="rect" id="Node000001" title="Command object for particle emitter &#45; see ParamCommand." alt="" coords="5,81,225,126"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="31,5,199,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="117,47,117,81,113,79,113,51"/>
+</map>

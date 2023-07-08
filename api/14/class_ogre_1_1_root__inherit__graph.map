@@ -1,0 +1,7 @@
+<map id="Ogre::Root" name="Ogre::Root">
+<area shape="rect" id="Node000001" title="The root class of the Ogre system." alt="" coords="128,81,218,109"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_singleton.html" title=" " alt="" coords="5,5,187,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="122,41,162,80,157,81,120,46"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="210,5,294,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="229,43,189,83,186,78,224,45"/>
+</map>

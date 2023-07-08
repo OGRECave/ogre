@@ -1,0 +1,9 @@
+<map id="Ogre::RTShader::HardwareSkinningFactory" name="Ogre::RTShader::HardwareSkinningFactory">
+<area shape="rect" id="Node000001" title="A factory that enables creation of HardwareSkinning instances." alt="" coords="121,174,313,218"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_r_t_shader_1_1_sub_render_state_factory.html" title="Abstract factory interface for creating SubRenderState implementation instances." alt="" coords="5,81,205,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="144,133,193,173,188,174,143,138"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="23,5,187,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="106,46,108,81,102,80,104,51"/>
+<area shape="rect" id="Node000004" href="$class_ogre_1_1_singleton.html" title=" " alt="" coords="229,81,429,126"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="293,135,245,176,242,171,288,136"/>
+</map>

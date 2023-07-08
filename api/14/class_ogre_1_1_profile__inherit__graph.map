@@ -1,0 +1,5 @@
+<map id="Ogre::Profile" name="Ogre::Profile">
+<area shape="rect" id="Node000001" title="An individual profile that will be processed by the Profiler." alt="" coords="5,81,107,109"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="6,5,106,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="58,47,59,81,53,80,54,51"/>
+</map>

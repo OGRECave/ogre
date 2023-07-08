@@ -1,0 +1,5 @@
+<map id="Ogre::TerrainGroup::TerrainSlot" name="Ogre::TerrainGroup::TerrainSlot">
+<area shape="rect" id="Node000001" title="Slot for a terrain instance, together with its definition." alt="" coords="5,81,149,126"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="28,5,126,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="79,47,80,81,74,80,75,51"/>
+</map>

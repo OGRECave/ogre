@@ -1,0 +1,5 @@
+<map id="Ogre::AnimationState" name="Ogre::AnimationState">
+<area shape="rect" id="Node000001" title="Represents the state of an animation and the weight of its influence." alt="" coords="5,81,167,109"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="26,5,146,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="88,47,88,82,84,80,84,51"/>
+</map>

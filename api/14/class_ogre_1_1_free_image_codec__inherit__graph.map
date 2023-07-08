@@ -1,0 +1,9 @@
+<map id="Ogre::FreeImageCodec" name="Ogre::FreeImageCodec">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,232,175,260"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_image_codec.html" title="Codec specialized in images." alt="" coords="19,157,161,184"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="92,198,92,233,88,231,88,202"/>
+<area shape="rect" id="Node000003" href="$class_ogre_1_1_codec.html" title="Abstract class that defines a &#39;codec&#39;." alt="" coords="40,81,140,109"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="91,122,93,157,87,156,89,127"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="43,5,137,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="91,46,93,81,87,80,89,51"/>
+</map>

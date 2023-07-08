@@ -1,0 +1,29 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="Node000000" title=" " alt="" coords="74,168,151,196"/>
+<area shape="rect" id="Node000001" href="$class_ogre_1_1_lod_strategy.html" title="Strategy for determining level of detail." alt="" coords="296,168,434,196"/>
+<area shape="poly" id="edge340_Node000000_Node000001" title=" " alt="" coords="166,180,298,181,294,184,167,185"/>
+<area shape="rect" id="Node000012" href="$class_ogre_1_1_lod_strategy_manager.html" title="Manager for LOD strategies." alt="" coords="268,224,463,252"/>
+<area shape="poly" id="edge347_Node000000_Node000012" title=" " alt="" coords="166,191,302,222,297,225,166,197"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_distance_lod_strategy_base.html" title="Level of detail strategy based on distance from camera." alt="" coords="517,74,744,102"/>
+<area shape="poly" id="edge341_Node000001_Node000002" title=" " alt="" coords="404,158,454,133,510,110,552,101,547,103,512,116,456,138,407,163"/>
+<area shape="rect" id="Node000007" href="$class_ogre_1_1_pixel_count_lod_strategy_base.html" title="Abstract base class for level of detail strategy based on pixel count approximations from bounding sp..." alt="" coords="511,263,750,291"/>
+<area shape="poly" id="edge344_Node000001_Node000007" title=" " alt="" coords="439,199,464,211,479,221,489,231,498,240,512,249,543,263,537,262,510,254,495,245,485,235,475,225,462,215,438,205"/>
+<area shape="rect" id="Node000003" href="$class_ogre_1_1_distance_lod_box_strategy.html" title="Level of detail strategy based on distance from camera to an object&#39;s bounding box." alt="" coords="808,44,1029,72"/>
+<area shape="poly" id="edge342_Node000002_Node000003" title=" " alt="" coords="759,72,811,69,805,70,760,77"/>
+<area shape="rect" id="Node000005" href="$class_ogre_1_1_distance_lod_sphere_strategy.html" title="Level of detail strategy based on distance from camera to an object&#39;s bounding sphere." alt="" coords="798,115,1039,143"/>
+<area shape="poly" id="edge343_Node000002_Node000005" title=" " alt="" coords="747,102,820,114,815,115,747,107"/>
+<area shape="rect" id="Node000008" href="$class_ogre_1_1_absolute_pixel_count_lod_strategy.html" title=" " alt="" coords="825,220,1012,265"/>
+<area shape="poly" id="edge345_Node000007_Node000008" title=" " alt="" coords="766,258,828,253,822,254,766,263"/>
+<area shape="rect" id="Node000010" href="$class_ogre_1_1_screen_ratio_pixel_count_lod_strategy.html" title=" " alt="" coords="815,301,1022,346"/>
+<area shape="poly" id="edge346_Node000007_Node000010" title=" " alt="" coords="735,291,817,307,812,307,735,297"/>
+<area shape="rect" id="Node000009" href="$class_ogre_1_1_singleton.html" title=" " alt="" coords="534,195,727,239"/>
+<area shape="poly" id="edge348_Node000009_Node000008" title=" " alt="" coords="743,224,828,234,822,234,743,229"/>
+<area shape="rect" id="Node000004" href="$class_ogre_1_1_singleton.html" title=" " alt="" coords="534,5,727,50"/>
+<area shape="poly" id="edge349_Node000004_Node000003" title=" " alt="" coords="742,37,811,46,805,47,743,42"/>
+<area shape="rect" id="Node000006" href="$class_ogre_1_1_singleton.html" title=" " alt="" coords="534,125,727,170"/>
+<area shape="poly" id="edge350_Node000006_Node000005" title=" " alt="" coords="742,138,800,136,795,137,743,143"/>
+<area shape="rect" id="Node000013" href="$class_ogre_1_1_singleton.html" title=" " alt="" coords="5,220,220,265"/>
+<area shape="poly" id="edge351_Node000013_Node000012" title=" " alt="" coords="235,238,270,239,265,241,236,243"/>
+<area shape="rect" id="Node000011" href="$class_ogre_1_1_singleton.html" title=" " alt="" coords="524,315,738,359"/>
+<area shape="poly" id="edge352_Node000011_Node000010" title=" " alt="" coords="753,329,812,329,817,328,754,334"/>
+</map>

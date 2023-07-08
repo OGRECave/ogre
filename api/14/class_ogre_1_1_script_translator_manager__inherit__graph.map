@@ -1,0 +1,5 @@
+<map id="Ogre::ScriptTranslatorManager" name="Ogre::ScriptTranslatorManager">
+<area shape="rect" id="Node000001" title="The ScriptTranslatorManager manages the lifetime and access to script translators." alt="" coords="5,81,224,109"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="37,5,192,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="116,47,117,82,112,79,113,51"/>
+</map>

@@ -1,0 +1,5 @@
+<map id="OgreBites::ProgressBar" name="OgreBites::ProgressBar">
+<area shape="rect" id="Node000001" title="Basic progress bar widget." alt="" coords="5,81,177,109"/>
+<area shape="rect" id="Node000002" href="$class_ogre_bites_1_1_widget.html" title="Abstract base class for all widgets." alt="" coords="21,5,161,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="93,47,93,82,89,80,89,51"/>
+</map>

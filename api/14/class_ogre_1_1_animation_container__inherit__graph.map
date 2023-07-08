@@ -1,0 +1,19 @@
+<map id="Ogre::AnimationContainer" name="Ogre::AnimationContainer">
+<area shape="rect" id="Node000001" title="An animation container interface, which allows generic access to sibling animations." alt="" coords="5,109,196,137"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_mesh.html" title="Resource holding data about 3D mesh." alt="" coords="274,32,370,60"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="155,101,282,58,278,62,158,106"/>
+<area shape="rect" id="Node000004" href="$class_ogre_1_1_scene_manager.html" title="Manages the organisation and rendering of a &#39;scene&#39;: a collection of objects and potentially world ge..." alt="" coords="244,109,400,137"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="211,121,246,122,240,124,212,126"/>
+<area shape="rect" id="Node000008" href="$class_ogre_1_1_skeleton.html" title="A collection of Bone objects used to animate a skinned mesh." alt="" coords="264,187,380,214"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="157,140,282,185,277,187,156,145"/>
+<area shape="rect" id="Node000003" href="$class_ogre_1_1_patch_mesh.html" title="Patch specialisation of Mesh." alt="" coords="482,5,613,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="384,36,484,26,479,28,386,41"/>
+<area shape="rect" id="Node000005" href="$class_ogre_1_1_bsp_scene_manager.html" title="Specialisation of the SceneManager class to deal with indoor scenes based on a BSP tree." alt="" coords="458,57,638,85"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="399,103,487,85,482,86,401,108"/>
+<area shape="rect" id="Node000006" href="$class_ogre_1_1_octree_scene_manager.html" title="Specialized SceneManager that divides the geometry into an octree in order to facilitate spatial quer..." alt="" coords="448,109,647,137"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="415,121,450,123,445,124,416,126"/>
+<area shape="rect" id="Node000007" href="$class_ogre_1_1_p_c_z_scene_manager.html" title="Specialized SceneManager that uses Portal&#45;Connected&#45;Zones to divide the scene spatially." alt="" coords="456,161,639,189"/>
+<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="400,138,487,160,481,161,400,144"/>
+<area shape="rect" id="Node000009" href="$class_ogre_1_1_skeleton_instance.html" title="A SkeletonInstance is a single instance of a Skeleton used by a world object." alt="" coords="462,213,633,241"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="396,206,464,217,459,217,395,212"/>
+</map>

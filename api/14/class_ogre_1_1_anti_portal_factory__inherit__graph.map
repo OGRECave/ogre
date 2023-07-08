@@ -1,0 +1,9 @@
+<map id="Ogre::AntiPortalFactory" name="Ogre::AntiPortalFactory">
+<area shape="rect" id="Node000001" title="Factory object for creating AntiPortal instances." alt="" coords="22,232,194,260"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_portal_base_factory.html" title="Factory object for creating Portal instances." alt="" coords="19,157,197,184"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="110,198,110,233,106,231,106,202"/>
+<area shape="rect" id="Node000003" href="$class_ogre_1_1_movable_object_factory.html" title="Interface definition for a factory class which produces a certain kind of MovableObject,..." alt="" coords="5,81,211,109"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="109,122,111,157,105,156,107,127"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="53,5,163,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="109,46,111,81,105,80,107,51"/>
+</map>

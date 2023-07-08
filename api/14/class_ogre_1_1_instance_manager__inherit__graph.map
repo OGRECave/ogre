@@ -1,0 +1,5 @@
+<map id="Ogre::InstanceManager" name="Ogre::InstanceManager">
+<area shape="rect" id="Node000001" title="This is the main starting point for the manual instancing system." alt="" coords="5,81,178,109"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="41,5,142,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="93,47,94,82,89,80,90,51"/>
+</map>

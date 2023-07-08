@@ -1,0 +1,11 @@
+<map id="Ogre::FrameListener" name="Ogre::FrameListener">
+<area shape="rect" id="Node000001" title="A interface class defining a listener which can be used to receive notifications of frame events." alt="" coords="5,74,159,102"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_frame_time_controller_value.html" title="Predefined controller value for getting the latest frame time." alt="" coords="232,5,430,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="157,67,238,49,233,52,158,72"/>
+<area shape="rect" id="Node000003" href="$class_ogre_1_1_volume_1_1_chunk.html" title="A single volume chunk mesh." alt="" coords="252,74,410,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="174,85,254,87,249,88,174,90"/>
+<area shape="rect" id="Node000004" href="$class_ogre_bites_1_1_application_context_base.html" title="Base class responsible for setting up a common context for applications." alt="" coords="207,126,456,154"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="167,103,264,124,259,126,167,108"/>
+<area shape="rect" id="Node000005" href="$class_ogre_bites_1_1_application_context_qt.html" title="Specialization for connecting with Qt." alt="" coords="504,126,736,154"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="472,137,506,140,501,140,472,142"/>
+</map>

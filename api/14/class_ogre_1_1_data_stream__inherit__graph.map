@@ -1,0 +1,13 @@
+<map id="Ogre::DataStream" name="Ogre::DataStream">
+<area shape="rect" id="Node000001" title="General purpose class used for encapsulating the reading and writing of data." alt="" coords="154,84,292,112"/>
+<area shape="rect" id="Node000003" href="$class_ogre_1_1_deflate_stream.html" title="Stream which compresses / uncompresses data using the &#39;deflate&#39; compression algorithm." alt="" coords="367,5,521,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="265,75,339,43,383,33,378,35,341,48,267,79"/>
+<area shape="rect" id="Node000004" href="$class_ogre_1_1_file_handle_data_stream.html" title="Common subclass of DataStream for handling data from C&#45;style file handles." alt="" coords="340,57,548,85"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="307,85,343,83,337,84,308,90"/>
+<area shape="rect" id="Node000005" href="$class_ogre_1_1_file_stream_data_stream.html" title="Common subclass of DataStream for handling data from std::basic_istream." alt="" coords="340,109,548,137"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="307,105,342,111,337,111,307,110"/>
+<area shape="rect" id="Node000006" href="$class_ogre_1_1_memory_data_stream.html" title="Common subclass of DataStream for handling data from chunks of memory." alt="" coords="348,161,540,189"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="267,116,341,146,384,161,378,161,339,151,267,121"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,84,106,112"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="121,95,156,97,151,99,122,100"/>
+</map>

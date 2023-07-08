@@ -1,0 +1,11 @@
+<map id="Ogre::TextAreaOverlayElement" name="Ogre::TextAreaOverlayElement">
+<area shape="rect" id="Node000001" title="This class implements an overlay element which contains simple unformatted text." alt="" coords="142,157,364,184"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_overlay_element.html" title="Abstract definition of a 2D element to be displayed in an Overlay." alt="" coords="170,81,336,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="255,123,255,158,251,155,251,126"/>
+<area shape="rect" id="Node000003" href="$class_ogre_1_1_string_interface.html" title="Class defining the common interface which classes can use to present a reflection&#45;style,..." alt="" coords="5,5,162,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="128,37,225,79,220,82,127,42"/>
+<area shape="rect" id="Node000004" href="$class_ogre_1_1_renderable.html" title="Abstract class defining the interface all renderable objects must implement." alt="" coords="186,5,320,33"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="254,47,255,82,250,79,251,51"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="345,5,449,33"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="360,39,279,83,277,78,355,41"/>
+</map>

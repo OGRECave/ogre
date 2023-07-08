@@ -1,0 +1,7 @@
+<map id="Ogre::SkeletonSerializer" name="Ogre::SkeletonSerializer">
+<area shape="rect" id="Node000001" title="Class for serialising skeleton data to/from an OGRE .skeleton file." alt="" coords="5,157,183,184"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_serializer.html" title="Generic class for serialising data to / from binary stream&#45;based files." alt="" coords="33,81,155,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="96,123,96,157,92,155,92,126"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="37,5,151,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="95,46,97,81,91,80,93,51"/>
+</map>

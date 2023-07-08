@@ -1,0 +1,5 @@
+<map id="Ogre::ColourImageAffector::CmdImageAdjust" name="Ogre::ColourImageAffector::CmdImageAdjust">
+<area shape="rect" id="Node000001" title="Command object for red adjust (see ParamCommand)." alt="" coords="5,81,200,126"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="18,5,187,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="104,47,105,81,100,79,101,51"/>
+</map>

@@ -1,0 +1,13 @@
+<map id="Ogre::Serializer" name="Ogre::Serializer">
+<area shape="rect" id="Node000001" title="Generic class for serialising data to / from binary stream&#45;based files." alt="" coords="168,84,289,112"/>
+<area shape="rect" id="Node000003" href="$class_ogre_1_1_gpu_named_constants_serializer.html" title="Simple class for loading / saving GpuNamedConstants." alt="" coords="337,5,596,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="267,74,336,43,384,33,378,35,338,48,269,79"/>
+<area shape="rect" id="Node000004" href="$class_ogre_1_1_lod_config_serializer.html" title=" " alt="" coords="374,57,559,85"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="304,87,376,81,371,82,305,92"/>
+<area shape="rect" id="Node000005" href="$class_ogre_1_1_mesh_serializer.html" title="Class for serialising mesh data to/from an OGRE .mesh file." alt="" coords="388,109,545,137"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="304,103,391,114,385,115,304,109"/>
+<area shape="rect" id="Node000006" href="$class_ogre_1_1_skeleton_serializer.html" title="Class for serialising skeleton data to/from an OGRE .skeleton file." alt="" coords="378,161,555,189"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="269,117,338,146,384,161,379,161,336,151,268,122"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,84,120,112"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="134,95,170,97,165,99,136,100"/>
+</map>

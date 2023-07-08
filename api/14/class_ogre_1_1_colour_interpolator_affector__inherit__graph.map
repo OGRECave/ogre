@@ -1,0 +1,9 @@
+<map id="Ogre::ColourInterpolatorAffector" name="Ogre::ColourInterpolatorAffector">
+<area shape="rect" id="Node000001" title=" " alt="" coords="62,157,241,201"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_particle_affector.html" title="Abstract class defining the interface to be implemented by particle affectors." alt="" coords="72,81,231,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="153,123,154,157,149,155,150,127"/>
+<area shape="rect" id="Node000003" href="$class_ogre_1_1_string_interface.html" title="Class defining the common interface which classes can use to present a reflection&#45;style,..." alt="" coords="5,5,162,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="106,42,142,80,137,81,106,47"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="186,5,256,33"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="200,43,166,82,162,79,196,46"/>
+</map>

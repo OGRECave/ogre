@@ -1,0 +1,13 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="Node000000" title=" " alt="" coords="5,109,133,137"/>
+<area shape="rect" id="Node000001" href="$struct_ogre_1_1_gpu_logical_buffer_struct.html" title="Container struct to allow params to safely &amp; update shared list of logical buffer assignments." alt="" coords="184,5,393,33"/>
+<area shape="poly" id="edge331_Node000000_Node000001" title=" " alt="" coords="96,97,135,69,180,43,216,32,212,35,182,48,137,74,100,101"/>
+<area shape="rect" id="Node000002" href="$struct_ogre_1_1_gpu_named_constants.html" title="Struct collecting together the information for named constants." alt="" coords="189,57,388,85"/>
+<area shape="poly" id="edge332_Node000000_Node000002" title=" " alt="" coords="144,103,229,84,225,87,147,108"/>
+<area shape="rect" id="Node000003" href="$class_ogre_1_1_gpu_program_parameters.html" title="Collects together the program parameters used for a GpuProgram." alt="" coords="181,109,396,137"/>
+<area shape="poly" id="edge333_Node000000_Node000003" title=" " alt="" coords="147,121,183,122,178,124,149,126"/>
+<area shape="rect" id="Node000004" href="$class_ogre_1_1_gpu_shared_parameters.html" title="A group of manually updated parameters that are shared between many parameter sets." alt="" coords="186,161,391,189"/>
+<area shape="poly" id="edge334_Node000000_Node000004" title=" " alt="" coords="145,139,229,159,224,162,146,144"/>
+<area shape="rect" id="Node000005" href="$class_ogre_1_1_gpu_shared_parameters_usage.html" title="This class records the usage of a set of shared parameters in a concrete set of GpuProgramParameters." alt="" coords="186,213,391,258"/>
+<area shape="poly" id="edge335_Node000000_Node000005" title=" " alt="" coords="99,144,138,172,182,198,211,212,205,212,179,203,135,177,98,149"/>
+</map>

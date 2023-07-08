@@ -1,0 +1,5 @@
+<map id="OgreBites::Separator" name="OgreBites::Separator">
+<area shape="rect" id="Node000001" title="Basic separator widget." alt="" coords="5,81,162,109"/>
+<area shape="rect" id="Node000002" href="$class_ogre_bites_1_1_widget.html" title="Abstract base class for all widgets." alt="" coords="14,5,153,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="85,47,86,81,81,80,82,51"/>
+</map>

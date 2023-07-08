@@ -1,0 +1,7 @@
+<map id="Ogre::ControllerManager" name="Ogre::ControllerManager">
+<area shape="rect" id="Node000001" title="Class for managing Controller instances." alt="" coords="106,98,287,126"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_singleton.html" title=" " alt="" coords="5,5,206,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="141,58,184,97,179,98,139,63"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="230,14,347,42"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="265,51,212,100,209,95,260,53"/>
+</map>

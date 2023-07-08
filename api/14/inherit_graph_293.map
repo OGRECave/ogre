@@ -1,0 +1,17 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="Node000000" title=" " alt="" coords="5,135,106,162"/>
+<area shape="rect" id="Node000001" href="$class_ogre_1_1_data_stream.html" title="General purpose class used for encapsulating the reading and writing of data." alt="" coords="169,83,307,110"/>
+<area shape="poly" id="edge721_Node000000_Node000001" title=" " alt="" coords="120,128,189,109,185,112,122,133"/>
+<area shape="rect" id="Node000006" href="$class_ogre_1_1_stream_serialiser.html" title="Utility class providing helper methods for reading / writing structured data held in a DataStream." alt="" coords="154,135,322,162"/>
+<area shape="poly" id="edge726_Node000000_Node000006" title=" " alt="" coords="121,146,156,147,151,150,122,151"/>
+<area shape="rect" id="Node000007" href="$struct_ogre_1_1_stream_serialiser_1_1_chunk.html" title="Definition of a chunk of data in a file." alt="" coords="154,186,322,231"/>
+<area shape="poly" id="edge727_Node000000_Node000007" title=" " alt="" coords="115,165,170,185,165,186,114,170"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_deflate_stream.html" title="Stream which compresses / uncompresses data using the &#39;deflate&#39; compression algorithm." alt="" coords="397,5,551,33"/>
+<area shape="poly" id="edge722_Node000001_Node000002" title=" " alt="" coords="286,74,369,43,415,33,410,35,371,48,288,79"/>
+<area shape="rect" id="Node000003" href="$class_ogre_1_1_file_handle_data_stream.html" title="Common subclass of DataStream for handling data from C&#45;style file handles." alt="" coords="370,57,578,85"/>
+<area shape="poly" id="edge723_Node000001_Node000003" title=" " alt="" coords="322,85,373,82,368,83,323,90"/>
+<area shape="rect" id="Node000004" href="$class_ogre_1_1_file_stream_data_stream.html" title="Common subclass of DataStream for handling data from std::basic_istream." alt="" coords="370,109,578,137"/>
+<area shape="poly" id="edge724_Node000001_Node000004" title=" " alt="" coords="322,103,372,111,367,112,323,109"/>
+<area shape="rect" id="Node000005" href="$class_ogre_1_1_memory_data_stream.html" title="Common subclass of DataStream for handling data from chunks of memory." alt="" coords="378,161,570,189"/>
+<area shape="poly" id="edge725_Node000001_Node000005" title=" " alt="" coords="303,113,323,121,347,134,371,146,411,161,405,161,369,151,345,138,321,126,303,118"/>
+</map>

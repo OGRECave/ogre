@@ -1,0 +1,5 @@
+<map id="Ogre::TerrainPaging" name="Ogre::TerrainPaging">
+<area shape="rect" id="Node000001" title="This class is the &#39;core&#39; class for paging terrain, that will integrate with the larger paging system ..." alt="" coords="5,81,153,109"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="30,5,128,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="81,47,82,81,76,80,77,51"/>
+</map>

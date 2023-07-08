@@ -1,0 +1,29 @@
+<map id="Ogre::SceneQueryListener" name="Ogre::SceneQueryListener">
+<area shape="rect" id="Node000001" title="This optional class allows you to receive per&#45;result callbacks from SceneQuery executions instead of ..." alt="" coords="5,170,196,198"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_region_scene_query.html" title="Abstract class defining a query which returns single results from a region." alt="" coords="244,170,427,198"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="211,181,245,183,241,185,212,186"/>
+<area shape="rect" id="Node000003" href="$class_ogre_1_1_axis_aligned_box_scene_query.html" title="Specialises the SceneQuery class for querying within an axis aligned box." alt="" coords="476,92,677,137"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="399,163,498,136,494,138,401,168"/>
+<area shape="rect" id="Node000007" href="$class_ogre_1_1_plane_bounded_volume_list_scene_query.html" title="Specialises the SceneQuery class for querying within a plane&#45;bounded volume." alt="" coords="475,161,677,206"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="442,181,477,183,472,184,443,186"/>
+<area shape="rect" id="Node000011" href="$class_ogre_1_1_sphere_scene_query.html" title="Specialises the SceneQuery class for querying within a sphere." alt="" coords="484,264,668,292"/>
+<area shape="poly" id="edge10_Node000002_Node000011" title=" " alt="" coords="387,201,541,263,536,264,386,206"/>
+<area shape="rect" id="Node000004" href="$class_ogre_1_1_default_axis_aligned_box_scene_query.html" title="Default implementation of AxisAlignedBoxSceneQuery." alt="" coords="733,75,919,119"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="692,104,735,103,730,104,693,109"/>
+<area shape="rect" id="Node000005" href="$class_ogre_1_1_octree_axis_aligned_box_scene_query.html" title="Octree implementation of AxisAlignedBoxSceneQuery." alt="" coords="986,5,1192,50"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="928,67,1004,50,999,51,929,73"/>
+<area shape="rect" id="Node000006" href="$class_ogre_1_1_p_c_z_axis_aligned_box_scene_query.html" title="PCZ implementation of AxisAlignedBoxSceneQuery." alt="" coords="975,75,1202,119"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="934,94,977,97,972,97,934,100"/>
+<area shape="rect" id="Node000008" href="$class_ogre_1_1_default_plane_bounded_volume_list_scene_query.html" title="Default implementation of PlaneBoundedVolumeListSceneQuery." alt="" coords="725,161,927,206"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="692,181,727,183,722,184,693,186"/>
+<area shape="rect" id="Node000009" href="$class_ogre_1_1_octree_plane_bounded_volume_list_scene_query.html" title="Octree implementation of PlaneBoundedVolumeListSceneQuery." alt="" coords="991,144,1187,189"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="942,173,993,172,987,173,943,179"/>
+<area shape="rect" id="Node000010" href="$class_ogre_1_1_p_c_z_plane_bounded_volume_list_scene_query.html" title="PCZ implementation of PlaneBoundedVolumeListSceneQuery." alt="" coords="975,213,1203,258"/>
+<area shape="poly" id="edge9_Node000008_Node000010" title=" " alt="" coords="942,204,977,213,971,213,942,209"/>
+<area shape="rect" id="Node000012" href="$class_ogre_1_1_default_sphere_scene_query.html" title="Default implementation of SphereSceneQuery." alt="" coords="730,273,922,318"/>
+<area shape="poly" id="edge11_Node000011_Node000012" title=" " alt="" coords="684,283,732,289,727,289,684,288"/>
+<area shape="rect" id="Node000013" href="$class_ogre_1_1_octree_sphere_scene_query.html" title="Octree implementation of SphereSceneQuery." alt="" coords="976,282,1202,310"/>
+<area shape="poly" id="edge12_Node000012_Node000013" title=" " alt="" coords="938,293,978,296,973,296,938,298"/>
+<area shape="rect" id="Node000014" href="$class_ogre_1_1_p_c_z_sphere_scene_query.html" title="PCZ implementation of SphereSceneQuery." alt="" coords="984,334,1194,362"/>
+<area shape="poly" id="edge13_Node000012_Node000014" title=" " alt="" coords="938,315,1018,333,1013,333,937,320"/>
+</map>

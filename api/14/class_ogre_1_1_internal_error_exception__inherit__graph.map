@@ -1,0 +1,7 @@
+<map id="Ogre::InternalErrorException" name="Ogre::InternalErrorException">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,157,211,184"/>
+<area shape="rect" id="Node000002" href="$class_ogre_1_1_exception.html" title="When thrown, provides information about an error that has occurred inside the engine." alt="" coords="46,81,170,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="110,123,110,157,106,155,106,126"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="51,5,165,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="109,46,111,81,105,80,107,51"/>
+</map>
