@@ -312,9 +312,10 @@ typedef uint8_t uint8;
 
 %ignore Ogre::HardwareBuffer::UsageEnum;
 %ignore Ogre::TextureUsage;
-%ignore Ogre::GpuConstantType;
-%ignore Ogre::GpuProgramParameters::ElementType;
-%ignore Ogre::Capabilities;
+%csenum(simple) Ogre::Capabilities;
+%csenum(simple) Ogre::GpuConstantType;
+%csenum(simple) Ogre::GpuProgramParameters::ElementType;
+%apply int { Ogre::Capabilities, Ogre::GpuConstantType, Ogre::GpuProgramParameters::ElementType };
 %ignore Ogre::TextureUnitState::EnvMapType;
 %typemap(csbase) Ogre::SceneManager::QueryTypeMask "uint";
 %csmethodmodifiers *::ToString "public override";
