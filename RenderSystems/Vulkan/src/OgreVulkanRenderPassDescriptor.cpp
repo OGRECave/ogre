@@ -509,12 +509,10 @@ namespace Ogre
         if( mDepth && mSharedFboItor != mRenderSystem->_getFrameBufferDescMap().end() )
         {
             size_t attachmentIdx = mSharedFboItor->second.mNumImageViews - 1u;
-            if( !mRenderSystem->isReverseDepthBufferEnabled() )
-                mClearValues[attachmentIdx].depthStencil.depth = clearDepth;
-            else
-            {
-                mClearValues[attachmentIdx].depthStencil.depth = 1.0f - clearDepth;
-            }
+            if( mRenderSystem->isReverseDepthBufferEnabled() )
+                clearDepth = 1.0f - clearDepth;
+            // VUID-VkClearDepthStencilValue-depth-00022: within [0, 1]; this also turns -0.0 into 0.0
+            mClearValues[attachmentIdx].depthStencil.depth = std::min( std::max( 0.0f, clearDepth ), 1.0f );
         }
     }
     //-----------------------------------------------------------------------------------
