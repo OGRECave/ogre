@@ -255,7 +255,10 @@ namespace Ogre
         VulkanTextureGpu *texture = mDepth;
         VkImage texName =
             texture->getMsaaTextureName() ? texture->getMsaaTextureName() : texture->getFinalTextureName();
-        return texture->_createView(0, 1, mSlice, 1, texName);
+        // mSlice is the layer (or cube face) of the render target. The depth buffer of a colour
+        // target has a single layer; only a depth target is rendered at that slice.
+        const uint16 slice = mNumColourEntries == 0 ? mSlice : 0;
+        return texture->_createView(0, 1, slice, 1, texName);
     }
     //-----------------------------------------------------------------------------------
     void VulkanRenderPassDescriptor::setupFbo( VulkanFrameBufferDescValue &fboDesc )
