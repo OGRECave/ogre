@@ -38,6 +38,10 @@ namespace {
     static size_t readZipStream(void* opaque, mz_uint64 fileOfs, void* buf, size_t n)
     {
         auto* stream = static_cast<DataStream*>(opaque);
+        // offsets come from the archive and may point outside of it, e.g. a
+        // zip64 local header offset that was never validated
+        if (fileOfs >= stream->size())
+            return 0;
         stream->seek(static_cast<size_t>(fileOfs));
         return stream->read(buf, n);
     }
