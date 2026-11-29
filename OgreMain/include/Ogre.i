@@ -277,6 +277,8 @@ SHARED_PTR_NONE(Ogre::classname)
 %template(classname ## Ptr) Ogre::SharedPtr<Ogre::classname >;
 %enddef
 
+%shared_ptr(Ogre::Sampler);
+
 %ignore *::operator[];
 %define SEQUENCE_METHODS
 {
