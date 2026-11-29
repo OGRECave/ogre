@@ -37,6 +37,8 @@ THE SOFTWARE.
 #include "OgreVulkanMappings.h"
 #include "OgreVulkanUtils.h"
 
+#include "OgreMath.h"
+
 namespace Ogre
 {
     VulkanRenderPassDescriptor::VulkanRenderPassDescriptor( VulkanQueue *graphicsQueue,
@@ -401,6 +403,7 @@ namespace Ogre
         fbCreateInfo.width = mTargetWidth;
         fbCreateInfo.height = mTargetHeight;
         fbCreateInfo.layers = layers;
+        fboDesc.mNumLayers = layers;
 
         const size_t numFramebuffers = std::max<size_t>( fboDesc.mWindowImageViews.size(), 1u );
         fboDesc.mFramebuffers.resize( numFramebuffers );
@@ -718,6 +721,53 @@ namespace Ogre
             mPendingClear |= LOAD_CLEAR_STENCIL;
     }
     //-----------------------------------------------------------------------------------
+    void VulkanRenderPassDescriptor::clearAttachments(uint32 buffers, const VkRect2D& rect)
+    {
+        const VulkanFrameBufferDescValue& fboDesc = mSharedFboItor->second;
+        VkClearAttachment clears[OGRE_MAX_MULTIPLE_RENDER_TARGETS + 1u];
+        uint32 numClears = 0;
+        if (buffers & FBT_COLOUR)
+        {
+            for (uint32 i = 0; i < fboDesc.mNumColourAttachments; ++i)
+            {
+                clears[numClears].aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
+                clears[numClears].colorAttachment = i;
+                clears[numClears].clearValue = mClearValues[fboDesc.mColourAttachRefs[i].attachment];
+                ++numClears;
+            }
+        }
+        if (fboDesc.mHasDepthAttachment)
+        {
+            const VkImageAspectFlags formatAspects = VulkanMappings::getImageAspect(mDepth->getFormat());
+            VkImageAspectFlags aspects = 0;
+            if (buffers & FBT_DEPTH)
+                aspects |= VK_IMAGE_ASPECT_DEPTH_BIT;
+            if (buffers & FBT_STENCIL)
+                aspects |= VK_IMAGE_ASPECT_STENCIL_BIT;
+            aspects &= formatAspects;
+            if (aspects)
+            {
+                clears[numClears].aspectMask = aspects;
+                clears[numClears].colorAttachment = 0;
+                clears[numClears].clearValue = mClearValues[fboDesc.mDepthAttachmentIdx];
+                ++numClears;
+            }
+        }
+
+        // unlike glScissor, the rectangle is not clipped: it must lie inside the render area
+        // (the whole target)
+        const int32 x0 = Math::Clamp<int32>(rect.offset.x, 0, int32(mTargetWidth));
+        const int32 y0 = Math::Clamp<int32>(rect.offset.y, 0, int32(mTargetHeight));
+        const int32 x1 = Math::Clamp<int32>(rect.offset.x + int32(rect.extent.width), x0, int32(mTargetWidth));
+        const int32 y1 = Math::Clamp<int32>(rect.offset.y + int32(rect.extent.height), y0, int32(mTargetHeight));
+        if (!numClears || x1 == x0 || y1 == y0)
+            return;
+
+        // all layers of a layered target (TU_TARGET_ALL_LAYERS), like the load operations
+        VkClearRect clearRect = {{{x0, y0}, {uint32(x1 - x0), uint32(y1 - y0)}}, 0u, fboDesc.mNumLayers};
+        vkCmdClearAttachments(mQueue->mCurrentCmdBuffer, numClears, clears, 1u, &clearRect);
+    }
+    //-----------------------------------------------------------------------------------
     void VulkanRenderPassDescriptor::performLoadActions()
     {
         VkCommandBuffer cmdBuffer = mQueue->mCurrentCmdBuffer;
@@ -797,7 +847,8 @@ namespace Ogre
         mUsesResolveAttachments( false ),
         mHasDepthAttachment( false ),
         mColourAttachmentIdx( std::numeric_limits<uint32>::max() ),
-        mDepthAttachmentIdx( std::numeric_limits<uint32>::max() )
+        mDepthAttachmentIdx( std::numeric_limits<uint32>::max() ),
+        mNumLayers( 1u )
     {
         memset( mImageViews, 0, sizeof( mImageViews ) );
         memset( mAttachmentDescs, 0, sizeof( mAttachmentDescs ) );

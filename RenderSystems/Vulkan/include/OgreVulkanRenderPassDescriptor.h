@@ -79,6 +79,7 @@ namespace Ogre
         bool mHasDepthAttachment;
         uint32 mColourAttachmentIdx; ///< the attachment rendered to (MSAA surface or texture)
         uint32 mDepthAttachmentIdx;
+        uint32 mNumLayers; ///< the framebuffer's layers (all layers of a TU_TARGET_ALL_LAYERS target)
         VkSubpassDependency mDependencies[2];
 
         /// one per combination of VulkanRenderPassDescriptor::LoadActionBits
@@ -180,6 +181,13 @@ namespace Ogre
         void addPendingClear( uint32 buffers );
         /// Whether the next render pass clears (addPendingClear was called since the last one)
         bool hasPendingClear() const { return mPendingClear != 0; }
+        /** Clears buffers in a rectangle, inside the render pass that is open
+        @param buffers
+            The buffers to clear, a combination of FrameBufferType
+        @param rect
+            The area to clear, in framebuffer coordinates
+        */
+        void clearAttachments( uint32 buffers, const VkRect2D& rect );
 
         void performLoadActions();
         void performStoreActions();

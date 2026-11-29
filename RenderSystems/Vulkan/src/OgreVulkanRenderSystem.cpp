@@ -1760,7 +1760,24 @@ namespace Ogre
         if (buffers & FBT_STENCIL)
             rpd->setClearStencil(stencil);
 
-        // the load operations of the next render pass clear
-        rpd->addPendingClear(buffers);
+        const bool passOpen = mActiveDevice->mGraphicsQueue.getEncoderState() == VulkanQueue::EncoderGraphicsOpen &&
+                              mActiveRenderPassDescriptor == rpd;
+        const bool wholeTarget = mActiveRenderTarget && mVkViewport.x == 0 && mVkViewport.y == 0 &&
+                                 mVkViewport.width == mActiveRenderTarget->getWidth() &&
+                                 mVkViewport.height == mActiveRenderTarget->getHeight();
+
+        if (!passOpen && wholeTarget)
+        {
+            // cheapest: the load operation of the next render pass clears
+            rpd->addPendingClear(buffers);
+            return;
+        }
+
+        // a clear after draws or of a part of the target (like glClear with a scissor)
+        if (!passOpen)
+            beginRenderPass();
+        VkRect2D rect = {{int32(mVkViewport.x), int32(mVkViewport.y)},
+                         {uint32(mVkViewport.width), uint32(mVkViewport.height)}};
+        rpd->clearAttachments(buffers, rect);
     }
 }  // namespace Ogre
