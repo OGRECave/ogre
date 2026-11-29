@@ -15,6 +15,10 @@
 %include stdint.i
 %include typemaps.i
 %import "Ogre.i"
+%import "OgreComponents.h"
+#if !defined(SWIGPYTHON) && defined(OGRE_BUILD_COMPONENT_TERRAIN)
+%import "OgreTerrain.i"
+#endif
 
 %feature("director") Ogre::Bullet::CollisionListener;
 %feature("director") Ogre::Bullet::RayResultCallback;
