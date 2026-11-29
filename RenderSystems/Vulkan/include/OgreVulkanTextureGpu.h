@@ -149,6 +149,20 @@ namespace Ogre
 
         VkImageLayout getCurrentLayout( void ) const { return mCurrLayout; }
 
+        /// The number of array layers of the Vulkan image: 6 for cube maps, the depth for 2D
+        /// arrays and 1 otherwise (unlike getNumLayers, which returns the depth of a 3D texture)
+        uint32 getNumArrayLayers() const { return mTextureType == TEX_TYPE_3D ? 1 : getNumLayers(); }
+
+        /** The subresource layers, offset and extent of a box of this texture, for copies
+
+            The slices of the box are the depth slices of a 3D texture and the array layers of
+            any other texture.
+            @param face the cube map face, added to the first array layer
+        */
+        void getCopyRegion( const Box &box, uint32 mipLevel, uint32 face,
+                            VkImageSubresourceLayers &subresource, VkOffset3D &offset,
+                            VkExtent3D &extent ) const;
+
         virtual void copyTo( TextureGpu *dst, const PixelBox &dstBox, uint8 dstMipLevel,
                              const PixelBox &srcBox, uint8 srcMipLevel,
                              bool keepResolvedTexSynced = true,
