@@ -89,17 +89,8 @@ namespace Ogre
             region.bufferRowLength = 0;
             region.bufferImageHeight = 0;
 
-            region.imageSubresource.aspectMask = VulkanMappings::getImageAspect(mFormat);;
-            region.imageSubresource.mipLevel = mLevel;
-            region.imageSubresource.baseArrayLayer = mFace;
-            region.imageSubresource.layerCount = 1;
-
-            region.imageOffset.x = lockBox.left;
-            region.imageOffset.y = lockBox.top;
-            region.imageOffset.z = lockBox.front;
-            region.imageExtent.width = lockBox.getWidth();
-            region.imageExtent.height = lockBox.getHeight();
-            region.imageExtent.depth = lockBox.getDepth();
+            mParent->getCopyRegion(lockBox, mLevel, mFace, region.imageSubresource, region.imageOffset,
+                                   region.imageExtent);
 
             vkCmdCopyImageToBuffer(device->mGraphicsQueue.mCurrentCmdBuffer, mParent->getFinalTextureName(),
                                     VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, dstBuffer, 1u, &region);
@@ -126,30 +117,18 @@ namespace Ogre
             region.bufferRowLength = 0;
             region.bufferImageHeight = 0;
 
-            region.imageSubresource.aspectMask = VulkanMappings::getImageAspect(mFormat);
-            region.imageSubresource.mipLevel = mLevel;
-            region.imageSubresource.baseArrayLayer = mFace;
-            region.imageSubresource.layerCount = 1;
-
-            region.imageOffset.x = mLockedBox.left;
-            region.imageOffset.y = mLockedBox.top;
-            region.imageOffset.z = mLockedBox.front;
-            region.imageExtent.width = mLockedBox.getWidth();
-            region.imageExtent.height = mLockedBox.getHeight();
-            region.imageExtent.depth = mLockedBox.getDepth();
-
-            if (mParent->getTextureType() == TEX_TYPE_2D_ARRAY)
-            {
-                region.imageSubresource.baseArrayLayer = mLockedBox.front;
-                region.imageOffset.z = 0;
-            }
+            mParent->getCopyRegion(mLockedBox, mLevel, mFace, region.imageSubresource, region.imageOffset,
+                                   region.imageExtent);
 
             vkCmdCopyBufferToImage(device->mGraphicsQueue.mCurrentCmdBuffer, srcBuffer, mParent->getFinalTextureName(),
                                    VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1u, &region);
         }
 
-        bool finalSlice = region.imageSubresource.baseArrayLayer == mParent->getNumLayers() - 1;
-        if((mParent->getUsage() & TU_AUTOMIPMAP) && finalSlice)
+        // generate the mipmaps once the last slice of the top level is uploaded: the last face of
+        // a cube map, the last layer of an array, the last depth slice of a 3D texture
+        bool finalSlice = mParent->getTextureType() == TEX_TYPE_CUBE_MAP ? mFace == 5 : mLockedBox.back == mDepth;
+        if ((mParent->getUsage() & TU_AUTOMIPMAP) && mCurrentLockOptions != HBL_READ_ONLY && mLevel == 0 &&
+            finalSlice)
             mParent->_autogenerateMipmaps();
         mStagingBuffer.reset();
     }
@@ -204,18 +183,15 @@ namespace Ogre
         imageInfo.imageType = getVulkanTextureType();
         imageInfo.extent.width = getWidth();
         imageInfo.extent.height = getHeight();
-        imageInfo.extent.depth = getDepth();
+        imageInfo.extent.depth = mTextureType == TEX_TYPE_3D ? getDepth() : 1u;
         imageInfo.mipLevels = mNumMipmaps + 1;
-        imageInfo.arrayLayers = getNumFaces();
+        imageInfo.arrayLayers = getNumArrayLayers();
         imageInfo.flags = 0;
         imageInfo.format = VulkanMappings::get( mFormat, mHwGamma );
         imageInfo.tiling = VK_IMAGE_TILING_OPTIMAL;
         imageInfo.initialLayout = VK_IMAGE_LAYOUT_UNDEFINED;
         imageInfo.usage = VK_IMAGE_USAGE_TRANSFER_SRC_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT;
         imageInfo.sharingMode = VK_SHARING_MODE_EXCLUSIVE;
-
-        if(mTextureType == TEX_TYPE_2D_ARRAY)
-            std::swap(imageInfo.extent.depth, imageInfo.arrayLayers);
 
         if( hasMsaaExplicitResolves() )
         {
@@ -296,7 +272,7 @@ namespace Ogre
         // create
         createSurfaceList();
 
-        mDefaultDisplaySrv = _createView(0, 0, 0, getNumLayers());
+        mDefaultDisplaySrv = _createView(0, 0, 0, getNumArrayLayers());
     }
     //-----------------------------------------------------------------------------------
     void VulkanTextureGpu::freeInternalResourcesImpl( void )
@@ -337,6 +313,26 @@ namespace Ogre
         mNextLayout = VK_IMAGE_LAYOUT_UNDEFINED;
     }
     //-----------------------------------------------------------------------------------
+    void VulkanTextureGpu::getCopyRegion( const Box &box, uint32 mipLevel, uint32 face,
+                                          VkImageSubresourceLayers &subresource, VkOffset3D &offset,
+                                          VkExtent3D &extent ) const
+    {
+        const bool is3D = mTextureType == TEX_TYPE_3D;
+
+        subresource.aspectMask = VulkanMappings::getImageAspect( mFormat );
+        subresource.mipLevel = mipLevel;
+        subresource.baseArrayLayer = face + ( is3D ? 0u : box.front );
+        subresource.layerCount = is3D ? 1u : box.getDepth();
+
+        offset.x = static_cast<int32_t>( box.left );
+        offset.y = static_cast<int32_t>( box.top );
+        offset.z = is3D ? static_cast<int32_t>( box.front ) : 0;
+
+        extent.width = box.getWidth();
+        extent.height = box.getHeight();
+        extent.depth = is3D ? box.getDepth() : 1u;
+    }
+    //-----------------------------------------------------------------------------------
     void VulkanTextureGpu::copyTo( TextureGpu *dst, const PixelBox &dstBox, uint8 dstMipLevel,
                                    const PixelBox &srcBox, uint8 srcMipLevel,
                                    bool keepResolvedTexSynced,
@@ -364,32 +360,10 @@ namespace Ogre
             device->mGraphicsQueue.getCopyEncoder( 0, dstTexture, false );
 
         VkImageCopy region;
-
-        const uint32 sourceSlice = srcBox.front;// + getInternalSliceStart();
-        const uint32 destinationSlice = dstBox.front;// + dstTexture->getInternalSliceStart();
-        const uint32 numSlices = dstBox.getDepth() != 0 ? dstBox.getDepth() : dstTexture->getDepth();
-
-        region.srcSubresource.aspectMask = VulkanMappings::getImageAspect( this->getFormat() );
-        region.srcSubresource.mipLevel = srcMipLevel;
-        region.srcSubresource.baseArrayLayer = sourceSlice;
-        region.srcSubresource.layerCount = numSlices;
-
-        region.srcOffset.x = static_cast<int32_t>( srcBox.left );
-        region.srcOffset.y = static_cast<int32_t>( srcBox.top );
-        region.srcOffset.z = static_cast<int32_t>( srcBox.front );
-
-        region.dstSubresource.aspectMask = VulkanMappings::getImageAspect( dst->getFormat() );
-        region.dstSubresource.mipLevel = dstMipLevel;
-        region.dstSubresource.baseArrayLayer = destinationSlice;
-        region.dstSubresource.layerCount = numSlices;
-
-        region.dstOffset.x = dstBox.left;
-        region.dstOffset.y = dstBox.top;
-        region.dstOffset.z = dstBox.front;
-
-        region.extent.width = srcBox.getWidth();
-        region.extent.height = srcBox.getHeight();
-        region.extent.depth = srcBox.getDepth();
+        VkExtent3D dstExtent;
+        getCopyRegion( srcBox, srcMipLevel, 0u, region.srcSubresource, region.srcOffset, region.extent );
+        dstTexture->getCopyRegion( dstBox, dstMipLevel, 0u, region.dstSubresource, region.dstOffset,
+                                   dstExtent );
 
         VkImage srcTextureName = this->mFinalTextureName;
         VkImage dstTextureName = dstTexture->mFinalTextureName;
@@ -457,7 +431,7 @@ namespace Ogre
             device->mGraphicsQueue.getCopyEncoder( 0, this, true );
         }
 
-        const uint32 numSlices = getNumLayers();
+        const uint32 numSlices = getNumArrayLayers();
 
         VkImageMemoryBarrier imageBarrier = getImageMemoryBarrier();
 
@@ -626,7 +600,7 @@ namespace Ogre
         if(mUsage & TU_TARGET_ALL_LAYERS)
         {
             imageViewCi.subresourceRange.baseArrayLayer = 0;
-            imageViewCi.subresourceRange.layerCount = getNumLayers();
+            imageViewCi.subresourceRange.layerCount = getNumArrayLayers();
         }
 
         VkImageViewUsageCreateInfo flagRestriction = {VK_STRUCTURE_TYPE_IMAGE_VIEW_USAGE_CREATE_INFO};
@@ -719,7 +693,7 @@ namespace Ogre
         imageMemBarrier.subresourceRange.baseMipLevel = 0u;
         imageMemBarrier.subresourceRange.levelCount = mNumMipmaps + 1;
         imageMemBarrier.subresourceRange.baseArrayLayer = 0;
-        imageMemBarrier.subresourceRange.layerCount = getNumLayers();
+        imageMemBarrier.subresourceRange.layerCount = getNumArrayLayers();
         return imageMemBarrier;
     }
     //-----------------------------------------------------------------------------------

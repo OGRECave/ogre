@@ -297,7 +297,7 @@ namespace Ogre
                 continue;
 
             if (mColour[i]->getUsage() & TU_TARGET_ALL_LAYERS)
-                layers = mColour[i]->getNumLayers();
+                layers = mColour[i]->getNumArrayLayers();
 
             OGRE_ASSERT_HIGH( dynamic_cast<VulkanTextureGpu *>( mColour[i] ) );
             VulkanTextureGpu *textureVulkan = static_cast<VulkanTextureGpu *>( mColour[i] );
@@ -331,7 +331,7 @@ namespace Ogre
             ++attachmentIdx;
 
             if (mDepth->getUsage() & TU_TARGET_ALL_LAYERS)
-                layers = mDepth->getNumLayers();
+                layers = mDepth->getNumArrayLayers();
         }
 
         fboDesc.mNumImageViews = attachmentIdx;
