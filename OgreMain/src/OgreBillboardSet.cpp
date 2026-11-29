@@ -34,6 +34,22 @@ THE SOFTWARE.
 #include <memory>
 
 namespace Ogre {
+    template <typename T>
+    static void generateBillboardIndices(T* indices, size_t billboardCount)
+    {
+        for (size_t billboard = 0; billboard < billboardCount; ++billboard)
+        {
+            const size_t index = billboard * 6;
+            const size_t offset = billboard * 4;
+
+            indices[index + 0] = static_cast<T>(offset);
+            indices[index + 1] = static_cast<T>(offset + 2);
+            indices[index + 2] = static_cast<T>(offset + 1);
+            indices[index + 3] = static_cast<T>(offset + 1);
+            indices[index + 4] = static_cast<T>(offset + 2);
+            indices[index + 5] = static_cast<T>(offset + 3);
+        }
+    }
     //-----------------------------------------------------------------------
     BillboardSet::BillboardSet() :
         mBoundingRadius(0.0f), 
@@ -600,7 +616,8 @@ namespace Ogre {
             mIndexData->indexCount = mPoolSize * 6;
 
             mIndexData->indexBuffer = HardwareBufferManager::getSingleton().
-                createIndexBuffer(HardwareIndexBuffer::IT_16BIT,
+                createIndexBuffer(mVertexData->vertexCount > 0xFFFF ? HardwareIndexBuffer::IT_32BIT
+                                                                    : HardwareIndexBuffer::IT_16BIT,
                     mIndexData->indexCount,
                     HardwareBuffer::HBU_STATIC_WRITE_ONLY);
 
@@ -617,25 +634,11 @@ namespace Ogre {
             */
 
             HardwareBufferLockGuard indexLock(mIndexData->indexBuffer, HardwareBuffer::HBL_DISCARD);
-            ushort* pIdx = static_cast<ushort*>(indexLock.pData);
 
-            for(
-                size_t idx, idxOff, bboard = 0;
-                bboard < mPoolSize;
-                ++bboard )
-            {
-                // Do indexes
-                idx    = bboard * 6;
-                idxOff = bboard * 4;
-
-                pIdx[idx] = static_cast<unsigned short>(idxOff); // + 0;, for clarity
-                pIdx[idx+1] = static_cast<unsigned short>(idxOff + 2);
-                pIdx[idx+2] = static_cast<unsigned short>(idxOff + 1);
-                pIdx[idx+3] = static_cast<unsigned short>(idxOff + 1);
-                pIdx[idx+4] = static_cast<unsigned short>(idxOff + 2);
-                pIdx[idx+5] = static_cast<unsigned short>(idxOff + 3);
-
-            }
+            if (mIndexData->indexBuffer->getType() == HardwareIndexBuffer::IT_32BIT)
+                generateBillboardIndices(static_cast<uint32*>(indexLock.pData), mPoolSize);
+            else
+                generateBillboardIndices(static_cast<ushort*>(indexLock.pData), mPoolSize);
         }
         mBuffersCreated = true;
     }
