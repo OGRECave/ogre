@@ -392,7 +392,7 @@ namespace Ogre {
                 Real biasedMaterialLodValue;
 #if !OGRE_NO_MESHLOD
                 if (meshStrategy == materialStrategy)
-                    biasedMaterialLodValue = biasedMeshLodValue;
+                    biasedMaterialLodValue = lodValue * materialStrategy->transformBias(mMaterialLodFactor);
                 else
 #endif
                     biasedMaterialLodValue = materialStrategy->getValue(this, cam) * materialStrategy->transformBias(mMaterialLodFactor);
