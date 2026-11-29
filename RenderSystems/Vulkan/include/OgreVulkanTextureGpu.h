@@ -112,6 +112,8 @@ namespace Ogre
         /// Only used when hasMsaaExplicitResolves() == false
         VkImage mMsaaTextureName;
         VmaAllocation mMsaaAllocation;
+        /// kept, since mCreator is cleared when the manager removes all resources (shutdown)
+        VulkanDevice* mDevice;
     public:
         /// The current layout we're in. Including any internal stuff.
         VkImageLayout mCurrLayout;

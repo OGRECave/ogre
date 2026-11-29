@@ -177,6 +177,7 @@ namespace Ogre
         mAllocation(VK_NULL_HANDLE),
         mMsaaTextureName( 0 ),
         mMsaaAllocation(VK_NULL_HANDLE),
+        mDevice( static_cast<VulkanTextureGpuManager*>( textureManager )->getDevice() ),
         mCurrLayout( VK_IMAGE_LAYOUT_UNDEFINED ),
         mNextLayout( VK_IMAGE_LAYOUT_UNDEFINED )
     {
@@ -297,8 +298,7 @@ namespace Ogre
         // then the 1st endCopyEncoder will set mCurrLayout to SHADER_READ_ONLY_OPTIMAL because
         // it thinks it changed the layout of the current mFinalTextureName, but it actually
         // changed the layout of the previous mFinalTextureName which is scheduled to be destroyed
-        auto textureManager = static_cast<VulkanTextureGpuManager*>(mCreator);
-        VulkanDevice *device = textureManager->getDevice();
+        VulkanDevice *device = mDevice;
         device->mGraphicsQueue.notifyTextureDestroyed( this );
 
         vkDestroyImageView(device->mDevice, mDefaultDisplaySrv, 0);
@@ -706,8 +706,7 @@ namespace Ogre
         if(!mMsaaTextureName)
             return;
 
-        VulkanDevice *device = static_cast<VulkanTextureGpuManager*>(mCreator)->getDevice();
-        vmaDestroyImage(device->getAllocator(), mMsaaTextureName, mMsaaAllocation);
+        vmaDestroyImage(mDevice->getAllocator(), mMsaaTextureName, mMsaaAllocation);
     }
 
     VulkanRenderTexture::VulkanRenderTexture(const String& name, HardwarePixelBuffer* buffer, uint32 slice,
