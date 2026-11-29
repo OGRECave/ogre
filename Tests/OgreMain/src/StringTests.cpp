@@ -326,6 +326,15 @@ TEST_F(StringTests,StandardisePath)
     EXPECT_EQ(StringUtil::standardisePath(""), "");
 }
 
+TEST_F(StringTests,ReplaceAll)
+{
+    EXPECT_EQ(StringUtil::replaceAll("a.b.c", ".", "::"), "a::b::c");
+    EXPECT_EQ(StringUtil::replaceAll("aaa", "a", "aa"), "aaaaaa");
+    EXPECT_EQ(StringUtil::replaceAll("abc", "x", "y"), "abc");
+    EXPECT_EQ(StringUtil::replaceAll("abc", "", "x"), "abc");
+    EXPECT_EQ(StringUtil::replaceAll("abc", "", ""), "abc");
+}
+
 TEST_F(StringTests,StartsWith)
 {
     String s = "Hello World!";
