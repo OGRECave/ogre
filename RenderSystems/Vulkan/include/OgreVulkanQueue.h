@@ -131,8 +131,13 @@ namespace Ogre
         FastArray<VkBuffer> mCopyWrittenBuffers;
         FastArray<VkBuffer> mCopyReadBuffers;
 
+    public:
         static VkPipelineStageFlags deriveStageFromBufferAccessFlags( VkAccessFlags accessFlags );
+        /// the pipeline stages that perform these accesses to images (mask with
+        /// VulkanDevice::mSupportedStages)
         static VkPipelineStageFlags deriveStageFromTextureAccessFlags( VkAccessFlags accessFlags );
+
+    protected:
 
         /// Schedules a barrier to be issued in endCopyEncoder
         /// This is to RESTORE the texture's layout and force future rendering cmds to wait
