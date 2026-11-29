@@ -127,6 +127,9 @@ namespace Ogre
         /// When mCopyDownloadBuffers[buffer] = false, this buffer has been last uploaded
         /// When mCopyDownloadBuffers[buffer] = not_found, this buffer hasn't been downloaded/uploaded
         BufferPackedDownloadMap mCopyDownloadBuffers;
+        /// v1 buffers written and read by copies since the last barrier between copies
+        FastArray<VkBuffer> mCopyWrittenBuffers;
+        FastArray<VkBuffer> mCopyReadBuffers;
 
         static VkPipelineStageFlags deriveStageFromBufferAccessFlags( VkAccessFlags accessFlags );
         static VkPipelineStageFlags deriveStageFromTextureAccessFlags( VkAccessFlags accessFlags );
@@ -222,7 +225,8 @@ namespace Ogre
             @endcode
         */
         void getCopyEncoder( const BufferPacked *buffer, VulkanTextureGpu *texture, const bool bDownload );
-        void getCopyEncoderV1Buffer( const bool bDownload );
+        /// Opens the copy encoder for a copy from srcBuffer to dstBuffer (v1 buffers)
+        void getCopyEncoderV1Buffer( const bool bDownload, VkBuffer srcBuffer, VkBuffer dstBuffer );
 
         void endCopyEncoder( void );
         void endRenderEncoder( const bool endRenderPassDesc = true );
