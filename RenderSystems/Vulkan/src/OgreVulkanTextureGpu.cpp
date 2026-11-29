@@ -262,7 +262,11 @@ namespace Ogre
         imageBarrier.oldLayout = VK_IMAGE_LAYOUT_UNDEFINED;
         imageBarrier.newLayout = VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL;
 
-        if( PixelUtil::isDepth( mFormat ) )
+        // Depth render targets (e.g. shadow textures) are sampled and start like other textures,
+        // which is also the layout their render passes leave them in; they may be sampled
+        // before they are rendered to (or a layer of an array that is never rendered to).
+        // The depth buffers of windows and render textures stay attachments.
+        if( PixelUtil::isDepth( mFormat ) && !( mUsage & TU_RENDERTARGET ) )
             imageBarrier.newLayout = VK_IMAGE_LAYOUT_DEPTH_STENCIL_ATTACHMENT_OPTIMAL;
 
         vkCmdPipelineBarrier( device->mGraphicsQueue.mCurrentCmdBuffer,
