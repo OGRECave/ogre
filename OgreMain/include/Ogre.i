@@ -129,7 +129,7 @@ JNIEnv* OgreJNIGetEnv() {
   %apply void *VOID_INT_PTR {unsigned char *}
   %apply void *VOID_INT_PTR {const unsigned char *}
 
-  %typemap(csvarout) void * %{
+  %typemap(csvarout) void *, unsigned char * %{
     get {
 	  global::System.IntPtr cPtr = $imcall;
 	  if (OgrePINVOKE.SWIGPendingException.Pending) throw OgrePINVOKE.SWIGPendingException.Retrieve();
