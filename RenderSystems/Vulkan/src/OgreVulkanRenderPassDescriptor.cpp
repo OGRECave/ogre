@@ -163,7 +163,9 @@ namespace Ogre
 
         VkAttachmentDescription &attachment = attachments[currAttachmIdx];
         attachment.format = VulkanMappings::get( texture->getFormat(), texture->isHardwareGammaEnabled() );
-        attachment.samples = bResolveTex ? VK_SAMPLE_COUNT_1_BIT : VkSampleCountFlagBits(colour->getFSAA());
+        // FSAA 0 means no multisampling as well
+        attachment.samples =
+            bResolveTex ? VK_SAMPLE_COUNT_1_BIT : VkSampleCountFlagBits(std::max(colour->getFSAA(), 1u));
         attachment.loadOp = bResolveTex ? VK_ATTACHMENT_LOAD_OP_DONT_CARE : VK_ATTACHMENT_LOAD_OP_CLEAR;// TODO colour.loadAction );
         attachment.storeOp = VK_ATTACHMENT_STORE_OP_STORE; // TODO colour.storeAction
         attachment.stencilLoadOp = VK_ATTACHMENT_LOAD_OP_DONT_CARE;
@@ -190,7 +192,8 @@ namespace Ogre
             if (texture->isRenderWindowSpecific())
                 attachment.finalLayout = VK_IMAGE_LAYOUT_PRESENT_SRC_KHR;
             else
-                attachment.finalLayout = VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL;
+                // the resolved texture is sampled afterwards, like a single sampled one
+                attachment.finalLayout = VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL;
         }
 
         const uint8 mipLevel = 0;//bResolveTex ? colour.resolveMipLevel : colour.mipLevel;
@@ -814,10 +817,12 @@ namespace Ogre
         vkCmdEndRenderPass( mQueue->mCurrentCmdBuffer );
 
         const VulkanFrameBufferDescValue &fboDesc = mSharedFboItor->second;
-        if( fboDesc.mColourAttachmentIdx < fboDesc.mNumImageViews && !mColour[0]->isRenderWindowSpecific() &&
-            !mColour[0]->getMsaaTextureName() )
+        if( fboDesc.mColourAttachmentIdx < fboDesc.mNumImageViews && !mColour[0]->isRenderWindowSpecific() )
         {
-            const auto layout = fboDesc.mAttachmentDescs[fboDesc.mColourAttachmentIdx].finalLayout;
+            // with an MSAA surface, the texture is the resolve attachment
+            const uint32 idx = mColour[0]->getMsaaTextureName() ? fboDesc.mResolveAttachRefs[0].attachment
+                                                                : fboDesc.mColourAttachmentIdx;
+            const auto layout = fboDesc.mAttachmentDescs[idx].finalLayout;
             mColour[0]->mCurrLayout = layout;
             mColour[0]->mNextLayout = layout;
         }

@@ -277,13 +277,26 @@ namespace Ogre
         mCurrLayout = imageBarrier.newLayout;
         mNextLayout = imageBarrier.newLayout;
 
+        // the render targets created with the surfaces set up their render passes, which
+        // render to the MSAA surface and resolve into this texture
+        if( ( mUsage & TU_RENDERTARGET ) && mFSAA > 1 &&
+            ( PixelUtil::isDepth( mFormat ) || mTextureType != TEX_TYPE_2D ) )
+        {
+            // A multisampled depth texture could not be sampled (there is no depth resolve), and
+            // the MSAA surface has a single layer, so render to these directly. The depth buffers
+            // of colour render targets are not render targets themselves and keep their FSAA.
+            LogManager::getSingleton().logMessage( "Vulkan: no FSAA for the render target " + mName +
+                                                   " (a depth or layered texture)" );
+            mFSAA = 1;
+        }
+
+        if( mFSAA > 1 && !hasMsaaExplicitResolves() )
+            createMsaaSurface();
+
         // create
         createSurfaceList();
 
         mDefaultDisplaySrv = _createView(0, 0, 0, getNumLayers());
-
-        if( mFSAA > 1 && !hasMsaaExplicitResolves() )
-            createMsaaSurface();
     }
     //-----------------------------------------------------------------------------------
     void VulkanTextureGpu::freeInternalResourcesImpl( void )
@@ -381,16 +394,20 @@ namespace Ogre
         VkImage srcTextureName = this->mFinalTextureName;
         VkImage dstTextureName = dstTexture->mFinalTextureName;
 
-        if( this->isMultisample() && !this->hasMsaaExplicitResolves() )
+        // vkCmdCopyImage needs equal sample counts: copy the MSAA surfaces only when both
+        // textures have one, the (resolved) textures otherwise
+        const bool msaaToMsaa = this->isMultisample() && !this->hasMsaaExplicitResolves() &&
+                                dstTexture->isMultisample() && !dstTexture->hasMsaaExplicitResolves();
+        if( msaaToMsaa )
+        {
             srcTextureName = this->mMsaaTextureName;
-        if( dstTexture->isMultisample() && !dstTexture->hasMsaaExplicitResolves() )
             dstTextureName = dstTexture->mMsaaTextureName;
+        }
 
         vkCmdCopyImage( device->mGraphicsQueue.mCurrentCmdBuffer, srcTextureName, mCurrLayout,
                         dstTextureName, dstTexture->mCurrLayout, 1u, &region );
 
-        if( dstTexture->isMultisample() && !dstTexture->hasMsaaExplicitResolves() &&
-            keepResolvedTexSynced )
+        if( msaaToMsaa && keepResolvedTexSynced )
         {
             TODO_add_resource_transitions;  // We must add res. transitions and then restore them
 
@@ -718,7 +735,8 @@ namespace Ogre
         imageInfo.format = VulkanMappings::get( mFormat );
         imageInfo.tiling = VK_IMAGE_TILING_OPTIMAL;
         imageInfo.initialLayout = VK_IMAGE_LAYOUT_UNDEFINED;
-        imageInfo.usage = VK_IMAGE_USAGE_TRANSIENT_ATTACHMENT_BIT;
+        // not transient: render passes may load it again, and copyTo copies from and to it
+        imageInfo.usage = VK_IMAGE_USAGE_TRANSFER_SRC_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT;
         imageInfo.sharingMode = VK_SHARING_MODE_EXCLUSIVE;
         imageInfo.samples = VkSampleCountFlagBits( mFSAA );
         imageInfo.flags = 0;
@@ -746,6 +764,9 @@ namespace Ogre
             imageBarrier.newLayout = VK_IMAGE_LAYOUT_DEPTH_STENCIL_ATTACHMENT_OPTIMAL;
 
         imageBarrier.image = mMsaaTextureName;
+        // the MSAA surface has a single mip and layer, whatever the texture has
+        imageBarrier.subresourceRange.levelCount = 1u;
+        imageBarrier.subresourceRange.layerCount = 1u;
         vkCmdPipelineBarrier( device->mGraphicsQueue.mCurrentCmdBuffer,
                               VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT, VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT, 0,
                               0u, 0, 0u, 0, 1u, &imageBarrier );
@@ -768,9 +789,12 @@ namespace Ogre
         auto texMgr = TextureManager::getSingletonPtr();
         VulkanDevice* device = static_cast<VulkanTextureGpuManager*>(texMgr)->getDevice();
 
-        target->setFSAA(1, "");
-
         bool depthTarget = PixelUtil::isDepth(target->getFormat());
+
+        // the sample count of the pipelines (the colour is rendered to the texture's MSAA
+        // surface and resolved into the texture at the end of each render pass). Depth and
+        // layered targets have none (see createInternalResourcesImpl).
+        mFSAA = std::max(target->getFSAA(), 1u);
 
         if(!depthTarget)
         {
@@ -778,8 +802,9 @@ namespace Ogre
             mDepthTexture->setWidth(target->getWidth());
             mDepthTexture->setHeight(target->getHeight());
             mDepthTexture->setFormat(PF_DEPTH32);
+            // same sample count as the colour (its MSAA surface is the depth attachment)
+            mDepthTexture->setFSAA(mFSAA, "");
             mDepthTexture->createInternalResources();
-            mDepthTexture->setFSAA(1, "");
         }
 
         mRenderPassDescriptor = std::make_unique<VulkanRenderPassDescriptor>(&device->mGraphicsQueue, device->mRenderSystem);
