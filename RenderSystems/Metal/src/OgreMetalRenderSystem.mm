@@ -851,7 +851,15 @@ namespace Ogre
             vertexDescriptor.attributes[elementIdx].offset = elem.getOffset();
 
             vertexDescriptor.layouts[bufferIdx].stride = hwbuf->getVertexSize();
-            vertexDescriptor.layouts[bufferIdx].stepFunction = MTLVertexStepFunctionPerVertex;
+            if (hwbuf->isInstanceData())
+            {
+                vertexDescriptor.layouts[bufferIdx].stepFunction = MTLVertexStepFunctionPerInstance;
+                vertexDescriptor.layouts[bufferIdx].stepRate = hwbuf->getInstanceDataStepRate();
+            }
+            else
+            {
+                vertexDescriptor.layouts[bufferIdx].stepFunction = MTLVertexStepFunctionPerVertex;
+            }
 
             auto mtlbuf = hwbuf->_getImpl<MetalHardwareBufferCommon>();
             [mActiveRenderEncoder setVertexBuffer:mtlbuf->getBufferName(unused) offset:0 atIndex:bufferIdx];
