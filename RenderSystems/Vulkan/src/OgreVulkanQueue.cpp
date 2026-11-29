@@ -176,6 +176,8 @@ namespace Ogre
     //-------------------------------------------------------------------------
     void VulkanQueue::getComputeEncoder( void )
     {
+        // a dispatch may sample or write the current target: execute its deferred clear first
+        mRenderSystem->flushPendingClear();
         if( mEncoderState != EncoderComputeOpen )
         {
             endRenderEncoder();
@@ -620,6 +622,10 @@ namespace Ogre
     void VulkanQueue::getCopyEncoder( const BufferPacked *buffer, VulkanTextureGpu *texture,
                                       const bool bDownload )
     {
+        // A clear of the current target is deferred to the load operation of its next render
+        // pass. Execute it before a copy reads or writes the texture (glClear is immediate).
+        if( texture )
+            mRenderSystem->flushPendingClear();
         OgreAssert(mEncoderState != EncoderGraphicsOpen, "interrupting RenderPass not supported");
         if( mEncoderState != EncoderCopyOpen )
         {

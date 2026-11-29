@@ -68,6 +68,24 @@ namespace Ogre
         /// Thus we generate VkRenderPass and FBOs together
         VkRenderPass mRenderPass;
 
+        /// The attachments and subpass, to create the render pass variants that differ only
+        /// in their load operations and initial layouts (all compatible with mRenderPass)
+        VkAttachmentDescription mAttachmentDescs[OGRE_MAX_MULTIPLE_RENDER_TARGETS * 2u + 2u];
+        VkAttachmentReference mColourAttachRefs[OGRE_MAX_MULTIPLE_RENDER_TARGETS];
+        VkAttachmentReference mResolveAttachRefs[OGRE_MAX_MULTIPLE_RENDER_TARGETS];
+        VkAttachmentReference mDepthAttachRef;
+        uint32 mNumColourAttachments;
+        bool mUsesResolveAttachments;
+        bool mHasDepthAttachment;
+        uint32 mColourAttachmentIdx; ///< the attachment rendered to (MSAA surface or texture)
+        uint32 mDepthAttachmentIdx;
+        VkSubpassDependency mDependencies[2];
+
+        /// one per combination of VulkanRenderPassDescriptor::LoadActionBits
+        static const uint32 NumRenderPassVariants = 16u;
+        /// indexed by VulkanRenderPassDescriptor::LoadActionBits
+        VkRenderPass mRenderPassVariants[NumRenderPassVariants];
+
         VulkanFrameBufferDescValue();
     };
 
@@ -99,6 +117,16 @@ namespace Ogre
         VulkanQueue *mQueue;
         VulkanRenderSystem *mRenderSystem;
 
+        /// LoadActionBits for the next render pass
+        uint32 mPendingClear;
+
+        VkRenderPass getRenderPassVariant( uint32 loadActions );
+        void transitionForLoad( uint32 loadActions );
+        /// whether the depth attachment has a stencil aspect
+        bool hasStencil() const;
+        /// which aspects of the depth attachment the render pass with loadActions loads
+        void getDepthLoads( uint32 loadActions, bool &loadDepth, bool &loadStencil ) const;
+
         void calculateSharedKey( void );
 
         static VkClearColorValue getClearColour( const ColourValue &clearColour,
@@ -129,7 +157,29 @@ namespace Ogre
         /// individually.
         virtual void setClearColour( const ColourValue &clearColour );
 
+        /// The render pass all pipelines are created with (all variants are compatible)
         VkRenderPass getRenderPass() const;
+
+        enum LoadActionBits
+        {
+            LOAD_CLEAR_COLOUR = 1u << 0u,
+            LOAD_CLEAR_DEPTH = 1u << 1u,
+            LOAD_CLEAR_STENCIL = 1u << 2u,
+            /// contents are undefined (window image on its first use in a frame)
+            LOAD_DISCARD_COLOUR = 1u << 3u,
+            LOAD_CLEAR_ALL = LOAD_CLEAR_COLOUR | LOAD_CLEAR_DEPTH | LOAD_CLEAR_STENCIL
+        };
+        static_assert( ( LOAD_CLEAR_ALL | LOAD_DISCARD_COLOUR ) <
+                           VulkanFrameBufferDescValue::NumRenderPassVariants,
+                       "a render pass variant for each combination of LoadActionBits" );
+
+        /** Clears buffers with the load operations of the next render pass
+        @param buffers
+            The buffers to clear, a combination of FrameBufferType
+        */
+        void addPendingClear( uint32 buffers );
+        /// Whether the next render pass clears (addPendingClear was called since the last one)
+        bool hasPendingClear() const { return mPendingClear != 0; }
 
         void performLoadActions();
         void performStoreActions();

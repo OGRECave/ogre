@@ -100,6 +100,8 @@ namespace Ogre
         VulkanDevice *mDevice;
 
         VulkanRenderPassDescriptor    *mCurrentRenderPassDescriptor;
+        /// the descriptor whose render pass is open (begun), if any
+        VulkanRenderPassDescriptor    *mActiveRenderPassDescriptor;
 
         VulkanFrameBufferDescMap    mFrameBufferDescMap;
 
@@ -248,6 +250,10 @@ namespace Ogre
 
         void executeRenderPassDescriptorDelayedActions( bool officialCall = true );
         void endRenderPassDescriptor();
+        /// begins the render pass of mCurrentRenderPassDescriptor
+        void beginRenderPass();
+        /// runs a clear that no draw has triggered yet
+        void flushPendingClear();
 
         DepthBuffer *_createDepthBufferFor( RenderTarget* renderTarget) override;
 
