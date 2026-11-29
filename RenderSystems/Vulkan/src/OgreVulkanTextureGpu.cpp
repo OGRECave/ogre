@@ -443,16 +443,16 @@ namespace Ogre
 
         for( size_t i = 1u; i <= mNumMipmaps; ++i )
         {
-            // Convert the dst mipmap 'i' to TRANSFER_DST_OPTIMAL. Does not have to wait
-            // on anything because previous barriers (compositor or getCopyEncoder)
-            // have already waited
+            // Convert the dst mipmap 'i' to TRANSFER_DST_OPTIMAL. The blit below must wait for
+            // this layout transition, and the transition for earlier transfers to that mip
+            // (earlier barriers, compositor or getCopyEncoder, waited for everything else)
             imageBarrier.subresourceRange.baseMipLevel = static_cast<uint32_t>( i );
             imageBarrier.oldLayout = VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL;
             imageBarrier.newLayout = VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL;
-            imageBarrier.srcAccessMask = 0;
-            imageBarrier.dstAccessMask = 0;
+            imageBarrier.srcAccessMask = VK_ACCESS_TRANSFER_WRITE_BIT;
+            imageBarrier.dstAccessMask = VK_ACCESS_TRANSFER_WRITE_BIT;
             vkCmdPipelineBarrier( device->mGraphicsQueue.mCurrentCmdBuffer,
-                                  VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT, VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT,
+                                  VK_PIPELINE_STAGE_TRANSFER_BIT, VK_PIPELINE_STAGE_TRANSFER_BIT,
                                   0, 0u, 0, 0u, 0, 1u, &imageBarrier );
 
             VkImageBlit region;
