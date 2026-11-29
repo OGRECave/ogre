@@ -450,13 +450,13 @@ namespace Ogre {
     const String StringUtil::replaceAll(const String& source, const String& replaceWhat, const String& replaceWithWhat)
     {
         String result = source;
-        String::size_type pos = 0;
-        while(1)
+        if (replaceWhat.empty())
+            return result; // an empty pattern matches everywhere, never terminating
+
+        for (size_t pos = result.find(replaceWhat); pos != String::npos;
+             pos = result.find(replaceWhat, pos + replaceWithWhat.size()))
         {
-            pos = result.find(replaceWhat,pos);
-            if (pos == String::npos) break;
-            result.replace(pos,replaceWhat.size(),replaceWithWhat);
-            pos += replaceWithWhat.size();
+            result.replace(pos, replaceWhat.size(), replaceWithWhat);
         }
         return result;
     }
