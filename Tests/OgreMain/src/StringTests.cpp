@@ -319,6 +319,13 @@ TEST_F(StringTests,ToTitleCase)
     EXPECT_EQ(s, "A");
 }
 
+TEST_F(StringTests,StandardisePath)
+{
+    EXPECT_EQ(StringUtil::standardisePath("a\\b"), "a/b/");
+    EXPECT_EQ(StringUtil::standardisePath("a/b/"), "a/b/");
+    EXPECT_EQ(StringUtil::standardisePath(""), "");
+}
+
 TEST_F(StringTests,StartsWith)
 {
     String s = "Hello World!";
