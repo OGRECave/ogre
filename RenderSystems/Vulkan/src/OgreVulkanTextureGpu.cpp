@@ -274,8 +274,8 @@ namespace Ogre
                                 VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT, VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT,
                                 0, 0u, 0, 0u, 0, 1u, &imageBarrier );
 
-        mCurrLayout = VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL;
-        mNextLayout = VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL;
+        mCurrLayout = imageBarrier.newLayout;
+        mNextLayout = imageBarrier.newLayout;
 
         // create
         createSurfaceList();
