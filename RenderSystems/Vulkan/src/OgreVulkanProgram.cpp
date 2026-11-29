@@ -42,6 +42,79 @@ THE SOFTWARE.
 
 namespace Ogre
 {
+    /// Reads the inputs with a Location decoration of a vertex shader from its SPIR-V
+    static void parseVertexInputs(const uint32* code, size_t numWords, std::vector<VulkanProgram::VertexInput>& inputs)
+    {
+        enum
+        {
+            OP_TYPE_INT = 21,
+            OP_TYPE_FLOAT = 22,
+            OP_TYPE_VECTOR = 23,
+            OP_TYPE_MATRIX = 24,
+            OP_TYPE_POINTER = 32,
+            OP_VARIABLE = 59,
+            OP_DECORATE = 71,
+            DECORATION_LOCATION = 30,
+            STORAGE_CLASS_INPUT = 1
+        };
+        struct TypeInfo
+        {
+            char baseType;
+            uint32 numLocations;
+        };
+        std::map<uint32, uint32> locations;       // id -> location
+        std::map<uint32, uint32> pointeeTypes;    // pointer type id -> pointee type id
+        std::map<uint32, TypeInfo> types;         // type id -> info
+        std::vector<std::pair<uint32, uint32>> variables; // (id, pointer type id) of the inputs
+
+        for (size_t i = 5; i < numWords;) // skip the header
+        {
+            const uint32* w = code + i;
+            const uint32 opcode = w[0] & 0xFFFF, wordCount = w[0] >> 16;
+            if (wordCount == 0 || i + wordCount > numWords)
+                break;
+            switch (opcode)
+            {
+            case OP_DECORATE:
+                if (wordCount >= 4 && w[2] == DECORATION_LOCATION)
+                    locations[w[1]] = w[3];
+                break;
+            case OP_TYPE_INT:
+                types[w[1]] = {w[3] ? 'i' : 'u', 1};
+                break;
+            case OP_TYPE_FLOAT:
+                types[w[1]] = {w[2] == 64 ? 'd' : 'f', 1};
+                break;
+            case OP_TYPE_VECTOR:
+                types[w[1]] = {types[w[2]].baseType, 1};
+                break;
+            case OP_TYPE_MATRIX:
+                types[w[1]] = {types[w[2]].baseType, w[3]};
+                break;
+            case OP_TYPE_POINTER:
+                if (w[2] == STORAGE_CLASS_INPUT)
+                    pointeeTypes[w[1]] = w[3];
+                break;
+            case OP_VARIABLE:
+                if (w[3] == STORAGE_CLASS_INPUT)
+                    variables.push_back({w[2], w[1]});
+                break;
+            }
+            i += wordCount;
+        }
+
+        for (const auto& var : variables)
+        {
+            auto location = locations.find(var.first); // built-ins have no location
+            auto pointee = pointeeTypes.find(var.second);
+            if (location == locations.end() || pointee == pointeeTypes.end())
+                continue;
+            auto type = types.find(pointee->second);
+            if (type == types.end())
+                continue;
+            inputs.push_back({location->second, type->second.numLocations, type->second.baseType});
+        }
+    }
     //-----------------------------------------------------------------------
     VulkanProgram::VulkanProgram( ResourceManager *creator, const String &name, ResourceHandle handle,
                                   const String &group, bool isManual, ManualResourceLoader *loader,
@@ -73,6 +146,10 @@ namespace Ogre
         moduleCi.codeSize = mSource.size();
         moduleCi.pCode = (const uint32*)mSource.data();
         OGRE_VK_CHECK(vkCreateShaderModule(mDevice->mDevice, &moduleCi, 0, &mShaderModule));
+
+        mVertexInputs.clear();
+        if (mType == GPT_VERTEX_PROGRAM)
+            parseVertexInputs(moduleCi.pCode, moduleCi.codeSize / 4, mVertexInputs);
 
         setObjectName(mDevice->mDevice, (uint64_t)mShaderModule, VK_DEBUG_REPORT_OBJECT_TYPE_SHADER_MODULE_EXT,
                       mName.c_str());

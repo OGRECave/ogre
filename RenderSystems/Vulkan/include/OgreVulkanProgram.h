@@ -54,6 +54,18 @@ namespace Ogre
 
         uint32 getDrawIdLocation() const { return mDrawIdLocation; }
 
+        /// An input of a vertex program, read from its SPIR-V
+        struct VertexInput
+        {
+            uint32 location;
+            /// the number of locations it takes (e.g. 4 for a mat4)
+            uint32 numLocations;
+            /// 'f' float, 'i' signed and 'u' unsigned integer, 'd' double
+            char baseType;
+        };
+        /// The inputs with a location of a vertex program (no built-ins)
+        const std::vector<VertexInput>& getVertexInputs() const { return mVertexInputs; }
+
     private:
         void loadFromSource() override;
         void unloadImpl() override;
@@ -61,6 +73,7 @@ namespace Ogre
         VulkanDevice *mDevice;
         VkShaderModule mShaderModule;
         uint32 mDrawIdLocation;
+        std::vector<VertexInput> mVertexInputs;
     };
 
     /** Factory class for Vulkan programs. */

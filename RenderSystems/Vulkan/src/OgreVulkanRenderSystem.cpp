@@ -270,6 +270,7 @@ namespace Ogre
         RenderSystem::shutdown();
 
         mAutoParamsBuffer.reset();
+        mConstantAttribBuffer.reset();
 
         OGRE_DELETE mHardwareBufferManager;
         mHardwareBufferManager = 0;
@@ -896,6 +897,13 @@ namespace Ogre
 
             // allocate 1.5MB buffer. Holds e.g. 1024 batches of 512 bytes for 3 frames-in-flight
             resizeAutoParamsBuffer(1024 * 512 * 3);
+
+            // what GL gives vertex shader inputs that have no attribute: (0, 0, 0, 1)
+            const float constantFloats[4] = {0, 0, 0, 1};
+            const int32 constantInts[4] = {0, 0, 0, 1};
+            mConstantAttribBuffer = mHardwareBufferManager->createVertexBuffer(16, 2, HBU_CPU_TO_GPU, false);
+            mConstantAttribBuffer->writeData(0, 16, constantFloats);
+            mConstantAttribBuffer->writeData(16, 16, constantInts);
             mAutoParamsBufferUsage.resize(mActiveDevice->mGraphicsQueue.mNumFramesInFlight);
 
             resetAllBindings();
@@ -1186,6 +1194,42 @@ namespace Ogre
             mVertexBuffers.push_back(b);
         }
 
+        // Vertex shader inputs that the declaration does not supply read (0, 0, 0, 1), like the
+        // current generic attribute value in GL; Vulkan requires an attribute for each input.
+        // They read a constant buffer at a spare binding with a stride of 0.
+        static const uint32 CONSTANT_ATTRIB_BINDING = 15;
+        bool needsConstantAttribs = false;
+        if (mBoundVertexProgram && !mProgramBound[GPT_MESH_PROGRAM])
+        {
+            for (const auto& input : mBoundVertexProgram->getVertexInputs())
+            {
+                if (input.baseType == 'd')
+                    continue; // 64-bit inputs need a double format; not supported
+                for (uint32 location = input.location; location < input.location + input.numLocations; ++location)
+                {
+                    if (std::any_of(mVertexInputs.begin(), mVertexInputs.end(),
+                                    [location](const VkVertexInputAttributeDescription& d)
+                                    { return d.location == location; }))
+                        continue;
+                    VkVertexInputAttributeDescription desc;
+                    desc.location = location;
+                    desc.binding = CONSTANT_ATTRIB_BINDING;
+                    desc.format = input.baseType == 'f'   ? VK_FORMAT_R32G32B32A32_SFLOAT
+                                  : input.baseType == 'i' ? VK_FORMAT_R32G32B32A32_SINT
+                                                          : VK_FORMAT_R32G32B32A32_UINT;
+                    desc.offset = input.baseType == 'f' ? 0 : 16;
+                    mVertexInputs.push_back(desc);
+                    needsConstantAttribs = true;
+                }
+            }
+        }
+        if (needsConstantAttribs)
+        {
+            OgreAssert(mBufferBindings.empty() || mBufferBindings.back().binding < CONSTANT_ATTRIB_BINDING,
+                       "vertex buffer source too high");
+            mBufferBindings.push_back({CONSTANT_ATTRIB_BINDING, 0, VK_VERTEX_INPUT_RATE_VERTEX});
+        }
+
         VkDeviceSize offsets[15] = {};
 
         vertexFormatCi.pVertexAttributeDescriptions = mVertexInputs.data();
@@ -1201,6 +1245,13 @@ namespace Ogre
         {
             vkCmdBindVertexBuffers(cmdBuffer, 0, mVertexBuffers.size(), mVertexBuffers.data(), offsets);
             mBoundVertexBuffers = mVertexBuffers;
+        }
+
+        if (needsConstantAttribs && !mConstantAttribBound)
+        {
+            VkBuffer b = mConstantAttribBuffer->_getImpl<VulkanHardwareBuffer>()->getVkBuffer();
+            vkCmdBindVertexBuffers(cmdBuffer, CONSTANT_ATTRIB_BINDING, 1, &b, offsets);
+            mConstantAttribBound = true;
         }
 
         if(op.useIndexes)
@@ -1331,6 +1382,8 @@ namespace Ogre
             mComputeShaderStage = shader->getPipelineShaderStageCi();
         else
             shaderStages[prg->getType() % GPT_PIPELINE_COUNT] = shader->getPipelineShaderStageCi();
+        if (prg->getType() == GPT_VERTEX_PROGRAM)
+            mBoundVertexProgram = shader;
 
         RenderSystem::bindGpuProgram(prg);
     }
@@ -1461,6 +1514,7 @@ namespace Ogre
         mBoundVertexBuffers.clear();
         mBoundIndexBuffer = VK_NULL_HANDLE;
         mBoundIndexType = VK_INDEX_TYPE_MAX_ENUM;
+        mConstantAttribBound = false;
         mBoundPipeline = VK_NULL_HANDLE;
         mBoundDescriptorSet = VK_NULL_HANDLE;
         mBoundUBODynOffsets = {};

@@ -102,6 +102,10 @@ namespace Ogre
         std::vector<String> mDevices;
 
         HardwareBufferPtr mAutoParamsBuffer;
+        /// (0, 0, 0, 1) as floats and as integers, for vertex inputs the declaration does not supply
+        HardwareBufferPtr mConstantAttribBuffer;
+        /// the vertex program that is bound, to find its inputs
+        VulkanProgram* mBoundVertexProgram = nullptr;
         uint32 mAutoParamsBufferPos;
         /// bytes of the auto params buffer used by each frame in flight
         std::vector<uint32> mAutoParamsBufferUsage;
@@ -177,6 +181,7 @@ namespace Ogre
         std::vector<VkBuffer> mBoundVertexBuffers;
         VkBuffer mBoundIndexBuffer;
         VkIndexType mBoundIndexType;
+        bool mConstantAttribBound;
         VkPipeline mBoundPipeline;
         VkDescriptorSet mBoundDescriptorSet;
         std::array<uint32, 2> mBoundUBODynOffsets;
