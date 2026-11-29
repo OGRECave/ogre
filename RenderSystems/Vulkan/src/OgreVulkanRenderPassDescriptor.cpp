@@ -266,8 +266,6 @@ namespace Ogre
         if( fboDesc.mRenderPass )
             return;  // Already initialized
 
-        bool hasRenderWindow = false;
-
         uint32 attachmentIdx = 0u;
         uint32 numColourAttachments = 0u;
         uint32 windowAttachmentIdx = std::numeric_limits<uint32>::max();
@@ -286,7 +284,6 @@ namespace Ogre
 
         for( size_t i = 0; i < mNumColourEntries; ++i )
         {
-            hasRenderWindow |= mColour[i]->isRenderWindowSpecific();
 
             if( mColour[i]->getFormat() == PF_UNKNOWN )
                 continue;
@@ -335,31 +332,56 @@ namespace Ogre
 
         fboDesc.mNumImageViews = attachmentIdx;
 
-		// Use subpass dependencies for layout transitions for RenderTextures
-        auto accessMask =
-            mNumColourEntries ? VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT : VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT;
-
-        auto srcStageMask = mNumColourEntries ? VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT
-                                              : VK_PIPELINE_STAGE_LATE_FRAGMENT_TESTS_BIT;
+        // Subpass dependencies: they order the layout transitions and load operations after the
+        // earlier work on these images, and the later reads after this pass.
+        VkAccessFlags attachmentWrites = 0;
+        VkAccessFlags attachmentAccess = 0;
+        if (numColourAttachments)
+        {
+            attachmentWrites |= VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT;
+            attachmentAccess |= VK_ACCESS_COLOR_ATTACHMENT_READ_BIT | VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT;
+        }
+        if (mDepth)
+        {
+            attachmentWrites |= VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT;
+            attachmentAccess |=
+                VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_READ_BIT | VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT;
+        }
+        // the textures are also sampled, and written as storage images by compute
+        // (_dispatchCompute), in any shader stage
+        const VkAccessFlags shaderAccess = VK_ACCESS_SHADER_READ_BIT | VK_ACCESS_SHADER_WRITE_BIT;
+        const VkPipelineStageFlags supportedStages = mQueue->mOwnerDevice->mSupportedStages;
+        const VkPipelineStageFlags attachmentStages =
+            VulkanQueue::deriveStageFromTextureAccessFlags(attachmentAccess) & supportedStages;
 
         std::array<VkSubpassDependency, 2> dependencies;
+        // Earlier attachment writes, and earlier shader reads and storage writes of these textures
+        // (write after read, write after write), including compute.
+        // For a window, COLOR_ATTACHMENT_OUTPUT in the source stages chains this dependency to the
+        // wait on the image acquire semaphore (which waits at that stage), so the transition from
+        // UNDEFINED happens only after the presentation engine is done reading the image.
         dependencies[0].srcSubpass = VK_SUBPASS_EXTERNAL;
         dependencies[0].dstSubpass = 0;
-        dependencies[0].srcStageMask = srcStageMask;
-        dependencies[0].dstStageMask = mNumColourEntries ? VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT
-                                                         : VK_PIPELINE_STAGE_EARLY_FRAGMENT_TESTS_BIT;
-        dependencies[0].srcAccessMask =
-            mNumColourEntries ? VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT : VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT;
-        dependencies[0].dstAccessMask = accessMask;
-        dependencies[0].dependencyFlags = VK_DEPENDENCY_BY_REGION_BIT;
+        dependencies[0].srcStageMask =
+            VulkanQueue::deriveStageFromTextureAccessFlags(attachmentAccess | shaderAccess) & supportedStages;
+        dependencies[0].dstStageMask = attachmentStages;
+        dependencies[0].srcAccessMask = attachmentWrites | VK_ACCESS_SHADER_WRITE_BIT;
+        dependencies[0].dstAccessMask = attachmentAccess;
+        dependencies[0].dependencyFlags = 0;
 
+        // Later uses of the rendered textures: sampling and storage access in any shader stage
+        // (including compute), copies (readback, mipmaps)
+        const VkAccessFlags laterAccess = shaderAccess | VK_ACCESS_TRANSFER_READ_BIT;
         dependencies[1].srcSubpass = 0;
         dependencies[1].dstSubpass = VK_SUBPASS_EXTERNAL;
-        dependencies[1].srcStageMask = srcStageMask;
-        dependencies[1].dstStageMask = VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT;
-        dependencies[1].srcAccessMask = accessMask;
-        dependencies[1].dstAccessMask = VK_ACCESS_SHADER_READ_BIT;
-        dependencies[1].dependencyFlags = VK_DEPENDENCY_BY_REGION_BIT;
+        dependencies[1].srcStageMask = attachmentStages;
+        dependencies[1].dstStageMask = VulkanQueue::deriveStageFromTextureAccessFlags(laterAccess) & supportedStages;
+        dependencies[1].srcAccessMask = attachmentWrites;
+        dependencies[1].dstAccessMask = laterAccess;
+        dependencies[1].dependencyFlags = 0;
+
+        for (const auto& dep : dependencies)
+            OgreAssert(dep.srcStageMask && dep.dstStageMask, "subpass dependency without stages");
 
         VkRenderPassCreateInfo renderPassCreateInfo = {VK_STRUCTURE_TYPE_RENDER_PASS_CREATE_INFO};
         renderPassCreateInfo.attachmentCount = attachmentIdx;
@@ -367,11 +389,8 @@ namespace Ogre
         renderPassCreateInfo.subpassCount = 1u;
         renderPassCreateInfo.pSubpasses = &subpass;
 
-        if(!hasRenderWindow)
-        {
-            renderPassCreateInfo.dependencyCount = dependencies.size();
-            renderPassCreateInfo.pDependencies = dependencies.data();
-        }
+        renderPassCreateInfo.dependencyCount = dependencies.size();
+        renderPassCreateInfo.pDependencies = dependencies.data();
 
         OGRE_VK_CHECK(vkCreateRenderPass( mQueue->mDevice, &renderPassCreateInfo, 0, &fboDesc.mRenderPass ));
 
