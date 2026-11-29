@@ -1114,6 +1114,12 @@ namespace Ogre
     {
         mActiveParameters[gptype] = params;
 
+        if (variabilityMask & (uint16)GPV_GLOBAL)
+        {
+            // copy the values of the referenced shared parameter sets, like the other render systems
+            params->_updateSharedParams();
+        }
+
         int dstUBO = gptype % GPT_PIPELINE_COUNT;
 
         auto sizeBytes = params->getConstantList().size();
