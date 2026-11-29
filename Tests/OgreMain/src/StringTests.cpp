@@ -304,6 +304,21 @@ TEST_F(StringTests,EndsWith)
     EXPECT_FALSE(StringUtil::endsWith("x", String("\0x", 2), false));
 }
 
+TEST_F(StringTests,ToTitleCase)
+{
+    String s = "hello  big world";
+    StringUtil::toTitleCase(s);
+    EXPECT_EQ(s, "Hello  Big World");
+
+    s = "";
+    StringUtil::toTitleCase(s);
+    EXPECT_EQ(s, "");
+
+    s = "a";
+    StringUtil::toTitleCase(s);
+    EXPECT_EQ(s, "A");
+}
+
 TEST_F(StringTests,StartsWith)
 {
     String s = "Hello World!";
