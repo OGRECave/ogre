@@ -220,14 +220,12 @@ namespace Ogre {
     //-----------------------------------------------------------------------
     void StringUtil::toTitleCase(String& str) 
     {
-        String::iterator it = str.begin();
-        *it = toupper(*it);
-        for (; it != str.end() - 1; it++)
+        bool wordStart = true;
+        for (char& c : str)
         {
-            if (*it == ' ') 
-            {
-                *(it + 1) = toupper(*(it + 1));
-            }
+            if (wordStart)
+                c = toupper(static_cast<unsigned char>(c));
+            wordStart = c == ' ';
         }
     }
     //-----------------------------------------------------------------------
