@@ -168,9 +168,9 @@ namespace Ogre
             if( mShadowBuffer && &_srcBuffer != mShadowBuffer.get() )
                 mShadowBuffer->copyData( _srcBuffer, srcOffset, dstOffset, length, discardWholeBuffer );
 
-            mDevice->mGraphicsQueue.getCopyEncoderV1Buffer( false );
-
             VkBuffer srcBuf = srcBuffer->getVkBuffer();
+            mDevice->mGraphicsQueue.getCopyEncoderV1Buffer( false, srcBuf, mBuffer );
+
             VkBufferCopy region = {srcOffset, dstOffset, length};
             vkCmdCopyBuffer( mDevice->mGraphicsQueue.mCurrentCmdBuffer, srcBuf, mBuffer, 1u, &region );
         }

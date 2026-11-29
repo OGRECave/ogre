@@ -28,6 +28,8 @@ THE SOFTWARE.
 
 #include "OgreVulkanQueue.h"
 
+#include <algorithm>
+
 #include "OgreVulkanDevice.h"
 #include "OgreVulkanMappings.h"
 #include "OgreVulkanRenderSystem.h"
@@ -642,7 +644,8 @@ namespace Ogre
             prepareForUpload( buffer, texture );
     }
     //-------------------------------------------------------------------------
-    void VulkanQueue::getCopyEncoderV1Buffer( const bool bDownload )
+    void VulkanQueue::getCopyEncoderV1Buffer( const bool bDownload, VkBuffer srcBuffer,
+                                              VkBuffer dstBuffer )
     {
         OgreAssert(mEncoderState != EncoderGraphicsOpen, "interrupting RenderPass not supported");
         if( mEncoderState != EncoderCopyOpen )
@@ -652,6 +655,27 @@ namespace Ogre
 
             mEncoderState = EncoderCopyOpen;
         }
+
+        // A copy that reads what an earlier copy in this encoder wrote, or writes what it wrote
+        // or read (e.g. a chain of buffer copies, or two uploads to the same buffer), must wait
+        // for it. Independent copies (e.g. uploads to different buffers) do not.
+        auto contains = []( const FastArray<VkBuffer> &buffers, VkBuffer buffer )
+        { return std::find( buffers.begin(), buffers.end(), buffer ) != buffers.end(); };
+        const bool readAfterWrite = contains( mCopyWrittenBuffers, srcBuffer );
+        const bool writeAfterWrite = contains( mCopyWrittenBuffers, dstBuffer );
+        const bool writeAfterRead = contains( mCopyReadBuffers, dstBuffer );
+        if( readAfterWrite || writeAfterWrite || writeAfterRead )
+        {
+            VkMemoryBarrier memBarrier = {VK_STRUCTURE_TYPE_MEMORY_BARRIER};
+            memBarrier.srcAccessMask = VK_ACCESS_TRANSFER_WRITE_BIT;
+            memBarrier.dstAccessMask = VK_ACCESS_TRANSFER_READ_BIT | VK_ACCESS_TRANSFER_WRITE_BIT;
+            vkCmdPipelineBarrier( mCurrentCmdBuffer, VK_PIPELINE_STAGE_TRANSFER_BIT,
+                                  VK_PIPELINE_STAGE_TRANSFER_BIT, 0, 1u, &memBarrier, 0u, 0, 0u, 0 );
+            mCopyWrittenBuffers.clear();
+            mCopyReadBuffers.clear();
+        }
+        mCopyWrittenBuffers.push_back( dstBuffer );
+        mCopyReadBuffers.push_back( srcBuffer );
 
         if( !bDownload )
         {
@@ -753,6 +777,8 @@ namespace Ogre
 
         mCopyDownloadTextures.clear();
         mCopyDownloadBuffers.clear();
+        mCopyWrittenBuffers.clear();
+        mCopyReadBuffers.clear();
 
         mEncoderState = EncoderClosed;
     }
