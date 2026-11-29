@@ -48,7 +48,7 @@ namespace Ogre {
 
     EGLSupport::EGLSupport(int profile)
         : GLNativeSupport(profile), mGLDisplay(0),
-          mNativeDisplay(EGL_DEFAULT_DISPLAY), hasEGL15(false)
+          mNativeDisplay(EGL_DEFAULT_DISPLAY), mNativePlatform(0), hasEGL15(false)
     {
     }
 
@@ -84,6 +84,12 @@ namespace Ogre {
                     break;
                 }
             }
+        }
+        else if (eglGetPlatformDisplay_ && mNativePlatform)
+        {
+            // eglGetDisplay may take the native display for another platform's, e.g. with EGL_PLATFORM=wayland
+            mGLDisplay = eglGetPlatformDisplay_(mNativePlatform, (void*)mNativeDisplay, nullptr);
+            EGL_CHECK_ERROR
         }
         else
 #endif

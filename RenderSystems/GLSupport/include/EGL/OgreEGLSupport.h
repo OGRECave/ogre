@@ -71,6 +71,8 @@ namespace Ogre {
         protected:
             EGLDisplay mGLDisplay;
             NativeDisplayType mNativeDisplay;
+            /// platform of mNativeDisplay for eglGetPlatformDisplay, 0 to let eglGetDisplay guess
+            EGLenum mNativePlatform;
 
             bool mIsExternalDisplay;
 
