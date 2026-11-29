@@ -1002,13 +1002,13 @@ namespace Ogre
         }
 
         mVertexInputs.clear();
-        uint32 uvCount = 0;
         for (auto elem : op.vertexData->vertexDeclaration->getElements())
         {
             VkVertexInputAttributeDescription inputDesc;
             inputDesc.location = VERTEX_ATTRIBUTE_INDEX[elem.getSemantic() - 1];
+            // uvN is at TEXCOORD0 + N, also when not all lower indices are present (like GL3+)
             if (elem.getSemantic() == VES_TEXTURE_COORDINATES)
-                inputDesc.location += uvCount++;
+                inputDesc.location += elem.getIndex();
 
             inputDesc.format = VulkanMappings::get( elem.getType() );
             inputDesc.binding = elem.getSource();
