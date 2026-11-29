@@ -293,6 +293,15 @@ TEST_F(StringTests,EndsWith)
     EXPECT_FALSE(StringUtil::endsWith(s, "hello"));
     EXPECT_FALSE(StringUtil::endsWith(s, "world!", false));
     EXPECT_FALSE(StringUtil::endsWith(s, "", false));
+
+    // pattern longer than the string
+    EXPECT_FALSE(StringUtil::endsWith("ld!", "world!"));
+    EXPECT_FALSE(StringUtil::endsWith("ld!", "world!", false));
+    EXPECT_FALSE(StringUtil::endsWith(String(20, 'a'), String(40, 'a')));
+    // reading before the string would compare against whatever precedes it,
+    // which commonly starts with a 0 byte
+    EXPECT_FALSE(StringUtil::endsWith("x", String("\0x", 2)));
+    EXPECT_FALSE(StringUtil::endsWith("x", String("\0x", 2), false));
 }
 
 TEST_F(StringTests,StartsWith)

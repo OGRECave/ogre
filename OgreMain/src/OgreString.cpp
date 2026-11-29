@@ -246,7 +246,7 @@ namespace Ogre {
     //-----------------------------------------------------------------------
     bool StringUtil::endsWith(const String& str, const String& pattern, bool lowerCase)
     {
-        if (pattern.empty())
+        if (pattern.empty() || pattern.size() > str.size())
             return false;
 
         size_t offset = str.size() - pattern.size();
@@ -256,7 +256,7 @@ namespace Ogre {
             return strnicmp(str.c_str() + offset, pattern.c_str(), pattern.size()) == 0;
         }
 
-        return strncmp(str.c_str() + offset, pattern.c_str(), pattern.size()) == 0;
+        return str.compare(offset, pattern.size(), pattern) == 0;
     }
     //-----------------------------------------------------------------------
     String StringUtil::standardisePath(const String& init)
