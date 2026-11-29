@@ -694,6 +694,12 @@ CS_VECTOR_OPS(4);
 TYPEMAP_SEQUENCE_FOR(Ogre::Vector2, len == 2, "Sequence[float] of length 2")
 TYPEMAP_SEQUENCE_FOR(Ogre::Vector3, len == 3, "Sequence[float] of length 3")
 TYPEMAP_SEQUENCE_FOR(Ogre::Vector4, len == 4, "Sequence[float] of length 4")
+// The float typedefs are distinct names to SWIG even when Real is float, so
+// methods declared with them (Pose::addVertex, Renderable::setCustomParameter)
+// need their own sequence typemaps.
+TYPEMAP_SEQUENCE_FOR(Ogre::Vector2f, len == 2, "Sequence[float] of length 2")
+TYPEMAP_SEQUENCE_FOR(Ogre::Vector3f, len == 3, "Sequence[float] of length 3")
+TYPEMAP_SEQUENCE_FOR(Ogre::Vector4f, len == 4, "Sequence[float] of length 4")
 TYPEMAP_SEQUENCE_FOR(Ogre::Quaternion, len == 4, "Sequence[float] of length 4")
 TYPEMAP_SEQUENCE_FOR(Ogre::ColourValue, len >= 3 && len <= 4, "Sequence[float] of length 3 or 4")
 #endif

@@ -55,6 +55,20 @@ class SequenceTest(unittest.TestCase):
             with self.assertRaises(TypeError):
                 plane.getDistance(invalid)
 
+    def test_vector3f_arguments(self):
+        pose = Ogre.Pose(0)
+        pose.addVertex(0, (1.0, 2.0, 3.0))
+        pose.addVertex(1, Ogre.Vector3(4.0, 5.0, 6.0))
+
+    def test_vector4f_arguments(self):
+        light = Ogre.Light()
+        light.setCustomParameter(0, (1.0, 2.0, 3.0, 4.0))
+        self.assertEqual(tuple(light.getCustomParameter(0)), (1.0, 2.0, 3.0, 4.0))
+        light.setCustomParameter(1, Ogre.Vector4(5.0, 6.0, 7.0, 8.0))
+        self.assertEqual(tuple(light.getCustomParameter(1)), (5.0, 6.0, 7.0, 8.0))
+        with self.assertRaises(TypeError):
+            light.setCustomParameter(2, (1.0, 2.0, 3.0))
+
 
 @unittest.skipUnless(np, "numpy not installed")
 class NumpyTest(unittest.TestCase):
