@@ -44,6 +44,7 @@ THE SOFTWARE.
 #include "OgreMeshSerializer.h"
 #include "OgreMesh.h"
 #include "OgreSubMesh.h"
+#include "OgreSubEntity.h"
 #include "OgreSkeletonManager.h"
 #include "OgreCompositorManager.h"
 #include "OgreTextureManager.h"
@@ -449,6 +450,27 @@ TEST_F(MeshTests, EntityAfterMeshUnload)
 
     entity->getMesh()->load();
     EXPECT_GT(entity->getNumSubEntities(), 0u);
+}
+
+TEST_F(MeshTests, EntityMaterialLodBias)
+{
+    auto sceneMgr = mRoot->createSceneManager();
+    Camera* cam = sceneMgr->createCamera("cam"); // looks down -Z
+    sceneMgr->getRootSceneNode()->createChildSceneNode()->attachObject(cam);
+
+    // material LOD 1 starts at a distance of 100
+    MaterialPtr mat = MaterialManager::getSingleton().create("LodBiasMat", RGN_DEFAULT);
+    mat->setLodLevels({100});
+
+    MeshManager::getSingleton().createPlane("LodBiasPlane", RGN_DEFAULT, Plane(Vector3::UNIT_Z, 0), 1, 1);
+    Entity* ent = sceneMgr->createEntity("LodBiasPlane");
+    ent->setMaterial(mat);
+    sceneMgr->getRootSceneNode()->createChildSceneNode(Vector3(0, 0, -50))->attachObject(ent);
+
+    // a material bias of 0.2 makes the entity at 50 use LOD 1
+    ent->setMaterialLodBias(0.2);
+    ent->_notifyCurrentCamera(cam);
+    EXPECT_EQ(ent->getSubEntity(0)->_getMaterialLodIndex(), 1);
 }
 
 TEST_F(MeshTests, CurvedPlaneOddSegmentsCentred)
