@@ -262,7 +262,7 @@ namespace Ogre {
         String path = init;
 
         std::replace( path.begin(), path.end(), '\\', '/' );
-        if( path[path.length() - 1] != '/' )
+        if (!path.empty() && path.back() != '/')
             path += '/';
 
         return path;
