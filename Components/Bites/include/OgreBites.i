@@ -21,8 +21,12 @@
 %include stdint.i
 %import "Ogre.i"
 
+%import "OgreComponents.h"
 #ifndef SWIGPYTHON
 %import "OgreOverlay.i"
+#ifdef OGRE_BUILD_COMPONENT_RTSHADERSYSTEM
+%import "OgreRTShader.i"
+#endif
 #else
 namespace Ogre { typedef String DisplayString; }
 #endif
