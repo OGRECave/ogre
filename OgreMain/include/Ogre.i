@@ -382,7 +382,7 @@ typedef uint8_t uint8;
 %template(UnaryOptionList) std::map<std::string, bool>;
 %template(IndexMap) std::vector<unsigned short>;
 ADD_REPR(TRect)
-%template(Rect) Ogre::TRect<long>;
+%template(Rect) Ogre::TRect<int>;
 %template(FloatRect) Ogre::TRect<float>;
 %ignore Ogre::findCommandLineOpts; // not needed in python
 
