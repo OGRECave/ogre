@@ -82,8 +82,9 @@ namespace Ogre
         bufferCi.size = mSizeInBytes;
         bufferCi.usage = mTarget;
 
+        // copies may go both ways (e.g. HardwareBuffer::copyData from a vertex buffer)
         if((mUsage & HBU_CPU_ONLY) == 0)
-            bufferCi.usage |= VK_BUFFER_USAGE_TRANSFER_DST_BIT;
+            bufferCi.usage |= VK_BUFFER_USAGE_TRANSFER_DST_BIT | VK_BUFFER_USAGE_TRANSFER_SRC_BIT;
 
         VmaAllocationCreateInfo allocInfo = {};
         allocInfo.usage = getVmaUsage(mUsage);
