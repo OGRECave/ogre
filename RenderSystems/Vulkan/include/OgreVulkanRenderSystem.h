@@ -67,7 +67,10 @@ namespace Ogre
 
         HardwareBufferPtr mAutoParamsBuffer;
         uint32 mAutoParamsBufferPos;
+        /// bytes of the auto params buffer used by each frame in flight
         std::vector<uint32> mAutoParamsBufferUsage;
+        /// the frame mAutoParamsBufferUsage was last written for
+        uint8 mAutoParamsFrameIdx = 0xFF;
 
         void resizeAutoParamsBuffer(size_t size);
 

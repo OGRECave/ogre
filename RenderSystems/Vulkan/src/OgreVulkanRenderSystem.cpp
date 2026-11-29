@@ -995,7 +995,6 @@ namespace Ogre
         {
             // ensure scissor is set
             vkCmdSetScissor(mActiveDevice->mGraphicsQueue.mCurrentCmdBuffer, 0u, 1, &mScissorRect);
-            mAutoParamsBufferUsage[mActiveDevice->mGraphicsQueue.mCurrentFrameIdx] = 0;
             executeRenderPassDescriptorDelayedActions();
             // new render pass, possibly in a new command buffer
             resetBoundState();
@@ -1125,6 +1124,16 @@ namespace Ogre
         auto sizeBytes = params->getConstantList().size();
         if(sizeBytes && dstUBO < 2)
         {
+            // A frame index is reused only after its fence signalled, so its previous data is
+            // free then. Count per frame, not per render pass: resetting at every render pass
+            // let a frame with much data wrap around onto its own, not yet executed, draws.
+            const uint8 frameIdx = mActiveDevice->mGraphicsQueue.mCurrentFrameIdx;
+            if (frameIdx != mAutoParamsFrameIdx)
+            {
+                mAutoParamsBufferUsage[frameIdx] = 0;
+                mAutoParamsFrameIdx = frameIdx;
+            }
+
             auto step =
                 alignToNextMultiple(sizeBytes, mDevice->mDeviceProperties.limits.minUniformBufferOffsetAlignment);
             mUBOInfo[dstUBO].range = sizeBytes;
