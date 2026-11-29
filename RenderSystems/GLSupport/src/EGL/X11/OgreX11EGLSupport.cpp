@@ -36,6 +36,8 @@ THE SOFTWARE.
 
 #include "OgreGLUtil.h"
 
+#include <EGL/eglext.h>
+
 namespace Ogre {
     GLNativeSupport* getGLSupport(int profile)
     {
@@ -193,6 +195,8 @@ namespace Ogre {
         {
             if(!mNativeDisplay)
                 mNativeDisplay = getNativeDisplay();
+            if (mNativeDisplay != EGL_DEFAULT_DISPLAY)
+                mNativePlatform = EGL_PLATFORM_X11_EXT;
             return EGLSupport::getGLDisplay();
         }
         return mGLDisplay;
