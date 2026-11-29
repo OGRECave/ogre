@@ -605,12 +605,17 @@ namespace Ogre
     //-------------------------------------------------------------------------
     void VulkanWindow::swapBuffers( void )
     {
-        mSwapchainStatus = SwapchainUsedInRendering;
         if( mSwapchainStatus == SwapchainAcquired || mSwapchainStatus == SwapchainPendingSwap )
         {
-            // Ogre never rendered to this window. There's nothing to present.
-            // Pass the currently acquired swapchain onto the next frame.
-            // Or alternatively, swapBuffers was called twice in a row
+            // Ogre never rendered to this window (e.g. a hidden window while rendering to
+            // textures). There's nothing to present: the image is still in an undefined layout
+            // and nothing waited on its acquire semaphore. Pass the currently acquired image onto
+            // the next frame. Or alternatively, swapBuffers was called twice in a row.
+            if( mSwapchainStatus == SwapchainAcquired )
+            {
+                // still end the frame, so that the work recorded for it is submitted
+                mDevice->commitAndNextCommandBuffer( SubmissionType::NewFrameIdx );
+            }
             return;
         }
 
