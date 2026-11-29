@@ -502,7 +502,12 @@ void GLSLangProgram::prepareImpl()
         def.arraySize = program.getUniformArraySize(i);
         def.physicalIndex = isUBO ? uoffset : mConstantDefs->bufferSize * 4;
         def.constType = constType;
-        bool doPadding = isUBO && GpuConstantDefinition::getElementSize(def.constType, false) > 1;
+        // std140 pads array elements and matrix columns to a vec4. A single vec2 or vec3 is not
+        // padded: the next scalar follows it directly (at +8 or +12 bytes), so writing a padded
+        // vector (e.g. camera_position, x y z 1) would overwrite that scalar.
+        auto elementSize = GpuConstantDefinition::getElementSize(def.constType, false);
+        bool isArray = program.getUniform(i).arrayStride > 0;
+        bool doPadding = isUBO && elementSize > 1 && (isArray || elementSize > 3);
         def.elementSize = GpuConstantDefinition::getElementSize(def.constType, doPadding);
 
         mConstantDefs->bufferSize += def.arraySize * def.elementSize;
