@@ -118,6 +118,7 @@ namespace Ogre
         mActiveDevice( 0 ),
         mDevice( 0 ),
         mCurrentRenderPassDescriptor( 0 ),
+        mActiveRenderPassDescriptor( 0 ),
         mHasValidationLayers( false ),
         CreateDebugReportCallback( 0 ),
         DestroyDebugReportCallback( 0 ),
@@ -987,6 +988,7 @@ namespace Ogre
     void VulkanRenderSystem::_endFrame( void )
     {
         endRenderPassDescriptor();
+        flushPendingClear();
         //mActiveDevice->commitAndNextCommandBuffer( SubmissionType::EndFrameAndSwap );
     }
     //-------------------------------------------------------------------------
@@ -1151,13 +1153,7 @@ namespace Ogre
         RenderSystem::_render( op );
 
         if(mActiveDevice->mGraphicsQueue.getEncoderState() != VulkanQueue::EncoderGraphicsOpen)
-        {
-            // ensure scissor is set
-            vkCmdSetScissor(mActiveDevice->mGraphicsQueue.mCurrentCmdBuffer, 0u, 1, &mScissorRect);
-            executeRenderPassDescriptorDelayedActions();
-            // new render pass, possibly in a new command buffer
-            resetBoundState();
-        }
+            beginRenderPass();
 
         mVertexInputs.clear();
         for (auto elem : op.vertexData->vertexDeclaration->getElements())
@@ -1513,14 +1509,36 @@ namespace Ogre
     {
         mActiveDevice->mGraphicsQueue.endAllEncoders( false );
         mCurrentRenderPassDescriptor->performLoadActions();
+        mActiveRenderPassDescriptor = mCurrentRenderPassDescriptor;
         mActiveDevice->mGraphicsQueue.getGraphicsEncoder();
+    }
+    //-------------------------------------------------------------------------
+    void VulkanRenderSystem::beginRenderPass()
+    {
+        // ensure scissor is set
+        vkCmdSetScissor(mActiveDevice->mGraphicsQueue.mCurrentCmdBuffer, 0u, 1, &mScissorRect);
+        executeRenderPassDescriptorDelayedActions();
+        // new render pass, possibly in a new command buffer
+        resetBoundState();
     }
     //-------------------------------------------------------------------------
     void VulkanRenderSystem::endRenderPassDescriptor()
     {
-        if( mCurrentRenderPassDescriptor )
+        if( mActiveRenderPassDescriptor )
         {
-            mCurrentRenderPassDescriptor->performStoreActions();
+            mActiveRenderPassDescriptor->performStoreActions();
+            mActiveRenderPassDescriptor = 0;
+        }
+    }
+    //-------------------------------------------------------------------------
+    void VulkanRenderSystem::flushPendingClear()
+    {
+        // a clear without any draw after it: run an empty render pass that only clears
+        if (mCurrentRenderPassDescriptor && mCurrentRenderPassDescriptor->hasPendingClear() &&
+            mActiveDevice->mGraphicsQueue.getEncoderState() != VulkanQueue::EncoderGraphicsOpen)
+        {
+            beginRenderPass();
+            endRenderPassDescriptor();
         }
     }
     //-------------------------------------------------------------------------
@@ -1714,19 +1732,35 @@ namespace Ogre
         if (!target)
             return;
 
-        if(auto win = dynamic_cast<VulkanWindow*>(target))
+        VulkanRenderPassDescriptor* next = mCurrentRenderPassDescriptor;
+        if (auto win = dynamic_cast<VulkanWindow*>(target))
+            next = win->getRenderPassDescriptor();
+        if (auto rtt = dynamic_cast<VulkanRenderTexture*>(target))
+            next = rtt->getRenderPassDescriptor();
+
+        if (next != mCurrentRenderPassDescriptor)
         {
-            mCurrentRenderPassDescriptor = win->getRenderPassDescriptor();
-        }
-        if(auto rtt = dynamic_cast<VulkanRenderTexture*>(target))
-        {
-            mCurrentRenderPassDescriptor = rtt->getRenderPassDescriptor();
+            // finish the previous target: its open render pass and a clear nothing drew after
+            endRenderPassDescriptor();
+            flushPendingClear();
+            mCurrentRenderPassDescriptor = next;
         }
     }
     void VulkanRenderSystem::clearFrameBuffer(unsigned int buffers, const ColourValue& colour, float depth,
                                               unsigned short stencil)
     {
-        mCurrentRenderPassDescriptor->setClearColour(colour);
-        mCurrentRenderPassDescriptor->setClearDepth(depth);
+        auto rpd = mCurrentRenderPassDescriptor;
+        if (!rpd || !buffers)
+            return;
+
+        if (buffers & FBT_COLOUR)
+            rpd->setClearColour(colour);
+        if (buffers & FBT_DEPTH)
+            rpd->setClearDepth(depth);
+        if (buffers & FBT_STENCIL)
+            rpd->setClearStencil(stencil);
+
+        // the load operations of the next render pass clear
+        rpd->addPendingClear(buffers);
     }
 }  // namespace Ogre
