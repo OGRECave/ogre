@@ -195,7 +195,8 @@ namespace Ogre {
         {
             if(!mNativeDisplay)
                 mNativeDisplay = getNativeDisplay();
-            mNativePlatform = EGL_PLATFORM_X11_EXT;
+            if (mNativeDisplay != EGL_DEFAULT_DISPLAY)
+                mNativePlatform = EGL_PLATFORM_X11_EXT;
             return EGLSupport::getGLDisplay();
         }
         return mGLDisplay;
