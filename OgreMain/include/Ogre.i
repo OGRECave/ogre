@@ -424,6 +424,10 @@ SHARED_PTR_NONE(std::vector<Ogre::String>)
 %ignore Ogre::Vector<3, Ogre::Real>::Vector(float, float);
 %ignore Ogre::Vector<3, Ogre::Real>::Vector(float, float, float, float);
 %ignore Ogre::Vector<3, Ogre::Real>::xyz;
+%ignore Ogre::Vector<2, int>::Vector(int, int, int);
+%ignore Ogre::Vector<2, int>::Vector(int, int, int, int);
+%ignore Ogre::Vector<2, int>::xy;
+%ignore Ogre::Vector<2, int>::xyz;
 %ignore Ogre::Vector<3, int>::Vector(int, int, int, int);
 %ignore Ogre::Vector<3, int>::xyz;
 %ignore Ogre::Vector<4, Ogre::Real>::Vector(float, float);
@@ -446,6 +450,11 @@ ADD_REPR(Vector)
 
 %extend Ogre::Vector<N, Ogre::Real> SEQUENCE_METHODS
 %enddef
+
+%ignore Ogre::VectorBase<2, int>::VectorBase;
+%template(VectorBase2i) Ogre::VectorBase<2, int>;
+%template(Vector2i) Ogre::Vector<2, int>;
+%extend Ogre::Vector<2, int> SEQUENCE_METHODS
 
 %ignore Ogre::VectorBase<3, int>::VectorBase;
 %template(VectorBase3i) Ogre::VectorBase<3, int>;
