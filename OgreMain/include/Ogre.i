@@ -399,6 +399,7 @@ ADD_REPR(TRect)
 %ignore Ogre::SharedPtr::setNull;
 %ignore Ogre::SharedPtr::isNull;
 %ignore Ogre::SharedPtr::setUseCount;
+%ignore Ogre::SharedPtr::SharedPtr(std::nullptr_t);
 %include "OgreSharedPtr.h"
 %ignore Ogre::Any::getType; // deprecated
 %ignore Ogre::Any::destroy; // deprecated
