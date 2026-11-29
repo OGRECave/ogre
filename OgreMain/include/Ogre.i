@@ -29,7 +29,9 @@ using namespace Ogre;
 %include std_string.i
 %include std_pair.i
 %include std_map.i
+#if !defined(SWIGCSHARP) || SWIG_VERSION >= 0x040200
 %include std_unordered_map.i
+#endif
 %include std_list.i
 %include std_set.i
 %include std_array.i
@@ -1222,7 +1224,9 @@ PTR_TRAITS(Ogre::Texture)
 %ignore Ogre::Mesh::getBoneAssignmentIterator;
 %template(PoseList) std::vector<Ogre::Pose*>;
 %template(SubMeshList) std::vector<Ogre::SubMesh*>;
+#if !defined(SWIGCSHARP) || SWIG_VERSION >= 0x040200
 %template(SubMeshNameMap) std::unordered_map<std::string, unsigned short>;
+#endif
 %apply unsigned short& OUTPUT { unsigned short& outSourceCoordSet, unsigned short& outIndex };
 SHARED_PTR(Mesh);
 %ignore Ogre::Mesh::buildTangentVectors(VertexElementSemantic,unsigned short=0,unsigned short=0,bool=false,bool=false,bool=false);
