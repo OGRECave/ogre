@@ -167,6 +167,10 @@ namespace Ogre {
     {
         OgreAssert(res, "attempting to remove nullptr");
 
+        // removeAll() detached the resource already, e.g. during ResourceGroupManager::shutdownAll()
+        if (!res->getCreator())
+            return;
+
 #if OGRE_RESOURCEMANAGER_STRICT
         if (res->getCreator() != this)
             OGRE_EXCEPT(Exception::ERR_INVALIDPARAMS, "Resource '" + res->getName() + "' was not created by the '" +
