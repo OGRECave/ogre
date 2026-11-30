@@ -46,6 +46,7 @@ THE SOFTWARE.
 #include "OgreSubMesh.h"
 #include "OgreSubEntity.h"
 #include "OgreSkeletonManager.h"
+#include "OgreSkeleton.h"
 #include "OgreCompositorManager.h"
 #include "OgreTextureManager.h"
 #include "OgreFileSystem.h"
@@ -438,6 +439,27 @@ TEST_F(MeshTests, PoseNormalsFromVertexStart)
     float poseData[2][6];
     pose._getHardwareVertexBuffer(&vertexData)->readData(0, sizeof(poseData), poseData);
     EXPECT_EQ(poseData[1][3], 1);
+}
+
+TEST_F(MeshTests, BoneBoundingRadiusFromVertexStart)
+{
+    MeshPtr mesh = MeshManager::getSingleton().createManual("BoneRadiusVertexStart", RGN_DEFAULT);
+    mesh->sharedVertexData = new VertexData();
+    mesh->sharedVertexData->vertexDeclaration->addElement(0, 0, VET_FLOAT3, VES_POSITION);
+    auto vertexBuffer = HardwareBufferManager::getSingleton().createVertexBuffer(sizeof(float) * 3, 2, HBU_CPU_TO_GPU);
+    float positions[2][3] = {{100, 0, 0}, {1, 0, 0}};
+    vertexBuffer->writeData(0, sizeof(positions), positions, true);
+    mesh->sharedVertexData->vertexBufferBinding->setBinding(0, vertexBuffer);
+    mesh->sharedVertexData->vertexStart = 1;
+    mesh->sharedVertexData->vertexCount = 1;
+
+    auto skeleton = SkeletonManager::getSingleton().create("BoneRadiusVertexStart", RGN_DEFAULT, true);
+    skeleton->createBone();
+    mesh->_notifySkeleton(skeleton);
+    mesh->addBoneAssignment({0, 0, 1});
+
+    mesh->_computeBoneBoundingRadius();
+    EXPECT_EQ(mesh->getBoneBoundingRadius(), 1);
 }
 
 TEST_F(MeshTests, EntityAfterMeshUnload)
