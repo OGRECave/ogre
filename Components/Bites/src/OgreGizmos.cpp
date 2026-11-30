@@ -255,7 +255,7 @@ Vector3 computePlaneHit(const Ray& ray, const Vector3& mDragAxis, const Vector3&
 
 } // namespace
 
-Gizmo::Gizmo(SceneNode* sceneNode, GizmoOperation mode, Viewport* viewport) : mOperation(GO_ROTATE)
+Gizmo::Gizmo(SceneNode* sceneNode, GizmoOperation mode, Viewport* viewport) : mOperation(mode)
 {
     mViewport = viewport;
 
@@ -333,8 +333,6 @@ void Gizmo::setTargetNode(SceneNode* target)
 
 void Gizmo::setOperation(GizmoOperation mode)
 {
-    if (mOperation == mode)
-        return;
     mOperation = mode;
 
     for (int axis = 0; axis < 3; ++axis)
