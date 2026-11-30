@@ -459,7 +459,7 @@ namespace Ogre {
         // Lock all the old buffers for reading
         for (const auto& it : oldBindingMap)
         {
-            assert(it.second->getNumVertices() >= vertexCount);
+            assert(it.second->getNumVertices() >= vertexStart + vertexCount);
 
             oldBufferVertexSizes[it.first] = it.second->getVertexSize();
             oldBufferLocks[it.first] = (uint8*)it.second->lock(HardwareBuffer::HBL_READ_ONLY);
@@ -505,7 +505,7 @@ namespace Ogre {
                 const VertexElement* oldElem = newToOldElementMap[&newElem];
                 auto oldBufferNo = oldElem->getSource();
                 auto newBufferNo = newElem.getSource();
-                auto pSrc = oldBufferLocks[oldBufferNo] + v * oldBufferVertexSizes[oldBufferNo];
+                auto pSrc = oldBufferLocks[oldBufferNo] + (vertexStart + v) * oldBufferVertexSizes[oldBufferNo];
                 auto pDst = newBufferLocks[newBufferNo] + v * newBufferVertexSizes[newBufferNo];
                 memcpy(pDst + newElem.getOffset(), pSrc + oldElem->getOffset(), newElem.getSize());
             }
@@ -530,7 +530,9 @@ namespace Ogre {
 
         // Assign new binding and declaration
         vertexDeclaration = newDeclaration;
-        vertexBufferBinding = newBinding;       
+        vertexBufferBinding = newBinding;
+        // the new buffers hold exactly our vertices
+        vertexStart = 0;
         // after this is complete, new manager should be used
         mMgr = pManager;
         mDeleteDclBinding = true; // because we created these through a manager
