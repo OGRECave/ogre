@@ -706,50 +706,64 @@ bool Gizmo::pickAxis(Ray& ray)
     constexpr Real t = 0.25f; // plane/ring thickness
     constexpr Real R = 3.0f;  // ring radius
 
-    struct PickVolume
-    {
-        PlaneBoundedVolume vol;
-        AXIS axis;
-        GizmoOperation mode;
-    };
-
-    const PickVolume volumes[] = {
-        {makeBox({0, -r, -r}, {axisLen, r, r}), AXIS_X, GO_TRANSLATE},
-        {makeBox({-r, 0, -r}, {r, axisLen, r}), AXIS_Y, GO_TRANSLATE},
-        {makeBox({-r, -r, 0}, {r, r, axisLen}), AXIS_Z, GO_TRANSLATE},
-        {makeBox({0, 0, -t}, {s, s, t}), AXIS_XY, GO_TRANSLATE},
-        {makeBox({-t, 0, 0}, {t, s, s}), AXIS_YZ, GO_TRANSLATE},
-        {makeBox({0, -t, 0}, {s, t, s}), AXIS_XZ, GO_TRANSLATE},
-        {makeBox({-t, -(R + t), -(R + t)}, {t, R + t, R + t}), AXIS_X, GO_ROTATE},
-        {makeBox({-(R + t), -t, -(R + t)}, {R + t, t, R + t}), AXIS_Y, GO_ROTATE},
-        {makeBox({-(R + t), -(R + t), -t}, {R + t, R + t, t}), AXIS_Z, GO_ROTATE},
-    };
-
     Real bestT = Math::POS_INFINITY;
     AXIS bestAxis = AXIS_NONE;
 
-    for (const auto& v : volumes)
+    if (mOperation == GO_ROTATE)
     {
-        if (mOperation == GO_ROTATE)
+        struct Ring
         {
-            if (v.mode != GO_ROTATE)
-                continue;
-        }
-        else if (mOperation == GO_TRANSLATE || mOperation == GO_SCALE)
-        {
-            if (v.mode == GO_ROTATE)
-                continue;
-        }
-        else
-        {
-            continue;
-        }
+            Vector3 normal;
+            AXIS axis;
+        };
 
-        std::pair<bool, Real> hit = localRay.intersects(v.vol);
-        if (hit.first && hit.second < bestT)
+        const Ring rings[] = {
+            {Vector3::UNIT_X, AXIS_X},
+            {Vector3::UNIT_Y, AXIS_Y},
+            {Vector3::UNIT_Z, AXIS_Z},
+        };
+
+        // the rings are an annulus, so test the distance to the ring axis
+        for (const auto& ring : rings)
         {
+            auto hit = localRay.intersects(Plane(ring.normal, Vector3::ZERO));
+            if (!hit.first || hit.second >= bestT)
+                continue;
+
+            const Vector3 point = localRay.getPoint(hit.second);
+            const Vector3 radial = point - ring.normal * point.dotProduct(ring.normal);
+            if (Math::Abs(radial.length() - R) > t)
+                continue;
+
             bestT = hit.second;
-            bestAxis = v.axis;
+            bestAxis = ring.axis;
+        }
+    }
+    else
+    {
+        struct PickVolume
+        {
+            PlaneBoundedVolume vol;
+            AXIS axis;
+        };
+
+        const PickVolume volumes[] = {
+            {makeBox({0, -r, -r}, {axisLen, r, r}), AXIS_X},
+            {makeBox({-r, 0, -r}, {r, axisLen, r}), AXIS_Y},
+            {makeBox({-r, -r, 0}, {r, r, axisLen}), AXIS_Z},
+            {makeBox({0, 0, -t}, {s, s, t}), AXIS_XY},
+            {makeBox({-t, 0, 0}, {t, s, s}), AXIS_YZ},
+            {makeBox({0, -t, 0}, {s, t, s}), AXIS_XZ},
+        };
+
+        for (const auto& v : volumes)
+        {
+            std::pair<bool, Real> hit = localRay.intersects(v.vol);
+            if (hit.first && hit.second < bestT)
+            {
+                bestT = hit.second;
+                bestAxis = v.axis;
+            }
         }
     }
 
