@@ -803,14 +803,9 @@ void Gizmo::highlightAxis(int axis)
 
 Ray Gizmo::toLocalRay(const Ray& worldRay) const
 {
-    Matrix4 inv = mGizmoNode->_getFullTransform().inverse();
+    const Matrix4 inv = mGizmoNode->_getFullTransform().inverse();
 
-    Vector3 localOrigin = inv * worldRay.getOrigin();
-    Vector3 localDir = inv.linear().inverse().transpose() * worldRay.getDirection();
-
-    localDir.normalise();
-
-    return Ray(localOrigin, localDir);
+    return Ray(inv * worldRay.getOrigin(), (inv.linear() * worldRay.getDirection()).normalisedCopy());
 }
 
 CameraGizmo::CameraGizmo(Viewport* viewport)
