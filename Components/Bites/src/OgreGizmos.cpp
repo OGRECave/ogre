@@ -919,14 +919,19 @@ bool CameraGizmo::snapCamera(int faceIndex) const
     };
 
     auto* cameraNode = mCamera->getParentSceneNode();
-    Vector3 camDir = cameraNode->_getDerivedOrientation() * Vector3::NEGATIVE_UNIT_Z;
-    Vector3 camPos = cameraNode->_getDerivedPosition();
+    const Vector3 camDir = cameraNode->_getDerivedOrientation() * Vector3::NEGATIVE_UNIT_Z;
+    const Vector3 camPos = cameraNode->_getDerivedPosition();
     Real dist = -camDir.dotProduct(camPos);
     if (dist < 0.01f)
         dist = 1.0f;
-    Vector3 target = camPos + camDir * dist;
+    const Vector3 target = camPos + camDir * dist;
 
-    cameraNode->setPosition(target);
+    // the node position is relative to its parent, while the target is in world space
+    if (auto* parentNode = cameraNode->getParent())
+        cameraNode->setPosition(parentNode->convertWorldToLocalPosition(target));
+    else
+        cameraNode->setPosition(target);
+
     cameraNode->setDirection(directions[faceIndex], Node::TS_WORLD);
     cameraNode->translate(Vector3(0, 0, dist), Node::TS_LOCAL);
     return true;
