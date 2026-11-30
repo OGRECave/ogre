@@ -967,7 +967,8 @@ namespace Ogre {
             }
             vertexPositions.resize( vertexData->vertexCount );
             HardwareBufferLockGuard vertexLock(vbuf, HardwareBuffer::HBL_READ_ONLY);
-            unsigned char* vertex = static_cast<unsigned char*>(vertexLock.pData);
+            unsigned char* vertex = static_cast<unsigned char*>(vertexLock.pData) +
+                                    vertexData->vertexStart * vbuf->getVertexSize();
             float* pFloat;
 
             for(size_t i = 0; i < vertexData->vertexCount; ++i)
