@@ -430,7 +430,10 @@ void Gizmo::startDrag(const Ray& startRay, const Vector3& cameraDir)
         mDragAxisLocal += Vector3::UNIT_Z;
 
     if (mDragAxisLocal.isZeroLength())
+    {
+        stopDrag();
         return;
+    }
 
     const int axisCount =
         ((mActiveAxis & AXIS_X) ? 1 : 0) + ((mActiveAxis & AXIS_Y) ? 1 : 0) + ((mActiveAxis & AXIS_Z) ? 1 : 0);
@@ -465,7 +468,10 @@ void Gizmo::startDrag(const Ray& startRay, const Vector3& cameraDir)
             Plane plane(mDragPlaneNormalLocal, Vector3::ZERO);
             auto r = localRay.intersects(plane);
             if (!r.first)
+            {
+                stopDrag();
                 return;
+            }
             mDragStartHitLocal = localRay.getPoint(r.second);
             return;
         }
@@ -488,7 +494,10 @@ void Gizmo::startDrag(const Ray& startRay, const Vector3& cameraDir)
         Plane plane(mDragPlaneNormalLocal, Vector3::ZERO);
         auto r = startRay.intersects(plane);
         if (!r.first)
+        {
+            stopDrag();
             return;
+        }
         mDragStartHitLocal = startRay.getPoint(r.second);
         return;
     }
@@ -508,7 +517,10 @@ void Gizmo::startDrag(const Ray& startRay, const Vector3& cameraDir)
         Plane plane(mDragAxisLocal, Vector3::ZERO);
         auto r = localRay.intersects(plane);
         if (!r.first)
+        {
+            stopDrag();
             return;
+        }
         mDragStartHitLocal = localRay.getPoint(r.second);
         mDragLastHitLocal = mDragStartHitLocal;
         mDragAccumulatedAngle = Radian(0);
