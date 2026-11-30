@@ -286,12 +286,9 @@ namespace Ogre
     //-------------------------------------------------------------------------
     void VulkanWindow::destroySwapchain( void )
     {
-        for(auto imf : mImageFences)
-        {
-            if(imf == VK_NULL_HANDLE)
-                continue;
-            OGRE_VK_CHECK(vkWaitForFences(mDevice->mDevice, 1, &imf, VK_TRUE, UINT64_MAX));
-        }
+        // the fences cover the submitted command buffers, not the presents that wait on
+        // mRenderFinishedSemaphores; wait for the queues before destroying the semaphores
+        vkDeviceWaitIdle(mDevice->mDevice);
 
         mTexture->unload();
         mDepthTexture->unload();
