@@ -30,7 +30,6 @@
 #include "OgreGLSLExtSupport.h"
 #include "OgreGLSLShader.h"
 #include "OgreGLSLProgramManager.h"
-#include "OgreGL3PlusRenderSystem.h"
 
 namespace Ogre {
 

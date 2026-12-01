@@ -29,7 +29,6 @@ THE SOFTWARE.
 #include "OgreException.h"
 #include "OgreStringConverter.h"
 
-#include "OgreGLRenderSystemCommon.h"
 
 #include "OgreEGLSupport.h"
 #include "OgreEGLWindow.h"

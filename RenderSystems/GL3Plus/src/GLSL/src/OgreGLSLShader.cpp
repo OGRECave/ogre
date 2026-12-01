@@ -26,7 +26,6 @@
   -----------------------------------------------------------------------------
 */
 #include "OgreGpuProgram.h"
-#include "OgreHighLevelGpuProgramManager.h"
 #include "OgreLogManager.h"
 #include "OgreRoot.h"
 #include "OgreStringConverter.h"
