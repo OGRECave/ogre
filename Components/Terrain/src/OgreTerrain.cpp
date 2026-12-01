@@ -3431,7 +3431,7 @@ namespace Ogre
             OGRE_EXCEPT(Exception::ERR_INVALIDPARAMS, 
             "Invalid layer index", "Terrain::getBlendTextureIndex");
 
-        return (layerIndex - 1) % 4;
+        return (layerIndex - 1) / 4;
 
     }
     //---------------------------------------------------------------------
