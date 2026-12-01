@@ -503,7 +503,6 @@ namespace Ogre
     {
         // Retrieve data to copy bone assignments
         const Mesh::VertexBoneAssignmentList& boneAssignments = mesh->getBoneAssignments();
-        size_t curVertexOffset = 0;
 
         // Access shared vertices
         VertexData* sharedVertexData = mesh->sharedVertexData;
@@ -590,18 +589,16 @@ namespace Ogre
             subMesh->resetVertexData(newVertexData);
 
             // Transfer bone assignments to the submesh
-            size_t offset = curVertexOffset + newVertexData->vertexCount;
-            for (auto& b : boneAssignments)
+            for (auto& id : indicesMap)
             {
-                size_t vertexIdx = b.first;
-                if (vertexIdx > offset)
-                    break;
-
-                VertexBoneAssignment boneAssignment = b.second;
-                boneAssignment.vertexIndex = static_cast<unsigned int>(boneAssignment.vertexIndex - curVertexOffset);
-                subMesh->addBoneAssignment(boneAssignment);
+                auto range = boneAssignments.equal_range(id.first);
+                for (auto b = range.first; b != range.second; ++b)
+                {
+                    VertexBoneAssignment boneAssignment = b->second;
+                    boneAssignment.vertexIndex = id.second;
+                    subMesh->addBoneAssignment(boneAssignment);
+                }
             }
-            curVertexOffset = newVertexData->vertexCount + 1;
         }
 
         // Release shared vertex data
