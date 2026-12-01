@@ -27,7 +27,6 @@ THE SOFTWARE.
 */
 #include "OgrePageManager.h"
 #include "OgrePageContentCollectionFactory.h"
-#include "OgrePagedWorldSection.h"
 #include "OgrePageContentFactory.h"
 #include "OgreException.h"
 #include "OgrePagedWorldSection.h"

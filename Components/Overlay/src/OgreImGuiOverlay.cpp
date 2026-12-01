@@ -3,7 +3,6 @@
 // of this distribution and at https://www.ogre3d.org/licensing.
 
 #include <imgui.h>
-#include <imgui_freetype.h>
 
 #include <OgreImGuiOverlay.h>
 #include <OgreHardwareBufferManager.h>

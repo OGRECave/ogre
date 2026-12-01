@@ -26,7 +26,6 @@ THE SOFTWARE.
 */
 #include "OgreOverlayTranslator.h"
 #include "OgreFontManager.h"
-#include "OgreScriptTranslator.h"
 #include "OgreOverlayManager.h"
 #include "OgreOverlayContainer.h"
 

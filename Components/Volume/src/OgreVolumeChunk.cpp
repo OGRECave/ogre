@@ -31,12 +31,10 @@ THE SOFTWARE.
 #include "OgreVolumeIsoSurfaceMC.h"
 #include "OgreVolumeOctreeNodeSplitPolicy.h"
 #include "OgreVolumeTextureSource.h"
-#include "OgreVolumeMeshBuilder.h"
 #include "OgreVolumeDualGridGenerator.h"
 #include "OgreSceneNode.h"
 #include "OgreViewport.h"
 #include "OgreRoot.h"
-#include "OgreVolumeChunk.h"
 
 #include <cmath>
 #include <sstream>
