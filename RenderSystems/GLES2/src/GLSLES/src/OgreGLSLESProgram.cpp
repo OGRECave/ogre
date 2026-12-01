@@ -30,12 +30,10 @@ THE SOFTWARE.
 #include "OgreHighLevelGpuProgramManager.h"
 #include "OgreLogManager.h"
 #include "OgreRoot.h"
-#include "OgreStringConverter.h"
 #include "OgreGLES2RenderSystem.h"
 
 #include "OgreGLSLESProgram.h"
 #include "OgreGLSLESProgramManager.h"
-#include "OgreGLSLPreprocessor.h"
 
 namespace Ogre {
     //-----------------------------------------------------------------------

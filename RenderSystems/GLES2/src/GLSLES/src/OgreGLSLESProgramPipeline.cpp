@@ -27,12 +27,9 @@
  */
 
 #include "OgreGLSLESProgramPipeline.h"
-#include "OgreGLSLESProgram.h"
 #include "OgreGLSLESProgramManager.h"
-#include "OgreGpuProgramManager.h"
 #include "OgreGLES2RenderSystem.h"
 #include "OgreGLUniformCache.h"
-#include "OgreHardwareBufferManager.h"
 #include "OgreRoot.h"
 
 namespace Ogre
