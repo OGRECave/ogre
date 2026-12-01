@@ -129,6 +129,26 @@ TEST_F(TerrainTests, rayIntersectsAllAlignments)
     }
 }
 
+TEST_F(TerrainTests, blendTextureIndex)
+{
+    Terrain t(mSceneMgr);
+
+    Terrain::ImportData imp;
+    imp.terrainSize = 17;
+    imp.maxBatchSize = 9;
+    imp.minBatchSize = 5;
+    imp.worldSize = 100;
+    imp.constantHeight = 0;
+    ASSERT_TRUE(t.prepare(imp));
+
+    // each blend texture holds 4 layers, so layers 1-4 use texture 0 and 5 uses texture 1
+    while (t.getLayerCount() < 6)
+        t.addLayer(Real(100));
+
+    for (uint8 i = 1; i < t.getLayerCount(); ++i)
+        EXPECT_EQ(t.getBlendTextureIndex(i), t.getLayerBlendTextureIndex(i).first);
+}
+
 TEST_F(TerrainTests, create)
 {
     Terrain* t = OGRE_NEW Terrain(mSceneMgr);
