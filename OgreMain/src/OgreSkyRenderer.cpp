@@ -160,8 +160,7 @@ void SceneManager::SkyBoxRenderer::create(
     if (!valid)
     {
         LogManager::getSingleton().logWarning("skybox material " + materialName +
-                                                " is not supported, defaulting");
-        m = MaterialManager::getSingleton().getDefaultSettings();
+                                              " has no supported cube map pass, the sky box may not render correctly");
     }
 
     // Create node
