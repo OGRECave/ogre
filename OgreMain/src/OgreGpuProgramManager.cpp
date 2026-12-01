@@ -29,7 +29,6 @@ THE SOFTWARE.
 #include "OgreGpuProgramManager.h"
 
 #include <memory>
-#include "OgreHighLevelGpuProgramManager.h"
 #include "OgreUnifiedHighLevelGpuProgram.h"
 #include "OgreStreamSerialiser.h"
 
