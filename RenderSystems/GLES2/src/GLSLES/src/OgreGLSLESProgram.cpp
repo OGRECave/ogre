@@ -27,7 +27,6 @@ THE SOFTWARE.
 */
 #include "OgreGLES2Prerequisites.h"
 #include "OgreGpuProgram.h"
-#include "OgreHighLevelGpuProgramManager.h"
 #include "OgreLogManager.h"
 #include "OgreRoot.h"
 #include "OgreGLES2RenderSystem.h"

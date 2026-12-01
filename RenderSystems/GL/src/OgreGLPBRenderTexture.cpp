@@ -26,7 +26,6 @@ THE SOFTWARE.
 -----------------------------------------------------------------------------
 */
 #include "OgreGLPBRenderTexture.h"
-#include "OgreGLContext.h"
 #include "OgreGLHardwarePixelBuffer.h"
 #include "OgreGLNativeSupport.h"
 

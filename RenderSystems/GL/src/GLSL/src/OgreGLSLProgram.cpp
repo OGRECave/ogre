@@ -30,7 +30,6 @@ THE SOFTWARE.
 #include "OgreRenderSystem.h"
 #include "OgreRenderSystemCapabilities.h"
 #include "OgreStringConverter.h"
-#include "OgreHighLevelGpuProgramManager.h"
 #include "OgreLogManager.h"
 
 #include "OgreGLSLProgram.h"
