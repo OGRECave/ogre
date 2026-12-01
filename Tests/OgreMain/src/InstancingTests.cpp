@@ -29,6 +29,7 @@ THE SOFTWARE.
 #include "Ogre.h"
 #include "OgreInstancedEntity.h"
 #include "OgreInstanceBatchShader.h"
+#include "OgreInstanceManager.h"
 #include "RootWithoutRenderSystemFixture.h"
 
 using namespace Ogre;
@@ -53,8 +54,39 @@ TEST_F(Instancing, Bounds) {
     EXPECT_EQ(instanced_entity.getBoundingRadius(), entity->getBoundingRadius());
 }
 
+TEST_F(Instancing, UnshareVerticesBoneAssignments) {
+    MeshPtr mesh = MeshManager::getSingleton().createManual("SharedVertices", RGN_DEFAULT);
+    mesh->createVertexData();
+    mesh->sharedVertexData->vertexDeclaration->addElement(0, 0, VET_FLOAT1, VES_POSITION);
+    auto vbuf = HardwareBufferManager::getSingleton().createVertexBuffer(sizeof(float), 3, HBU_CPU_TO_GPU);
+    mesh->sharedVertexData->vertexBufferBinding->setBinding(0, vbuf);
+    mesh->sharedVertexData->vertexCount = 3;
 
+    for (auto indices : {std::vector<uint16>{1, 0}, std::vector<uint16>{2}})
+    {
+        SubMesh* sub = mesh->createSubMesh();
+        sub->useSharedVertices = true;
+        sub->indexData->indexBuffer = HardwareBufferManager::getSingleton().createIndexBuffer(
+            HardwareIndexBuffer::IT_16BIT, indices.size(), HBU_CPU_TO_GPU);
+        sub->indexData->indexBuffer->writeData(0, indices.size() * sizeof(uint16), indices.data());
+        sub->indexData->indexCount = indices.size();
+    }
+    for (unsigned short i = 0; i < 3; i++)
+        mesh->addBoneAssignment({i, i, 1});
 
+    mRoot->createSceneManager()->createInstanceManager("Unshare", "SharedVertices", RGN_DEFAULT,
+                                                       InstanceManager::ShaderBased, 1);
+
+    auto bones = [](SubMesh* sub) {
+        std::vector<std::pair<unsigned, unsigned short>> ret;
+        for (auto& b : sub->getBoneAssignments())
+            ret.emplace_back(b.second.vertexIndex, b.second.boneIndex);
+        return ret;
+    };
+    using Bones = std::vector<std::pair<unsigned, unsigned short>>;
+    EXPECT_EQ(bones(mesh->getSubMesh(0)), (Bones{{0, 1}, {1, 0}}));
+    EXPECT_EQ(bones(mesh->getSubMesh(1)), (Bones{{0, 2}}));
+}
 
 TEST_F(Instancing, ShaderBatchFromVertexAndIndexStart) {
     MeshPtr mesh = MeshManager::getSingleton().createManual("VertexStart", RGN_DEFAULT);
