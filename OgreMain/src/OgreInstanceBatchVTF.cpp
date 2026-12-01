@@ -144,7 +144,8 @@ namespace Ogre
         
         HardwareVertexBufferSharedPtr buff = baseVertexData->vertexBufferBinding->getBuffer(ve->getSource());
         HardwareBufferLockGuard baseVertexLock(buff, HardwareBuffer::HBL_READ_ONLY);
-        char const *baseBuffer = static_cast<char const*>(baseVertexLock.pData);
+        char const *baseBuffer = static_cast<char const*>(baseVertexLock.pData) +
+                                 baseVertexData->vertexStart * buff->getVertexSize();
 
         for( size_t i=0; i<baseVertexData->vertexCount; ++i )
         {
@@ -171,7 +172,8 @@ namespace Ogre
         
         HardwareVertexBufferSharedPtr buff = baseVertexData->vertexBufferBinding->getBuffer(ve->getSource());
         HardwareBufferLockGuard baseVertexLock(buff, HardwareBuffer::HBL_READ_ONLY);
-        char const *baseBuffer = static_cast<char const*>(baseVertexLock.pData);
+        char const *baseBuffer = static_cast<char const*>(baseVertexLock.pData) +
+                                 baseVertexData->vertexStart * buff->getVertexSize();
 
         for( size_t i=0; i<baseVertexData->vertexCount * mWeightCount; i += mWeightCount)
         {
@@ -515,7 +517,8 @@ namespace Ogre
             HardwareBufferLockGuard thisLock(vertexBuffer, HardwareBuffer::HBL_DISCARD);
             HardwareBufferLockGuard baseLock(baseVertexBuffer, HardwareBuffer::HBL_READ_ONLY);
             char* thisBuf = static_cast<char*>(thisLock.pData);
-            char* baseBuf = static_cast<char*>(baseLock.pData);
+            char* baseBuf = static_cast<char*>(baseLock.pData) +
+                            baseVertexData->vertexStart * baseVertexBuffer->getVertexSize();
 
             //Copy and repeat
             for( size_t j=0; j<mInstancesPerBatch; ++j )
@@ -558,8 +561,8 @@ namespace Ogre
         {
             const size_t vertexOffset = i * mRenderOperation.vertexData->vertexCount / mInstancesPerBatch;
 
-            const uint16 *initBuf16 = static_cast<const uint16 *>(baseLock.pData);
-            const uint32 *initBuf32 = static_cast<const uint32 *>(baseLock.pData);
+            const uint16 *initBuf16 = static_cast<const uint16 *>(baseLock.pData) + baseIndexData->indexStart;
+            const uint32 *initBuf32 = static_cast<const uint32 *>(baseLock.pData) + baseIndexData->indexStart;
 
             for( size_t j=0; j<baseIndexData->indexCount; ++j )
             {
