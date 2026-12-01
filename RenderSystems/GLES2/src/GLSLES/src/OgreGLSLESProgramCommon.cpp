@@ -27,7 +27,6 @@
  */
 
 #include "OgreGLSLESProgramCommon.h"
-#include "OgreGLSLESProgram.h"
 #include "OgreGpuProgramManager.h"
 #include "OgreGLES2RenderSystem.h"
 #include "OgreRoot.h"
