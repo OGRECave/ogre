@@ -4028,7 +4028,7 @@ namespace Ogre
 
 
         // discard out of range
-        if (dist * mWorldSize > distanceLimit)
+        if (distanceLimit && dist * mWorldSize > distanceLimit)
             return 0;
 
         Vector3 terrainIntersectPos = terrainRay.getPoint(dist);
