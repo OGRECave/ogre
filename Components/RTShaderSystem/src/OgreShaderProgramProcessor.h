@@ -103,7 +103,7 @@ protected:
         Operand::OpMask getDestinationParameterMask(unsigned int index) const { return mDstParameterMask[index]; }
 
         /** Return the number of used floats. */ 
-        int getUsedFloatCount();
+        int getUsedFloatCount() const;
         
         /** Return the destination parameter. */
         ParameterPtr getDestinationParameter(int index);

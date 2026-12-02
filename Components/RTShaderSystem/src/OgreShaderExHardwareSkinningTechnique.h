@@ -69,25 +69,25 @@ public:
     Returns the number of bones in the model assigned to the material.
     @see setHardwareSkinningParam()
     */
-    ushort getBoneCount();
+    ushort getBoneCount() const;
 
     /**
     Returns the number of weights/bones affecting a vertex.
     @see setHardwareSkinningParam()
     */
-    ushort getWeightCount();
+    ushort getWeightCount() const;
 
     /**
     Only applicable for dual quaternion skinning.
     @see setHardwareSkinningParam()
     */
-    bool hasCorrectAntipodalityHandling();
+    bool hasCorrectAntipodalityHandling() const;
 
     /**
     Only applicable for dual quaternion skinning.
     @see setHardwareSkinningParam()
     */
-    bool hasScalingShearingSupport();
+    bool hasScalingShearingSupport() const;
 
 
     void setDoBoneCalculations(bool doBoneCalculations);
