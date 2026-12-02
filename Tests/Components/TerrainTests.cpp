@@ -129,6 +129,32 @@ TEST_F(TerrainTests, rayIntersectsAllAlignments)
     }
 }
 
+TEST_F(TerrainTests, rayIntersectsCascade)
+{
+    Terrain::ImportData imp;
+    imp.terrainSize = 17;
+    imp.maxBatchSize = 9;
+    imp.minBatchSize = 5;
+    imp.worldSize = 100;
+    imp.constantHeight = 0;
+
+    Terrain a(mSceneMgr), b(mSceneMgr);
+    ASSERT_TRUE(a.prepare(imp));
+    imp.pos = Vector3(100, 0, 0);
+    ASSERT_TRUE(b.prepare(imp));
+    a.setNeighbour(Terrain::NEIGHBOUR_EAST, &b);
+
+    // starts above a, lands at x = 100 inside b
+    Ray ray(Vector3(0, 10, 0), Vector3(1, -0.1f, 0).normalisedCopy());
+    EXPECT_FALSE(a.rayIntersects(ray).first);
+
+    // distanceLimit 0 means no limit
+    std::pair<bool, Vector3> hit = a.rayIntersects(ray, true);
+    ASSERT_TRUE(hit.first);
+    EXPECT_NEAR(hit.second.x, 100, 0.01f);
+    EXPECT_NEAR(hit.second.y, 0, 0.01f);
+}
+
 TEST_F(TerrainTests, blendTextureIndex)
 {
     Terrain t(mSceneMgr);
