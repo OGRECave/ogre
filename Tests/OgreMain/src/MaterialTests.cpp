@@ -121,3 +121,28 @@ TEST(MaterialTests, DestroyedAfterRoot)
     }
     material.reset();
 }
+
+TEST(MaterialTests, BestTechniqueKeepsMaterialLoaded)
+{
+    Root root("");
+    struct Resolver : MaterialManager::Listener
+    {
+        Technique* handleSchemeNotFound(unsigned short, const String& schemeName, Material* mat,
+                                        unsigned short, const Renderable*) override
+        {
+            auto tech = mat->createTechnique(); // unloads mat
+            tech->setSchemeName(schemeName);
+            return tech;
+        }
+    } resolver;
+    MaterialManager::getSingleton().addListener(&resolver);
+    MaterialManager::getSingleton().setActiveScheme("MyScheme");
+
+    auto mat = MaterialManager::getSingleton().create("Caster", RGN_DEFAULT);
+    mat->createTechnique();
+    mat->load();
+    EXPECT_TRUE(mat->getBestTechnique());
+    EXPECT_TRUE(mat->isLoaded());
+
+    MaterialManager::getSingleton().removeListener(&resolver);
+}
