@@ -30,6 +30,11 @@ THE SOFTWARE.
 #include "OgreRoot.h"
 #include "OgreTerrain.h"
 #include "OgreTerrainQuadTreeNode.h"
+#include "OgreTerrainGroup.h"
+#include "OgreTerrainMaterialGenerator.h"
+#include "OgreMaterialManager.h"
+#include "OgreTextureManager.h"
+#include "OgreWorkQueue.h"
 #include "OgreRay.h"
 #include "OgreFileSystemLayer.h"
 
@@ -181,3 +186,47 @@ TEST_F(TerrainTests, create)
     FileSystemLayer::removeFile("TerrainTest.dat");
 }
 //--------------------------------------------------------------------------
+//--------------------------------------------------------------------------
+struct PlainMaterialGenerator : public TerrainMaterialGenerator
+{
+    PlainMaterialGenerator() { mLayerDecl.push_back(TerrainLayerSampler("albedo", PF_BYTE_RGBA)); }
+    MaterialPtr generate(const Terrain* t) override { return get(t->getMaterialName()); }
+    MaterialPtr generateForCompositeMap(const Terrain* t) override { return get(t->getMaterialName() + "/c"); }
+    void requestOptions(Terrain* t) override { t->_setNormalMapRequired(true); }
+    static MaterialPtr get(const String& name)
+    {
+        return static_pointer_cast<Material>(MaterialManager::getSingleton().createOrRetrieve(name, RGN_DEFAULT).first);
+    }
+};
+
+TEST_F(TerrainTests, groupRecalculatesImportedNeighbourEdges)
+{
+    ConfigFile cf;
+    cf.load(FileSystemLayer(OGRE_VERSION_NAME).getConfigFilePath("plugins.cfg"));
+    try
+    {
+        mRoot->loadPlugin(cf.getSetting("PluginFolder") + "/RenderSystem_Tiny");
+    }
+    catch (const std::exception&)
+    {
+        GTEST_SKIP() << "RenderSystem_Tiny not found";
+    }
+    mRoot->setRenderSystem(mRoot->getAvailableRenderers().front());
+    mRoot->initialise(false);
+    mRoot->createRenderWindow("w", 1, 1, false);
+    mTerrainOpts->setDefaultMaterialGenerator(std::make_shared<PlainMaterialGenerator>());
+
+    TerrainGroup group(mSceneMgr, Terrain::ALIGN_X_Z, 17, 100);
+    group.getDefaultImportSettings().maxBatchSize = 9;
+    group.getDefaultImportSettings().minBatchSize = 5;
+    group.defineTerrain(0, 0, 0.0f);
+    group.defineTerrain(1, 0, 60.0f); // higher east neighbour
+    group.loadAllTerrains(true);
+    while (group.isDerivedDataUpdateInProgress())
+        mRoot->getWorkQueue()->processMainThreadTasks();
+
+    Image normals;
+    group.getTerrain(0, 0)->getTerrainNormalMap()->convertToImage(normals);
+    // the east edge faces away from the higher neighbour
+    EXPECT_LT(normals.getColourAt(16, 8, 0).r, normals.getColourAt(8, 8, 0).r);
+}
