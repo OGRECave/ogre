@@ -64,8 +64,8 @@ public:
     void getResourceFullPath(const ResourcePtr& resource, String& outPath);
     bool copyFile(const String& srcPath, const String& dstPath);
     bool isLodMixed(const Mesh* pMesh);
-    bool isEqual(Real a, Real b);
-    bool isEqual(const Vector3& a, const Vector3& b);
+    bool isEqual(Real a, Real b) const;
+    bool isEqual(const Vector3& a, const Vector3& b) const;
 };
 
 #endif
