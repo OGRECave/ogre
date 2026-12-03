@@ -441,7 +441,7 @@ namespace Ogre {
     void Node::_setDerivedOrientation( const Quaternion& q )
     {
         //find where the node would end up in parent's local space
-        if(mParent)
+        if(mParent && mInheritOrientation)
             setOrientation( mParent->convertWorldToLocalOrientation( q ) );
         else
             setOrientation( q );
