@@ -72,6 +72,8 @@ using namespace std;
 #define OGRE_NODISCARD
 #define OGRE_STATIC_MUTEX(arg)
 #define OGRE_MUTEX(arg)
+// SWIG does not understand the C++11 alignment specifier
+#define alignas(x)
 
 typedef long int time_t;
 
