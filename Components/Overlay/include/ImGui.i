@@ -23,6 +23,12 @@
 %ignore ImGui::DebugLogV;
 %ignore ImGuiSelectionBasicStorage;
 
+// varargs are not passed, so print the string as is instead of using it as format
+%typemap(check) (const char* fmt, ...) {
+    $2 = (void*)$1;
+    $1 = (char*)"%s";
+}
+
 // not needed in high level languages
 %ignore ImGuiTextBuffer;
 
