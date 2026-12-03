@@ -1197,6 +1197,16 @@ TEST(GpuProgramParams, AutoConstantRealWithoutLogicalMap)
     EXPECT_FALSE(params.hasAutoConstants());
 }
 
+TEST(GpuProgramParams, AutoConstantRealInvalidIndex)
+{
+    // a script index of -1 parses to the "no index" sentinel
+    GpuProgramParameters params;
+    params._setLogicalIndexes(std::make_shared<GpuLogicalBufferStruct>());
+    params.setAutoConstantReal(uint32(-1), GpuProgramParameters::ACT_TIME_0_X, 10);
+
+    EXPECT_FALSE(params.hasAutoConstants());
+}
+
 TEST(Billboard, TextureCoords)
 {
     Root root("");
