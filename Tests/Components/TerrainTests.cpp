@@ -155,6 +155,32 @@ TEST_F(TerrainTests, rayIntersectsCascade)
     EXPECT_NEAR(hit.second.y, 0, 0.01f);
 }
 
+TEST_F(TerrainTests, heightClampedToEdge)
+{
+    // height rises along x: 0 at the left edge, 16 at the right
+    const int N = 17;
+    std::vector<float> heights(N * N);
+    for (int y = 0; y < N; y++)
+        for (int x = 0; x < N; x++)
+            heights[y * N + x] = float(x);
+
+    Terrain::ImportData imp;
+    imp.terrainSize = N;
+    imp.maxBatchSize = 9;
+    imp.minBatchSize = 5;
+    imp.worldSize = 160;
+    imp.inputFloat = heights.data();
+
+    Terrain t(mSceneMgr);
+    ASSERT_TRUE(t.prepare(imp));
+
+    for (Real x : {-81.0f, -90.0f, -100.0f, -1000.0f})
+        EXPECT_FLOAT_EQ(t.getHeightAtWorldPosition(x, 0, 0), 0) << "x = " << x;
+    for (Real x : {81.0f, 1000.0f})
+        EXPECT_FLOAT_EQ(t.getHeightAtWorldPosition(x, 0, 0), 16) << "x = " << x;
+    EXPECT_FLOAT_EQ(t.getHeightAtTerrainPosition(-0.5f, -0.5f), 0);
+}
+
 TEST_F(TerrainTests, blendTextureIndex)
 {
     Terrain t(mSceneMgr);
