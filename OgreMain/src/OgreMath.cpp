@@ -102,6 +102,10 @@ namespace Ogre
     //-----------------------------------------------------------------------
     float Math::TanTable (float fValue)
     {
+        // tan is odd, mirror negative angles to stay inside the table
+        if (fValue < 0)
+            return -TanTable(-fValue);
+
         // Convert range to index values, wrap if required
         int idx = int(fValue * mTrigTableFactor) % mTrigTableSize;
         return mTanTable[idx];
