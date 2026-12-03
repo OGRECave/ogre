@@ -91,7 +91,8 @@ namespace Ogre {
             void start(void) override;
             void stop(void) override;
 
-            EGLDisplay getGLDisplay(void);
+            /// platform backends override this to create the display from mNativeDisplay
+            virtual EGLDisplay getGLDisplay(void);
             void setGLDisplay(EGLDisplay val);
             EGLConfig* chooseGLConfig(const EGLint *attribList, EGLint *nElements);
             EGLConfig* getConfigs(EGLint *nElements);

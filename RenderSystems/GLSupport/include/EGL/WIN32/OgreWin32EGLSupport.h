@@ -58,7 +58,7 @@ namespace Ogre {
             NativeDisplayType getNativeDisplay();
 
             //This sets up the native variables then calls EGLSupport::getGLDisplay
-            EGLDisplay getGLDisplay();
+            EGLDisplay getGLDisplay() override;
 
     };
 }
