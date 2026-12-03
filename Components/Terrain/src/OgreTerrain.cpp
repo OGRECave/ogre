@@ -1166,6 +1166,10 @@ namespace Ogre
     //---------------------------------------------------------------------
     float Terrain::getHeightAtTerrainPosition(Real x, Real y) const
     {
+        // clamp to the terrain
+        x = Math::Clamp(x, Real(0), Real(1));
+        y = Math::Clamp(y, Real(0), Real(1));
+
         // get left / bottom points (rounded down)
         Real factor = (Real)mSize - 1.0f;
         Real invFactor = 1.0f / factor;
