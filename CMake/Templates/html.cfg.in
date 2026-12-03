@@ -963,6 +963,12 @@ HTML_EXTRA_STYLESHEET  = "${PROJECT_SOURCE_DIR}/Docs/doxygen-awesome.css" "${PRO
 
 HTML_EXTRA_FILES       =
 
+# The HTML_COLORSTYLE tag can be used to specify the color scheme of the HTML
+# output. Note that doxygen-awesome requires this to be LIGHT, otherwise the
+# doxygen color scheme overrides the dark mode support of the theme.
+
+HTML_COLORSTYLE        = LIGHT
+
 # The HTML_COLORSTYLE_HUE tag controls the color of the HTML output.
 # Doxygen will adjust the colors in the style sheet and background images
 # according to this color. Hue is specified as an angle on a colorwheel,
