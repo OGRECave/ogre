@@ -28,6 +28,8 @@ THE SOFTWARE.
 
 #include "OgreVulkanDescriptorPool.h"
 
+#include <algorithm>
+
 #include "OgreVulkanDevice.h"
 #include "OgreVulkanUtils.h"
 #include "OgreException.h"
@@ -77,7 +79,13 @@ namespace Ogre
     VkDescriptorSet VulkanDescriptorPool::allocate()
     {
         if(mDescriptorsUsedPerPool[mCurrentPoolIdx] == MAX_POOL_CAPACITY)
-            createNewPool();
+        {
+            // after reset() all pools are empty again, so reuse them instead of growing
+            if(mCurrentPoolIdx + 1u < mPools.size())
+                ++mCurrentPoolIdx;
+            else
+                createNewPool();
+        }
 
         VkDescriptorSetAllocateInfo allocInfo = {VK_STRUCTURE_TYPE_DESCRIPTOR_SET_ALLOCATE_INFO};
         allocInfo.descriptorPool = mPools[mCurrentPoolIdx];
@@ -96,5 +104,14 @@ namespace Ogre
 
         mDescriptorsUsedPerPool[mCurrentPoolIdx]++;
         return handle;
+    }
+    //-------------------------------------------------------------------------
+    void VulkanDescriptorPool::reset()
+    {
+        for(auto pool : mPools)
+            OGRE_VK_CHECK(vkResetDescriptorPool( mDevice->mDevice, pool, 0 ));
+
+        std::fill(mDescriptorsUsedPerPool.begin(), mDescriptorsUsedPerPool.end(), 0u);
+        mCurrentPoolIdx = 0u;
     }
 }  // namespace Ogre
