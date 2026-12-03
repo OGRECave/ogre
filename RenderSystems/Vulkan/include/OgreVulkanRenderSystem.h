@@ -63,8 +63,23 @@ namespace Ogre
             std::vector<VkWriteDescriptorSet> writes;
             VkDescriptorSetLayout layout;
             VkPipelineLayout pipelineLayout;
+            /// descriptor sets created while recording the current frame, keyed on their contents
             std::unordered_map<uint32, VkDescriptorSet> cache;
-            std::shared_ptr<VulkanDescriptorPool> pool;
+            /// one pool per frame in flight; a set is only referenced by the frame that allocated it
+            std::vector<std::shared_ptr<VulkanDescriptorPool>> pools;
+            /// frame index the pools and the cache were last reset for, 0xFF before the first frame
+            uint8 poolsFrameIdx = 0xFF;
+
+            /// Returns the cached set for hash. The cache and the pool of frameIdx are reset first
+            /// if that frame index is being reused. Returns VK_NULL_HANDLE on a miss.
+            VkDescriptorSet acquire( uint32 hash, uint8 frameIdx, VulkanDevice *device );
+            /// Allocates a set from the current frame's pool
+            VkDescriptorSet allocate();
+            void insert( uint32 hash, VkDescriptorSet set ) { cache[hash] = set; }
+            /// Drops the cached sets, e.g. because the buffer they refer to changed
+            void invalidate() { cache.clear(); }
+            /// Drops the pools and the cached sets. Call before the device is destroyed.
+            void clear();
         };
 
         enum DescriptorSetProfileId
