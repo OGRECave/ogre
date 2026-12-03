@@ -1066,6 +1066,16 @@ TEST(Math, TriangleRayIntersection)
     EXPECT_FALSE(Math::intersects(ray, tri[0], tri[1], tri[2], false, false).first);
 }
 
+TEST(Math, TanTableNegative)
+{
+    Math math; // builds the lookup tables
+    for (float a : {0.5f, 1.0f, 3.0f, 100.0f})
+    {
+        EXPECT_FLOAT_EQ(Math::Tan(-a, true), -Math::Tan(a, true));
+        EXPECT_NEAR(Math::Tan(-a, true), std::tan(-a), 0.05f);
+    }
+}
+
 TEST(Light, AnimableValue)
 {
     Light l;
