@@ -1529,7 +1529,8 @@ namespace Ogre
 
         GpuLogicalIndexUse* indexUse = getConstantLogicalIndexUse(index, sz, deriveVariability(acType), BCT_FLOAT);
 
-        _setRawAutoConstantReal(indexUse->physicalIndex, acType, rData, indexUse->variability, sz);
+        if(indexUse)
+            _setRawAutoConstantReal(indexUse->physicalIndex, acType, rData, indexUse->variability, sz);
     }
     //-----------------------------------------------------------------------------
 
