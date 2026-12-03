@@ -23,6 +23,16 @@
 %ignore ImGui::DebugLogV;
 %ignore ImGuiSelectionBasicStorage;
 
+// varargs are not passed, so print the string as is instead of using it as format
+%typemap(check) (const char* fmt, ...) {
+    $2 = (void*)$1;
+    $1 = (char*)"%s";
+}
+// restore the string, so freearg releases what was allocated
+%typemap(argout) (const char* fmt, ...) {
+    $1 = (char*)$2;
+}
+
 // not needed in high level languages
 %ignore ImGuiTextBuffer;
 
