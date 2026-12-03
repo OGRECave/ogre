@@ -31,7 +31,7 @@ public:
     /// the window provider's connection, null when rendering offscreen
     NativeDisplayType getNativeDisplay(void);
     /// obtain the EGL display, creating it on first use
-    EGLDisplay getGLDisplay();
+    EGLDisplay getGLDisplay() override;
 
     RenderWindow* newWindow(const String& name, unsigned int width, unsigned int height, bool fullScreen,
                             const NameValuePairList* miscParams = 0) override;
