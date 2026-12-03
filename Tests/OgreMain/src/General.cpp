@@ -1172,6 +1172,16 @@ TEST(GpuProgramParams, Variability)
     EXPECT_EQ(params.getConstantDefinition("parameter").variability, GPV_PER_OBJECT);
 }
 
+TEST(GpuProgramParams, AutoConstantRealWithoutLogicalMap)
+{
+    // no logical to physical map, as with params not created by a program
+    GpuProgramParameters params;
+    params.setAutoConstant(0, GpuProgramParameters::ACT_TIME);
+    params.setAutoConstantReal(0, GpuProgramParameters::ACT_TIME_0_X, 10);
+
+    EXPECT_FALSE(params.hasAutoConstants());
+}
+
 TEST(Billboard, TextureCoords)
 {
     Root root("");
