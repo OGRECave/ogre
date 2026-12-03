@@ -284,7 +284,7 @@ namespace Ogre
         {
             vkDestroyPipelineLayout(mDevice->mDevice, profile.pipelineLayout, 0);
             vkDestroyDescriptorSetLayout(mDevice->mDevice, profile.layout, 0);
-            profile.pool.reset();
+            profile.clear();
         }
 
         for(auto it : mRenderPassCache)
@@ -926,14 +926,12 @@ namespace Ogre
         mUBOInfo[0].buffer = static_cast<VulkanHardwareBuffer*>(mAutoParamsBuffer.get())->getVkBuffer();
         mUBOInfo[1].buffer = mUBOInfo[0].buffer;
 
-        // descriptors referring to old buffer are invalidated
+        // Descriptor sets written so far still refer to the old buffer, which is only released once
+        // this frame is done. Their pools can't be reset here, as the command buffer being recorded
+        // still references them; they are reset when their frame index comes round again.
         mBoundDescriptorSet = VK_NULL_HANDLE;
         for(auto& profile : mDescriptorSetProfiles)
-        {
-            profile.cache.clear();
-            mActiveDevice->mGraphicsQueue.queueForDeletion(profile.pool);
-            profile.pool.reset(new VulkanDescriptorPool(profile.poolSizes, profile.layout, mDevice));
-        }
+            profile.invalidate();
     }
 
     //-------------------------------------------------------------------------
@@ -998,8 +996,11 @@ namespace Ogre
         //rootLayout->bind( mDevice, vaoManager, mGlobalTable );
     }
 
+    //-------------------------------------------------------------------------
     VkDescriptorSet VulkanRenderSystem::getDescriptorSet()
     {
+        auto& profile = mDescriptorSetProfiles[DSP_GRAPHICS];
+
         uint32 hash = HashCombine(0, mUBOInfo);
 
         int numTextures = 0;
@@ -1010,13 +1011,13 @@ namespace Ogre
             hash = HashCombine(hash, mImageInfos[numTextures]);
         }
 
-        auto& profile = mDescriptorSetProfiles[DSP_GRAPHICS];
-        VkDescriptorSet retVal = profile.cache[hash];
+        VkDescriptorSet retVal =
+            profile.acquire( hash, mActiveDevice->mGraphicsQueue.mCurrentFrameIdx, mDevice );
 
         if(retVal != VK_NULL_HANDLE)
             return retVal;
 
-        retVal = profile.pool->allocate();
+        retVal = profile.allocate();
 
         profile.writes[0].dstSet = retVal;
         profile.writes[1].dstSet = retVal;
@@ -1028,7 +1029,7 @@ namespace Ogre
         int bindCount = numTextures + 2;
         vkUpdateDescriptorSets(mActiveDevice->mDevice, bindCount, profile.writes.data(), 0, nullptr);
 
-        profile.cache[hash] = retVal;
+        profile.insert( hash, retVal );
 
         return retVal;
     }
@@ -1055,19 +1056,20 @@ namespace Ogre
             writes.push_back(write);
         }
 
-        VkDescriptorSet retVal = profile.cache[hash];
+        VkDescriptorSet retVal =
+            profile.acquire( hash, mActiveDevice->mGraphicsQueue.mCurrentFrameIdx, mDevice );
 
         if(retVal != VK_NULL_HANDLE)
             return retVal;
 
-        retVal = profile.pool->allocate();
+        retVal = profile.allocate();
 
         for (auto& write : writes)
             write.dstSet = retVal;
 
         vkUpdateDescriptorSets(mActiveDevice->mDevice, writes.size(), writes.data(), 0, nullptr);
 
-        profile.cache[hash] = retVal;
+        profile.insert( hash, retVal );
 
         return retVal;
     }
@@ -1779,5 +1781,41 @@ namespace Ogre
         VkRect2D rect = {{int32(mVkViewport.x), int32(mVkViewport.y)},
                          {uint32(mVkViewport.width), uint32(mVkViewport.height)}};
         rpd->clearAttachments(buffers, rect);
+    }
+    //-------------------------------------------------------------------------
+    VkDescriptorSet VulkanRenderSystem::DescriptorSetProfile::acquire( uint32 hash, uint8 frameIdx,
+                                                                       VulkanDevice *device )
+    {
+        if( frameIdx != poolsFrameIdx )
+        {
+            // A set may only be referenced by the frame that allocated it. When a frame index comes
+            // round again, VulkanQueue::newCommandBuffer has already waited on the fence of its
+            // previous submission, so everything allocated from this pool is safe to reset.
+            if( pools.size() <= frameIdx )
+                pools.resize( frameIdx + 1u );
+
+            if( pools[frameIdx] )
+                pools[frameIdx]->reset();
+            else
+                pools[frameIdx].reset( new VulkanDescriptorPool( poolSizes, layout, device ) );
+
+            cache.clear();
+            poolsFrameIdx = frameIdx;
+        }
+
+        auto it = cache.find( hash );
+        return it != cache.end() ? it->second : VK_NULL_HANDLE;
+    }
+    //-------------------------------------------------------------------------
+    VkDescriptorSet VulkanRenderSystem::DescriptorSetProfile::allocate()
+    {
+        return pools[poolsFrameIdx]->allocate();
+    }
+    //-------------------------------------------------------------------------
+    void VulkanRenderSystem::DescriptorSetProfile::clear()
+    {
+        cache.clear();
+        pools.clear();
+        poolsFrameIdx = 0xFF;
     }
 }  // namespace Ogre
