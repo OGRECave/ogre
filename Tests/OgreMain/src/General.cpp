@@ -220,6 +220,21 @@ static testing::AssertionResult AssertDirectionEquals(const char* m_expr,
 }
 #define EXPECT_DIR_EQ(val1, val2) EXPECT_PRED_FORMAT2(AssertDirectionEquals, val1, val2)
 
+TEST_F(SceneNodeTest, setDerivedOrientation) {
+    SceneNode* parent = mSceneMgr->getRootSceneNode()->createChildSceneNode();
+    parent->setOrientation(Quaternion(Degree(90), Vector3::UNIT_Y));
+
+    SceneNode* child = parent->createChildSceneNode();
+    Quaternion q(Degree(30), Vector3::UNIT_X);
+
+    child->_setDerivedOrientation(q);
+    EXPECT_TRUE(child->_getDerivedOrientation().orientationEquals(q));
+
+    child->setInheritOrientation(false);
+    child->_setDerivedOrientation(q);
+    EXPECT_TRUE(child->_getDerivedOrientation().orientationEquals(q));
+}
+
 TEST_F(SceneNodeTest, setDirection) {
     SceneNode* parent = mSceneMgr->getRootSceneNode()->createChildSceneNode();
     parent->setOrientation(Quaternion(Degree(90), Vector3::UNIT_Y));
