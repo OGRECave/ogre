@@ -635,6 +635,10 @@ CS_VECTOR_OPS(4);
 %typemap(argout) (Ogre::uint32 width, Ogre::uint32 height, Ogre::uint32 depth, Ogre::PixelFormat pixelFormat, void *pixelData) {
     if (PyObject_SetAttrString(self, "_buffer", $input) < 0) SWIG_fail;
 }
+// same for the constructor taking the extents as a Box
+%typemap(argout) void *pixelData {
+    if ($1 && PyObject_SetAttrString(self, "_buffer", $input) < 0) SWIG_fail;
+}
 // keep the buffer alive as long as the Image references it
 %typemap(argout) (Ogre::uchar* buffer, bool autoDelete) {
     if ($1 && PyObject_SetAttrString(self, "_buffer", $input) < 0) SWIG_fail;
