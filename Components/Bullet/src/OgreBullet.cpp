@@ -182,7 +182,7 @@ public:
     void addMesh(const MeshPtr& mesh, const Affine3& transform = Affine3::IDENTITY);
 
     const Vector3* getVertices() { return mVertexBuffer; }
-    unsigned int getVertexCount() { return mVertexCount; };
+    unsigned int getVertexCount() const { return mVertexCount; };
 
 private:
     void addStaticVertexData(const VertexData* vertex_data);
@@ -913,7 +913,7 @@ struct DeepPenetrationContactResultCallback : public btManifoldResult
     float mPenetrationDistance;
     btVector3 mNormal, mPoint;
     void reset() { mPenetrationDistance = 0.0f; }
-    bool hasHit() { return mPenetrationDistance < 0.0f; }
+    bool hasHit() const { return mPenetrationDistance < 0.0f; }
     void addContactPoint(const btVector3& normalOnBInWorld, const btVector3& pointInWorldOnB, btScalar depth) override
     {
         if (mPenetrationDistance > depth)

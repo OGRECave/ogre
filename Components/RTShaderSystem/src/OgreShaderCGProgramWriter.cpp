@@ -160,7 +160,7 @@ void CGProgramWriter::writeSourceCode(std::ostream& os, Program* program)
 }
 
 //-----------------------------------------------------------------------
-void CGProgramWriter::writeFunctionParameter(std::ostream& os, ParameterPtr parameter)
+void CGProgramWriter::writeFunctionParameter(std::ostream& os, const ParameterPtr& parameter)
 {
     writeParameter(os, parameter);
     os << " : ";

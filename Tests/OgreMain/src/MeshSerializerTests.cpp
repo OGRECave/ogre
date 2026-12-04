@@ -643,13 +643,13 @@ bool MeshSerializerTests::copyFile(const String& srcPath, const String& dstPath)
     return true;
 }
 //--------------------------------------------------------------------------
-bool MeshSerializerTests::isEqual(Real a, Real b)
+bool MeshSerializerTests::isEqual(Real a, Real b) const
 {
     Real absoluteError = std::abs(a * mErrorFactor);
     return ((a - absoluteError) <= b) && ((a + absoluteError) >= b);
 }
 //--------------------------------------------------------------------------
-bool MeshSerializerTests::isEqual(const Vector3& a, const Vector3& b)
+bool MeshSerializerTests::isEqual(const Vector3& a, const Vector3& b) const
 {
     return isEqual(a.x, b.x) && isEqual(a.y, b.y) && isEqual(a.z, b.z);
 }
