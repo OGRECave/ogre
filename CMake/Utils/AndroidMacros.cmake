@@ -56,6 +56,10 @@ macro(create_android_proj ANDROID_PROJECT_TARGET)
     #    - EXTRA_ACTIVITIES    Name of additional java activities
     ##################################################################
 
+    if(NOT DEFINED ANDROID_VERSION_CODE)
+        set(ANDROID_VERSION_CODE 1)
+    endif()
+
     SET(ANDROID_SDK_API_LEVEL "${ANDROID_NATIVE_API_LEVEL}")
     SET(ANDROID_TARGET "android-${ANDROID_SDK_API_LEVEL}")
 
