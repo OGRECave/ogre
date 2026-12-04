@@ -2,6 +2,7 @@
 
 import gc
 import os
+import struct
 import sys
 import tempfile
 import unittest
@@ -89,6 +90,38 @@ class NumpyTest(unittest.TestCase):
 
         with self.assertRaises(TypeError):
             Ogre.MemoryDataStream(np.float32(16))
+
+
+class ImageFormatTest(unittest.TestCase):
+    """The pixel format follows both the channel count and the data type of the buffer."""
+
+    def test_format_from_buffer(self):
+        cases = (
+            ("B", 1, Ogre.PF_L8), ("B", 3, Ogre.PF_BYTE_RGB), ("B", 4, Ogre.PF_BYTE_RGBA),
+            ("H", 1, Ogre.PF_L16), ("H", 3, Ogre.PF_SHORT_RGB), ("H", 4, Ogre.PF_SHORT_RGBA),
+            ("f", 1, Ogre.PF_FLOAT32_R), ("f", 3, Ogre.PF_FLOAT32_RGB), ("f", 4, Ogre.PF_FLOAT32_RGBA),
+        )
+        for dtype, channels, expected in cases:
+            size = 2 * 2 * channels * struct.calcsize(dtype)
+            data = memoryview(bytearray(size)).cast(dtype, (2, 2, channels))
+            img = Ogre.Image()
+            img.loadDynamicImage(data)
+            self.assertEqual(Ogre.PixelUtil.getFormatName(img.getFormat()),
+                             Ogre.PixelUtil.getFormatName(expected), (dtype, channels))
+            self.assertEqual(img.getSize(), data.nbytes)
+            self.assertEqual(Ogre.PixelBox(data).format, expected)
+
+    def test_float_colour(self):
+        data = memoryview(bytearray(4 * 3 * 4)).cast("f", (2, 2, 3))
+        data[0, 0, 0], data[0, 0, 1], data[0, 0, 2] = 0.25, 0.5, 0.75
+        img = Ogre.Image()
+        img.loadDynamicImage(data)
+        self.assertEqual(img.getColourAt(0, 0, 0), Ogre.ColourValue(0.25, 0.5, 0.75, 1))
+
+    def test_unsupported_data_type(self):
+        data = memoryview(bytearray(2 * 2 * 3 * 8)).cast("d", (2, 2, 3))
+        with self.assertRaises(ValueError):
+            Ogre.Image().loadDynamicImage(data)
 
 
 class BufferLifetimeTest(unittest.TestCase):
