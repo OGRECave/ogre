@@ -856,6 +856,21 @@ namespace Ogre
     {
        mPerFrameData[mCurrentFrameIdx].mBufferGraveyard.push_back({buffer, allocation});
     }
+    void VulkanQueue::queueImageForDeletion(VkImage image, VmaAllocation allocation)
+    {
+        if (image)
+            mPerFrameData[mCurrentFrameIdx].mImageGraveyard.push_back({image, allocation});
+    }
+    void VulkanQueue::queueImageViewForDeletion(VkImageView imageView)
+    {
+        if (imageView)
+            mPerFrameData[mCurrentFrameIdx].mImageViewGraveyard.push_back(imageView);
+    }
+    void VulkanQueue::queueSamplerForDeletion(VkSampler sampler)
+    {
+        if (sampler)
+            mPerFrameData[mCurrentFrameIdx].mSamplerGraveyard.push_back(sampler);
+    }
     void VulkanQueue::queueForDeletion(const std::shared_ptr<VulkanDescriptorPool>& descriptorPool)
     {
         mPerFrameData[mCurrentFrameIdx].mDescriptorPoolGraveyard.push_back(descriptorPool);
@@ -872,6 +887,17 @@ namespace Ogre
         }
         mPerFrameData[frameIdx].mBufferGraveyard.clear();
         mPerFrameData[frameIdx].mDescriptorPoolGraveyard.clear();
+
+        // views before the images they view
+        for(auto iv : mPerFrameData[frameIdx].mImageViewGraveyard)
+            vkDestroyImageView(mDevice, iv, 0);
+        mPerFrameData[frameIdx].mImageViewGraveyard.clear();
+        for(auto im : mPerFrameData[frameIdx].mImageGraveyard)
+            vmaDestroyImage(mOwnerDevice->getAllocator(), im.first, im.second);
+        mPerFrameData[frameIdx].mImageGraveyard.clear();
+        for(auto s : mPerFrameData[frameIdx].mSamplerGraveyard)
+            vkDestroySampler(mDevice, s, 0);
+        mPerFrameData[frameIdx].mSamplerGraveyard.clear();
     }
     //-------------------------------------------------------------------------
     bool VulkanQueue::_isFrameFinished( uint8 frameIdx )

@@ -28,6 +28,7 @@ THE SOFTWARE.
 
 #include "OgreVulkanTextureGpuManager.h"
 
+#include "OgreVulkanDevice.h"
 #include "OgreVulkanMappings.h"
 #include "OgreVulkanTextureGpu.h"
 #include "OgreVulkanTextureGpuWindow.h"
@@ -41,14 +42,15 @@ THE SOFTWARE.
 
 namespace Ogre
 {
-    VulkanSampler::VulkanSampler(VkDevice device) : mDevice(device), mVkSampler(VK_NULL_HANDLE) {}
-    VulkanSampler::~VulkanSampler() { vkDestroySampler(mDevice, mVkSampler, nullptr); }
+    VulkanSampler::VulkanSampler(VulkanDevice* device) : mDevice(device), mVkSampler(VK_NULL_HANDLE) {}
+    // the sampler may still be used by recorded or in-flight command buffers
+    VulkanSampler::~VulkanSampler() { mDevice->mGraphicsQueue.queueSamplerForDeletion(mVkSampler); }
     VkSampler VulkanSampler::bind()
     {
         if(!mDirty)
             return mVkSampler;
 
-        vkDestroySampler(mDevice, mVkSampler, nullptr);
+        mDevice->mGraphicsQueue.queueSamplerForDeletion(mVkSampler);
 
         VkSamplerCreateInfo samplerCi = {VK_STRUCTURE_TYPE_SAMPLER_CREATE_INFO};
         samplerCi.minFilter = VulkanMappings::get(mMinFilter);
@@ -88,7 +90,7 @@ namespace Ogre
             samplerCi.compareOp = VulkanMappings::get(cmpFunc);
         }
 
-        OGRE_VK_CHECK(vkCreateSampler(mDevice, &samplerCi, 0, &mVkSampler));
+        OGRE_VK_CHECK(vkCreateSampler(mDevice->mDevice, &samplerCi, 0, &mVkSampler));
         mDirty = false;
         return mVkSampler;
     }
@@ -106,7 +108,7 @@ namespace Ogre
     }
     SamplerPtr VulkanTextureGpuManager::_createSamplerImpl()
     {
-        return std::make_shared<VulkanSampler>(mDevice->mDevice);
+        return std::make_shared<VulkanSampler>(mDevice);
     }
     //-----------------------------------------------------------------------------------
     Resource* VulkanTextureGpuManager::createImpl(const String& name, ResourceHandle handle,

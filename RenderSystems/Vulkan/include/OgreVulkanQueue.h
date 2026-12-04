@@ -60,6 +60,9 @@ namespace Ogre
 
             std::vector<std::pair<VkBuffer, VmaAllocation>> mBufferGraveyard;
             std::vector<std::shared_ptr<VulkanDescriptorPool>> mDescriptorPoolGraveyard;
+            std::vector<std::pair<VkImage, VmaAllocation>> mImageGraveyard;
+            std::vector<VkImageView> mImageViewGraveyard;
+            std::vector<VkSampler> mSamplerGraveyard;
         };
 
         enum EncoderState
@@ -191,6 +194,15 @@ namespace Ogre
         void destroy( void );
 
         void queueForDeletion(VkBuffer buffer, VmaAllocation allocation);
+        /** Destroy once the GPU is done with the current frame
+
+            Images, their views and samplers may still be used by recorded or in-flight command
+            buffers. Distinct names, as non-dispatchable handles are all uint64_t on 32-bit
+            platforms and would not overload.
+        */
+        void queueImageForDeletion(VkImage image, VmaAllocation allocation);
+        void queueImageViewForDeletion(VkImageView imageView);
+        void queueSamplerForDeletion(VkSampler sampler);
         void queueForDeletion(const std::shared_ptr<VulkanDescriptorPool>& descriptorPool);
     protected:
         void newCommandBuffer( void );
