@@ -997,39 +997,77 @@ namespace Ogre
     }
 
     //-------------------------------------------------------------------------
+    void VulkanRenderSystem::DescriptorSetKey::assign( const VkWriteDescriptorSet *writes,
+                                                       size_t count )
+    {
+        OgreAssert( count <= MaxEntries, "too many descriptors" );
+        numEntries = uint32( count );
+        hash = HashCombine( 0, numEntries );
+        for( size_t i = 0; i < count; i++ )
+        {
+            Entry &e = entries[i];
+            e.binding = writes[i].dstBinding;
+            e.image = writes[i].pImageInfo ? *writes[i].pImageInfo : VkDescriptorImageInfo{};
+            e.buffer = writes[i].pBufferInfo ? *writes[i].pBufferInfo : VkDescriptorBufferInfo{};
+            hash = HashCombine( hash, e.binding );
+            // field by field, as VkDescriptorImageInfo has padding
+            hash = HashCombine( hash, e.image.sampler );
+            hash = HashCombine( hash, e.image.imageView );
+            hash = HashCombine( hash, e.image.imageLayout );
+            hash = HashCombine( hash, e.buffer.buffer );
+            hash = HashCombine( hash, e.buffer.offset );
+            hash = HashCombine( hash, e.buffer.range );
+        }
+    }
+    //-------------------------------------------------------------------------
+    bool VulkanRenderSystem::DescriptorSetKey::operator==( const DescriptorSetKey &o ) const
+    {
+        if( numEntries != o.numEntries )
+            return false;
+        for( uint32 i = 0; i < numEntries; i++ )
+        {
+            const Entry &a = entries[i];
+            const Entry &b = o.entries[i];
+            if( a.binding != b.binding || a.image.sampler != b.image.sampler ||
+                a.image.imageView != b.image.imageView ||
+                a.image.imageLayout != b.image.imageLayout || a.buffer.buffer != b.buffer.buffer ||
+                a.buffer.offset != b.buffer.offset || a.buffer.range != b.buffer.range )
+            {
+                return false;
+            }
+        }
+        return true;
+    }
+    //-------------------------------------------------------------------------
     VkDescriptorSet VulkanRenderSystem::getDescriptorSet()
     {
         auto& profile = mDescriptorSetProfiles[DSP_GRAPHICS];
-
-        uint32 hash = HashCombine(0, mUBOInfo);
 
         int numTextures = 0;
         for (; numTextures < VULKAN_MAX_TEXTURE_UNITS; numTextures++)
         {
             if (!mImageInfos[numTextures].imageView)
                 break;
-            hash = HashCombine(hash, mImageInfos[numTextures]);
         }
 
-        VkDescriptorSet retVal =
-            profile.acquire( hash, mActiveDevice->mGraphicsQueue.mCurrentFrameIdx, mDevice );
+        // the two auto params buffers, then the textures
+        const int bindCount = numTextures + 2;
+        mDescriptorSetKey.assign( profile.writes.data(), bindCount );
+
+        VkDescriptorSet retVal = profile.acquire( mDescriptorSetKey,
+                                                  mActiveDevice->mGraphicsQueue.mCurrentFrameIdx, mDevice );
 
         if(retVal != VK_NULL_HANDLE)
             return retVal;
 
         retVal = profile.allocate();
 
-        profile.writes[0].dstSet = retVal;
-        profile.writes[1].dstSet = retVal;
-        for(int i = 0; i < numTextures; i++)
-        {
-            profile.writes[i + 2].dstSet = retVal;
-        }
+        for(int i = 0; i < bindCount; i++)
+            profile.writes[i].dstSet = retVal;
 
-        int bindCount = numTextures + 2;
         vkUpdateDescriptorSets(mActiveDevice->mDevice, bindCount, profile.writes.data(), 0, nullptr);
 
-        profile.insert( hash, retVal );
+        profile.insert( mDescriptorSetKey, retVal );
 
         return retVal;
     }
@@ -1039,7 +1077,6 @@ namespace Ogre
         auto& profile = mDescriptorSetProfiles[DSP_COMPUTE];
 
         // only write the bound resources, which may be interleaved
-        uint32 hash = HashCombine(0, mUBOInfo[1]);
         std::vector<VkWriteDescriptorSet> writes;
         for (auto write : profile.writes)
         {
@@ -1047,17 +1084,13 @@ namespace Ogre
                 continue;
             if (write.pBufferInfo && !write.pBufferInfo->buffer)
                 continue;
-
-            hash = HashCombine(hash, write.dstBinding);
-            if (write.pImageInfo)
-                hash = HashCombine(hash, *write.pImageInfo);
-            else if (write.dstBinding > 0) // dynamic UBO offset is not part of the set
-                hash = HashCombine(hash, *write.pBufferInfo);
             writes.push_back(write);
         }
 
-        VkDescriptorSet retVal =
-            profile.acquire( hash, mActiveDevice->mGraphicsQueue.mCurrentFrameIdx, mDevice );
+        mDescriptorSetKey.assign( writes.data(), writes.size() );
+
+        VkDescriptorSet retVal = profile.acquire( mDescriptorSetKey,
+                                                  mActiveDevice->mGraphicsQueue.mCurrentFrameIdx, mDevice );
 
         if(retVal != VK_NULL_HANDLE)
             return retVal;
@@ -1069,7 +1102,7 @@ namespace Ogre
 
         vkUpdateDescriptorSets(mActiveDevice->mDevice, writes.size(), writes.data(), 0, nullptr);
 
-        profile.insert( hash, retVal );
+        profile.insert( mDescriptorSetKey, retVal );
 
         return retVal;
     }
@@ -1783,7 +1816,8 @@ namespace Ogre
         rpd->clearAttachments(buffers, rect);
     }
     //-------------------------------------------------------------------------
-    VkDescriptorSet VulkanRenderSystem::DescriptorSetProfile::acquire( uint32 hash, uint8 frameIdx,
+    VkDescriptorSet VulkanRenderSystem::DescriptorSetProfile::acquire( const DescriptorSetKey &key,
+                                                                       uint8 frameIdx,
                                                                        VulkanDevice *device )
     {
         if( frameIdx != poolsFrameIdx )
@@ -1803,7 +1837,8 @@ namespace Ogre
             poolsFrameIdx = frameIdx;
         }
 
-        auto it = cache.find( hash );
+        // the hash picks the bucket, the full key decides
+        auto it = cache.find( key );
         return it != cache.end() ? it->second : VK_NULL_HANDLE;
     }
     //-------------------------------------------------------------------------
