@@ -55,11 +55,11 @@ namespace Ogre
     class VulkanSampler : public Sampler
     {
     public:
-        VulkanSampler(VkDevice device);
+        VulkanSampler(VulkanDevice* device);
         ~VulkanSampler();
         VkSampler bind();
     private:
-        VkDevice mDevice;
+        VulkanDevice* mDevice;
         VkSampler mVkSampler;
     };
 

@@ -319,17 +319,17 @@ namespace Ogre
         VulkanDevice *device = mDevice;
         device->mGraphicsQueue.notifyTextureDestroyed( this );
 
-        vkDestroyImageView(device->mDevice, mDefaultDisplaySrv, 0);
+        // the image and its views may still be used by recorded or in-flight command buffers
+        device->mGraphicsQueue.queueImageViewForDeletion(mDefaultDisplaySrv);
         mDefaultDisplaySrv = 0;
 
         for (auto view : mStorageViews)
-        {
-            if (view)
-                vkDestroyImageView(device->mDevice, view, 0);
-        }
+            device->mGraphicsQueue.queueImageViewForDeletion(view);
         mStorageViews.clear();
 
-        vmaDestroyImage(device->getAllocator(), mFinalTextureName, mAllocation);
+        device->mGraphicsQueue.queueImageForDeletion(mFinalTextureName, mAllocation);
+        mFinalTextureName = 0;
+        mAllocation = 0;
 
         destroyMsaaSurface();
 
@@ -777,7 +777,9 @@ namespace Ogre
         if(!mMsaaTextureName)
             return;
 
-        vmaDestroyImage(mDevice->getAllocator(), mMsaaTextureName, mMsaaAllocation);
+        mDevice->mGraphicsQueue.queueImageForDeletion(mMsaaTextureName, mMsaaAllocation);
+        mMsaaTextureName = 0;
+        mMsaaAllocation = 0;
     }
 
     VulkanRenderTexture::VulkanRenderTexture(const String& name, HardwarePixelBuffer* buffer, uint32 slice,
