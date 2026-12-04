@@ -871,6 +871,16 @@ namespace Ogre
         if (sampler)
             mPerFrameData[mCurrentFrameIdx].mSamplerGraveyard.push_back(sampler);
     }
+    void VulkanQueue::queueFramebufferForDeletion(VkFramebuffer framebuffer)
+    {
+        if (framebuffer)
+            mPerFrameData[mCurrentFrameIdx].mFramebufferGraveyard.push_back(framebuffer);
+    }
+    void VulkanQueue::queueRenderPassForDeletion(VkRenderPass renderPass)
+    {
+        if (renderPass)
+            mPerFrameData[mCurrentFrameIdx].mRenderPassGraveyard.push_back(renderPass);
+    }
     void VulkanQueue::queueForDeletion(const std::shared_ptr<VulkanDescriptorPool>& descriptorPool)
     {
         mPerFrameData[mCurrentFrameIdx].mDescriptorPoolGraveyard.push_back(descriptorPool);
@@ -888,7 +898,10 @@ namespace Ogre
         mPerFrameData[frameIdx].mBufferGraveyard.clear();
         mPerFrameData[frameIdx].mDescriptorPoolGraveyard.clear();
 
-        // views before the images they view
+        // framebuffers before the views they use, views before the images they view
+        for(auto fb : mPerFrameData[frameIdx].mFramebufferGraveyard)
+            vkDestroyFramebuffer(mDevice, fb, 0);
+        mPerFrameData[frameIdx].mFramebufferGraveyard.clear();
         for(auto iv : mPerFrameData[frameIdx].mImageViewGraveyard)
             vkDestroyImageView(mDevice, iv, 0);
         mPerFrameData[frameIdx].mImageViewGraveyard.clear();
@@ -898,6 +911,9 @@ namespace Ogre
         for(auto s : mPerFrameData[frameIdx].mSamplerGraveyard)
             vkDestroySampler(mDevice, s, 0);
         mPerFrameData[frameIdx].mSamplerGraveyard.clear();
+        for(auto rp : mPerFrameData[frameIdx].mRenderPassGraveyard)
+            vkDestroyRenderPass(mDevice, rp, 0);
+        mPerFrameData[frameIdx].mRenderPassGraveyard.clear();
     }
     //-------------------------------------------------------------------------
     bool VulkanQueue::_isFrameFinished( uint8 frameIdx )
