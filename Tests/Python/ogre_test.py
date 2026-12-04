@@ -98,7 +98,7 @@ class BufferLifetimeTest(unittest.TestCase):
         import gc
         import weakref
 
-        for wrap in ("Image", "ImageConstructor", "PixelBox"):
+        for wrap in ("Image", "ImageConstructor", "PixelBox", "PixelBoxExtents"):
             # a memoryview is the stdlib buffer type that supports both ndim and weak references
             data = memoryview(bytearray(8 * 8 * 4)).cast("B", (8, 8, 4))
             ref = weakref.ref(data)
@@ -108,8 +108,10 @@ class BufferLifetimeTest(unittest.TestCase):
             elif wrap == "ImageConstructor":
                 # must not take ownership of the buffer, which is not allocated by Ogre
                 obj = Ogre.Image(Ogre.PF_BYTE_RGBA, 8, 8, 1, data)
-            else:
+            elif wrap == "PixelBox":
                 obj = Ogre.PixelBox(data)
+            else:
+                obj = Ogre.PixelBox(Ogre.Box(0, 0, 8, 8), Ogre.PF_BYTE_RGBA, data)
             del data
             gc.collect()
             self.assertIsNotNone(ref())
