@@ -572,34 +572,42 @@ CS_VECTOR_OPS(4);
 
     char type_char = buffer_var.format ? buffer_var.format[0] : 'B';
 
+    // formats for 1, 3 and 4 channels of each supported data type
+    Ogre::PixelFormat channel_formats[3];
+    switch(type_char)
+    {
+    case 'B':
+    case 'b':
+        channel_formats[0] = Ogre::PF_L8;
+        channel_formats[1] = Ogre::PF_BYTE_RGB;
+        channel_formats[2] = Ogre::PF_BYTE_RGBA;
+        break;
+    case 'H':
+        channel_formats[0] = Ogre::PF_L16;
+        channel_formats[1] = Ogre::PF_SHORT_RGB;
+        channel_formats[2] = Ogre::PF_SHORT_RGBA;
+        break;
+    case 'f':
+        channel_formats[0] = Ogre::PF_FLOAT32_R;
+        channel_formats[1] = Ogre::PF_FLOAT32_RGB;
+        channel_formats[2] = Ogre::PF_FLOAT32_RGBA;
+        break;
+    default:
+        PyBuffer_Release(&buffer_var);
+        PyErr_Format(PyExc_ValueError, "Unsupported data type: %c", type_char);
+        SWIG_fail;
+    }
+
     switch(channels)
     {
-    case 4:
-        format_var = Ogre::PF_BYTE_RGBA;
+    case 1:
+        format_var = channel_formats[0];
         break;
     case 3:
-        format_var = Ogre::PF_BYTE_RGB;
+        format_var = channel_formats[1];
         break;
-    case 1:
-        {
-            switch(type_char)
-            {
-            case 'B':
-            case 'b':
-                format_var = Ogre::PF_L8;
-                break;
-            case 'H':
-                format_var = Ogre::PF_L16;
-                break;
-            case 'f':
-                format_var = Ogre::PF_FLOAT32_R;
-                break;
-            default:
-                PyBuffer_Release(&buffer_var);
-                PyErr_Format(PyExc_ValueError, "Unsupported data type: %c", type_char);
-                SWIG_fail;
-            }
-        }
+    case 4:
+        format_var = channel_formats[2];
         break;
     default:
         PyBuffer_Release(&buffer_var);
