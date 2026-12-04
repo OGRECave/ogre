@@ -74,7 +74,15 @@ target_link_libraries(SampleBrowser OgreMain ${OGRE_PLUGIN_LIBRARIES} ${SAMPLE_L
 
 if(ANDROID)
     target_link_libraries(SampleBrowser native_app_glue c m "-u ANativeActivity_onCreate")
-    set_target_properties(SampleBrowser PROPERTIES LINK_FLAGS -s) # strip symbols
+endif()
+
+if(ANDROID)
+    set(SAMPLEBROWSER_SYMBOLS_DIR "${CMAKE_BINARY_DIR}/native-debug-symbols/${ANDROID_NDK_ABI_NAME}")
+    add_custom_command(TARGET SampleBrowser POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E make_directory "${SAMPLEBROWSER_SYMBOLS_DIR}"
+        COMMAND ${CMAKE_COMMAND} -E copy $<TARGET_FILE:SampleBrowser> "${SAMPLEBROWSER_SYMBOLS_DIR}/libOgreSampleBrowser.so"
+        COMMAND ${CMAKE_STRIP} --strip-unneeded $<TARGET_FILE:SampleBrowser>
+        COMMENT "Stripping SampleBrowser and keeping symbols in ${SAMPLEBROWSER_SYMBOLS_DIR}")
 endif()
 
 # Add samples as dependencies
