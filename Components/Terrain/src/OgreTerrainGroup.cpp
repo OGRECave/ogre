@@ -791,7 +791,7 @@ namespace Ogre
         if (neighbourSlot && neighbourSlot->instance && neighbourSlot->instance->isLoaded())
         {
             // reclaculate if imported
-            slot->instance->setNeighbour(Terrain::getNeighbourIndex(offsetx, offsety), neighbourSlot->instance, slot->def.importData != 0);
+            slot->instance->setNeighbour(Terrain::getNeighbourIndex(offsetx, offsety), neighbourSlot->instance, slot->def.filename.empty());
         }
     }
     //---------------------------------------------------------------------
