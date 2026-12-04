@@ -438,30 +438,22 @@ namespace Ogre
     void VulkanRenderPassDescriptor::destroyFbo( VulkanQueue *queue,
                                                  VulkanFrameBufferDescValue &fboDesc )
     {
-        //VaoManager *vaoManager = queue->getVaoManager();
-
-        {
-            FastArray<VkFramebuffer>::const_iterator itor = fboDesc.mFramebuffers.begin();
-            FastArray<VkFramebuffer>::const_iterator endt = fboDesc.mFramebuffers.end();
-            while( itor != endt )
-                vkDestroyFramebuffer( queue->mDevice, *itor++, 0 );
-            fboDesc.mFramebuffers.clear();
-        }
+        // The command buffer being recorded, or one still in flight, may still use them:
+        // e.g. calculateSharedKey releases the previous FBO when the attachments change
+        for( VkFramebuffer fb : fboDesc.mFramebuffers )
+            queue->queueFramebufferForDeletion( fb );
+        fboDesc.mFramebuffers.clear();
 
         for( size_t i = 0u; i < fboDesc.mNumImageViews; ++i )
         {
-            if( fboDesc.mImageViews[i] )
-            {
-                vkDestroyImageView( queue->mDevice, fboDesc.mImageViews[i], 0 );
-                fboDesc.mImageViews[i] = 0;
-            }
+            queue->queueImageViewForDeletion( fboDesc.mImageViews[i] );
+            fboDesc.mImageViews[i] = 0;
         }
         fboDesc.mNumImageViews = 0u;
 
         for( auto& rp : fboDesc.mRenderPassVariants )
         {
-            if( rp )
-                vkDestroyRenderPass( queue->mDevice, rp, 0 );
+            queue->queueRenderPassForDeletion( rp );
             rp = 0;
         }
         fboDesc.mRenderPass = 0;

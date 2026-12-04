@@ -63,6 +63,8 @@ namespace Ogre
             std::vector<std::pair<VkImage, VmaAllocation>> mImageGraveyard;
             std::vector<VkImageView> mImageViewGraveyard;
             std::vector<VkSampler> mSamplerGraveyard;
+            std::vector<VkFramebuffer> mFramebufferGraveyard;
+            std::vector<VkRenderPass> mRenderPassGraveyard;
         };
 
         enum EncoderState
@@ -203,6 +205,8 @@ namespace Ogre
         void queueImageForDeletion(VkImage image, VmaAllocation allocation);
         void queueImageViewForDeletion(VkImageView imageView);
         void queueSamplerForDeletion(VkSampler sampler);
+        void queueFramebufferForDeletion(VkFramebuffer framebuffer);
+        void queueRenderPassForDeletion(VkRenderPass renderPass);
         void queueForDeletion(const std::shared_ptr<VulkanDescriptorPool>& descriptorPool);
     protected:
         void newCommandBuffer( void );
