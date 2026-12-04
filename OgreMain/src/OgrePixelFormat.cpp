@@ -460,6 +460,7 @@ namespace Ogre {
             switch(pf)
             {
             case PF_FLOAT32_R:
+            case PF_DEPTH32F:
                 ((float*)dest)[0] = r;
                 break;
             case PF_FLOAT32_GR:
@@ -477,7 +478,6 @@ namespace Ogre {
                 ((float*)dest)[2] = b;
                 ((float*)dest)[3] = a;
                 break;
-            case PF_DEPTH16:
             case PF_FLOAT16_R:
                 ((uint16*)dest)[0] = Bitwise::floatToHalf(r);
                 break;
@@ -593,6 +593,7 @@ namespace Ogre {
             switch(pf)
             {
             case PF_FLOAT32_R:
+            case PF_DEPTH32F:
                 *r = *g = *b = ((const float*)src)[0];
                 *a = 1.0f;
                 break;
