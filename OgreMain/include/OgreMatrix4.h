@@ -77,7 +77,7 @@ namespace Ogre
                 [ m[3][0]  m[3][1]  m[3][2]  m[3][3] ]   {1}
             </pre>
     */
-    template<int rows, typename T> class TransformBase
+    template<int rows, typename T> class alignas(16) TransformBase
     {
     protected:
         /// The matrix entries, indexed by [row][col].
