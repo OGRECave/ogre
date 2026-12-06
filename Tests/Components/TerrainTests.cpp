@@ -30,6 +30,10 @@ THE SOFTWARE.
 #include "OgreRoot.h"
 #include "OgreTerrain.h"
 #include "OgreTerrainQuadTreeNode.h"
+#include "OgreTerrainGroup.h"
+#include "OgreTerrainMaterialGenerator.h"
+#include "OgreMaterialManager.h"
+#include "OgreWorkQueue.h"
 #include "OgreRay.h"
 #include "OgreFileSystemLayer.h"
 
@@ -233,3 +237,63 @@ TEST_F(TerrainTests, create)
     FileSystemLayer::removeFile("TerrainTest.dat");
 }
 //--------------------------------------------------------------------------
+struct PlainMaterialGenerator : public TerrainMaterialGenerator
+{
+    PlainMaterialGenerator() { mLayerDecl.push_back(TerrainLayerSampler("albedo", PF_BYTE_RGBA)); }
+    MaterialPtr generate(const Terrain* t) override { return get(t->getMaterialName()); }
+    MaterialPtr generateForCompositeMap(const Terrain* t) override { return get(t->getMaterialName() + "/c"); }
+    static MaterialPtr get(const String& name)
+    {
+        return static_pointer_cast<Material>(MaterialManager::getSingleton().createOrRetrieve(name, RGN_DEFAULT).first);
+    }
+};
+
+TEST_F(TerrainTests, groupStitchesImportedNeighbourEdges)
+{
+    DefaultHardwareBufferManager hbm;
+    mRoot->getWorkQueue()->startup();
+    mTerrainOpts->setDefaultMaterialGenerator(std::make_shared<PlainMaterialGenerator>());
+
+    // file based terrain, loaded after the imported one
+    {
+        Terrain t(mSceneMgr);
+        Terrain::ImportData imp;
+        imp.terrainSize = 17;
+        imp.maxBatchSize = 9;
+        imp.minBatchSize = 5;
+        imp.worldSize = 100;
+        imp.constantHeight = 60;
+        ASSERT_TRUE(t.prepare(imp));
+        StreamSerialiser ser(Root::createFileStream("TerrainNeighbourTest.dat"));
+        t.save(ser);
+    }
+    ResourceGroupManager::getSingleton().addResourceLocation(".", "FileSystem", "TerrainNeighbourTest");
+
+    {
+        TerrainGroup group(mSceneMgr, Terrain::ALIGN_X_Z, 17, 100);
+        group.setResourceGroup("TerrainNeighbourTest");
+        group.getDefaultImportSettings().maxBatchSize = 9;
+        group.getDefaultImportSettings().minBatchSize = 5;
+        group.defineTerrain(0, 0, 0.0f);
+        group.defineTerrain(1, 0, "TerrainNeighbourTest.dat");
+        group.defineTerrain(0, 1, 30.0f);
+        group.loadAllTerrains(true);
+        while (group.isDerivedDataUpdateInProgress())
+            mRoot->getWorkQueue()->processMainThreadTasks();
+
+        Terrain* t00 = group.getTerrain(0, 0);
+        Terrain* t10 = group.getTerrain(1, 0);
+        Terrain* t01 = group.getTerrain(0, 1);
+        ASSERT_TRUE(t00 && t10 && t01);
+        for (long i = 1; i < 16; ++i)
+        {
+            // imported tile matches the file based tile loaded after it
+            EXPECT_FLOAT_EQ(t00->getHeightAtPoint(16, i), t10->getHeightAtPoint(0, i));
+            // and imported tiles match each other
+            EXPECT_FLOAT_EQ(t00->getHeightAtPoint(i, 16), t01->getHeightAtPoint(i, 0));
+        }
+    }
+
+    ResourceGroupManager::getSingleton().destroyResourceGroup("TerrainNeighbourTest");
+    FileSystemLayer::removeFile("TerrainNeighbourTest.dat");
+}
