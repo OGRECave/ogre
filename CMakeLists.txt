@@ -402,7 +402,7 @@ set(OGRE_BIN_DIRECTORY "bin" CACHE STRING "Install path for binaries")
 cmake_dependent_option(OGRE_INSTALL_VSPROPS "Install Visual Studio Property Page." FALSE "MSVC" FALSE)
 if (OGRE_INSTALL_VSPROPS)
   configure_file(${OGRE_TEMPLATES_DIR}/OGRE.props.in ${PROJECT_BINARY_DIR}/OGRE.props)
-  install(FILES ${PROJECT_BINARY_DIR}/OGRE.props DESTINATION "${CMAKE_INSTALL_PREFIX}")
+  install(FILES ${PROJECT_BINARY_DIR}/OGRE.props DESTINATION ".")
 endif ()
 
 # provide option to install dependencies
