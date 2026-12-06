@@ -61,6 +61,7 @@ if (OGRE_BUILD_TESTS)
     endif ()
     if (OGRE_BUILD_COMPONENT_OVERLAY)
       set(OGRE_LIBRARIES ${OGRE_LIBRARIES} OgreOverlay)
+      list(APPEND SOURCE_FILES Components/OverlayTests.cpp)
     endif ()
 
     if (OGRE_BUILD_COMPONENT_RTSHADERSYSTEM)
