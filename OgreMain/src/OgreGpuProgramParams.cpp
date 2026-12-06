@@ -718,10 +718,12 @@ namespace Ogre
                 }
                 else
                 {
-                    // element wise copy
+                    // element wise copy, e.g. into the padded elements of a uniform block array
+                    const size_t elementSize =
+                        std::min(e.dstDefinition->elementSize, e.srcDefinition->elementSize);
                     for (uint32 l = 0; l < e.dstDefinition->arraySize; ++l)
                     {
-                        memcpy(pDst, pSrc, sizeof(int) * e.dstDefinition->elementSize);
+                        memcpy(pDst, pSrc, sizeof(int) * elementSize);
                         pSrc += e.srcDefinition->elementSize;
                         pDst += e.dstDefinition->elementSize;
                     }
@@ -2324,14 +2326,35 @@ namespace Ogre
 
         _writeRawConstants(withArrayOffset(def, name), val, count);
     }
+    template <typename T>
+    void GpuProgramParameters::_setNamedConstant(const String& name, const T* val, size_t count, size_t multiple)
+    {
+        const GpuConstantDefinition* def = _findNamedConstantDefinition(name, !mIgnoreMissingParams);
+
+        if (!def)
+            return;
+
+        if (multiple < def->elementSize && count <= def->arraySize)
+        {
+            // The elements are padded, but the values are not (e.g. a float array in a std140
+            // uniform block, where each element takes a vec4): write each element at its place.
+            // The physical index is in bytes.
+            size_t physicalIndex = withArrayOffset(def, name);
+            for (size_t i = 0; i < count; ++i)
+                _writeRawConstants(physicalIndex + i * def->elementSize * sizeof(T), val + i * multiple, multiple);
+            return;
+        }
+
+        _setNamedConstant(name, val, count * multiple);
+    }
     void GpuProgramParameters::setNamedConstant(const String& name, const float* val, size_t count, size_t multiple)
     {
-        _setNamedConstant(name, val, count * multiple);
+        _setNamedConstant(name, val, count, multiple);
     }
     //---------------------------------------------------------------------------
     void GpuProgramParameters::setNamedConstant(const String& name, const double* val, size_t count, size_t multiple)
     {
-        _setNamedConstant(name, val, count * multiple);
+        _setNamedConstant(name, val, count, multiple);
     }
     //---------------------------------------------------------------------------
     void GpuProgramParameters::setNamedConstant(const String& name,
@@ -2352,12 +2375,12 @@ namespace Ogre
         if (def->isSampler())
             _writeRegisters(withArrayOffset(def, name), val, rawCount);
         else
-            _writeRawConstants(withArrayOffset(def, name), val, rawCount);
+            _setNamedConstant(name, val, count, multiple);
     }
     //---------------------------------------------------------------------------
     void GpuProgramParameters::setNamedConstant(const String& name, const uint* val, size_t count, size_t multiple)
     {
-        _setNamedConstant(name, val, count * multiple);
+        _setNamedConstant(name, val, count, multiple);
     }
     //---------------------------------------------------------------------------
     void GpuProgramParameters::setNamedAutoConstant(const String& name,

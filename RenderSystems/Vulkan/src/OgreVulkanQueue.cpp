@@ -366,10 +366,9 @@ namespace Ogre
                 if( !it->second )
                 {
                     OGRE_ASSERT_MEDIUM( vkTexture->mCurrLayout == VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL );
-                    // texAccessFlags = VK_ACCESS_TRANSFER_WRITE_BIT;
-                    // We assume consecutive writes means we're writing to non-overlapping areas
-                    // Do not wait for previous transfers.
-                    texAccessFlags = 0;
+                    // Consecutive writes may overlap (e.g. a partial upload over a full one), so
+                    // wait for the previous transfer
+                    texAccessFlags = VK_ACCESS_TRANSFER_WRITE_BIT;
                 }
                 else
                 {
@@ -391,8 +390,10 @@ namespace Ogre
               ( mCopyEndReadDstBufferFlags & bufferAccessFlags ) != bufferAccessFlags ) ||
             ( bufferAccessFlags & ( VK_ACCESS_TRANSFER_READ_BIT | VK_ACCESS_TRANSFER_WRITE_BIT ) );
 
+        // A transition, or a barrier without one after an earlier write in this encoder
         const bool bNeedsTexTransition =
-            vkTexture && vkTexture->mCurrLayout != VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL;
+            vkTexture && ( vkTexture->mCurrLayout != VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL ||
+                           ( texAccessFlags & VK_ACCESS_TRANSFER_WRITE_BIT ) );
 
         mCopyEndReadDstBufferFlags |= bufferAccessFlags;
 
