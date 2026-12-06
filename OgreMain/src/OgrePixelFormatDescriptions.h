@@ -1507,7 +1507,7 @@ namespace Ogre {
             /* Bytes per element */
             4,
             /* Flags */
-            PFF_LUMINANCE | PFF_DEPTH | PFF_NATIVEENDIAN,
+            PFF_LUMINANCE | PFF_DEPTH,
             /* Component type and count */
             PCT_UINT, 1,
             /* rbits, gbits, bbits, abits */
@@ -1538,7 +1538,7 @@ namespace Ogre {
             /* rbits, gbits, bbits, abits */
             24, 0, 0, 0,
             /* Masks and shifts */
-            0, 0, 0, 0, 0, 0, 0, 0
+            0xFFFFFF00, 0, 0, 0, 8, 0, 0, 0
         },
     };
     /** @} */
