@@ -127,6 +127,57 @@ TEST_F(PixelFormatTests,WideFormatsNotPacked)
     EXPECT_THROW(PixelUtil::unpackColour(dst, PF_R16G16B16A16_SNORM, data), UnimplementedException);
 }
 //--------------------------------------------------------------------------
+TEST_F(PixelFormatTests,DepthPackUnpack)
+{
+    // depth formats hold the same data as their colour counterparts
+    ColourValue dst;
+
+    uint16 depth16 = 0x8000;
+    PixelUtil::unpackColour(dst, PF_DEPTH16, &depth16);
+    EXPECT_FLOAT_EQ(dst.r, 32768.0f / 65535);
+    PixelUtil::packColour(ColourValue(0.25, 0.25, 0.25), PF_DEPTH16, &depth16);
+    EXPECT_EQ(depth16, 0x4000);
+
+    float depth32f = 0.25f;
+    PixelUtil::unpackColour(dst, PF_DEPTH32F, &depth32f);
+    EXPECT_EQ(dst, ColourValue(0.25, 0.25, 0.25));
+    PixelUtil::packColour(ColourValue(0.75, 0.75, 0.75), PF_DEPTH32F, &depth32f);
+    EXPECT_EQ(depth32f, 0.75f);
+
+    uint16 src16[2] = {1000, 65535}, dst16[2];
+    PixelUtil::bulkPixelConversion(src16, PF_DEPTH16, dst16, PF_L16, 2);
+    EXPECT_EQ(dst16[0], src16[0]);
+    EXPECT_EQ(dst16[1], src16[1]);
+
+    float src32f[2] = {0.5f, 1.0f}, dst32f[2];
+    PixelUtil::bulkPixelConversion(src32f, PF_DEPTH32F, dst32f, PF_FLOAT32_R, 2);
+    EXPECT_EQ(dst32f[0], src32f[0]);
+    EXPECT_EQ(dst32f[1], src32f[1]);
+}
+//--------------------------------------------------------------------------
+TEST_F(PixelFormatTests,DepthIntegerPackUnpack)
+{
+    ColourValue dst;
+
+    uint32 depth32 = 0x80000000;
+    PixelUtil::unpackColour(dst, PF_DEPTH32, &depth32);
+    EXPECT_EQ(dst, ColourValue(0.5, 0.5, 0.5));
+    PixelUtil::packColour(ColourValue(0.25, 0.25, 0.25), PF_DEPTH32, &depth32);
+    EXPECT_EQ(depth32, 0x40000000u);
+    PixelUtil::packColour(ColourValue::White, PF_DEPTH32, &depth32);
+    EXPECT_EQ(depth32, 0xFFFFFFFFu);
+    PixelUtil::unpackColour(dst, PF_DEPTH32, &depth32);
+    EXPECT_EQ(dst, ColourValue::White);
+
+    // depth in the upper 24 bits, as GL_UNSIGNED_INT_24_8; stencil is ignored
+    uint32 depth24 = 0x800000AB;
+    PixelUtil::unpackColour(dst, PF_DEPTH24_STENCIL8, &depth24);
+    EXPECT_FLOAT_EQ(dst.r, 8388608.0f / 16777215);
+    EXPECT_EQ(dst.a, 1.0f);
+    PixelUtil::packColour(ColourValue(0.25, 0.25, 0.25), PF_DEPTH24_STENCIL8, &depth24);
+    EXPECT_EQ(depth24, 0x40000000u);
+}
+//--------------------------------------------------------------------------
 // Pure 32 bit float precision brute force pixel conversion; for comparison
 static void naiveBulkPixelConversion(const PixelBox &src, const PixelBox &dst)
 {
