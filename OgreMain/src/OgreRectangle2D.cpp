@@ -215,7 +215,7 @@ namespace Ogre {
             if (ni != params->end())
                 StringConverter::parse(ni->second, includeTextureCoords);
         }
-        return new Rectangle2D(includeTextureCoords);
+        return new Rectangle2D(name, includeTextureCoords);
     }
 }
 

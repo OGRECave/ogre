@@ -32,6 +32,7 @@ THE SOFTWARE.
 #include "OgreEntity.h"
 #include "OgreCamera.h"
 #include "RootWithoutRenderSystemFixture.h"
+#include "OgreRectangle2D.h"
 #include "OgreStaticPluginLoader.h"
 
 #include "OgreTechnique.h"
@@ -278,6 +279,15 @@ static void createRandomEntityClones(Entity* ent, size_t cloneCount, const Vecto
         // Attach to new node.
         node->attachObject(cloneEnt);
     }
+}
+
+TEST_F(SceneNodeTest, DestroyScreenSpaceRect)
+{
+    Rectangle2D* rect = mSceneMgr->createScreenSpaceRect(String("quad"));
+    EXPECT_EQ(rect->getName(), "quad");
+
+    mSceneMgr->destroyMovableObject(rect);
+    EXPECT_FALSE(mSceneMgr->hasScreenSpaceRect("quad"));
 }
 
 struct SceneQueryTest : public RootWithoutRenderSystemFixture {
