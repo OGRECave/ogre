@@ -371,7 +371,7 @@ namespace Ogre {
     //---------------------------------------------------------------------
     Real BorderPanelOverlayElement::getLeftBorderSize(void) const
     {
-        if (mMetricsMode == GMM_PIXELS)
+        if (mMetricsMode != GMM_RELATIVE)
         {
             return mPixelLeftBorderSize;
         }
@@ -383,7 +383,7 @@ namespace Ogre {
     //---------------------------------------------------------------------
     Real BorderPanelOverlayElement::getRightBorderSize(void) const
     {
-        if (mMetricsMode == GMM_PIXELS)
+        if (mMetricsMode != GMM_RELATIVE)
         {
             return mPixelRightBorderSize;
         }
@@ -395,7 +395,7 @@ namespace Ogre {
     //---------------------------------------------------------------------
     Real BorderPanelOverlayElement::getTopBorderSize(void) const
     {
-        if (mMetricsMode == GMM_PIXELS)
+        if (mMetricsMode != GMM_RELATIVE)
         {
             return mPixelTopBorderSize;
         }
@@ -407,7 +407,7 @@ namespace Ogre {
     //---------------------------------------------------------------------
     Real BorderPanelOverlayElement::getBottomBorderSize(void) const
     {
-        if (mMetricsMode == GMM_PIXELS)
+        if (mMetricsMode != GMM_RELATIVE)
         {
             return mPixelBottomBorderSize;
         }
