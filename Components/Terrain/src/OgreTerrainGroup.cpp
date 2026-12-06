@@ -790,8 +790,9 @@ namespace Ogre
         TerrainSlot* neighbourSlot = getTerrainSlot(slot->x + offsetx, slot->y + offsety);
         if (neighbourSlot && neighbourSlot->instance && neighbourSlot->instance->isLoaded())
         {
-            // reclaculate if imported
-            slot->instance->setNeighbour(Terrain::getNeighbourIndex(offsetx, offsety), neighbourSlot->instance, slot->def.importData != 0);
+            // recalculate if either side was imported
+            bool recalculate = slot->def.filename.empty() || neighbourSlot->def.filename.empty();
+            slot->instance->setNeighbour(Terrain::getNeighbourIndex(offsetx, offsety), neighbourSlot->instance, recalculate);
         }
     }
     //---------------------------------------------------------------------
