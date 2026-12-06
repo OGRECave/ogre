@@ -61,12 +61,14 @@ namespace Ogre
 
         std::advance(it, vertex);
         mVertexList.insert(it, vdata);
+        mIsNormalSet = false;
 
     }
     //-----------------------------------------------------------------------
     void Polygon::insertVertex(const Vector3& vdata)
     {
         mVertexList.push_back(vdata);
+        mIsNormalSet = false;
     }
     //-----------------------------------------------------------------------
     const Vector3& Polygon::getVertex( size_t vertex ) const
@@ -83,6 +85,7 @@ namespace Ogre
 
         // set new vertex
         mVertexList[ vertex ] = vdata;
+        mIsNormalSet = false;
     }
     //-----------------------------------------------------------------------
     void Polygon::removeDuplicates( void )
@@ -151,6 +154,7 @@ namespace Ogre
         std::advance(it, vertex);
 
         mVertexList.erase( it );
+        mIsNormalSet = false;
     }
     //-----------------------------------------------------------------------
     void Polygon::storeEdges( Polygon::EdgeMap *edgeMap ) const
