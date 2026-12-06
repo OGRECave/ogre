@@ -150,7 +150,12 @@ static void set_current_thread_name(std::string name)
             OGRE_THREAD_CURRENT_ID
             << ".";
 
-        mShuttingDown = true;
+        {
+            // set under the lock, so a worker can not miss the notification below
+            // between checking the flag and starting to wait
+            OGRE_WQ_LOCK_MUTEX(mRequestMutex);
+            mShuttingDown = true;
+        }
 
 #if OGRE_THREAD_SUPPORT
         // wake all threads (they should check shutting down as first thing after wait)
@@ -180,7 +185,7 @@ static void set_current_thread_name(std::string name)
 #if OGRE_THREAD_SUPPORT
         // Lock; note that OGRE_THREAD_WAIT will free the lock
             OGRE_WQ_LOCK_MUTEX_NAMED(mRequestMutex, queueLock);
-        if (mTasks.empty())
+        if (mTasks.empty() && !mShuttingDown)
         {
             // frees lock and suspends the thread
             OGRE_THREAD_WAIT(mRequestCondition, mRequestMutex, queueLock);
