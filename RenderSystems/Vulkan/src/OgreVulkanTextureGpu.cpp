@@ -39,6 +39,7 @@ THE SOFTWARE.
 #include "OgreBitwise.h"
 #include "OgreRoot.h"
 #include "OgreVulkanTextureGpuWindow.h"
+#include "OgreVulkanRenderSystem.h"
 
 #define TODO_add_resource_transitions
 
@@ -88,17 +89,8 @@ namespace Ogre
             region.bufferRowLength = 0;
             region.bufferImageHeight = 0;
 
-            region.imageSubresource.aspectMask = VulkanMappings::getImageAspect(mFormat);;
-            region.imageSubresource.mipLevel = mLevel;
-            region.imageSubresource.baseArrayLayer = mFace;
-            region.imageSubresource.layerCount = 1;
-
-            region.imageOffset.x = lockBox.left;
-            region.imageOffset.y = lockBox.top;
-            region.imageOffset.z = lockBox.front;
-            region.imageExtent.width = lockBox.getWidth();
-            region.imageExtent.height = lockBox.getHeight();
-            region.imageExtent.depth = lockBox.getDepth();
+            mParent->getCopyRegion(lockBox, mLevel, mFace, region.imageSubresource, region.imageOffset,
+                                   region.imageExtent);
 
             vkCmdCopyImageToBuffer(device->mGraphicsQueue.mCurrentCmdBuffer, mParent->getFinalTextureName(),
                                     VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, dstBuffer, 1u, &region);
@@ -125,30 +117,18 @@ namespace Ogre
             region.bufferRowLength = 0;
             region.bufferImageHeight = 0;
 
-            region.imageSubresource.aspectMask = VulkanMappings::getImageAspect(mFormat);
-            region.imageSubresource.mipLevel = mLevel;
-            region.imageSubresource.baseArrayLayer = mFace;
-            region.imageSubresource.layerCount = 1;
-
-            region.imageOffset.x = mLockedBox.left;
-            region.imageOffset.y = mLockedBox.top;
-            region.imageOffset.z = mLockedBox.front;
-            region.imageExtent.width = mLockedBox.getWidth();
-            region.imageExtent.height = mLockedBox.getHeight();
-            region.imageExtent.depth = mLockedBox.getDepth();
-
-            if (mParent->getTextureType() == TEX_TYPE_2D_ARRAY)
-            {
-                region.imageSubresource.baseArrayLayer = mLockedBox.front;
-                region.imageOffset.z = 0;
-            }
+            mParent->getCopyRegion(mLockedBox, mLevel, mFace, region.imageSubresource, region.imageOffset,
+                                   region.imageExtent);
 
             vkCmdCopyBufferToImage(device->mGraphicsQueue.mCurrentCmdBuffer, srcBuffer, mParent->getFinalTextureName(),
                                    VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1u, &region);
         }
 
-        bool finalSlice = region.imageSubresource.baseArrayLayer == mParent->getNumLayers() - 1;
-        if((mParent->getUsage() & TU_AUTOMIPMAP) && finalSlice)
+        // generate the mipmaps once the last slice of the top level is uploaded: the last face of
+        // a cube map, the last layer of an array, the last depth slice of a 3D texture
+        bool finalSlice = mParent->getTextureType() == TEX_TYPE_CUBE_MAP ? mFace == 5 : mLockedBox.back == mDepth;
+        if ((mParent->getUsage() & TU_AUTOMIPMAP) && mCurrentLockOptions != HBL_READ_ONLY && mLevel == 0 &&
+            finalSlice)
             mParent->_autogenerateMipmaps();
         mStagingBuffer.reset();
     }
@@ -177,6 +157,7 @@ namespace Ogre
         mAllocation(VK_NULL_HANDLE),
         mMsaaTextureName( 0 ),
         mMsaaAllocation(VK_NULL_HANDLE),
+        mDevice( static_cast<VulkanTextureGpuManager*>( textureManager )->getDevice() ),
         mCurrLayout( VK_IMAGE_LAYOUT_UNDEFINED ),
         mNextLayout( VK_IMAGE_LAYOUT_UNDEFINED )
     {
@@ -202,18 +183,15 @@ namespace Ogre
         imageInfo.imageType = getVulkanTextureType();
         imageInfo.extent.width = getWidth();
         imageInfo.extent.height = getHeight();
-        imageInfo.extent.depth = getDepth();
+        imageInfo.extent.depth = mTextureType == TEX_TYPE_3D ? getDepth() : 1u;
         imageInfo.mipLevels = mNumMipmaps + 1;
-        imageInfo.arrayLayers = getNumFaces();
+        imageInfo.arrayLayers = getNumArrayLayers();
         imageInfo.flags = 0;
         imageInfo.format = VulkanMappings::get( mFormat, mHwGamma );
         imageInfo.tiling = VK_IMAGE_TILING_OPTIMAL;
         imageInfo.initialLayout = VK_IMAGE_LAYOUT_UNDEFINED;
         imageInfo.usage = VK_IMAGE_USAGE_TRANSFER_SRC_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT;
         imageInfo.sharingMode = VK_SHARING_MODE_EXCLUSIVE;
-
-        if(mTextureType == TEX_TYPE_2D_ARRAY)
-            std::swap(imageInfo.extent.depth, imageInfo.arrayLayers);
 
         if( hasMsaaExplicitResolves() )
         {
@@ -261,23 +239,40 @@ namespace Ogre
         imageBarrier.oldLayout = VK_IMAGE_LAYOUT_UNDEFINED;
         imageBarrier.newLayout = VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL;
 
-        if( PixelUtil::isDepth( mFormat ) )
+        // Depth render targets (e.g. shadow textures) are sampled and start like other textures,
+        // which is also the layout their render passes leave them in; they may be sampled
+        // before they are rendered to (or a layer of an array that is never rendered to).
+        // The depth buffers of windows and render textures stay attachments.
+        if( PixelUtil::isDepth( mFormat ) && !( mUsage & TU_RENDERTARGET ) )
             imageBarrier.newLayout = VK_IMAGE_LAYOUT_DEPTH_STENCIL_ATTACHMENT_OPTIMAL;
 
         vkCmdPipelineBarrier( device->mGraphicsQueue.mCurrentCmdBuffer,
                                 VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT, VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT,
                                 0, 0u, 0, 0u, 0, 1u, &imageBarrier );
 
-        mCurrLayout = VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL;
-        mNextLayout = VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL;
+        mCurrLayout = imageBarrier.newLayout;
+        mNextLayout = imageBarrier.newLayout;
+
+        // the render targets created with the surfaces set up their render passes, which
+        // render to the MSAA surface and resolve into this texture
+        if( ( mUsage & TU_RENDERTARGET ) && mFSAA > 1 &&
+            ( PixelUtil::isDepth( mFormat ) || mTextureType != TEX_TYPE_2D ) )
+        {
+            // A multisampled depth texture could not be sampled (there is no depth resolve), and
+            // the MSAA surface has a single layer, so render to these directly. The depth buffers
+            // of colour render targets are not render targets themselves and keep their FSAA.
+            LogManager::getSingleton().logMessage( "Vulkan: no FSAA for the render target " + mName +
+                                                   " (a depth or layered texture)" );
+            mFSAA = 1;
+        }
+
+        if( mFSAA > 1 && !hasMsaaExplicitResolves() )
+            createMsaaSurface();
 
         // create
         createSurfaceList();
 
-        mDefaultDisplaySrv = _createView(0, 0, 0, getNumLayers());
-
-        if( mFSAA > 1 && !hasMsaaExplicitResolves() )
-            createMsaaSurface();
+        mDefaultDisplaySrv = _createView(0, 0, 0, getNumArrayLayers());
     }
     //-----------------------------------------------------------------------------------
     void VulkanTextureGpu::freeInternalResourcesImpl( void )
@@ -297,19 +292,45 @@ namespace Ogre
         // then the 1st endCopyEncoder will set mCurrLayout to SHADER_READ_ONLY_OPTIMAL because
         // it thinks it changed the layout of the current mFinalTextureName, but it actually
         // changed the layout of the previous mFinalTextureName which is scheduled to be destroyed
-        auto textureManager = static_cast<VulkanTextureGpuManager*>(mCreator);
-        VulkanDevice *device = textureManager->getDevice();
+        VulkanDevice *device = mDevice;
         device->mGraphicsQueue.notifyTextureDestroyed( this );
 
-        vkDestroyImageView(device->mDevice, mDefaultDisplaySrv, 0);
+        // the image and its views may still be used by recorded or in-flight command buffers
+        device->mGraphicsQueue.queueImageViewForDeletion(mDefaultDisplaySrv);
         mDefaultDisplaySrv = 0;
 
-        vmaDestroyImage(device->getAllocator(), mFinalTextureName, mAllocation);
+        for (auto view : mStorageViews)
+            device->mGraphicsQueue.queueImageViewForDeletion(view);
+        mStorageViews.clear();
+
+        device->mGraphicsQueue.queueImageForDeletion(mFinalTextureName, mAllocation);
+        mFinalTextureName = 0;
+        mAllocation = 0;
 
         destroyMsaaSurface();
 
         mCurrLayout = VK_IMAGE_LAYOUT_UNDEFINED;
         mNextLayout = VK_IMAGE_LAYOUT_UNDEFINED;
+    }
+    //-----------------------------------------------------------------------------------
+    void VulkanTextureGpu::getCopyRegion( const Box &box, uint32 mipLevel, uint32 face,
+                                          VkImageSubresourceLayers &subresource, VkOffset3D &offset,
+                                          VkExtent3D &extent ) const
+    {
+        const bool is3D = mTextureType == TEX_TYPE_3D;
+
+        subresource.aspectMask = VulkanMappings::getImageAspect( mFormat );
+        subresource.mipLevel = mipLevel;
+        subresource.baseArrayLayer = face + ( is3D ? 0u : box.front );
+        subresource.layerCount = is3D ? 1u : box.getDepth();
+
+        offset.x = static_cast<int32_t>( box.left );
+        offset.y = static_cast<int32_t>( box.top );
+        offset.z = is3D ? static_cast<int32_t>( box.front ) : 0;
+
+        extent.width = box.getWidth();
+        extent.height = box.getHeight();
+        extent.depth = is3D ? box.getDepth() : 1u;
     }
     //-----------------------------------------------------------------------------------
     void VulkanTextureGpu::copyTo( TextureGpu *dst, const PixelBox &dstBox, uint8 dstMipLevel,
@@ -339,46 +360,28 @@ namespace Ogre
             device->mGraphicsQueue.getCopyEncoder( 0, dstTexture, false );
 
         VkImageCopy region;
-
-        const uint32 sourceSlice = srcBox.front;// + getInternalSliceStart();
-        const uint32 destinationSlice = dstBox.front;// + dstTexture->getInternalSliceStart();
-        const uint32 numSlices = dstBox.getDepth() != 0 ? dstBox.getDepth() : dstTexture->getDepth();
-
-        region.srcSubresource.aspectMask = VulkanMappings::getImageAspect( this->getFormat() );
-        region.srcSubresource.mipLevel = srcMipLevel;
-        region.srcSubresource.baseArrayLayer = sourceSlice;
-        region.srcSubresource.layerCount = numSlices;
-
-        region.srcOffset.x = static_cast<int32_t>( srcBox.left );
-        region.srcOffset.y = static_cast<int32_t>( srcBox.top );
-        region.srcOffset.z = static_cast<int32_t>( srcBox.front );
-
-        region.dstSubresource.aspectMask = VulkanMappings::getImageAspect( dst->getFormat() );
-        region.dstSubresource.mipLevel = dstMipLevel;
-        region.dstSubresource.baseArrayLayer = destinationSlice;
-        region.dstSubresource.layerCount = numSlices;
-
-        region.dstOffset.x = dstBox.left;
-        region.dstOffset.y = dstBox.top;
-        region.dstOffset.z = dstBox.front;
-
-        region.extent.width = srcBox.getWidth();
-        region.extent.height = srcBox.getHeight();
-        region.extent.depth = srcBox.getDepth();
+        VkExtent3D dstExtent;
+        getCopyRegion( srcBox, srcMipLevel, 0u, region.srcSubresource, region.srcOffset, region.extent );
+        dstTexture->getCopyRegion( dstBox, dstMipLevel, 0u, region.dstSubresource, region.dstOffset,
+                                   dstExtent );
 
         VkImage srcTextureName = this->mFinalTextureName;
         VkImage dstTextureName = dstTexture->mFinalTextureName;
 
-        if( this->isMultisample() && !this->hasMsaaExplicitResolves() )
+        // vkCmdCopyImage needs equal sample counts: copy the MSAA surfaces only when both
+        // textures have one, the (resolved) textures otherwise
+        const bool msaaToMsaa = this->isMultisample() && !this->hasMsaaExplicitResolves() &&
+                                dstTexture->isMultisample() && !dstTexture->hasMsaaExplicitResolves();
+        if( msaaToMsaa )
+        {
             srcTextureName = this->mMsaaTextureName;
-        if( dstTexture->isMultisample() && !dstTexture->hasMsaaExplicitResolves() )
             dstTextureName = dstTexture->mMsaaTextureName;
+        }
 
         vkCmdCopyImage( device->mGraphicsQueue.mCurrentCmdBuffer, srcTextureName, mCurrLayout,
                         dstTextureName, dstTexture->mCurrLayout, 1u, &region );
 
-        if( dstTexture->isMultisample() && !dstTexture->hasMsaaExplicitResolves() &&
-            keepResolvedTexSynced )
+        if( msaaToMsaa && keepResolvedTexSynced )
         {
             TODO_add_resource_transitions;  // We must add res. transitions and then restore them
 
@@ -428,7 +431,7 @@ namespace Ogre
             device->mGraphicsQueue.getCopyEncoder( 0, this, true );
         }
 
-        const uint32 numSlices = getNumLayers();
+        const uint32 numSlices = getNumArrayLayers();
 
         VkImageMemoryBarrier imageBarrier = getImageMemoryBarrier();
 
@@ -439,16 +442,16 @@ namespace Ogre
 
         for( size_t i = 1u; i <= mNumMipmaps; ++i )
         {
-            // Convert the dst mipmap 'i' to TRANSFER_DST_OPTIMAL. Does not have to wait
-            // on anything because previous barriers (compositor or getCopyEncoder)
-            // have already waited
+            // Convert the dst mipmap 'i' to TRANSFER_DST_OPTIMAL. The blit below must wait for
+            // this layout transition, and the transition for earlier transfers to that mip
+            // (earlier barriers, compositor or getCopyEncoder, waited for everything else)
             imageBarrier.subresourceRange.baseMipLevel = static_cast<uint32_t>( i );
             imageBarrier.oldLayout = VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL;
             imageBarrier.newLayout = VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL;
-            imageBarrier.srcAccessMask = 0;
-            imageBarrier.dstAccessMask = 0;
+            imageBarrier.srcAccessMask = VK_ACCESS_TRANSFER_WRITE_BIT;
+            imageBarrier.dstAccessMask = VK_ACCESS_TRANSFER_WRITE_BIT;
             vkCmdPipelineBarrier( device->mGraphicsQueue.mCurrentCmdBuffer,
-                                  VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT, VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT,
+                                  VK_PIPELINE_STAGE_TRANSFER_BIT, VK_PIPELINE_STAGE_TRANSFER_BIT,
                                   0, 0u, 0, 0u, 0, 1u, &imageBarrier );
 
             VkImageBlit region;
@@ -597,7 +600,7 @@ namespace Ogre
         if(mUsage & TU_TARGET_ALL_LAYERS)
         {
             imageViewCi.subresourceRange.baseArrayLayer = 0;
-            imageViewCi.subresourceRange.layerCount = getNumLayers();
+            imageViewCi.subresourceRange.layerCount = getNumArrayLayers();
         }
 
         VkImageViewUsageCreateInfo flagRestriction = {VK_STRUCTURE_TYPE_IMAGE_VIEW_USAGE_CREATE_INFO};
@@ -623,6 +626,44 @@ namespace Ogre
         VkImageView imageView;
         OGRE_VK_CHECK(vkCreateImageView( device->mDevice, &imageViewCi, 0, &imageView ));
         return imageView;
+    }
+    //-----------------------------------------------------------------------------------
+    VkImageView VulkanTextureGpu::getStorageView(uint8 mipLevel)
+    {
+        OgreAssert(isUav(), "Texture was not created with TU_UNORDERED_ACCESS");
+        OgreAssert(mipLevel <= mNumMipmaps, "mip level out of range");
+
+        mStorageViews.resize(mNumMipmaps + 1);
+        if (mStorageViews[mipLevel])
+            return mStorageViews[mipLevel];
+
+        VkImageViewType viewType = getInternalVulkanTextureViewType();
+        if (viewType == VK_IMAGE_VIEW_TYPE_CUBE || viewType == VK_IMAGE_VIEW_TYPE_CUBE_ARRAY)
+            viewType = VK_IMAGE_VIEW_TYPE_2D_ARRAY; // storage images cannot be cubes
+
+        VkImageViewCreateInfo imageViewCi = {VK_STRUCTURE_TYPE_IMAGE_VIEW_CREATE_INFO};
+        imageViewCi.image = mFinalTextureName;
+        imageViewCi.viewType = viewType;
+        // no sRGB storage images, the shader must do the conversion
+        imageViewCi.format = VulkanMappings::get(mFormat, false);
+        imageViewCi.subresourceRange.aspectMask = VulkanMappings::getImageAspect(mFormat);
+        imageViewCi.subresourceRange.baseMipLevel = mipLevel;
+        imageViewCi.subresourceRange.levelCount = 1;
+        imageViewCi.subresourceRange.baseArrayLayer = 0;
+        imageViewCi.subresourceRange.layerCount = VK_REMAINING_ARRAY_LAYERS;
+
+        auto textureManager = static_cast<VulkanTextureGpuManager*>(mCreator);
+        OGRE_VK_CHECK(vkCreateImageView(textureManager->getDevice()->mDevice, &imageViewCi, 0,
+                                        &mStorageViews[mipLevel]));
+        return mStorageViews[mipLevel];
+    }
+    //-----------------------------------------------------------------------------------
+    void VulkanTextureGpu::createShaderAccessPoint(uint bindPoint, TextureAccess access, int mipmapLevel,
+                                                   int textureArrayIndex, PixelFormat format)
+    {
+        // access is defined by the shader and all layers are bound like on GL. The format must match the texture.
+        auto rs = static_cast<VulkanRenderSystem*>(Root::getSingleton().getRenderSystem());
+        rs->setStorageTexture(bindPoint, this, mipmapLevel);
     }
     //-----------------------------------------------------------------------------------
     void VulkanTextureGpu::destroyView( VkImageView imageView )
@@ -652,7 +693,7 @@ namespace Ogre
         imageMemBarrier.subresourceRange.baseMipLevel = 0u;
         imageMemBarrier.subresourceRange.levelCount = mNumMipmaps + 1;
         imageMemBarrier.subresourceRange.baseArrayLayer = 0;
-        imageMemBarrier.subresourceRange.layerCount = getNumLayers();
+        imageMemBarrier.subresourceRange.layerCount = getNumArrayLayers();
         return imageMemBarrier;
     }
     //-----------------------------------------------------------------------------------
@@ -668,7 +709,8 @@ namespace Ogre
         imageInfo.format = VulkanMappings::get( mFormat );
         imageInfo.tiling = VK_IMAGE_TILING_OPTIMAL;
         imageInfo.initialLayout = VK_IMAGE_LAYOUT_UNDEFINED;
-        imageInfo.usage = VK_IMAGE_USAGE_TRANSIENT_ATTACHMENT_BIT;
+        // not transient: render passes may load it again, and copyTo copies from and to it
+        imageInfo.usage = VK_IMAGE_USAGE_TRANSFER_SRC_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT;
         imageInfo.sharingMode = VK_SHARING_MODE_EXCLUSIVE;
         imageInfo.samples = VkSampleCountFlagBits( mFSAA );
         imageInfo.flags = 0;
@@ -696,6 +738,9 @@ namespace Ogre
             imageBarrier.newLayout = VK_IMAGE_LAYOUT_DEPTH_STENCIL_ATTACHMENT_OPTIMAL;
 
         imageBarrier.image = mMsaaTextureName;
+        // the MSAA surface has a single mip and layer, whatever the texture has
+        imageBarrier.subresourceRange.levelCount = 1u;
+        imageBarrier.subresourceRange.layerCount = 1u;
         vkCmdPipelineBarrier( device->mGraphicsQueue.mCurrentCmdBuffer,
                               VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT, VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT, 0,
                               0u, 0, 0u, 0, 1u, &imageBarrier );
@@ -706,8 +751,9 @@ namespace Ogre
         if(!mMsaaTextureName)
             return;
 
-        VulkanDevice *device = static_cast<VulkanTextureGpuManager*>(mCreator)->getDevice();
-        vmaDestroyImage(device->getAllocator(), mMsaaTextureName, mMsaaAllocation);
+        mDevice->mGraphicsQueue.queueImageForDeletion(mMsaaTextureName, mMsaaAllocation);
+        mMsaaTextureName = 0;
+        mMsaaAllocation = 0;
     }
 
     VulkanRenderTexture::VulkanRenderTexture(const String& name, HardwarePixelBuffer* buffer, uint32 slice,
@@ -719,9 +765,12 @@ namespace Ogre
         auto texMgr = TextureManager::getSingletonPtr();
         VulkanDevice* device = static_cast<VulkanTextureGpuManager*>(texMgr)->getDevice();
 
-        target->setFSAA(1, "");
-
         bool depthTarget = PixelUtil::isDepth(target->getFormat());
+
+        // the sample count of the pipelines (the colour is rendered to the texture's MSAA
+        // surface and resolved into the texture at the end of each render pass). Depth and
+        // layered targets have none (see createInternalResourcesImpl).
+        mFSAA = std::max(target->getFSAA(), 1u);
 
         if(!depthTarget)
         {
@@ -729,8 +778,9 @@ namespace Ogre
             mDepthTexture->setWidth(target->getWidth());
             mDepthTexture->setHeight(target->getHeight());
             mDepthTexture->setFormat(PF_DEPTH32);
+            // same sample count as the colour (its MSAA surface is the depth attachment)
+            mDepthTexture->setFSAA(mFSAA, "");
             mDepthTexture->createInternalResources();
-            mDepthTexture->setFSAA(1, "");
         }
 
         mRenderPassDescriptor = std::make_unique<VulkanRenderPassDescriptor>(&device->mGraphicsQueue, device->mRenderSystem);

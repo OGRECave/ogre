@@ -28,7 +28,6 @@ THE SOFTWARE.
 
 #include "OgreGLES2RenderToVertexBuffer.h"
 
-#include "OgreHardwareBufferManager.h"
 #include "OgreGLES2HardwareBuffer.h"
 #include "OgreRenderable.h"
 #include "OgreRoot.h"

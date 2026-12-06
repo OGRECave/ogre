@@ -21,8 +21,14 @@
 %include stdint.i
 %import "Ogre.i"
 
+%import "OgreComponents.h"
 #ifndef SWIGPYTHON
 %import "OgreOverlay.i"
+#ifdef OGRE_BUILD_COMPONENT_RTSHADERSYSTEM
+%import "OgreRTShader.i"
+#endif
+#else
+namespace Ogre { typedef String DisplayString; }
 #endif
 
 #define _OgreBitesExport
@@ -31,6 +37,12 @@
 %template(InputListenerList) std::vector<OgreBites::InputListener*>;
 %feature("director") OgreBites::ApplicationContextBase;
 %feature("director") OgreBites::InputListener;
+#ifdef SWIGPYTHON
+// the chain only borrows its listeners, so keep the Python sequence alive with it
+%typemap(argout) (std::vector<OgreBites::InputListener*> chain) {
+    if (PyObject_SetAttrString(self, "_listeners", $input) < 0) SWIG_fail;
+}
+#endif
 %include "OgreInput.h"
 
 #ifdef HAVE_IMGUI
@@ -68,6 +80,7 @@ JNIEnv* OgreJNIGetEnv();
 %ignore OgreBites::ApplicationContextBase::reconfigure;
 %include "OgreApplicationContextBase.h"
 %include "OgreApplicationContext.h"
+%feature("director") OgreBites::CameraMan;
 %include "OgreCameraMan.h"
 // deprecated
 %ignore OgreBites::TrayManager::getWidget(TrayLocation, unsigned int);
@@ -75,6 +88,7 @@ JNIEnv* OgreJNIGetEnv();
 %ignore OgreBites::TrayManager::getWidgetIterator;
 %ignore OgreBites::SelectMenu::getItemsCount;
 #ifndef SWIGCSHARP
+%template(WidgetList) std::vector<OgreBites::Widget*>;
 %include "OgreTrays.h"
 %include "OgreAdvancedRenderControls.h"
 #endif

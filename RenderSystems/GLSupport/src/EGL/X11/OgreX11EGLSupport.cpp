@@ -29,14 +29,14 @@ THE SOFTWARE.
 
 #include "OgreException.h"
 #include "OgreLogManager.h"
-#include "OgreStringConverter.h"
-#include "OgreRoot.h"
 
 #include "OgreX11EGLSupport.h"
 #include "OgreX11EGLWindow.h"
 #include "OgreX11.h"
 
 #include "OgreGLUtil.h"
+
+#include <EGL/eglext.h>
 
 namespace Ogre {
     GLNativeSupport* getGLSupport(int profile)
@@ -99,14 +99,13 @@ namespace Ogre {
 
     X11EGLSupport::~X11EGLSupport()
     {
+        // EGL keeps using the X connection the display was created from, so the
+        // display has to be released before the connection is closed.
+        releaseGLDisplay();
+
         if (mNativeDisplay)
         {
             XCloseDisplay((Display*)mNativeDisplay);
-        }
-
-        if (mGLDisplay)
-        {
-            eglTerminate(mGLDisplay);
         }
     }
 
@@ -126,13 +125,11 @@ namespace Ogre {
         return mNativeDisplay;
     }
 
-    XVisualInfo *X11EGLSupport::getVisualFromFBConfig(::EGLConfig glConfig)
+    XVisualInfo *X11EGLSupport::getVisualFromFBConfig(::EGLDisplay glDisplay, ::EGLConfig glConfig)
     {
         XVisualInfo *vi, tmp;
         int vid, n;
-        ::EGLDisplay glDisplay;
 
-        glDisplay = getGLDisplay();
         mNativeDisplay = getNativeDisplay();
 
         if (eglGetConfigAttrib(glDisplay, glConfig, EGL_NATIVE_VISUAL_ID, &vid) == EGL_FALSE)
@@ -168,6 +165,21 @@ namespace Ogre {
                                         bool fullScreen,
                                         const NameValuePairList *miscParams)
     {
+        if (miscParams)
+        {
+            NameValuePairList::const_iterator end = miscParams->end();
+
+            // A Wayland window cannot be presented here. Without this check it
+            // would be silently ignored when no X display is available and the
+            // window would render into an offscreen surface instead.
+            if (miscParams->find("externalWlDisplay") != end || miscParams->find("externalWlSurface") != end)
+            {
+                OGRE_EXCEPT(Exception::ERR_INVALIDPARAMS,
+                            "externalWlDisplay/externalWlSurface is not an X11 window; "
+                            "recompile with OGRE_USE_WAYLAND=ON");
+            }
+        }
+
         EGLWindow* window =
             mNativeDisplay == EGL_DEFAULT_DISPLAY ? new EGLWindow(this) : new X11EGLWindow(this);
         window->create(name, width, height, fullScreen, miscParams);
@@ -183,6 +195,8 @@ namespace Ogre {
         {
             if(!mNativeDisplay)
                 mNativeDisplay = getNativeDisplay();
+            if (mNativeDisplay != EGL_DEFAULT_DISPLAY)
+                mNativePlatform = EGL_PLATFORM_X11_EXT;
             return EGLSupport::getGLDisplay();
         }
         return mGLDisplay;

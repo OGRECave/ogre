@@ -163,7 +163,8 @@ namespace Ogre
             HardwareBufferLockGuard thisLock(vertexBuffer, HardwareBuffer::HBL_DISCARD);
             HardwareBufferLockGuard baseLock(baseVertexBuffer, HardwareBuffer::HBL_READ_ONLY);
             char* thisBuf = static_cast<char*>(thisLock.pData);
-            char* baseBuf = static_cast<char*>(baseLock.pData);
+            char* baseBuf = static_cast<char*>(baseLock.pData) +
+                            baseVertexData->vertexStart * baseVertexBuffer->getVertexSize();
 
             //Copy and repeat
             for( size_t j=0; j<mInstancesPerBatch; ++j )
@@ -228,8 +229,8 @@ namespace Ogre
         {
             const size_t vertexOffset = i * mRenderOperation.vertexData->vertexCount / mInstancesPerBatch;
 
-            const uint16 *initBuf16 = static_cast<const uint16 *>(baseLock.pData);
-            const uint32 *initBuf32 = static_cast<const uint32 *>(baseLock.pData);
+            const uint16 *initBuf16 = static_cast<const uint16 *>(baseLock.pData) + baseIndexData->indexStart;
+            const uint32 *initBuf32 = static_cast<const uint32 *>(baseLock.pData) + baseIndexData->indexStart;
 
             for( size_t j=0; j<baseIndexData->indexCount; ++j )
             {
@@ -270,7 +271,7 @@ namespace Ogre
             HardwareBufferLockGuard baseVertexLock(baseVertexBuffer, HardwareBuffer::HBL_READ_ONLY);
             char* thisBuf = static_cast<char*>(thisVertexLock.pData);
             char* baseBuf = static_cast<char*>(baseVertexLock.pData);
-            char *startBuf = baseBuf;
+            char *startBuf = baseBuf + baseVertexData->vertexStart * baseVertexBuffer->getVertexSize();
 
             //Copy and repeat
             for (uint8 j = 0; j < uint8(mInstancesPerBatch); ++j)

@@ -57,7 +57,7 @@ namespace Ogre
         VertexData *thisVertexData = mRenderOperation.vertexData;
         VertexData *baseVertexData = baseSubMesh->vertexData;
 
-        thisVertexData->vertexStart = 0;
+        thisVertexData->vertexStart = baseVertexData->vertexStart;
         thisVertexData->vertexCount = baseVertexData->vertexCount;
         mRenderOperation.numberOfInstances = mInstancesPerBatch;
 
@@ -159,12 +159,13 @@ namespace Ogre
         HardwareVertexBufferSharedPtr vertexBuffer =
             HardwareBufferManager::getSingleton().createVertexBuffer(
             thisVertexData->vertexDeclaration->getVertexSize(newSource),
-            thisVertexData->vertexCount,
+            thisVertexData->vertexStart + thisVertexData->vertexCount,
             HardwareBuffer::HBU_STATIC_WRITE_ONLY );
         thisVertexData->vertexBufferBinding->setBinding( newSource, vertexBuffer );
 
         HardwareBufferLockGuard vertexLock(vertexBuffer, HardwareBuffer::HBL_DISCARD);
-        float *thisFloat = static_cast<float*>(vertexLock.pData);
+        float *thisFloat = reinterpret_cast<float*>(static_cast<uint8*>(vertexLock.pData) +
+                                                    thisVertexData->vertexStart * vertexBuffer->getVertexSize());
 
         //Create the UVs to sample from the right bone/matrix
         for( size_t j=0; j < baseVertexData->vertexCount * mWeightCount; j += mWeightCount)

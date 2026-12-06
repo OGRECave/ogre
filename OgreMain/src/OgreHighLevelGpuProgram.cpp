@@ -99,7 +99,9 @@ namespace Ogre
     {   
         if (mAssemblerProgram)
         {
-            mAssemblerProgram->getCreator()->remove(mAssemblerProgram);
+            // the creator is null if the manager already removed all its resources (shutdown)
+            if (auto creator = mAssemblerProgram->getCreator())
+                creator->remove(mAssemblerProgram);
             mAssemblerProgram.reset();
         }
 

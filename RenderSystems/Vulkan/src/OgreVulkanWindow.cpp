@@ -37,6 +37,9 @@ THE SOFTWARE.
 #include "OgrePixelFormat.h"
 #include "OgreVulkanTextureGpuManager.h"
 #include "OgreHardwarePixelBuffer.h"
+
+#include <cmath>
+
 #if OGRE_PLATFORM == OGRE_PLATFORM_ANDROID
 #include <android/native_window.h>
 #elif OGRE_PLATFORM == OGRE_PLATFORM_WIN32
@@ -283,12 +286,9 @@ namespace Ogre
     //-------------------------------------------------------------------------
     void VulkanWindow::destroySwapchain( void )
     {
-        for(auto imf : mImageFences)
-        {
-            if(imf == VK_NULL_HANDLE)
-                continue;
-            OGRE_VK_CHECK(vkWaitForFences(mDevice->mDevice, 1, &imf, VK_TRUE, UINT64_MAX));
-        }
+        // the fences cover the submitted command buffers, not the presents that wait on
+        // mRenderFinishedSemaphores; wait for the queues before destroying the semaphores
+        vkDeviceWaitIdle(mDevice->mDevice);
 
         mTexture->unload();
         mDepthTexture->unload();
@@ -348,14 +348,17 @@ namespace Ogre
         mTexture->_setCurrentImage( mSwapchainImages[imageIdx], imageIdx );
     }
 
-    void VulkanWindow::resize(uint width, uint height)
+    void VulkanWindow::resize(uint widthPt, uint heightPt)
     {
         if (mClosed)
             return;
 
-        if (width != 0 && height != 0)
+        if (widthPt != 0 && heightPt != 0)
         {
-            RenderWindow::resize(width, height);
+            // the compositor is told a size in view points, but the swapchain has to be
+            // allocated in physical pixels for a 1:1 mapping
+            RenderWindow::resize(std::lround(widthPt * mContentScalingFactor),
+                                 std::lround(heightPt * mContentScalingFactor));
         }
     }
 
@@ -478,8 +481,6 @@ namespace Ogre
         mVisible = true;
         mClosed = false;
         mHwGamma = false;
-        mWidth = width;
-        mHeight = height;
         mFSAA = 1;
 
         size_t wlDisplay = 0;
@@ -519,7 +520,17 @@ namespace Ogre
                 mHdrDisplay = StringConverter::parseBool( opt->second );
                 mHwGamma = mHdrDisplay; // hdr implies hw gamma
             }
+            opt = miscParams->find("contentScalingFactor");
+            if (opt != end)
+            {
+                const float scale = StringConverter::parseReal(opt->second);
+                if (scale > 0.0f)
+                    mContentScalingFactor = scale;
+            }
         }
+
+        mWidth = std::lround(width * mContentScalingFactor);
+        mHeight = std::lround(height * mContentScalingFactor);
 
 #ifdef VK_USE_PLATFORM_WAYLAND_KHR
         OgreAssert( mWindowHandle && wlDisplay, "externalWlSurface and externalWlDisplay required");
@@ -594,12 +605,17 @@ namespace Ogre
     //-------------------------------------------------------------------------
     void VulkanWindow::swapBuffers( void )
     {
-        mSwapchainStatus = SwapchainUsedInRendering;
         if( mSwapchainStatus == SwapchainAcquired || mSwapchainStatus == SwapchainPendingSwap )
         {
-            // Ogre never rendered to this window. There's nothing to present.
-            // Pass the currently acquired swapchain onto the next frame.
-            // Or alternatively, swapBuffers was called twice in a row
+            // Ogre never rendered to this window (e.g. a hidden window while rendering to
+            // textures). There's nothing to present: the image is still in an undefined layout
+            // and nothing waited on its acquire semaphore. Pass the currently acquired image onto
+            // the next frame. Or alternatively, swapBuffers was called twice in a row.
+            if( mSwapchainStatus == SwapchainAcquired )
+            {
+                // still end the frame, so that the work recorded for it is submitted
+                mDevice->commitAndNextCommandBuffer( SubmissionType::NewFrameIdx );
+            }
             return;
         }
 

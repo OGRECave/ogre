@@ -416,7 +416,7 @@ namespace Ogre
         {
             if(mUseLinearColours && entry.acType == GpuProgramParameters::ACT_LIGHT_DIFFUSE_COLOUR_POWER_SCALED_ARRAY)
             {
-                auto colours = reinterpret_cast<const ColourValue*>(data + entry.physicalIndex);
+                auto colours = reinterpret_cast<const ColourValue*>(data);
                 for (size_t i = 0; i < entry.arraySize; ++i)
                 {
                     memcpy(&mConstants[entry.physicalIndex + i * sizeof(ColourValue)], colours[i].gammaToLinear().ptr(),
@@ -425,7 +425,6 @@ namespace Ogre
             }
             else
             {
-                size = size ? size : entry.arraySize * entry.elementCount * sizeof(float);
                 memcpy(&mConstants[entry.physicalIndex], data, size);
             }
             entry.hash = hash;
@@ -456,18 +455,23 @@ namespace Ogre
             break;
             case GpuProgramParameters::ACT_LIGHT_POSITION_VIEW_SPACE_ARRAY:
                 data = (const char*)source->getLightPositionViewSpaceArray(ac.arraySize);
+                size = ac.arraySize * ac.elementCount * sizeof(float);
                 break;
             case GpuProgramParameters::ACT_LIGHT_DIRECTION_VIEW_SPACE_ARRAY:
                 data = (const char*)source->getLightDirectionViewSpaceArray(ac.arraySize);
+                size = ac.arraySize * ac.elementCount * sizeof(float);
                 break;
             case GpuProgramParameters::ACT_LIGHT_ATTENUATION_ARRAY:
                 data = (const char*)source->getLightAttenuationArray(ac.arraySize);
+                size = ac.arraySize * ac.elementCount * sizeof(float);
                 break;
             case GpuProgramParameters::ACT_SPOTLIGHT_PARAMS_ARRAY:
                 data = (const char*)source->getSpotlightParamsArray(ac.arraySize);
+                size = ac.arraySize * ac.elementCount * sizeof(float);
                 break;
             case GpuProgramParameters::ACT_LIGHT_DIFFUSE_COLOUR_POWER_SCALED_ARRAY:
                 data = (const char*)source->getLightDiffuseColourPowerScaledArray(ac.arraySize);
+                size = ac.arraySize * ac.elementCount * sizeof(float);
                 break;
             default:
                 continue;
@@ -714,10 +718,12 @@ namespace Ogre
                 }
                 else
                 {
-                    // element wise copy
+                    // element wise copy, e.g. into the padded elements of a uniform block array
+                    const size_t elementSize =
+                        std::min(e.dstDefinition->elementSize, e.srcDefinition->elementSize);
                     for (uint32 l = 0; l < e.dstDefinition->arraySize; ++l)
                     {
-                        memcpy(pDst, pSrc, sizeof(int) * e.dstDefinition->elementSize);
+                        memcpy(pDst, pSrc, sizeof(int) * elementSize);
                         pSrc += e.srcDefinition->elementSize;
                         pDst += e.dstDefinition->elementSize;
                     }
@@ -1525,7 +1531,8 @@ namespace Ogre
 
         GpuLogicalIndexUse* indexUse = getConstantLogicalIndexUse(index, sz, deriveVariability(acType), BCT_FLOAT);
 
-        _setRawAutoConstantReal(indexUse->physicalIndex, acType, rData, indexUse->variability, sz);
+        if(indexUse)
+            _setRawAutoConstantReal(indexUse->physicalIndex, acType, rData, indexUse->variability, sz);
     }
     //-----------------------------------------------------------------------------
 
@@ -2038,7 +2045,7 @@ namespace Ogre
                     break;
                 case ACT_SHADOW_SCENE_DEPTH_RANGE_ARRAY:
                     for (size_t l = 0; l < ac.data; ++l)
-                        _writeRawConstant(ac.physicalIndex + l*ac.elementCount, source->getShadowSceneDepthRange(l), ac.elementCount);
+                        _writeRawConstant(ac.physicalIndex + l*sizeof(Vector4f), source->getShadowSceneDepthRange(l), ac.elementCount);
                     break;
                 case ACT_SHADOW_COLOUR:
                     _writeRawConstant(ac.physicalIndex, source->getShadowColour(), ac.elementCount);
@@ -2319,14 +2326,35 @@ namespace Ogre
 
         _writeRawConstants(withArrayOffset(def, name), val, count);
     }
+    template <typename T>
+    void GpuProgramParameters::_setNamedConstant(const String& name, const T* val, size_t count, size_t multiple)
+    {
+        const GpuConstantDefinition* def = _findNamedConstantDefinition(name, !mIgnoreMissingParams);
+
+        if (!def)
+            return;
+
+        if (multiple < def->elementSize && count <= def->arraySize)
+        {
+            // The elements are padded, but the values are not (e.g. a float array in a std140
+            // uniform block, where each element takes a vec4): write each element at its place.
+            // The physical index is in bytes.
+            size_t physicalIndex = withArrayOffset(def, name);
+            for (size_t i = 0; i < count; ++i)
+                _writeRawConstants(physicalIndex + i * def->elementSize * sizeof(T), val + i * multiple, multiple);
+            return;
+        }
+
+        _setNamedConstant(name, val, count * multiple);
+    }
     void GpuProgramParameters::setNamedConstant(const String& name, const float* val, size_t count, size_t multiple)
     {
-        _setNamedConstant(name, val, count * multiple);
+        _setNamedConstant(name, val, count, multiple);
     }
     //---------------------------------------------------------------------------
     void GpuProgramParameters::setNamedConstant(const String& name, const double* val, size_t count, size_t multiple)
     {
-        _setNamedConstant(name, val, count * multiple);
+        _setNamedConstant(name, val, count, multiple);
     }
     //---------------------------------------------------------------------------
     void GpuProgramParameters::setNamedConstant(const String& name,
@@ -2347,12 +2375,12 @@ namespace Ogre
         if (def->isSampler())
             _writeRegisters(withArrayOffset(def, name), val, rawCount);
         else
-            _writeRawConstants(withArrayOffset(def, name), val, rawCount);
+            _setNamedConstant(name, val, count, multiple);
     }
     //---------------------------------------------------------------------------
     void GpuProgramParameters::setNamedConstant(const String& name, const uint* val, size_t count, size_t multiple)
     {
-        _setNamedConstant(name, val, count * multiple);
+        _setNamedConstant(name, val, count, multiple);
     }
     //---------------------------------------------------------------------------
     void GpuProgramParameters::setNamedAutoConstant(const String& name,

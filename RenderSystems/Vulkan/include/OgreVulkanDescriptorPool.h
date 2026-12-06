@@ -54,6 +54,9 @@ namespace Ogre
         ~VulkanDescriptorPool();
 
         VkDescriptorSet allocate();
+        /// Invalidates every set allocated from this pool. The caller must ensure that no
+        /// command buffer still references them.
+        void reset();
     };
 }  // namespace Ogre
 

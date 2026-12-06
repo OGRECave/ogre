@@ -421,10 +421,15 @@ namespace Ogre {
     /*************************************************************************
     * Pixel packing/unpacking utilities
     */
+    /// formats described by bit masks, that fit the 32 bit packing below
+    static bool isBitmaskPacked(const PixelFormatDescription& des)
+    {
+        return (des.flags & PFF_NATIVEENDIAN) && des.elemBytes <= 4;
+    }
     void PixelUtil::packColour(const uint8 r, const uint8 g, const uint8 b, const uint8 a, const PixelFormat pf,  void* dest)
     {
         const PixelFormatDescription &des = getDescriptionFor(pf);
-        if(des.flags & PFF_NATIVEENDIAN) {
+        if(isBitmaskPacked(des)) {
             // Shortcut for integer formats packing
             unsigned int value = ((Bitwise::fixedToFixed(r, 8, des.rbits)<<des.rshift) & des.rmask) |
                 ((Bitwise::fixedToFixed(g, 8, des.gbits)<<des.gshift) & des.gmask) |
@@ -442,7 +447,7 @@ namespace Ogre {
     {
         // Catch-it-all here
         const PixelFormatDescription &des = getDescriptionFor(pf);
-        if(des.flags & PFF_NATIVEENDIAN) {
+        if(isBitmaskPacked(des)) {
             // Do the packing
             //std::cerr << dest << " " << r << " " << g <<  " " << b << " " << a << std::endl;
             const unsigned int value = ((Bitwise::floatToFixed(r, des.rbits)<<des.rshift) & des.rmask) |
@@ -458,8 +463,8 @@ namespace Ogre {
                 ((float*)dest)[0] = r;
                 break;
             case PF_FLOAT32_GR:
-                ((float*)dest)[0] = g;
-                ((float*)dest)[1] = r;
+                ((float*)dest)[0] = r;
+                ((float*)dest)[1] = g;
                 break;
             case PF_FLOAT32_RGB:
                 ((float*)dest)[0] = r;
@@ -477,8 +482,8 @@ namespace Ogre {
                 ((uint16*)dest)[0] = Bitwise::floatToHalf(r);
                 break;
             case PF_FLOAT16_GR:
-                ((uint16*)dest)[0] = Bitwise::floatToHalf(g);
-                ((uint16*)dest)[1] = Bitwise::floatToHalf(r);
+                ((uint16*)dest)[0] = Bitwise::floatToHalf(r);
+                ((uint16*)dest)[1] = Bitwise::floatToHalf(g);
                 break;
             case PF_FLOAT16_RGB:
                 ((uint16*)dest)[0] = Bitwise::floatToHalf(r);
@@ -523,7 +528,7 @@ namespace Ogre {
     void PixelUtil::unpackColour(uint8 *r, uint8 *g, uint8 *b, uint8 *a, PixelFormat pf,  const void* src)
     {
         const PixelFormatDescription &des = getDescriptionFor(pf);
-        if(des.flags & PFF_NATIVEENDIAN) {
+        if(isBitmaskPacked(des)) {
             // Shortcut for integer formats unpacking
             const unsigned int value = Bitwise::intRead(src, des.elemBytes);
             if(des.flags & PFF_LUMINANCE)
@@ -561,7 +566,7 @@ namespace Ogre {
         PixelFormat pf,  const void* src)
     {
         const PixelFormatDescription &des = getDescriptionFor(pf);
-        if(des.flags & PFF_NATIVEENDIAN) {
+        if(isBitmaskPacked(des)) {
             // Shortcut for integer formats unpacking
             const unsigned int value = Bitwise::intRead(src, des.elemBytes);
             if(des.flags & PFF_LUMINANCE)
@@ -592,8 +597,9 @@ namespace Ogre {
                 *a = 1.0f;
                 break;
             case PF_FLOAT32_GR:
-                *g = ((const float*)src)[0];
-                *r = *b = ((const float*)src)[1];
+                *r = ((const float*)src)[0];
+                *g = ((const float*)src)[1];
+                *b = 0.0f;
                 *a = 1.0f;
                 break;
             case PF_FLOAT32_RGB:
@@ -613,8 +619,9 @@ namespace Ogre {
                 *a = 1.0f;
                 break;
             case PF_FLOAT16_GR:
-                *g = Bitwise::halfToFloat(((const uint16*)src)[0]);
-                *r = *b = Bitwise::halfToFloat(((const uint16*)src)[1]);
+                *r = Bitwise::halfToFloat(((const uint16*)src)[0]);
+                *g = Bitwise::halfToFloat(((const uint16*)src)[1]);
+                *b = 0.0f;
                 *a = 1.0f;
                 break;
             case PF_FLOAT16_RGB:

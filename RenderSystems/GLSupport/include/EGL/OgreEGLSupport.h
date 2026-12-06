@@ -71,6 +71,8 @@ namespace Ogre {
         protected:
             EGLDisplay mGLDisplay;
             NativeDisplayType mNativeDisplay;
+            /// platform of mNativeDisplay for eglGetPlatformDisplay, 0 to let eglGetDisplay guess
+            EGLenum mNativePlatform;
 
             bool mIsExternalDisplay;
 
@@ -81,13 +83,16 @@ namespace Ogre {
 
             bool hasEGL15;
             void initialiseExtensions();
+            /// terminate the display before the native one it was created from is closed
+            void releaseGLDisplay();
         public:
             EGLSupport(int profile);
 
             void start(void) override;
             void stop(void) override;
 
-            EGLDisplay getGLDisplay(void);
+            /// platform backends override this to create the display from mNativeDisplay
+            virtual EGLDisplay getGLDisplay(void);
             void setGLDisplay(EGLDisplay val);
             EGLConfig* chooseGLConfig(const EGLint *attribList, EGLint *nElements);
             EGLConfig* getConfigs(EGLint *nElements);
@@ -105,6 +110,7 @@ namespace Ogre {
             GLPBuffer* createPBuffer(PixelComponentType format, size_t width, size_t height) override;
 
             ::EGLConfig getGLConfigFromContext(::EGLContext context);
+            ::EGLConfig getGLConfigFromContext(::EGLDisplay display, ::EGLContext context);
             ::EGLConfig selectGLConfig (const EGLint* minAttribs, const EGLint *maxAttribs);
             void switchMode(void);
             virtual void switchMode(uint& width, uint& height, short& frequency) {}

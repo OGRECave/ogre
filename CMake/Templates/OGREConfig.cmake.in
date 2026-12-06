@@ -66,6 +66,53 @@ endmacro()
 ## COMPONENTS
 include("${CMAKE_CURRENT_LIST_DIR}/OgreTargets.cmake")
 
+if(@OGRE_STATIC@)
+    # Static targets keep their private dependencies in the link interface as
+    # $<LINK_ONLY:...>, so the packages providing those imported targets have
+    # to be found before a consumer links them. This is quiet because only
+    # users of the respective target need them; those that do get a clear
+    # error about the missing target.
+    if(@OGRE_BUILD_PLUGIN_ASSIMP@)
+        # assimp >= 5.1, older versions do not provide assimp::assimp
+        find_package(assimp QUIET)
+    endif()
+    if(@OGRE_BUILD_PLUGIN_DOT_SCENE@)
+        find_package(pugixml QUIET)
+    endif()
+    if(@OGRE_BUILD_COMPONENT_BITES@ AND @SDL2_FOUND@)
+        find_package(SDL2 QUIET)
+    endif()
+    if(@OGRE_BUILD_COMPONENT_OVERLAY@ AND @ZLIB_FOUND@)
+        find_package(ZLIB QUIET)
+    endif()
+
+    # Bundled dependencies are only installed for Debug and Release. If one of
+    # them provides Release but not RelWithDebInfo or MinSizeRel, map those to
+    # Release; otherwise CMake would fall back to the first imported
+    # configuration, which is Debug.
+    foreach(_target IN ITEMS assimp::assimp pugixml::pugixml pugixml::static
+                             SDL2::SDL2 SDL2::SDL2-static ZLIB::ZLIB)
+        if(TARGET ${_target})
+            get_target_property(_aliased ${_target} ALIASED_TARGET)
+            get_target_property(_configs ${_target} IMPORTED_CONFIGURATIONS)
+            if(NOT _aliased AND _configs)
+                string(TOUPPER "${_configs}" _configs)
+                foreach(_config RelWithDebInfo MinSizeRel)
+                    string(TOUPPER "${_config}" _config_upper)
+                    if("RELEASE" IN_LIST _configs AND NOT _config_upper IN_LIST _configs)
+                        set_target_properties(${_target} PROPERTIES MAP_IMPORTED_CONFIG_${_config_upper} Release)
+                    endif()
+                endforeach()
+            endif()
+        endif()
+    endforeach()
+    unset(_target)
+    unset(_aliased)
+    unset(_configs)
+    unset(_config)
+    unset(_config_upper)
+endif()
+
 if(@OGRE_BUILD_COMPONENT_BITES@)
     ogre_declare_component(Bites)
 endif()
@@ -149,7 +196,12 @@ endif()
 cmake_policy(POP)
 
 if(@OGRE_STATIC@)
-    list(APPEND OGRE_LIBRARIES OgreGLSupport@OGRE_LIB_SUFFIX@ @CMAKE_DL_LIBS@) # glXXw uses dlopen
+    if(TARGET OgreGLSupport)
+        # OgreGLSupport is exported as an imported target. Use the target name
+        # rather than the static output name, so that consumers do not have to
+        # add the install library directory to the linker search path.
+        list(APPEND OGRE_LIBRARIES OgreGLSupport @CMAKE_DL_LIBS@) # glXXw uses dlopen
+    endif()
     list(APPEND OGRE_LIBRARY_DIRS "${OGRE_LIBRARY_DIRS}/OGRE") # plugins folder
 endif()
 

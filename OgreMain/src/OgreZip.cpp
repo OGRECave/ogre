@@ -28,17 +28,31 @@ THE SOFTWARE.
 #include "OgreStableHeaders.h"
 
 #if OGRE_NO_ZIP_ARCHIVE == 0
-#include <zip.h>
+#define MINIZ_NO_STDIO
+#include <miniz.h>
+#include "OgreFileSystemUtil.h"
 
 namespace Ogre {
 namespace {
+    /// mz_zip_reader_init read callback, backed by an Ogre DataStream
+    static size_t readZipStream(void* opaque, mz_uint64 fileOfs, void* buf, size_t n)
+    {
+        auto* stream = static_cast<DataStream*>(opaque);
+        // offsets come from the archive and may point outside of it, e.g. a
+        // zip64 local header offset that was never validated
+        if (fileOfs >= stream->size())
+            return 0;
+        stream->seek(static_cast<size_t>(fileOfs));
+        return stream->read(buf, n);
+    }
+
     class ZipArchive : public Archive
     {
     protected:
         /// Handle to root zip file
-        zip_t* mZipFile;
-        MemoryDataStreamPtr mBuffer;
-        /// File list (since zziplib seems to only allow scanning of dir tree once)
+        mutable mz_zip_archive mZipArchive;
+        DataStreamPtr mStream;
+        /// File list, cached because the central directory is only scanned here
         FileInfoList mFileList;
         OGRE_AUTO_MUTEX;
     public:
@@ -84,10 +98,10 @@ namespace {
 }
     //-----------------------------------------------------------------------
     ZipArchive::ZipArchive(const String& name, const String& archType, const uint8* externBuf, size_t externBufSz)
-        : Archive(name, archType), mZipFile(0)
+        : Archive(name, archType), mZipArchive()
     {
         if(externBuf)
-            mBuffer.reset(new MemoryDataStream(const_cast<uint8*>(externBuf), externBufSz));
+            mStream.reset(new MemoryDataStream(const_cast<uint8*>(externBuf), externBufSz));
     }
     //-----------------------------------------------------------------------
     ZipArchive::~ZipArchive()
@@ -98,30 +112,49 @@ namespace {
     void ZipArchive::load()
     {
         OGRE_LOCK_AUTO_MUTEX;
-        if (!mZipFile)
+        if (!mZipArchive.m_pState)
         {
-            if(!mBuffer)
-                mBuffer.reset(new MemoryDataStream(_openFileStream(mName, std::ios::binary)));
+            if(!mStream)
+                mStream = _openFileStream(mName, std::ios::binary);
 
-            mZipFile = zip_stream_open((const char*)mBuffer->getPtr(), mBuffer->size(), 0, 'r');
+            mZipArchive.m_pRead = readZipStream;
+            mZipArchive.m_pIO_opaque = mStream.get();
+
+            if (!mz_zip_reader_init(&mZipArchive, mStream->size(), 0))
+                OGRE_EXCEPT(Exception::ERR_INVALIDPARAMS,
+                            "could not open zip archive " + mName + ": " +
+                                mz_zip_get_error_string(mz_zip_get_last_error(&mZipArchive)));
 
             // Cache names
-            int n = zip_entries_total(mZipFile);
-            for (int i = 0; i < n; ++i) {
+            mz_uint n = mz_zip_reader_get_num_files(&mZipArchive);
+            // ZIP filenames are length prefixed by a 16 bit field
+            std::vector<char> nameBuf(MZ_UINT16_MAX + 1);
+            for (mz_uint i = 0; i < n; ++i)
+            {
+                mz_zip_archive_file_stat stat;
+                if (!mz_zip_reader_file_stat(&mZipArchive, i, &stat))
+                    OGRE_EXCEPT(Exception::ERR_INVALIDPARAMS,
+                                "corrupt zip archive " + mName + ": " +
+                                    mz_zip_get_error_string(mz_zip_get_last_error(&mZipArchive)));
+
+                if (!mz_zip_reader_get_filename(&mZipArchive, i, nameBuf.data(), nameBuf.size()))
+                    OGRE_EXCEPT(Exception::ERR_INVALIDPARAMS,
+                                "corrupt zip archive " + mName + ": " +
+                                    mz_zip_get_error_string(mz_zip_get_last_error(&mZipArchive)));
+
                 FileInfo info;
                 info.archive = this;
-
-                zip_entry_openbyindex(mZipFile, i);
-
-                info.filename = zip_entry_name(mZipFile);
+                info.filename = nameBuf.data();
                 // Get basename / path
                 StringUtil::splitFilename(info.filename, info.basename, info.path);
 
                 // Get sizes
-                info.uncompressedSize = zip_entry_size(mZipFile);
-                info.compressedSize = zip_entry_comp_size(mZipFile);
+                info.uncompressedSize = stat.m_uncomp_size;
+                info.compressedSize = stat.m_comp_size;
 
-                if (zip_entry_isdir(mZipFile))
+                // miniz also honours the DOS directory attribute, but zip directories
+                // are the entries whose name ends in '/', which is what we strip below
+                if (!info.filename.empty() && info.filename.back() == '/')
                 {
                     info.filename = info.filename.substr(0, info.filename.length() - 1);
                     StringUtil::splitFilename(info.filename, info.basename, info.path);
@@ -135,7 +168,6 @@ namespace {
                     info.filename = info.basename;
                 }
 #endif
-                zip_entry_close(mZipFile);
                 mFileList.push_back(info);
             }
         }
@@ -144,12 +176,11 @@ namespace {
     void ZipArchive::unload()
     {
         OGRE_LOCK_AUTO_MUTEX;
-        if (mZipFile)
+        if (mZipArchive.m_pState)
         {
-            zip_close(mZipFile);
-            mZipFile = 0;
+            mz_zip_reader_end(&mZipArchive);
             mFileList.clear();
-            mBuffer.reset();
+            mStream.reset();
         }
     
     }
@@ -159,11 +190,13 @@ namespace {
         // zip is not threadsafe
         OGRE_LOCK_AUTO_MUTEX;
         String lookUpFileName = filename;
+        mz_uint32 entryIndex = 0;
 
 #if OGRE_RESOURCEMANAGER_STRICT
-        bool open = zip_entry_opencasesensitive(mZipFile, lookUpFileName.c_str()) == 0;
+        bool open = mz_zip_reader_locate_file_v2(&mZipArchive, lookUpFileName.c_str(), NULL,
+                                                 MZ_ZIP_FLAG_CASE_SENSITIVE, &entryIndex);
 #else
-        bool open = zip_entry_open(mZipFile, lookUpFileName.c_str()) == 0;
+        bool open = mz_zip_reader_locate_file_v2(&mZipArchive, lookUpFileName.c_str(), NULL, 0, &entryIndex);
         if (!open) // Try if we find the file
         {
             String basename, path;
@@ -173,7 +206,7 @@ namespace {
             {
                 Ogre::FileInfo info = fileNfo->at(0);
                 lookUpFileName = info.path + info.basename;
-                open = zip_entry_open(mZipFile, lookUpFileName.c_str()) == 0;
+                open = mz_zip_reader_locate_file_v2(&mZipArchive, lookUpFileName.c_str(), NULL, 0, &entryIndex);
             }
         }
 #endif
@@ -183,25 +216,31 @@ namespace {
             OGRE_EXCEPT(Exception::ERR_FILE_NOT_FOUND, "could not open "+lookUpFileName);
         }
 
+        mz_zip_archive_file_stat stat;
+        if (!mz_zip_reader_file_stat(&mZipArchive, entryIndex, &stat))
+        {
+            OGRE_EXCEPT(Exception::ERR_FILE_NOT_FOUND,
+                        "could not read " + lookUpFileName + ": " +
+                            mz_zip_get_error_string(mz_zip_get_last_error(&mZipArchive)));
+        }
+
         // Construct & return stream
-        size_t entrySize = zip_entry_size(mZipFile);
-        size_t compSize  = zip_entry_comp_size(mZipFile);
+        size_t entrySize = stat.m_uncomp_size;
+        size_t compSize  = stat.m_comp_size;
         // repetitive log files have a typical ratio of ~50:1, XML 30:1, images 5:1
         const size_t MAX_RATIO = 100;
-        if ((entrySize > 0 && (compSize == 0 || entrySize / compSize > MAX_RATIO)) || compSize > mBuffer->size())
+        if ((entrySize > 0 && (compSize == 0 || entrySize / compSize > MAX_RATIO)) || compSize > mStream->size())
         {
-            zip_entry_close(mZipFile);
             OGRE_EXCEPT(Exception::ERR_INVALIDPARAMS,
                         "zip entry has suspicious compression ratio (possible decompression bomb): " + lookUpFileName);
         }
         auto ret = std::make_shared<MemoryDataStream>(lookUpFileName, entrySize, true, true);
 
-        if(zip_entry_noallocread(mZipFile, ret->getPtr(), ret->size()) < 0)
+        if (!mz_zip_reader_extract_to_mem_no_alloc(&mZipArchive, entryIndex, ret->getPtr(), ret->size(), 0,
+                                                   NULL, 0))
         {
-            zip_entry_close(mZipFile);
             OGRE_EXCEPT(Exception::ERR_FILE_NOT_FOUND, "could not read "+lookUpFileName);
         }
-        zip_entry_close(mZipFile);
 
         return ret;
     }
@@ -303,18 +342,7 @@ namespace {
     {
         // Zziplib doesn't yet support getting the modification time of individual files
         // so just check the mod time of the zip itself
-        struct stat tagStat;
-        bool ret = (stat(mName.c_str(), &tagStat) == 0);
-
-        if (ret)
-        {
-            return tagStat.st_mtime;
-        }
-        else
-        {
-            return 0;
-        }
-
+        return FileSystemUtil::getFileModifiedTime(mName);
     }
     //-----------------------------------------------------------------------
     //  ZipArchiveFactory

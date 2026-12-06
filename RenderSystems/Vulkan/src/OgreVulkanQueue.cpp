@@ -28,6 +28,8 @@ THE SOFTWARE.
 
 #include "OgreVulkanQueue.h"
 
+#include <algorithm>
+
 #include "OgreVulkanDevice.h"
 #include "OgreVulkanMappings.h"
 #include "OgreVulkanRenderSystem.h"
@@ -174,6 +176,8 @@ namespace Ogre
     //-------------------------------------------------------------------------
     void VulkanQueue::getComputeEncoder( void )
     {
+        // a dispatch may sample or write the current target: execute its deferred clear first
+        mRenderSystem->flushPendingClear();
         if( mEncoderState != EncoderComputeOpen )
         {
             endRenderEncoder();
@@ -362,10 +366,9 @@ namespace Ogre
                 if( !it->second )
                 {
                     OGRE_ASSERT_MEDIUM( vkTexture->mCurrLayout == VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL );
-                    // texAccessFlags = VK_ACCESS_TRANSFER_WRITE_BIT;
-                    // We assume consecutive writes means we're writing to non-overlapping areas
-                    // Do not wait for previous transfers.
-                    texAccessFlags = 0;
+                    // Consecutive writes may overlap (e.g. a partial upload over a full one), so
+                    // wait for the previous transfer
+                    texAccessFlags = VK_ACCESS_TRANSFER_WRITE_BIT;
                 }
                 else
                 {
@@ -387,8 +390,10 @@ namespace Ogre
               ( mCopyEndReadDstBufferFlags & bufferAccessFlags ) != bufferAccessFlags ) ||
             ( bufferAccessFlags & ( VK_ACCESS_TRANSFER_READ_BIT | VK_ACCESS_TRANSFER_WRITE_BIT ) );
 
+        // A transition, or a barrier without one after an earlier write in this encoder
         const bool bNeedsTexTransition =
-            vkTexture && vkTexture->mCurrLayout != VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL;
+            vkTexture && ( vkTexture->mCurrLayout != VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL ||
+                           ( texAccessFlags & VK_ACCESS_TRANSFER_WRITE_BIT ) );
 
         mCopyEndReadDstBufferFlags |= bufferAccessFlags;
 
@@ -618,6 +623,10 @@ namespace Ogre
     void VulkanQueue::getCopyEncoder( const BufferPacked *buffer, VulkanTextureGpu *texture,
                                       const bool bDownload )
     {
+        // A clear of the current target is deferred to the load operation of its next render
+        // pass. Execute it before a copy reads or writes the texture (glClear is immediate).
+        if( texture )
+            mRenderSystem->flushPendingClear();
         OgreAssert(mEncoderState != EncoderGraphicsOpen, "interrupting RenderPass not supported");
         if( mEncoderState != EncoderCopyOpen )
         {
@@ -642,7 +651,8 @@ namespace Ogre
             prepareForUpload( buffer, texture );
     }
     //-------------------------------------------------------------------------
-    void VulkanQueue::getCopyEncoderV1Buffer( const bool bDownload )
+    void VulkanQueue::getCopyEncoderV1Buffer( const bool bDownload, VkBuffer srcBuffer,
+                                              VkBuffer dstBuffer )
     {
         OgreAssert(mEncoderState != EncoderGraphicsOpen, "interrupting RenderPass not supported");
         if( mEncoderState != EncoderCopyOpen )
@@ -652,6 +662,27 @@ namespace Ogre
 
             mEncoderState = EncoderCopyOpen;
         }
+
+        // A copy that reads what an earlier copy in this encoder wrote, or writes what it wrote
+        // or read (e.g. a chain of buffer copies, or two uploads to the same buffer), must wait
+        // for it. Independent copies (e.g. uploads to different buffers) do not.
+        auto contains = []( const FastArray<VkBuffer> &buffers, VkBuffer buffer )
+        { return std::find( buffers.begin(), buffers.end(), buffer ) != buffers.end(); };
+        const bool readAfterWrite = contains( mCopyWrittenBuffers, srcBuffer );
+        const bool writeAfterWrite = contains( mCopyWrittenBuffers, dstBuffer );
+        const bool writeAfterRead = contains( mCopyReadBuffers, dstBuffer );
+        if( readAfterWrite || writeAfterWrite || writeAfterRead )
+        {
+            VkMemoryBarrier memBarrier = {VK_STRUCTURE_TYPE_MEMORY_BARRIER};
+            memBarrier.srcAccessMask = VK_ACCESS_TRANSFER_WRITE_BIT;
+            memBarrier.dstAccessMask = VK_ACCESS_TRANSFER_READ_BIT | VK_ACCESS_TRANSFER_WRITE_BIT;
+            vkCmdPipelineBarrier( mCurrentCmdBuffer, VK_PIPELINE_STAGE_TRANSFER_BIT,
+                                  VK_PIPELINE_STAGE_TRANSFER_BIT, 0, 1u, &memBarrier, 0u, 0, 0u, 0 );
+            mCopyWrittenBuffers.clear();
+            mCopyReadBuffers.clear();
+        }
+        mCopyWrittenBuffers.push_back( dstBuffer );
+        mCopyReadBuffers.push_back( srcBuffer );
 
         if( !bDownload )
         {
@@ -753,6 +784,8 @@ namespace Ogre
 
         mCopyDownloadTextures.clear();
         mCopyDownloadBuffers.clear();
+        mCopyWrittenBuffers.clear();
+        mCopyReadBuffers.clear();
 
         mEncoderState = EncoderClosed;
     }
@@ -824,6 +857,31 @@ namespace Ogre
     {
        mPerFrameData[mCurrentFrameIdx].mBufferGraveyard.push_back({buffer, allocation});
     }
+    void VulkanQueue::queueImageForDeletion(VkImage image, VmaAllocation allocation)
+    {
+        if (image)
+            mPerFrameData[mCurrentFrameIdx].mImageGraveyard.push_back({image, allocation});
+    }
+    void VulkanQueue::queueImageViewForDeletion(VkImageView imageView)
+    {
+        if (imageView)
+            mPerFrameData[mCurrentFrameIdx].mImageViewGraveyard.push_back(imageView);
+    }
+    void VulkanQueue::queueSamplerForDeletion(VkSampler sampler)
+    {
+        if (sampler)
+            mPerFrameData[mCurrentFrameIdx].mSamplerGraveyard.push_back(sampler);
+    }
+    void VulkanQueue::queueFramebufferForDeletion(VkFramebuffer framebuffer)
+    {
+        if (framebuffer)
+            mPerFrameData[mCurrentFrameIdx].mFramebufferGraveyard.push_back(framebuffer);
+    }
+    void VulkanQueue::queueRenderPassForDeletion(VkRenderPass renderPass)
+    {
+        if (renderPass)
+            mPerFrameData[mCurrentFrameIdx].mRenderPassGraveyard.push_back(renderPass);
+    }
     void VulkanQueue::queueForDeletion(const std::shared_ptr<VulkanDescriptorPool>& descriptorPool)
     {
         mPerFrameData[mCurrentFrameIdx].mDescriptorPoolGraveyard.push_back(descriptorPool);
@@ -840,6 +898,23 @@ namespace Ogre
         }
         mPerFrameData[frameIdx].mBufferGraveyard.clear();
         mPerFrameData[frameIdx].mDescriptorPoolGraveyard.clear();
+
+        // framebuffers before the views they use, views before the images they view
+        for(auto fb : mPerFrameData[frameIdx].mFramebufferGraveyard)
+            vkDestroyFramebuffer(mDevice, fb, 0);
+        mPerFrameData[frameIdx].mFramebufferGraveyard.clear();
+        for(auto iv : mPerFrameData[frameIdx].mImageViewGraveyard)
+            vkDestroyImageView(mDevice, iv, 0);
+        mPerFrameData[frameIdx].mImageViewGraveyard.clear();
+        for(auto im : mPerFrameData[frameIdx].mImageGraveyard)
+            vmaDestroyImage(mOwnerDevice->getAllocator(), im.first, im.second);
+        mPerFrameData[frameIdx].mImageGraveyard.clear();
+        for(auto s : mPerFrameData[frameIdx].mSamplerGraveyard)
+            vkDestroySampler(mDevice, s, 0);
+        mPerFrameData[frameIdx].mSamplerGraveyard.clear();
+        for(auto rp : mPerFrameData[frameIdx].mRenderPassGraveyard)
+            vkDestroyRenderPass(mDevice, rp, 0);
+        mPerFrameData[frameIdx].mRenderPassGraveyard.clear();
     }
     //-------------------------------------------------------------------------
     bool VulkanQueue::_isFrameFinished( uint8 frameIdx )

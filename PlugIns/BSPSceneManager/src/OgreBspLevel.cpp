@@ -36,14 +36,11 @@ THE SOFTWARE.
 #include "OgreQuake3Shader.h"
 #include "OgreMath.h"
 #include "OgreStringVector.h"
-#include "OgreStringConverter.h"
 #include "OgreLogManager.h"
 #include "OgreTechnique.h"
 #include "OgrePass.h"
 #include "OgreTextureUnitState.h"
 #include "OgreResourceGroupManager.h"
-#include "OgreHardwarePixelBuffer.h"
-#include "OgreBspSceneManager.h"
 
 namespace Ogre {
 
@@ -120,6 +117,8 @@ namespace Ogre {
 
         loadQuake3Level(q3);
 
+        // loaded outside of Resource::load, so mark it for unload() to free the data
+        mLoadingState.store(LOADSTATE_LOADED);
     }
     //-----------------------------------------------------------------------
     void BspLevel::unloadImpl()

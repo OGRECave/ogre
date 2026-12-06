@@ -264,6 +264,10 @@ Overlays are only really designed for non-interactive screen elements, although 
 
 There are a number of mesh tools available with OGRE to help you manipulate your meshes.
 
+@note
+@c OgreMeshUpgrader is only built when the `OGRE_BUILD_COMPONENT_MESHLODGENERATOR` component is enabled,
+@c OgreAssimpConverter only when the `OGRE_BUILD_PLUGIN_ASSIMP` plugin is enabled.
+
 @tableofcontents
 
 # XMLConverter {#XMLConverter}
@@ -275,6 +279,7 @@ This tool can convert binary .mesh and .skeleton files to XML and back again - t
 OgreXMLConverter [parameters] sourcefile [destfile]
 ```
 
+@param -h        Display help
 @param -v        Display version information
 @param -merge    [n0,n1] Merge texcoordn0 with texcoordn1. The , separator must be
                  present, otherwise only n0 is provided assuming n1 = n0+1;
@@ -297,6 +302,7 @@ See the @ref meshlod-generator Tutorial for details.
 OgreMeshUpgrader [parameters] sourcefile [destfile]
 ```
 
+@param -h             Display help
 @param -pack          Pack normals and tangents as @c int_10_10_10_2
 @param -optvtxcache   Reorder the indexes to optimise vertex cache utilisation
 @param -autogen       Generate autoconfigured LOD. No LOD options needed
@@ -306,7 +312,7 @@ OgreMeshUpgrader [parameters] sourcefile [destfile]
 @param -f             Fixed vertex reduction per LOD
 @param -el            generate edge lists (for stencil shadows)
 @param -t             Generate tangents (for normal mapping)
-@param -ts            Tangent size (4 includes parity, default: 3)
+@param -ts            Tangent size (4 includes parity, default: 4)
 @param -tm            Split tangent vertices at UV mirror points
 @param -tr            Split tangent vertices where basis is rotated > 90 degrees
 @param -r             DON'T reorganise buffers to recommended format
@@ -329,8 +335,11 @@ This tool converts 3D-formats supported by [assimp](https://assimp-docs.readthed
 OgreAssimpConverter [parameters] sourcefile [destination]
 ```
 
+@param -h                  Display help
 @param -q                  Quiet mode, less output
 @param -log filename       name of the log file (default: `OgreAssimp.log`)
+@param -aniName name       Override the name of the imported animation
+                           (an index is appended for multi-animation files)
 @param -aniSpeedMod [0..1] Factor to scale the animation speed (default: 1.0)
 @param -3ds_ani_fix        Fix for 3ds max, which exports the animation over a
                            longer time frame than the animation actually plays

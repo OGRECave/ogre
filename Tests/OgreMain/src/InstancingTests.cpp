@@ -29,6 +29,7 @@ THE SOFTWARE.
 #include "Ogre.h"
 #include "OgreInstancedEntity.h"
 #include "OgreInstanceBatchShader.h"
+#include "OgreInstanceManager.h"
 #include "RootWithoutRenderSystemFixture.h"
 
 using namespace Ogre;
@@ -53,5 +54,72 @@ TEST_F(Instancing, Bounds) {
     EXPECT_EQ(instanced_entity.getBoundingRadius(), entity->getBoundingRadius());
 }
 
+TEST_F(Instancing, UnshareVerticesBoneAssignments) {
+    MeshPtr mesh = MeshManager::getSingleton().createManual("SharedVertices", RGN_DEFAULT);
+    mesh->createVertexData();
+    mesh->sharedVertexData->vertexDeclaration->addElement(0, 0, VET_FLOAT1, VES_POSITION);
+    auto vbuf = HardwareBufferManager::getSingleton().createVertexBuffer(sizeof(float), 3, HBU_CPU_TO_GPU);
+    mesh->sharedVertexData->vertexBufferBinding->setBinding(0, vbuf);
+    mesh->sharedVertexData->vertexCount = 3;
 
+    for (auto indices : {std::vector<uint16>{1, 0}, std::vector<uint16>{2}})
+    {
+        SubMesh* sub = mesh->createSubMesh();
+        sub->useSharedVertices = true;
+        sub->indexData->indexBuffer = HardwareBufferManager::getSingleton().createIndexBuffer(
+            HardwareIndexBuffer::IT_16BIT, indices.size(), HBU_CPU_TO_GPU);
+        sub->indexData->indexBuffer->writeData(0, indices.size() * sizeof(uint16), indices.data());
+        sub->indexData->indexCount = indices.size();
+    }
+    for (unsigned short i = 0; i < 3; i++)
+        mesh->addBoneAssignment({i, i, 1});
 
+    mRoot->createSceneManager()->createInstanceManager("Unshare", "SharedVertices", RGN_DEFAULT,
+                                                       InstanceManager::ShaderBased, 1);
+
+    auto bones = [](SubMesh* sub) {
+        std::vector<std::pair<unsigned, unsigned short>> ret;
+        for (auto& b : sub->getBoneAssignments())
+            ret.emplace_back(b.second.vertexIndex, b.second.boneIndex);
+        return ret;
+    };
+    using Bones = std::vector<std::pair<unsigned, unsigned short>>;
+    EXPECT_EQ(bones(mesh->getSubMesh(0)), (Bones{{0, 1}, {1, 0}}));
+    EXPECT_EQ(bones(mesh->getSubMesh(1)), (Bones{{0, 2}}));
+}
+
+TEST_F(Instancing, ShaderBatchFromVertexAndIndexStart) {
+    MeshPtr mesh = MeshManager::getSingleton().createManual("VertexStart", RGN_DEFAULT);
+    SubMesh* sub = mesh->createSubMesh();
+    sub->vertexData = new VertexData();
+    sub->vertexData->vertexDeclaration->addElement(0, 0, VET_FLOAT1, VES_POSITION);
+    auto vbuf = HardwareBufferManager::getSingleton().createVertexBuffer(sizeof(float), 6, HBU_CPU_TO_GPU);
+    float positions[6] = {-1, -1, -1, 10, 11, 12};
+    vbuf->writeData(0, sizeof(positions), positions);
+    sub->vertexData->vertexBufferBinding->setBinding(0, vbuf);
+    sub->vertexData->vertexStart = 3;
+    sub->vertexData->vertexCount = 3;
+
+    auto ibuf = HardwareBufferManager::getSingleton().createIndexBuffer(HardwareIndexBuffer::IT_16BIT, 6,
+                                                                        HBU_CPU_TO_GPU);
+    uint16 indices[6] = {1, 2, 0, 0, 1, 2};
+    ibuf->writeData(0, sizeof(indices), indices);
+    sub->indexData->indexBuffer = ibuf;
+    sub->indexData->indexStart = 3;
+    sub->indexData->indexCount = 3;
+
+    InstanceBatchShader batch(NULL, mesh, MaterialManager::getSingleton().getDefaultMaterial(), 1, NULL, "");
+    RenderOperation op = batch.build(sub);
+
+    uint16 batchIndices[3];
+    op.indexData->indexBuffer->readData(0, sizeof(batchIndices), batchIndices);
+    EXPECT_EQ(batchIndices[0], 0);
+    EXPECT_EQ(batchIndices[1], 1);
+    EXPECT_EQ(batchIndices[2], 2);
+
+    float batchPositions[3];
+    op.vertexData->vertexBufferBinding->getBuffer(0)->readData(0, sizeof(batchPositions), batchPositions);
+    EXPECT_EQ(batchPositions[0], 10);
+    EXPECT_EQ(batchPositions[1], 11);
+    EXPECT_EQ(batchPositions[2], 12);
+}

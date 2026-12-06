@@ -28,7 +28,7 @@ THE SOFTWARE.
 #include "OgreStableHeaders.h"
 #include "OgreRenderQueueSortingGrouping.h"
 #include <algorithm>
-#include <unordered_map>
+#include <typeinfo>
 
 namespace Ogre {
 namespace {
@@ -362,18 +362,20 @@ namespace {
                 if (!instanced)
                     continue;
 
-                std::unordered_map<SubMesh*, RenderableList> bySubMesh;
+                // a sort instead of a map of lists, which allocated per SubMesh every frame
+                std::vector<std::pair<SubMesh*, Renderable*>> bySubMesh;
+                bySubMesh.reserve(it.second.size());
                 for (auto* rend : it.second)
                 {
-                    auto subEntity = dynamic_cast<SubEntity*>(rend);
-                    SubMesh* subMesh = subEntity ? subEntity->getSubMesh() : 0;
-                    bySubMesh[subMesh].push_back(rend);
+                    // as dynamic_cast, without walking the class hierarchy: SubEntity is never derived from
+                    auto subEntity = typeid(*rend) == typeid(SubEntity) ? static_cast<SubEntity*>(rend) : nullptr;
+                    bySubMesh.emplace_back(subEntity ? subEntity->getSubMesh() : 0, rend);
                 }
-                it.second.clear();
-                for (auto& it2 : bySubMesh)
-                {
-                    it.second.insert(it.second.end(), it2.second.begin(), it2.second.end());
-                }
+                std::stable_sort(bySubMesh.begin(), bySubMesh.end(),
+                                 [](const std::pair<SubMesh*, Renderable*>& a,
+                                    const std::pair<SubMesh*, Renderable*>& b) { return a.first < b.first; });
+                for (size_t i = 0; i < bySubMesh.size(); i++)
+                    it.second[i] = bySubMesh[i].second;
             }
         }
     }
@@ -393,7 +395,10 @@ namespace {
             // Note that this pass and list are never destroyed until the
             // engine shuts down, or a pass is destroyed or has it's hash
             // recalculated, although the lists will be cleared
-            PassGroupRenderableMap::iterator i = mGrouped.emplace(pass, RenderableList()).first;
+            // look up first: emplace allocates a node even if the pass is already there
+            PassGroupRenderableMap::iterator i = mGrouped.find(pass);
+            if (i == mGrouped.end())
+                i = mGrouped.emplace(pass, RenderableList()).first;
 
             // Insert renderable
             i->second.push_back(rend);

@@ -26,11 +26,9 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 --------------------------------------------------------------------------*/
 
-#include "OgreRoot.h"
 #include "OgreException.h"
 #include "OgreStringConverter.h"
 
-#include "OgreGLRenderSystemCommon.h"
 
 #include "OgreEGLSupport.h"
 #include "OgreEGLWindow.h"
@@ -232,7 +230,17 @@ namespace Ogre {
         }
 #endif
 
+#ifdef OGRE_WAYLAND
+        // the platform entry point takes the wl_egl_window as void*, so it works
+        // even where <EGL/eglplatform.h> describes another platform (QNX)
+        static auto eglCreatePlatformWindowSurface_ = (PFNEGLCREATEPLATFORMWINDOWSURFACEEXTPROC)
+            eglGetProcAddress("eglCreatePlatformWindowSurfaceEXT");
+        if (!eglCreatePlatformWindowSurface_)
+            OGRE_EXCEPT(Exception::ERR_RENDERINGAPI_ERROR, "EGL_EXT_platform_base required");
+        surface = eglCreatePlatformWindowSurface_(display, mEglConfig, reinterpret_cast<void*>(win), attrib_list);
+#else
         surface = eglCreateWindowSurface(display, mEglConfig, (EGLNativeWindowType)win, attrib_list);
+#endif
         EGL_CHECK_ERROR
 
         if (surface == EGL_NO_SURFACE)
@@ -273,11 +281,11 @@ namespace Ogre {
     {
         // query selected config
         int Rsz, Gsz, Bsz, Asz, fsaa;
-        mGLSupport->getGLConfigAttrib(mEglConfig, EGL_RED_SIZE, &Rsz);
-        mGLSupport->getGLConfigAttrib(mEglConfig, EGL_BLUE_SIZE, &Gsz);
-        mGLSupport->getGLConfigAttrib(mEglConfig, EGL_GREEN_SIZE, &Bsz);
-        mGLSupport->getGLConfigAttrib(mEglConfig, EGL_ALPHA_SIZE, &Asz);
-        mGLSupport->getGLConfigAttrib(mEglConfig, EGL_SAMPLES, &fsaa);
+        eglGetConfigAttrib(mEglDisplay, mEglConfig, EGL_RED_SIZE, &Rsz);
+        eglGetConfigAttrib(mEglDisplay, mEglConfig, EGL_BLUE_SIZE, &Gsz);
+        eglGetConfigAttrib(mEglDisplay, mEglConfig, EGL_GREEN_SIZE, &Bsz);
+        eglGetConfigAttrib(mEglDisplay, mEglConfig, EGL_ALPHA_SIZE, &Asz);
+        eglGetConfigAttrib(mEglDisplay, mEglConfig, EGL_SAMPLES, &fsaa);
 
         LogManager::getSingleton().logMessage(
             StringUtil::format("EGLWindow: colourBufferSize=%d/%d/%d/%d gamma=%d FSAA=%d", Rsz, Bsz, Gsz,

@@ -455,20 +455,30 @@ void GLSLangProgram::prepareImpl()
 
     auto intermediate = program.getIntermediate(stage);
     glslang::SpvOptions opts;
-    glslang::GlslangToSpv(*intermediate, mAssembly, &opts);
+    opts.disableOptimizer = false;
+    // glslang only runs the SPIR-V optimizer for GLSL when optimizeSize is set
+    opts.optimizeSize = true;
+
+    spv::SpvBuildLogger logger;
+    glslang::GlslangToSpv(*intermediate, mAssembly, &logger, &opts);
+
+    const auto messages = logger.getAllMessages();
+    if (!messages.empty())
+        LogManager::getSingleton().logWarning("GLSLang SPIR-V messages for " + mName + ":\n" + messages);
 
     getConstantDefinitions();
-    program.buildReflection();
+    // storage buffers are backed by shared parameters and do not contain program constants
+    program.buildReflection(EShReflectionDefault | EShReflectionSeparateBuffers);
 
     int nuniforms = program.getNumLiveUniformVariables();
-    int blockIdx = -1;
+    int ogreUniformsIdx = -1;
     for(int i = 0; i < nuniforms; i++)
     {
         auto constType = mapToGCT(program.getUniformType(i));
         if(GpuConstantDefinition::isSampler(constType) || constType == GCT_UNKNOWN)
             continue;
 
-        blockIdx = program.getUniformBlockIndex(i);
+        int blockIdx = program.getUniformBlockIndex(i);
         auto isUBO = blockIdx != -1;
         auto uoffset = program.getUniformBufferOffset(i);
 
@@ -480,9 +490,11 @@ void GLSLangProgram::prepareImpl()
                 if(mType == GPT_MESH_PROGRAM || mType == GPT_TASK_PROGRAM)
                     continue; // SSBOs in mesh shaders are used for vertex buffers
 
+                // other blocks are backed by the shared parameters of the same name
                 GpuProgramManager::getSingleton().getSharedParameters(uboName);
-                // TODO: there is no public API to set the binding point and create the correct buffer yet
+                continue;
             }
+            ogreUniformsIdx = blockIdx;
         }
 
         auto utype = (const TType*)program.getUniformTType(i);
@@ -491,8 +503,19 @@ void GLSLangProgram::prepareImpl()
         def.arraySize = program.getUniformArraySize(i);
         def.physicalIndex = isUBO ? uoffset : mConstantDefs->bufferSize * 4;
         def.constType = constType;
-        bool doPadding = isUBO && GpuConstantDefinition::getElementSize(def.constType, false) > 1;
+        // std140 pads array elements and matrix columns to a vec4. A single vec2 or vec3 is not
+        // padded: the next scalar follows it directly (at +8 or +12 bytes), so writing a padded
+        // vector (e.g. camera_position, x y z 1) would overwrite that scalar.
+        // GpuProgramParameters::setNamedConstant writes the values of an array at this stride.
+        auto elementSize = GpuConstantDefinition::getElementSize(def.constType, false);
+        auto arrayStride = program.getUniform(i).arrayStride;
+        bool doPadding = isUBO && elementSize > 3;
         def.elementSize = GpuConstantDefinition::getElementSize(def.constType, doPadding);
+        if (isUBO && arrayStride > 0)
+        {
+            // the std140 stride of the array, including the scalars, which take a vec4 each
+            def.elementSize = arrayStride / 4;
+        }
 
         mConstantDefs->bufferSize += def.arraySize * def.elementSize;
         mConstantDefs->map.emplace(program.getUniformName(i), def);
@@ -507,9 +530,10 @@ void GLSLangProgram::prepareImpl()
         }
     }
 
-    if (blockIdx != -1)
+    if (ogreUniformsIdx != -1)
     {
-        mConstantDefs->bufferSize = program.getUniformBlockSize(blockIdx) / 4;
+        // round up to a full vec4, as a trailing vec3 is padded to 4 elements above
+        mConstantDefs->bufferSize = (program.getUniformBlockSize(ogreUniformsIdx) + 15) / 16 * 4;
         mLogicalToPhysical.reset();
     }
 }

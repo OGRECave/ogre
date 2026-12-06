@@ -255,7 +255,7 @@ Vector3 computePlaneHit(const Ray& ray, const Vector3& mDragAxis, const Vector3&
 
 } // namespace
 
-Gizmo::Gizmo(SceneNode* sceneNode, GizmoOperation mode, Viewport* viewport) : mOperation(GO_ROTATE)
+Gizmo::Gizmo(SceneNode* sceneNode, GizmoOperation mode, Viewport* viewport) : mOperation(mode)
 {
     mViewport = viewport;
 
@@ -305,6 +305,8 @@ Gizmo::Gizmo(SceneNode* sceneNode, GizmoOperation mode, Viewport* viewport) : mO
     mDragging = false;
 }
 
+Gizmo::~Gizmo() = default;
+
 void Gizmo::setTargetNode(SceneNode* target)
 {
     if (mGizmoNode && mGizmoNode->getParentSceneNode())
@@ -331,8 +333,6 @@ void Gizmo::setTargetNode(SceneNode* target)
 
 void Gizmo::setOperation(GizmoOperation mode)
 {
-    if (mOperation == mode)
-        return;
     mOperation = mode;
 
     for (int axis = 0; axis < 3; ++axis)
@@ -430,7 +430,10 @@ void Gizmo::startDrag(const Ray& startRay, const Vector3& cameraDir)
         mDragAxisLocal += Vector3::UNIT_Z;
 
     if (mDragAxisLocal.isZeroLength())
+    {
+        stopDrag();
         return;
+    }
 
     const int axisCount =
         ((mActiveAxis & AXIS_X) ? 1 : 0) + ((mActiveAxis & AXIS_Y) ? 1 : 0) + ((mActiveAxis & AXIS_Z) ? 1 : 0);
@@ -465,7 +468,10 @@ void Gizmo::startDrag(const Ray& startRay, const Vector3& cameraDir)
             Plane plane(mDragPlaneNormalLocal, Vector3::ZERO);
             auto r = localRay.intersects(plane);
             if (!r.first)
+            {
+                stopDrag();
                 return;
+            }
             mDragStartHitLocal = localRay.getPoint(r.second);
             return;
         }
@@ -488,7 +494,10 @@ void Gizmo::startDrag(const Ray& startRay, const Vector3& cameraDir)
         Plane plane(mDragPlaneNormalLocal, Vector3::ZERO);
         auto r = startRay.intersects(plane);
         if (!r.first)
+        {
+            stopDrag();
             return;
+        }
         mDragStartHitLocal = startRay.getPoint(r.second);
         return;
     }
@@ -508,7 +517,10 @@ void Gizmo::startDrag(const Ray& startRay, const Vector3& cameraDir)
         Plane plane(mDragAxisLocal, Vector3::ZERO);
         auto r = localRay.intersects(plane);
         if (!r.first)
+        {
+            stopDrag();
             return;
+        }
         mDragStartHitLocal = localRay.getPoint(r.second);
         mDragLastHitLocal = mDragStartHitLocal;
         mDragAccumulatedAngle = Radian(0);
@@ -694,50 +706,64 @@ bool Gizmo::pickAxis(Ray& ray)
     constexpr Real t = 0.25f; // plane/ring thickness
     constexpr Real R = 3.0f;  // ring radius
 
-    struct PickVolume
-    {
-        PlaneBoundedVolume vol;
-        AXIS axis;
-        GizmoOperation mode;
-    };
-
-    const PickVolume volumes[] = {
-        {makeBox({0, -r, -r}, {axisLen, r, r}), AXIS_X, GO_TRANSLATE},
-        {makeBox({-r, 0, -r}, {r, axisLen, r}), AXIS_Y, GO_TRANSLATE},
-        {makeBox({-r, -r, 0}, {r, r, axisLen}), AXIS_Z, GO_TRANSLATE},
-        {makeBox({0, 0, -t}, {s, s, t}), AXIS_XY, GO_TRANSLATE},
-        {makeBox({-t, 0, 0}, {t, s, s}), AXIS_YZ, GO_TRANSLATE},
-        {makeBox({0, -t, 0}, {s, t, s}), AXIS_XZ, GO_TRANSLATE},
-        {makeBox({-t, -(R + t), -(R + t)}, {t, R + t, R + t}), AXIS_X, GO_ROTATE},
-        {makeBox({-(R + t), -t, -(R + t)}, {R + t, t, R + t}), AXIS_Y, GO_ROTATE},
-        {makeBox({-(R + t), -(R + t), -t}, {R + t, R + t, t}), AXIS_Z, GO_ROTATE},
-    };
-
     Real bestT = Math::POS_INFINITY;
     AXIS bestAxis = AXIS_NONE;
 
-    for (const auto& v : volumes)
+    if (mOperation == GO_ROTATE)
     {
-        if (mOperation == GO_ROTATE)
+        struct Ring
         {
-            if (v.mode != GO_ROTATE)
-                continue;
-        }
-        else if (mOperation == GO_TRANSLATE || mOperation == GO_SCALE)
-        {
-            if (v.mode == GO_ROTATE)
-                continue;
-        }
-        else
-        {
-            continue;
-        }
+            Vector3 normal;
+            AXIS axis;
+        };
 
-        std::pair<bool, Real> hit = localRay.intersects(v.vol);
-        if (hit.first && hit.second < bestT)
+        const Ring rings[] = {
+            {Vector3::UNIT_X, AXIS_X},
+            {Vector3::UNIT_Y, AXIS_Y},
+            {Vector3::UNIT_Z, AXIS_Z},
+        };
+
+        // the rings are an annulus, so test the distance to the ring axis
+        for (const auto& ring : rings)
         {
+            auto hit = localRay.intersects(Plane(ring.normal, Vector3::ZERO));
+            if (!hit.first || hit.second >= bestT)
+                continue;
+
+            const Vector3 point = localRay.getPoint(hit.second);
+            const Vector3 radial = point - ring.normal * point.dotProduct(ring.normal);
+            if (Math::Abs(radial.length() - R) > t)
+                continue;
+
             bestT = hit.second;
-            bestAxis = v.axis;
+            bestAxis = ring.axis;
+        }
+    }
+    else
+    {
+        struct PickVolume
+        {
+            PlaneBoundedVolume vol;
+            AXIS axis;
+        };
+
+        const PickVolume volumes[] = {
+            {makeBox({0, -r, -r}, {axisLen, r, r}), AXIS_X},
+            {makeBox({-r, 0, -r}, {r, axisLen, r}), AXIS_Y},
+            {makeBox({-r, -r, 0}, {r, r, axisLen}), AXIS_Z},
+            {makeBox({0, 0, -t}, {s, s, t}), AXIS_XY},
+            {makeBox({-t, 0, 0}, {t, s, s}), AXIS_YZ},
+            {makeBox({0, -t, 0}, {s, t, s}), AXIS_XZ},
+        };
+
+        for (const auto& v : volumes)
+        {
+            std::pair<bool, Real> hit = localRay.intersects(v.vol);
+            if (hit.first && hit.second < bestT)
+            {
+                bestT = hit.second;
+                bestAxis = v.axis;
+            }
         }
     }
 
@@ -777,14 +803,9 @@ void Gizmo::highlightAxis(int axis)
 
 Ray Gizmo::toLocalRay(const Ray& worldRay) const
 {
-    Matrix4 inv = mGizmoNode->_getFullTransform().inverse();
+    const Matrix4 inv = mGizmoNode->_getFullTransform().inverse();
 
-    Vector3 localOrigin = inv * worldRay.getOrigin();
-    Vector3 localDir = inv.linear().inverse().transpose() * worldRay.getDirection();
-
-    localDir.normalise();
-
-    return Ray(localOrigin, localDir);
+    return Ray(inv * worldRay.getOrigin(), (inv.linear() * worldRay.getDirection()).normalisedCopy());
 }
 
 CameraGizmo::CameraGizmo(Viewport* viewport)
@@ -805,6 +826,14 @@ CameraGizmo::CameraGizmo(Viewport* viewport)
     viewportDimensionsChanged(mViewport);
     mViewport->addListener(this);
 }
+
+CameraGizmo::~CameraGizmo()
+{
+    if (mViewport)
+        mViewport->removeListener(this);
+}
+
+void CameraGizmo::viewportDestroyed(Ogre::Viewport* viewport) { mViewport = nullptr; }
 
 void CameraGizmo::viewportDimensionsChanged(Ogre::Viewport* viewport)
 {
@@ -890,14 +919,19 @@ bool CameraGizmo::snapCamera(int faceIndex) const
     };
 
     auto* cameraNode = mCamera->getParentSceneNode();
-    Vector3 camDir = cameraNode->_getDerivedOrientation() * Vector3::NEGATIVE_UNIT_Z;
-    Vector3 camPos = cameraNode->_getDerivedPosition();
+    const Vector3 camDir = cameraNode->_getDerivedOrientation() * Vector3::NEGATIVE_UNIT_Z;
+    const Vector3 camPos = cameraNode->_getDerivedPosition();
     Real dist = -camDir.dotProduct(camPos);
     if (dist < 0.01f)
         dist = 1.0f;
-    Vector3 target = camPos + camDir * dist;
+    const Vector3 target = camPos + camDir * dist;
 
-    cameraNode->setPosition(target);
+    // the node position is relative to its parent, while the target is in world space
+    if (auto* parentNode = cameraNode->getParent())
+        cameraNode->setPosition(parentNode->convertWorldToLocalPosition(target));
+    else
+        cameraNode->setPosition(target);
+
     cameraNode->setDirection(directions[faceIndex], Node::TS_WORLD);
     cameraNode->translate(Vector3(0, 0, dist), Node::TS_LOCAL);
     return true;

@@ -164,6 +164,22 @@ TEST_F(StringTests,MatchSuperGlobEnd)
     EXPECT_TRUE(StringUtil::match("normal", "*normal*", true));
 }
 //--------------------------------------------------------------------------
+TEST_F(StringTests,MatchGlobBacktrack)
+{
+    // the text after a wildcard also occurs earlier in the string
+    EXPECT_TRUE(StringUtil::match("glass", "*s", true));
+    EXPECT_TRUE(StringUtil::match("barbar", "*bar", true));
+    EXPECT_TRUE(StringUtil::match("a.mesh.mesh", "*.mesh", true));
+    EXPECT_TRUE(StringUtil::match("backup.tar.tar.gz", "*.tar.gz", true));
+    EXPECT_TRUE(StringUtil::match("aaab", "*aab", true));
+    EXPECT_TRUE(StringUtil::match("aabb", "aa*b", true));
+    EXPECT_TRUE(StringUtil::match("normal", "normal**", true));
+
+    EXPECT_FALSE(StringUtil::match("glass", "*sx", true));
+    EXPECT_FALSE(StringUtil::match("barbar", "*baz", true));
+    EXPECT_FALSE(StringUtil::match("a.mesh.mesh", "*.mesh.", true));
+}
+//--------------------------------------------------------------------------
 TEST_F(StringTests,ParseReal)
 {
     Real r = 23.454;
@@ -277,6 +293,46 @@ TEST_F(StringTests,EndsWith)
     EXPECT_FALSE(StringUtil::endsWith(s, "hello"));
     EXPECT_FALSE(StringUtil::endsWith(s, "world!", false));
     EXPECT_FALSE(StringUtil::endsWith(s, "", false));
+
+    // pattern longer than the string
+    EXPECT_FALSE(StringUtil::endsWith("ld!", "world!"));
+    EXPECT_FALSE(StringUtil::endsWith("ld!", "world!", false));
+    EXPECT_FALSE(StringUtil::endsWith(String(20, 'a'), String(40, 'a')));
+    // reading before the string would compare against whatever precedes it,
+    // which commonly starts with a 0 byte
+    EXPECT_FALSE(StringUtil::endsWith("x", String("\0x", 2)));
+    EXPECT_FALSE(StringUtil::endsWith("x", String("\0x", 2), false));
+}
+
+TEST_F(StringTests,ToTitleCase)
+{
+    String s = "hello  big world";
+    StringUtil::toTitleCase(s);
+    EXPECT_EQ(s, "Hello  Big World");
+
+    s = "";
+    StringUtil::toTitleCase(s);
+    EXPECT_EQ(s, "");
+
+    s = "a";
+    StringUtil::toTitleCase(s);
+    EXPECT_EQ(s, "A");
+}
+
+TEST_F(StringTests,StandardisePath)
+{
+    EXPECT_EQ(StringUtil::standardisePath("a\\b"), "a/b/");
+    EXPECT_EQ(StringUtil::standardisePath("a/b/"), "a/b/");
+    EXPECT_EQ(StringUtil::standardisePath(""), "");
+}
+
+TEST_F(StringTests,ReplaceAll)
+{
+    EXPECT_EQ(StringUtil::replaceAll("a.b.c", ".", "::"), "a::b::c");
+    EXPECT_EQ(StringUtil::replaceAll("aaa", "a", "aa"), "aaaaaa");
+    EXPECT_EQ(StringUtil::replaceAll("abc", "x", "y"), "abc");
+    EXPECT_EQ(StringUtil::replaceAll("abc", "", "x"), "abc");
+    EXPECT_EQ(StringUtil::replaceAll("abc", "", ""), "abc");
 }
 
 TEST_F(StringTests,StartsWith)

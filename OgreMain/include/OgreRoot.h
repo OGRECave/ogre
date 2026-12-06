@@ -528,6 +528,11 @@ namespace Ogre
             the file will be created in the normal filesystem using that specification.
             If it doesn't, then the method will look for a writeable resource location
             via ResourceGroupManager::createResource using the other params provided.
+        @note This is the preferred way to create files. On Windows, paths are
+            expected to be UTF-8 encoded and this method performs the required
+            conversion to the wide character API. Do not pass an Ogre::String
+            directly to std::ofstream or fopen, as those interpret it using the
+            ANSI code page and fail for non-ASCII paths.
         @param filename The name of the file to create. If it includes path separators,
             the filesystem will be accessed direct. If no path separators are
             present the resource system is used, falling back on the raw filesystem after.
@@ -550,6 +555,12 @@ namespace Ogre
             This is a high-level utility method which you can use to find a place to
             open a file more easily. It checks the resource system first, and if
             that fails falls back on accessing the file system directly.
+
+            @note This is the preferred way to open files. On Windows, paths are
+            expected to be UTF-8 encoded and this method performs the required
+            conversion to the wide character API. Do not pass an Ogre::String
+            directly to std::ifstream or fopen, as those interpret it using the
+            ANSI code page and fail for non-ASCII paths.
         @param filename The name of the file to open.
         @param groupName The name of the group in which to create the file, if the
             resource system is used
@@ -869,18 +880,28 @@ namespace Ogre
         OGRE_DEPRECATED MovableObjectFactoryIterator getMovableObjectFactoryIterator(void) const;
 
         /** Get the WorkQueue for processing background tasks.
-            You are free to add new requests and handlers to this queue to
-            process your custom background tasks using the shared thread pool.
-            However, you must remember to assign yourself a new channel through
-            which to process your tasks.
+
+            Root creates a DefaultWorkQueue named `"Root"` whose worker count is
+            clamped to 1&ndash;2 based on the hardware concurrency. The queue is
+            started after the first render window has been created and is shut down
+            before the scene and resource managers. You are free to add your own
+            tasks to it, thereby sharing the thread pool with resource loading and
+            the other subsystems.
+
+            @see @ref background-resource
         */
         WorkQueue* getWorkQueue() const { return mWorkQueue.get(); }
 
         /** Replace the current work queue with an alternative.
+
             You can use this method to replace the internal implementation of
-            WorkQueue with  your own, e.g. to externalise the processing of
+            WorkQueue with your own, e.g. to externalise the processing of
             background events. Doing so will delete the existing queue and
-            replace it with this one.
+            replace it with this one. If Root is already initialised, the new
+            queue is started immediately.
+
+            Call this during initialisation, before submitting tasks.
+
         @param queue The new WorkQueue instance. Root will delete this work queue
             at shutdown, so do not destroy it yourself.
         */

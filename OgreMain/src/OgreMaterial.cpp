@@ -309,7 +309,12 @@ namespace Ogre {
             if (si == mBestTechniquesBySchemeList.end())
             {
                 // listener specified alternative technique available?
+                bool wasLoaded = isLoaded();
                 ret = matMgr._arbitrateMissingTechniqueForActiveScheme(this, lodIndex, rend);
+                // a listener creating the technique (e.g. the RTSS) unloads us via
+                // _notifyNeedsRecompile, so restore the loaded state callers rely on
+                if (wasLoaded)
+                    load();
                 if (ret)
                     return ret;
 

@@ -1,7 +1,7 @@
 [![GitHub release](https://img.shields.io/github/release/ogrecave/ogre.svg)](https://github.com/OGRECave/ogre/releases/latest)
 [![CI Build](https://github.com/OGRECave/ogre/actions/workflows/ci-build.yml/badge.svg)](https://github.com/OGRECave/ogre/actions/workflows/ci-build.yml)
-[![Downloads](https://static.pepy.tech/badge/ogre-python)](https://pepy.tech/project/ogre-python)
-[![Join the chat at https://gitter.im/OGRECave/ogre](https://badges.gitter.im/OGRECave/ogre.svg)](https://gitter.im/OGRECave/ogre?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=badge)
+[![Downloads](https://img.shields.io/pypi/dm/ogre-python.svg)](https://pypistats.org/packages/ogre-python?smooth=true)
+[![Chatroom](https://img.shields.io/badge/zulip-join_chat-brightgreen.svg)](https://ogre3d.zulipchat.com/#narrow/channel/631862-ogre)
 [![Patreon](https://img.shields.io/badge/patreon-donate-blue.svg)](https://www.patreon.com/ogre1)
 
 ![](Other/ogre_header.svg)
@@ -102,7 +102,7 @@ Trusted by commercial studios and open-source communities for games, simulators,
 ## Join Our Community
 We believe in the power of collaboration.
 
-* **Engine Programming Q&A**: Ask technical questions in our [Forums](http://forums.ogre3d.org/) or on [Gitter](https://gitter.im/OGRECave/ogre).
+* **Engine Programming Q&A**: Ask technical questions in our [Forums](http://forums.ogre3d.org/) or on [Zulip](https://ogre3d.zulipchat.com/).
 * **Contribute**: Check out [good first issues](https://github.com/OGRECave/ogre/labels/good%20first%20issue) to get started. We welcome everything from bug fixes to new features.
 * **Support the project** via [Patreon](https://www.patreon.com/ogre1) to help fund continued development.
 

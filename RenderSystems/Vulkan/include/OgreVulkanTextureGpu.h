@@ -112,6 +112,11 @@ namespace Ogre
         /// Only used when hasMsaaExplicitResolves() == false
         VkImage mMsaaTextureName;
         VmaAllocation mMsaaAllocation;
+        /// kept, since mCreator is cleared when the manager removes all resources (shutdown)
+        VulkanDevice* mDevice;
+
+        /// views for unordered access, one per mip level. Created on demand
+        std::vector<VkImageView> mStorageViews;
     public:
         /// The current layout we're in. Including any internal stuff.
         VkImageLayout mCurrLayout;
@@ -134,7 +139,7 @@ namespace Ogre
         virtual void destroyMsaaSurface( void );
     public:
         bool hasMsaaExplicitResolves() const { return false; }
-        bool isUav() const { return false; }
+        bool isUav() const { return (mUsage & TU_UNORDERED_ACCESS) != 0; }
         bool isMultisample() const { return mFSAA > 1; }
         virtual bool isRenderWindowSpecific() const { return false; }
 
@@ -143,6 +148,20 @@ namespace Ogre
         virtual ~VulkanTextureGpu();
 
         VkImageLayout getCurrentLayout( void ) const { return mCurrLayout; }
+
+        /// The number of array layers of the Vulkan image: 6 for cube maps, the depth for 2D
+        /// arrays and 1 otherwise (unlike getNumLayers, which returns the depth of a 3D texture)
+        uint32 getNumArrayLayers() const { return mTextureType == TEX_TYPE_3D ? 1 : getNumLayers(); }
+
+        /** The subresource layers, offset and extent of a box of this texture, for copies
+
+            The slices of the box are the depth slices of a 3D texture and the array layers of
+            any other texture.
+            @param face the cube map face, added to the first array layer
+        */
+        void getCopyRegion( const Box &box, uint32 mipLevel, uint32 face,
+                            VkImageSubresourceLayers &subresource, VkOffset3D &offset,
+                            VkExtent3D &extent ) const;
 
         virtual void copyTo( TextureGpu *dst, const PixelBox &dstBox, uint8 dstMipLevel,
                              const PixelBox &srcBox, uint8 srcMipLevel,
@@ -160,6 +179,11 @@ namespace Ogre
 
         VkImageView createView( void ) const;
         VkImageView getDefaultDisplaySrv( void ) const { return mDefaultDisplaySrv; }
+        /// view for unordered access of all layers of the given mip level
+        VkImageView getStorageView( uint8 mipLevel );
+
+        void createShaderAccessPoint(uint bindPoint, TextureAccess access = TA_READ_WRITE, int mipmapLevel = 0,
+                                     int textureArrayIndex = 0, PixelFormat format = PF_UNKNOWN) override;
 
         void destroyView( VkImageView imageView );
 

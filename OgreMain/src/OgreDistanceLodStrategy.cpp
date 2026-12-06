@@ -30,7 +30,6 @@ THE SOFTWARE.
 #include "OgreDistanceLodStrategy.h"
 #include "OgreViewport.h"
 
-#include <limits>
 
 namespace Ogre {
     DistanceLodStrategyBase::DistanceLodStrategyBase(const String& name)
@@ -160,6 +159,7 @@ namespace Ogre {
     DistanceLodSphereStrategy::DistanceLodSphereStrategy()
         : DistanceLodStrategyBase("distance_sphere")
     { }
+    DistanceLodSphereStrategy::~DistanceLodSphereStrategy() {}
     //-----------------------------------------------------------------------
     Real DistanceLodSphereStrategy::getSquaredDepth(const MovableObject *movableObject, const Ogre::Camera *camera) const
     {
@@ -191,6 +191,7 @@ namespace Ogre {
     DistanceLodBoxStrategy::DistanceLodBoxStrategy()
         : DistanceLodStrategyBase("distance_box")
     { }
+    DistanceLodBoxStrategy::~DistanceLodBoxStrategy() {}
     //-----------------------------------------------------------------------
     Real DistanceLodBoxStrategy::getSquaredDepth(const MovableObject *movableObject, const Ogre::Camera *camera) const
     {

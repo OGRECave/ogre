@@ -220,14 +220,12 @@ namespace Ogre {
     //-----------------------------------------------------------------------
     void StringUtil::toTitleCase(String& str) 
     {
-        String::iterator it = str.begin();
-        *it = toupper(*it);
-        for (; it != str.end() - 1; it++)
+        bool wordStart = true;
+        for (char& c : str)
         {
-            if (*it == ' ') 
-            {
-                *(it + 1) = toupper(*(it + 1));
-            }
+            if (wordStart)
+                c = toupper(static_cast<unsigned char>(c));
+            wordStart = c == ' ';
         }
     }
     //-----------------------------------------------------------------------
@@ -246,7 +244,7 @@ namespace Ogre {
     //-----------------------------------------------------------------------
     bool StringUtil::endsWith(const String& str, const String& pattern, bool lowerCase)
     {
-        if (pattern.empty())
+        if (pattern.empty() || pattern.size() > str.size())
             return false;
 
         size_t offset = str.size() - pattern.size();
@@ -256,7 +254,7 @@ namespace Ogre {
             return strnicmp(str.c_str() + offset, pattern.c_str(), pattern.size()) == 0;
         }
 
-        return strncmp(str.c_str() + offset, pattern.c_str(), pattern.size()) == 0;
+        return str.compare(offset, pattern.size(), pattern) == 0;
     }
     //-----------------------------------------------------------------------
     String StringUtil::standardisePath(const String& init)
@@ -264,7 +262,7 @@ namespace Ogre {
         String path = init;
 
         std::replace( path.begin(), path.end(), '\\', '/' );
-        if( path[path.length() - 1] != '/' )
+        if (!path.empty() && path.back() != '/')
             path += '/';
 
         return path;
@@ -414,72 +412,51 @@ namespace Ogre {
         String::const_iterator strIt = tmpStr.begin();
         String::const_iterator patIt = tmpPattern.begin();
         String::const_iterator lastWildCardIt = tmpPattern.end();
-        while (strIt != tmpStr.end() && patIt != tmpPattern.end())
+        String::const_iterator lastWildCardStrIt = tmpStr.end();
+        while (strIt != tmpStr.end())
         {
-            if (*patIt == '*')
+            if (patIt != tmpPattern.end() && *patIt == '*')
             {
+                // remember the wildcard, let it match nothing for now
                 lastWildCardIt = patIt;
-                // Skip over looking for next character
+                lastWildCardStrIt = strIt;
                 ++patIt;
-                if (patIt == tmpPattern.end())
-                {
-                    // Skip right to the end since * matches the entire rest of the string
-                    strIt = tmpStr.end();
-                }
-                else
-                {
-                    // scan until we find next pattern character
-                    while(strIt != tmpStr.end() && *strIt != *patIt)
-                        ++strIt;
-                }
+            }
+            else if (patIt != tmpPattern.end() && *patIt == *strIt)
+            {
+                ++patIt;
+                ++strIt;
+            }
+            else if (lastWildCardIt != tmpPattern.end())
+            {
+                // let the last wildcard match one more character and retry from there
+                patIt = lastWildCardIt + 1;
+                strIt = ++lastWildCardStrIt;
             }
             else
             {
-                if (*patIt != *strIt)
-                {
-                    if (lastWildCardIt != tmpPattern.end())
-                    {
-                        // The last wildcard can match this incorrect sequence
-                        // rewind pattern to wildcard and keep searching
-                        patIt = lastWildCardIt;
-                        lastWildCardIt = tmpPattern.end();
-                    }
-                    else
-                    {
-                        // no wildwards left
-                        return false;
-                    }
-                }
-                else
-                {
-                    ++patIt;
-                    ++strIt;
-                }
+                // no wildcards left
+                return false;
             }
+        }
+        // the string is consumed, only wildcards may remain in the pattern
+        while (patIt != tmpPattern.end() && *patIt == '*')
+            ++patIt;
 
-        }
-        // If we reached the end of both the pattern and the string, we succeeded
-        if ((patIt == tmpPattern.end() || (*patIt == '*' && patIt + 1 == tmpPattern.end())) && strIt == tmpStr.end())
-        {
-            return true;
-        }
-        else
-        {
-            return false;
-        }
+        return patIt == tmpPattern.end();
 
     }
     //-----------------------------------------------------------------------
     const String StringUtil::replaceAll(const String& source, const String& replaceWhat, const String& replaceWithWhat)
     {
         String result = source;
-        String::size_type pos = 0;
-        while(1)
+        if (replaceWhat.empty())
+            return result; // an empty pattern matches everywhere, never terminating
+
+        for (size_t pos = result.find(replaceWhat); pos != String::npos;
+             pos = result.find(replaceWhat, pos + replaceWithWhat.size()))
         {
-            pos = result.find(replaceWhat,pos);
-            if (pos == String::npos) break;
-            result.replace(pos,replaceWhat.size(),replaceWithWhat);
-            pos += replaceWithWhat.size();
+            result.replace(pos, replaceWhat.size(), replaceWithWhat);
         }
         return result;
     }

@@ -710,7 +710,6 @@ namespace Ogre
         if(mainChunk->version == 1)
         {
             // Load delta data
-            mDeltaData = OGRE_ALLOC_T(float, numVertices, MEMCATEGORY_GEOMETRY);
             stream.read(mDeltaData, numVertices);
         }
 
@@ -1167,6 +1166,10 @@ namespace Ogre
     //---------------------------------------------------------------------
     float Terrain::getHeightAtTerrainPosition(Real x, Real y) const
     {
+        // clamp to the terrain
+        x = Math::Clamp(x, Real(0), Real(1));
+        y = Math::Clamp(y, Real(0), Real(1));
+
         // get left / bottom points (rounded down)
         Real factor = (Real)mSize - 1.0f;
         Real invFactor = 1.0f / factor;
@@ -2273,14 +2276,16 @@ namespace Ogre
             std::swap(rayDirection.y, rayDirection.z);
             break;
         case ALIGN_Y_Z:
-            // x = z, z = y, y = -x
-            tmp.x = rayOrigin.z; 
-            tmp.z = rayOrigin.y; 
-            tmp.y = -rayOrigin.x; 
+            // Terrain plane is Y/Z and height is along X. Convert to the
+            // canonical heightfield space used below, where x/z are the
+            // plane axes and y is the height.
+            tmp.x = -rayOrigin.z;
+            tmp.y = rayOrigin.x;
+            tmp.z = rayOrigin.y;
             rayOrigin = tmp;
-            tmp.x = rayDirection.z; 
-            tmp.z = rayDirection.y; 
-            tmp.y = -rayDirection.x; 
+            tmp.x = -rayDirection.z;
+            tmp.y = rayDirection.x;
+            tmp.z = rayDirection.y;
             rayDirection = tmp;
             break;
         case ALIGN_X_Z:
@@ -2372,11 +2377,12 @@ namespace Ogre
                 std::swap(result.second.y, result.second.z);
                 break;
             case ALIGN_Y_Z:
-                // z = x, y = z, x = -y
-                tmp.x = -rayOrigin.y; 
-                tmp.y = rayOrigin.z; 
-                tmp.z = rayOrigin.x; 
-                rayOrigin = tmp;
+                // canonical (x/z = plane, y = height) -> world:
+                // world.x = height, world.y = z, world.z = -x
+                tmp.x = result.second.y;
+                tmp.y = result.second.z;
+                tmp.z = -result.second.x;
+                result.second = tmp;
                 break;
             case ALIGN_X_Z:
                 result.second.z = -result.second.z;
@@ -3429,7 +3435,7 @@ namespace Ogre
             OGRE_EXCEPT(Exception::ERR_INVALIDPARAMS, 
             "Invalid layer index", "Terrain::getBlendTextureIndex");
 
-        return (layerIndex - 1) % 4;
+        return (layerIndex - 1) / 4;
 
     }
     //---------------------------------------------------------------------
@@ -4026,7 +4032,7 @@ namespace Ogre
 
 
         // discard out of range
-        if (dist * mWorldSize > distanceLimit)
+        if (distanceLimit && dist * mWorldSize > distanceLimit)
             return 0;
 
         Vector3 terrainIntersectPos = terrainRay.getPoint(dist);

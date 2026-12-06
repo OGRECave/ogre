@@ -77,6 +77,8 @@ namespace Ogre {
         mName = name;
         mMesh = mesh;
         _initialise();
+        // track unload/reload of the mesh, so SubEntities never outlive the SubMeshes
+        mMesh->addListener(this);
     }
     //-----------------------------------------------------------------------
     void Entity::loadingComplete(Resource* res)
@@ -86,6 +88,12 @@ namespace Ogre {
             // mesh loading has finished, we can construct ourselves now
             _initialise();
         }
+    }
+    //-----------------------------------------------------------------------
+    void Entity::unloadingComplete(Resource* res)
+    {
+        if (res == mMesh.get())
+            _deinitialise();
     }
     //-----------------------------------------------------------------------
     void Entity::_initialise(bool forceReinitialise)
@@ -384,7 +392,7 @@ namespace Ogre {
                 Real biasedMaterialLodValue;
 #if !OGRE_NO_MESHLOD
                 if (meshStrategy == materialStrategy)
-                    biasedMaterialLodValue = biasedMeshLodValue;
+                    biasedMaterialLodValue = lodValue * materialStrategy->transformBias(mMaterialLodFactor);
                 else
 #endif
                     biasedMaterialLodValue = materialStrategy->getValue(this, cam) * materialStrategy->transformBias(mMaterialLodFactor);
@@ -1255,7 +1263,7 @@ namespace Ogre {
                 *pDstNorm++ = (float)norm.z;
 
                 pDstBase += dstbuf->getVertexSize();
-                pSrcBase += dstbuf->getVertexSize();
+                pSrcBase += srcbuf->getVertexSize();
             }
         }
     }
@@ -1467,7 +1475,8 @@ namespace Ogre {
             OGRE_EXCEPT(Exception::ERR_ITEM_NOT_FOUND, "No child object entry found named " + name,
                 "Entity::detachObjectFromBone");
         }
-        detachObjectImpl(*it);
+        MovableObject* obj = *it;
+        detachObjectImpl(obj);
         std::swap(*it, mChildObjectList.back());
         mChildObjectList.pop_back();
 
@@ -1475,7 +1484,7 @@ namespace Ogre {
         if (mParentNode)
             mParentNode->needUpdate();
 
-        return *it;
+        return obj;
     }
     //-----------------------------------------------------------------------
     void Entity::detachObjectFromBone(MovableObject* obj)

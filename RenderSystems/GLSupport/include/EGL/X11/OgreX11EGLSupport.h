@@ -55,14 +55,14 @@ namespace Ogre {
             virtual ~X11EGLSupport();
 
             NativeDisplayType getNativeDisplay(void);
-            XVisualInfo *getVisualFromFBConfig(::EGLConfig glConfig);
+            XVisualInfo *getVisualFromFBConfig(::EGLDisplay display, ::EGLConfig glConfig);
             Atom mAtomDeleteWindow;
             Atom mAtomFullScreen;
             Atom mAtomState;
 
             // This just sets the native variables needed by EGLSupport::getGLDisplay
             //Then it calls EGLSupport::getDLDisplay to do the rest of the work.
-            EGLDisplay getGLDisplay();
+            EGLDisplay getGLDisplay() override;
 
             //Moved this here from EGLSupport because maybe it should be more native.
                     RenderWindow* newWindow(const String& name,

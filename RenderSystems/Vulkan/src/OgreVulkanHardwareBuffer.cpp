@@ -82,8 +82,9 @@ namespace Ogre
         bufferCi.size = mSizeInBytes;
         bufferCi.usage = mTarget;
 
+        // copies may go both ways (e.g. HardwareBuffer::copyData from a vertex buffer)
         if((mUsage & HBU_CPU_ONLY) == 0)
-            bufferCi.usage |= VK_BUFFER_USAGE_TRANSFER_DST_BIT;
+            bufferCi.usage |= VK_BUFFER_USAGE_TRANSFER_DST_BIT | VK_BUFFER_USAGE_TRANSFER_SRC_BIT;
 
         VmaAllocationCreateInfo allocInfo = {};
         allocInfo.usage = getVmaUsage(mUsage);
@@ -163,9 +164,14 @@ namespace Ogre
         auto srcBuffer = dynamic_cast<VulkanHardwareBuffer*>( &_srcBuffer );
         if( srcBuffer && (mUsage & HBU_CPU_ONLY) == 0)
         {
-            mDevice->mGraphicsQueue.getCopyEncoderV1Buffer( false );
+            // reads are served from the shadow buffer, keep it in sync with the GPU copy, unless
+            // this is the upload from the shadow buffer itself
+            if( mShadowBuffer && &_srcBuffer != mShadowBuffer.get() )
+                mShadowBuffer->copyData( _srcBuffer, srcOffset, dstOffset, length, discardWholeBuffer );
 
             VkBuffer srcBuf = srcBuffer->getVkBuffer();
+            mDevice->mGraphicsQueue.getCopyEncoderV1Buffer( false, srcBuf, mBuffer );
+
             VkBufferCopy region = {srcOffset, dstOffset, length};
             vkCmdCopyBuffer( mDevice->mGraphicsQueue.mCurrentCmdBuffer, srcBuf, mBuffer, 1u, &region );
         }

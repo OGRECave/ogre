@@ -1158,18 +1158,19 @@ void ShaderGenerator::setShaderCachePath( const String& cachePath )
         {
             // Make sure this is a valid writable path.
             String outTestFileName(mShaderCachePath + "ShaderGenerator.tst");
-            std::ofstream outFile(outTestFileName.c_str());
-
-            if (!outFile)
+            try
+            {
+                Root::createFileStream(outTestFileName, "", true)->close();
+            }
+            catch (const Exception&)
             {
                 OGRE_EXCEPT(Exception::ERR_CANNOT_WRITE_TO_FILE,
                     "Could not create output files in the given shader cache path '" + mShaderCachePath,
                     "ShaderGenerator::setShaderCachePath");
             }
 
-            // Close and remove the test file.
-            outFile.close();
-            remove(outTestFileName.c_str());
+            // Remove the test file.
+            FileSystemLayer::removeFile(outTestFileName);
         }
     }
 }
@@ -1335,17 +1336,28 @@ void ShaderGenerator::SGPass::buildTargetRenderState()
     targetRenderState->setLightCount(lightCount);
     targetRenderState->setHaveAreaLights(haveAreaLights);
 
-    // Link the target render state with the scheme render state of the shader generator.
-    if (renderStateGlobal != NULL)
+    // Merge the custom render state of this pass into the scheme render state of the shader
+    // generator before linking, so the sub render states only check whether they apply once it is
+    // settled which of them the custom render state replaces.
+    RenderState templateRenderState;
+    for (const RenderState* renderState : {renderStateGlobal, static_cast<const RenderState*>(mCustomRenderState)})
     {
-        targetRenderState->link(*renderStateGlobal, mSrcPass, mDstPass);
+        if (!renderState)
+            continue;
+        for (auto subRenderState : renderState->getSubRenderStates())
+        {
+            auto merged = templateRenderState.getSubRenderStates();
+            for (auto other : merged)
+            {
+                if (overridesSubRenderState(subRenderState, other))
+                    templateRenderState.removeSubRenderState(other);
+            }
+            auto copy = ShaderGenerator::getSingleton().createSubRenderState(subRenderState->getType());
+            *copy = *subRenderState;
+            templateRenderState.addTemplateSubRenderState(copy);
+        }
     }
-
-    // Link the target render state with the custom render state of this pass if exists.
-    if (mCustomRenderState != NULL)
-    {
-        targetRenderState->link(*mCustomRenderState, mSrcPass, mDstPass);
-    }
+    targetRenderState->link(templateRenderState, mSrcPass, mDstPass);
 
     targetRenderState->acquirePrograms(mDstPass);
     mDstPass->getUserObjectBindings().setUserAny(TargetRenderState::UserKey, targetRenderState);
@@ -1724,11 +1736,18 @@ void ShaderGenerator::SGScheme::synchronizeWithFogSettings()
 {
     SceneManager* sceneManager = ShaderGenerator::getSingleton().getActiveSceneManager();
 
-    if (sceneManager != NULL && sceneManager->getFogMode() != mFogMode)
+    if (sceneManager == NULL)
+        return;
+
+    // Like the light count, only invalidate when fog appears or its mode changes: a scene
+    // manager without fog renders the fogged shaders without fog through the neutral fog_params
+    // (see AutoParamDataSource::setFog), so dropping fog does not rebuild every technique.
+    FogMode fogMode = sceneManager->getFogMode();
+    if (fogMode != FOG_NONE && fogMode != mFogMode)
     {
         LogManager::getSingleton().stream(LML_TRIVIAL)
             << "RTSS: invalidating scheme " << mName << " - fog settings changed";
-        mFogMode = sceneManager->getFogMode();
+        mFogMode = fogMode;
         invalidate();
     }
 }

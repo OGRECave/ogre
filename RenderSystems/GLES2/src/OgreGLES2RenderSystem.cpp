@@ -37,7 +37,6 @@ THE SOFTWARE.
 #include "OgreGLES2FBORenderTexture.h"
 #include "OgreGLES2HardwareOcclusionQuery.h"
 #include "OgreGLVertexArrayObject.h"
-#include "OgreRoot.h"
 #include "OgreViewport.h"
 #include "OgreLogManager.h"
 #if !OGRE_NO_GLES2_CG_SUPPORT

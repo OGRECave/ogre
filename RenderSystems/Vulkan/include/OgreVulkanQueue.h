@@ -60,6 +60,11 @@ namespace Ogre
 
             std::vector<std::pair<VkBuffer, VmaAllocation>> mBufferGraveyard;
             std::vector<std::shared_ptr<VulkanDescriptorPool>> mDescriptorPoolGraveyard;
+            std::vector<std::pair<VkImage, VmaAllocation>> mImageGraveyard;
+            std::vector<VkImageView> mImageViewGraveyard;
+            std::vector<VkSampler> mSamplerGraveyard;
+            std::vector<VkFramebuffer> mFramebufferGraveyard;
+            std::vector<VkRenderPass> mRenderPassGraveyard;
         };
 
         enum EncoderState
@@ -127,9 +132,17 @@ namespace Ogre
         /// When mCopyDownloadBuffers[buffer] = false, this buffer has been last uploaded
         /// When mCopyDownloadBuffers[buffer] = not_found, this buffer hasn't been downloaded/uploaded
         BufferPackedDownloadMap mCopyDownloadBuffers;
+        /// v1 buffers written and read by copies since the last barrier between copies
+        FastArray<VkBuffer> mCopyWrittenBuffers;
+        FastArray<VkBuffer> mCopyReadBuffers;
 
+    public:
         static VkPipelineStageFlags deriveStageFromBufferAccessFlags( VkAccessFlags accessFlags );
+        /// the pipeline stages that perform these accesses to images (mask with
+        /// VulkanDevice::mSupportedStages)
         static VkPipelineStageFlags deriveStageFromTextureAccessFlags( VkAccessFlags accessFlags );
+
+    protected:
 
         /// Schedules a barrier to be issued in endCopyEncoder
         /// This is to RESTORE the texture's layout and force future rendering cmds to wait
@@ -183,6 +196,17 @@ namespace Ogre
         void destroy( void );
 
         void queueForDeletion(VkBuffer buffer, VmaAllocation allocation);
+        /** Destroy once the GPU is done with the current frame
+
+            Images, their views and samplers may still be used by recorded or in-flight command
+            buffers. Distinct names, as non-dispatchable handles are all uint64_t on 32-bit
+            platforms and would not overload.
+        */
+        void queueImageForDeletion(VkImage image, VmaAllocation allocation);
+        void queueImageViewForDeletion(VkImageView imageView);
+        void queueSamplerForDeletion(VkSampler sampler);
+        void queueFramebufferForDeletion(VkFramebuffer framebuffer);
+        void queueRenderPassForDeletion(VkRenderPass renderPass);
         void queueForDeletion(const std::shared_ptr<VulkanDescriptorPool>& descriptorPool);
     protected:
         void newCommandBuffer( void );
@@ -222,7 +246,8 @@ namespace Ogre
             @endcode
         */
         void getCopyEncoder( const BufferPacked *buffer, VulkanTextureGpu *texture, const bool bDownload );
-        void getCopyEncoderV1Buffer( const bool bDownload );
+        /// Opens the copy encoder for a copy from srcBuffer to dstBuffer (v1 buffers)
+        void getCopyEncoderV1Buffer( const bool bDownload, VkBuffer srcBuffer, VkBuffer dstBuffer );
 
         void endCopyEncoder( void );
         void endRenderEncoder( const bool endRenderPassDesc = true );

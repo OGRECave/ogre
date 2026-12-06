@@ -27,15 +27,9 @@ THE SOFTWARE.
 */
 
 #include "OgreGLSLESLinkProgram.h"
-#include "OgreGLSLESProgram.h"
 #include "OgreGLSLESProgramManager.h"
 #include "OgreLogManager.h"
-#include "OgreGpuProgramManager.h"
-#include "OgreStringConverter.h"
-#include "OgreRoot.h"
-#include "OgreGLUtil.h"
 #include "OgreGLES2RenderSystem.h"
-#include "OgreGLNativeSupport.h"
 
 namespace Ogre {
 
@@ -134,20 +128,6 @@ namespace Ogre {
         OGRE_CHECK_GL_ERROR(glGetProgramiv( mGLProgramHandle, GL_LINK_STATUS, &mLinked ));
 
         GLSLES::logObjectInfo( getCombinedName() + String("GLSL link result : "), mGLProgramHandle );
-
-        const RenderSystemCapabilities* caps = Root::getSingleton().getRenderSystem()->getCapabilities();
-
-        if(caps->hasCapability(RSC_SEPARATE_SHADER_OBJECTS))
-        {
-            if(glIsProgramPipelineEXT(mGLProgramHandle))
-                glValidateProgramPipelineEXT(mGLProgramHandle);
-        }
-        else if(glIsProgram(mGLProgramHandle))
-        {
-            glValidateProgram(mGLProgramHandle);
-        }
-
-        GLSLES::logObjectInfo( getCombinedName() + String(" GLSL validation result : "), mGLProgramHandle );
 
         if(mLinked)
         {

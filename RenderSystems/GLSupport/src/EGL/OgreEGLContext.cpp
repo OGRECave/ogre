@@ -33,7 +33,6 @@ THE SOFTWARE.
 
 #include "OgreRoot.h"
 
-#include "OgreLogManager.h"
 
 extern "C" {
 int gleswInit(void);

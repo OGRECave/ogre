@@ -26,7 +26,6 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 --------------------------------------------------------------------------*/
 
-#include "OgreRoot.h"
 #include "OgreException.h"
 #include "OgreLogManager.h"
 #include "OgreStringConverter.h"
@@ -93,8 +92,6 @@ namespace Ogre {
             NameValuePairList::const_iterator opt;
             NameValuePairList::const_iterator end = miscParams->end();
 
-            OgreAssert(miscParams->find("externalWlDisplay") == end, "Recompile with OGRE_USE_WAYLAND=ON");
-
             if ((opt = miscParams->find("parentWindowHandle")) != end ||
                 (opt = miscParams->find("externalWindowHandle")) != end)
             {
@@ -121,8 +118,12 @@ namespace Ogre {
 
     void X11EGLWindow::createNativeWindow( int &left, int &top, uint &width, uint &height, String &title )
     {
-        mEglDisplay = mGLSupport->getGLDisplay();//todo
-        XVisualInfo *visualInfo = mGLSupport->getVisualFromFBConfig(mEglConfig);
+        // when the application's context is used, the surface has to live on the
+        // display that context was created on, not on the support's own display
+        if (mEglDisplay == EGL_NO_DISPLAY)
+            mEglDisplay = mGLSupport->getGLDisplay();
+
+        XVisualInfo *visualInfo = mGLSupport->getVisualFromFBConfig(mEglDisplay, mEglConfig);
 
         // Create window on server
         mWindow = createXWindow(mNativeDisplay, mParentWindow, visualInfo, left, top, width, height,
@@ -133,7 +134,7 @@ namespace Ogre {
             finaliseTopLevel(mNativeDisplay, mWindow, left, top, width, height, title, mGLSupport->mAtomDeleteWindow);
         }
 
-        mEglSurface = createSurfaceFromWindow(mGLSupport->getGLDisplay(), mWindow);
+        mEglSurface = createSurfaceFromWindow(mEglDisplay, mWindow);
 
         XMapWindow((Display*)mNativeDisplay, (Window)mWindow);
 
@@ -310,6 +311,9 @@ namespace Ogre {
         }
 
         initNativeCreatedWindow(miscParams);
+
+        if (!mEglConfig && eglContext)
+            mEglConfig = mGLSupport->getGLConfigFromContext(mEglDisplay, eglContext);
 
         if (!mEglConfig)
         {

@@ -80,6 +80,9 @@ void ApplicationContextBase::initApp()
 
 void ApplicationContextBase::closeApp()
 {
+    if (!mRoot)
+        return;
+
     shutdown();
     if (mRoot)
     {
@@ -149,15 +152,17 @@ void ApplicationContextBase::destroyRTShaderSystem()
     //mShaderGenerator->flushShaderCache();
 
     // Restore default scheme.
-    Ogre::MaterialManager::getSingleton().setActiveScheme(Ogre::MaterialManager::DEFAULT_SCHEME_NAME);
-
-    // Unregister the material manager listener.
-    if (mMaterialMgrListener != NULL)
+    if (auto* matMgr = Ogre::MaterialManager::getSingletonPtr())
     {
-        Ogre::MaterialManager::getSingleton().removeListener(mMaterialMgrListener);
-        delete mMaterialMgrListener;
-        mMaterialMgrListener = NULL;
+        matMgr->setActiveScheme(Ogre::MaterialManager::DEFAULT_SCHEME_NAME);
+
+        // Unregister the material manager listener.
+        if (mMaterialMgrListener != NULL)
+            matMgr->removeListener(mMaterialMgrListener);
     }
+
+    delete mMaterialMgrListener;
+    mMaterialMgrListener = NULL;
 
     // Destroy RTShader system.
     if (mShaderGenerator != NULL)
@@ -275,7 +280,20 @@ struct ImGuiConfigDialog : Ogre::FrameListener
         auto center = ImGui::GetMainViewport()->GetCenter();
         ImGui::SetNextWindowPos(center, ImGuiCond_Always, ImVec2(0.5f, 0.5f));
         ImGui::Begin("Rendering Settings", NULL, flags);
+
+        // the option list can be taller than the window, which is created at a fixed
+        // size. Scroll it instead of pushing the buttons out of the window.
+        const ImGuiStyle& style = ImGui::GetStyle();
+        const ImGuiViewport* vp = ImGui::GetMainViewport();
+        const float footerHeight = ImGui::GetFrameHeightWithSpacing() + style.ItemSpacing.y;
+        const ImVec2 maxSize(vp->WorkSize.x - style.DisplaySafeAreaPadding.x * 2 - style.WindowPadding.x * 2,
+                             vp->WorkSize.y - style.DisplaySafeAreaPadding.y * 2 - ImGui::GetFrameHeight() -
+                                 style.WindowPadding.y * 2 - footerHeight - style.ItemSpacing.y * 3);
+        ImGui::SetNextWindowSizeConstraints(ImVec2(0, 0), maxSize);
+        ImGui::BeginChild("##options", ImVec2(0, 0), ImGuiChildFlags_AutoResizeX | ImGuiChildFlags_AutoResizeY);
         Ogre::DrawRenderingSettings(nextRenderer);
+        ImGui::EndChild();
+
         ImGui::Separator();
         if (ImGui::Button("Accept"))
         {
@@ -319,15 +337,22 @@ void ApplicationContextBase::runRenderingSettingsDialog()
     getRoot()->startRendering();
 
     destroyDummyScene();
-    shutdown();
-    mRoot->shutdown();
+
     if(dialog.saveConfig)
-    {
         mRoot->setRenderSystem(mRoot->getRenderSystemByName(dialog.nextRenderer));
-        mRoot->saveConfig();
+
+    shutdown();
+
+    // some backends (e.g. SDL) release the Root in shutdown(), as the render system
+    // has to go down before the native display. Only clean up if they did not.
+    if(mRoot)
+    {
+        if(dialog.saveConfig)
+            mRoot->saveConfig();
+        mRoot->shutdown();
+        OGRE_DELETE mRoot;
+        mRoot = NULL;
     }
-    delete mRoot;
-    mRoot = NULL;
 #endif
 }
 
@@ -337,14 +362,17 @@ void ApplicationContextBase::enableShaderCache() const
 
     // Load for a package version of the shaders.
     Ogre::String path = mFSLayer->getWritablePath(SHADER_CACHE_FILENAME);
-    std::ifstream inFile(path.c_str(), std::ios::binary);
-    if (!inFile.is_open())
+    Ogre::DataStreamPtr istream;
+    try
+    {
+        istream = Ogre::Root::openFileStream(path, "");
+    }
+    catch (const Ogre::Exception&)
     {
         Ogre::LogManager::getSingleton().logWarning("Could not open '"+path+"'");
         return;
     }
     Ogre::LogManager::getSingleton().logMessage("Loading shader cache from '"+path+"'");
-    Ogre::DataStreamPtr istream(new Ogre::FileStreamDataStream(path, &inFile, false));
     Ogre::GpuProgramManager::getSingleton().loadMicrocodeCache(istream);
 }
 
@@ -424,21 +452,19 @@ void ApplicationContextBase::_destroyWindow(const NativeWindowPair& win)
 void ApplicationContextBase::_fireInputEvent(const Event& event, uint32_t windowID) const
 {
     Event scaled = event;
-#if OGRE_PLATFORM == OGRE_PLATFORM_APPLE
+    // events arrive in view points, while Ogre uses pixels throughout
+    // (assumes all windows have the same scale)
+    float viewScale = getRenderWindow()->getViewPointToPixelScale();
     if (event.type == MOUSEMOTION)
     {
-        // assumes all windows have the same scale
-        float viewScale = getRenderWindow()->getViewPointToPixelScale();
         scaled.motion.x *= viewScale;
         scaled.motion.y *= viewScale;
     }
     else if(event.type == MOUSEBUTTONDOWN || event.type == MOUSEBUTTONUP)
     {
-        float viewScale = getRenderWindow()->getViewPointToPixelScale();
         scaled.button.x *= viewScale;
         scaled.button.y *= viewScale;
     }
-#endif
 
     for(const auto & li : mInputListeners)
     {
@@ -621,20 +647,24 @@ void ApplicationContextBase::reconfigure(const Ogre::String &renderer, Ogre::Nam
 
 void ApplicationContextBase::shutdown()
 {
-    const auto& gpuMgr = Ogre::GpuProgramManager::getSingleton();
-    if (gpuMgr.getSaveMicrocodesToCache() && gpuMgr.isCacheDirty())
+    if (!mRoot)
+        return;
+
+    const auto* gpuMgr = Ogre::GpuProgramManager::getSingletonPtr();
+    if (gpuMgr && gpuMgr->getSaveMicrocodesToCache() && gpuMgr->isCacheDirty())
     {
         Ogre::String path = mFSLayer->getWritablePath(SHADER_CACHE_FILENAME);
-        std::fstream outFile(path.c_str(), std::ios::out | std::ios::binary);
-
-        if (outFile.is_open())
+        try
         {
+            Ogre::DataStreamPtr ostream = Ogre::Root::createFileStream(path, "", true);
             Ogre::LogManager::getSingleton().logMessage("Writing shader cache to "+path);
-            Ogre::DataStreamPtr ostream(new Ogre::FileStreamDataStream(path, &outFile, false));
-            gpuMgr.saveMicrocodeCache(ostream);
+            gpuMgr->saveMicrocodeCache(ostream);
+            ostream->close();
         }
-        else
+        catch (const Ogre::Exception&)
+        {
             Ogre::LogManager::getSingleton().logWarning("Cannot open shader cache for writing "+path);
+        }
     }
 
 #ifdef OGRE_BUILD_COMPONENT_RTSHADERSYSTEM

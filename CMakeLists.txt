@@ -63,7 +63,7 @@ if (APPLE AND NOT ANDROID AND NOT EMSCRIPTEN AND NOT ANDROID_PLATFORM)
   add_definitions(-D__ASSERT_MACROS_DEFINE_VERSIONS_WITHOUT_UNDERSCORES=0)
 endif ()
 
-project(OGRE VERSION 14.6.0)
+project(OGRE VERSION 14.6.5)
 
 # extra version info
 set(OGRE_VERSION_SUFFIX "")
@@ -92,9 +92,11 @@ set(OGRE_WORK_DIR ${PROJECT_BINARY_DIR})
 # Set up the basic build environment
 #####################################################################
 
-if (NOT CMAKE_BUILD_TYPE)
+get_property(OGRE_GENERATOR_IS_MULTI_CONFIG GLOBAL PROPERTY GENERATOR_IS_MULTI_CONFIG)
+if (NOT CMAKE_BUILD_TYPE AND NOT OGRE_GENERATOR_IS_MULTI_CONFIG)
   # CMake defaults to leaving CMAKE_BUILD_TYPE empty. This screws up
-  # differentiation between debug and release builds.
+  # differentiation between debug and release builds. Multi-config generators
+  # pick the configuration at build time, so leave it empty for them.
   set(CMAKE_BUILD_TYPE "RelWithDebInfo" CACHE STRING "Choose the type of build, options are: None (CMAKE_CXX_FLAGS or CMAKE_C_FLAGS used) Debug Release RelWithDebInfo MinSizeRel." FORCE)
 endif ()
 
@@ -130,7 +132,8 @@ endif()
 
 set(OGRE_FP_FLAGS "")
 if(CMAKE_CXX_COMPILER_FRONTEND_VARIANT STREQUAL "MSVC")
-  if(MSVC_VERSION GREATER_EQUAL 1929 OR CMAKE_CXX_COMPILER_ID STREQUAL "Clang")
+  # /fp:contract is new in VS 2022 (1930), earlier versions already contract under /fp:precise
+  if(MSVC_VERSION GREATER_EQUAL 1930 OR CMAKE_CXX_COMPILER_ID STREQUAL "Clang")
     set(OGRE_FP_FLAGS /fp:contract)
   endif()
 elseif(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang|IntelLLVM")
@@ -271,6 +274,17 @@ elseif(EMSCRIPTEN)
   set(OGRE_STATIC TRUE CACHE BOOL "Forcing static build for Emscripten" FORCE)
 
   set(OGRE_CONFIG_THREADS "0" CACHE STRING "Threading is unstable on Emscripten" FORCE)
+
+  option(OGRE_CONFIG_ENABLE_WASM_SIMD
+         "Compile the Emscripten build with WebAssembly SIMD (wasm simd128)" OFF)
+  if(OGRE_CONFIG_ENABLE_WASM_SIMD)
+    add_compile_options(-msimd128)
+  endif()
+
+  # Ogre reports errors with exceptions and recovers from some of them, which emscripten only
+  # supports if all code, including the dependencies, is compiled with exception handling
+  add_compile_options(-fwasm-exceptions)
+  add_link_options(-fwasm-exceptions)
 elseif (APPLE AND NOT APPLE_IOS)
   # Make sure that the GLES2 render system is disabled for non-iOS Apple builds
   set(OGRE_BUILD_RENDERSYSTEM_GLES2 FALSE CACHE BOOL "" FORCE)
@@ -373,7 +387,7 @@ cmake_dependent_option(OGRE_CONFIG_ENABLE_GLES2_CG_SUPPORT "Enable Cg support to
 cmake_dependent_option(OGRE_CONFIG_ENABLE_GLES2_GLSL_OPTIMISER "Enable GLSL optimiser use in GLES 2 render system" FALSE "OGRE_BUILD_RENDERSYSTEM_GLES2" FALSE)
 cmake_dependent_option(OGRE_CONFIG_ENABLE_GL_STATE_CACHE_SUPPORT "Enable OpenGL state cache management" FALSE "OGRE_BUILD_RENDERSYSTEM_GL OR OGRE_BUILD_RENDERSYSTEM_GLES2 OR OGRE_BUILD_RENDERSYSTEM_GL3PLUS" FALSE)
 option(OGRE_CONFIG_ENABLE_TBB_SCHEDULER "Enable TBB's scheduler initialisation/shutdown." TRUE)
-cmake_dependent_option(OGRE_CONFIG_FILESYSTEM_UNICODE "paths expected to be in UTF-8 and wchar_t file IO routines are used" TRUE "MSVC" FALSE)
+cmake_dependent_option(OGRE_CONFIG_FILESYSTEM_UNICODE "paths expected to be in UTF-8 and wchar_t file IO routines are used" TRUE "WIN32" FALSE)
 # Customise what to install
 cmake_dependent_option(OGRE_INSTALL_SAMPLES "Install Ogre demos." TRUE "OGRE_BUILD_SAMPLES" FALSE)
 option(OGRE_INSTALL_TOOLS "Install Ogre tools." TRUE)

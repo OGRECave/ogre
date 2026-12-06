@@ -42,20 +42,9 @@
 #include "OgreArchiveManager.h"
 #include "SdkSample.h"
 
+#include <memory>
+
 #define ENABLE_SHADERS_CACHE 1
-
-#if OGRE_PLATFORM == OGRE_PLATFORM_WINRT
-#    include <sdkddkver.h>
-#    if defined(_WIN32_WINNT) && _WIN32_WINNT == _WIN32_WINNT_WIN8
-//      For WinRT 8.0 we only support running from the cache file.
-#       undef ENABLE_SHADERS_CACHE
-#       define ENABLE_SHADERS_CACHE 1
-#    endif
-#endif
-
-#ifndef __OGRE_WINRT_PHONE
-#define __OGRE_WINRT_PHONE 0
-#endif
 
 #ifdef OGRE_STATIC_LIB
 #include "DefaultSamplesPlugin.h"
@@ -75,7 +64,7 @@ namespace OgreBites
     class SampleBrowser : public SampleContext, public TrayListener, public Ogre::RenderTargetListener
     {
 #ifdef OGRE_STATIC_LIB
-        typedef std::map<Ogre::String, SamplePlugin*> PluginMap;
+        typedef std::map<Ogre::String, std::unique_ptr<SamplePlugin>> PluginMap;
         PluginMap mPluginNameMap;                      // A structure to map plugin names to class types
 #endif
     public:
@@ -84,7 +73,7 @@ namespace OgreBites
     : SampleContext("OGRE Sample Browser"), mGrabInput(!nograb)
         {
             mIsShuttingDown = false;
-            mTrayMgr = 0;
+            mTrayMgr.reset();
             mLastViewCategory = 0;
             mLastViewTitle = 0;
             mLastSampleIndex = -1;
@@ -320,7 +309,7 @@ namespace OgreBites
                 }
 
                 mWindow->addListener(this);
-                mInputListenerChain = TouchAgnosticInputListenerChain(mWindow, {this, mTrayMgr, getImGuiInputListener()});
+                mInputListenerChain = TouchAgnosticInputListenerChain(mWindow, {this, mTrayMgr.get(), getImGuiInputListener()});
 
                 mTrayMgr->removeWidgetFromTray("StartStop");
                 mTrayMgr->removeWidgetFromTray("Configure");
@@ -331,9 +320,9 @@ namespace OgreBites
 #endif
                 mTrayMgr->moveWidgetToTray("Back", TL_RIGHT);
 
-                for (unsigned int i = 0; i < mThumbs.size(); i++)
+                for (auto* thumb : mThumbs)
                 {
-                    mThumbs[i]->hide();
+                    thumb->hide();
                 }
 
                 while (mTrayMgr->getTrayContainer(TL_CENTER)->isVisible())
@@ -355,7 +344,7 @@ namespace OgreBites
                 else
                     Ogre::ImGuiOverlay::NewFrame(); // clear dialog
 
-                mInputListenerChain = TouchAgnosticInputListenerChain(mWindow, {this, mTrayMgr});
+                mInputListenerChain = TouchAgnosticInputListenerChain(mWindow, {this, mTrayMgr.get()});
                 mWindow->removeListener(this);
 
                 while (!mTrayMgr->getWidgets(TL_NONE).empty())
@@ -401,7 +390,7 @@ namespace OgreBites
                 ImGui::SetNextWindowPos(ImVec2(0, center.y), ImGuiCond_Always, ImVec2(0.f, 0.5f));
             else
                 ImGui::SetNextWindowPos(center, ImGuiCond_Always, ImVec2(0.5f, 0.5f));
-            ImGui::Begin(u8"\uf013 Configuration", NULL, flags);
+            ImGui::Begin(reinterpret_cast<const char*>(u8"\uf013 Configuration"), NULL, flags);
             Ogre::DrawRenderingSettings(mNextRenderer);
             ImGui::End();
 #endif
@@ -414,10 +403,10 @@ namespace OgreBites
         {
             if (menu == mCategoryMenu)      // category changed, so update the sample menu, carousel, and slider
             {
-                for (unsigned int i = 0; i < mThumbs.size(); i++)    // destroy all thumbnails in carousel
+                for (auto* thumb : mThumbs)    // destroy all thumbnails in carousel
                 {
-                    Ogre::MaterialManager::getSingleton().remove(mThumbs[i]->getName(), "Essential");
-                    Widget::nukeOverlayElement(mThumbs[i]);
+                    Ogre::MaterialManager::getSingleton().remove(thumb->getName(), "Essential");
+                    Widget::nukeOverlayElement(thumb);
                 }
                 mThumbs.clear();
 
@@ -512,18 +501,6 @@ namespace OgreBites
 
             if (key == SDLK_ESCAPE)
             {
-#if __OGRE_WINRT_PHONE
-                // If there is a quit button, assume that we intended to press it via 'ESC'.
-                if (mTrayMgr->areTraysVisible())
-                {
-                    Widget *pWidget = mTrayMgr->getWidget("Quit");
-                    if (pWidget)
-                    {
-                        buttonHit((Button*)pWidget);  // on phone, quit entirely.
-                        return false;  // now act as if we didn't handle the button to get AppModel to exit.
-                    }
-                }
-#endif // __OGRE_WINRT_PHONE
                 if (mTitleLabel->getTrayLocation() != TL_NONE)
                 {
                     // if we're in the main screen and a sample's running, toggle sample pause state
@@ -543,7 +520,8 @@ namespace OgreBites
                 }
                 else buttonHit((Button*)mTrayMgr->getWidget("Back"));  // if we're in config, just go back
             }
-            else if ((key == SDLK_UP || key == SDLK_DOWN) && mTitleLabel->getTrayLocation() != TL_NONE)
+            else if ((key == SDLK_UP || key == SDLK_DOWN) && mTitleLabel->getTrayLocation() != TL_NONE &&
+                     mSampleMenu->getNumItems() != 0)
             {
                 // if we're in the main screen, use the up and down arrow keys to cycle through samples
                 int newIndex = mSampleMenu->getSelectionIndex() + (key == SDLK_UP ? -1 : 1);
@@ -578,41 +556,6 @@ namespace OgreBites
 
             return SampleContext::keyPressed(evt);
         }
-
-#if OGRE_PLATFORM == OGRE_PLATFORM_APPLE_IOS
-        void motionBegan( void )
-        {
-        }
-
-        void motionEnded( void )
-        {
-            if (mTrayMgr->isDialogVisible()) return;  // ignore keypresses when dialog is showing
-
-            if (mTitleLabel->getTrayLocation() != TL_NONE)
-            {
-                // if we're in the main screen and a sample's running, toggle sample pause state
-                if (mCurrentSample)
-                {
-                    if (mSamplePaused)
-                    {
-                        mTrayMgr->hideAll();
-                        unpauseCurrentSample();
-                    }
-                    else
-                    {
-                        pauseCurrentSample();
-                        mTrayMgr->showAll();
-                    }
-                }
-            }
-            else buttonHit((Button*)mTrayMgr->getWidget("Back"));  // if we're in config, just go back
-
-        }
-
-        void motionCancelled( void )
-        {
-        }
-#endif
 
         /*-----------------------------------------------------------------------------
           | Extends pointerPressed to inject mouse press into tray manager, and to check
@@ -735,14 +678,14 @@ namespace OgreBites
             ApplicationContext::setup();
             mWindow = getRenderWindow();
 
-            mInputListenerChain = TouchAgnosticInputListenerChain(mWindow, {this, mTrayMgr});
+            mInputListenerChain = TouchAgnosticInputListenerChain(mWindow, {this, mTrayMgr.get()});
             addInputListener(&mInputListenerChain);
             if(mGrabInput) setWindowGrab();
             else mTrayMgr->hideCursor();
 #ifdef OGRE_STATIC_LIB
-            mPluginNameMap["DefaultSamples"] = new DefaultSamplesPlugin();
+            mPluginNameMap["DefaultSamples"] = std::make_unique<DefaultSamplesPlugin>();
 #   ifdef SAMPLES_INCLUDE_PLAYPEN
-            mPluginNameMap["PlaypenTests"] = new  PlaypenTestPlugin();
+            mPluginNameMap["PlaypenTests"] = std::make_unique<PlaypenTestPlugin>();
 #   endif
 #endif
 
@@ -780,10 +723,24 @@ namespace OgreBites
 #endif
 
 #if OGRE_PLATFORM == OGRE_PLATFORM_APPLE_IOS
-            mGestureView = [[SampleBrowserGestureView alloc] init];
-            mGestureView.mBrowser = this;
+            // The UIWindow is only created by the render system, so the overlay
+            // view must be attached afterwards.
+            NativeWindowPair ret = ApplicationContext::createWindow(name, w, h, miscParams);
 
-            [[[UIApplication sharedApplication] keyWindow] addSubview:mGestureView];
+            UIWindow* uiWindow = [[UIApplication sharedApplication] keyWindow];
+            if (!uiWindow)
+            {
+                for (UIWindow* candidate in [[UIApplication sharedApplication] windows])
+                {
+                    if (!candidate.hidden) { uiWindow = candidate; break; }
+                }
+            }
+
+            mGestureView = [[SampleBrowserGestureView alloc] initWithFrame:uiWindow.bounds];
+            mGestureView.mBrowser = this;
+            [mGestureView attachToWindow:uiWindow];
+
+            return ret;
 #endif
 
             return ApplicationContext::createWindow(name, w, h, miscParams);
@@ -801,7 +758,7 @@ namespace OgreBites
 #endif
 
             Ogre::ResourceGroupManager::getSingleton().initialiseResourceGroup("Essential");
-            mTrayMgr = new TrayManager("BrowserControls", getRenderWindow(), this);
+            mTrayMgr = std::make_unique<TrayManager>("BrowserControls", getRenderWindow(), this);
             mTrayMgr->showBackdrop("SdkTrays/Bands");
             mTrayMgr->getTrayContainer(TL_NONE)->hide();
 
@@ -828,9 +785,9 @@ namespace OgreBites
             Ogre::String startupSampleTitle;
             Ogre::StringVector sampleList;
 #ifdef OGRE_STATIC_LIB
-            for(auto it = mPluginNameMap.begin(); it != mPluginNameMap.end(); ++it)
+            for (const auto& plugin : mPluginNameMap)
             {
-                sampleList.push_back(it->first);
+                sampleList.push_back(plugin.first);
             }
 #else
             Ogre::ConfigFile cfg;
@@ -855,7 +812,7 @@ namespace OgreBites
             char lastChar = sampleDir[sampleDir.length() - 1];
             if (lastChar != '/' && lastChar != '\\')
             {
-#   if OGRE_PLATFORM == OGRE_PLATFORM_WIN32 || (OGRE_PLATFORM == OGRE_PLATFORM_WINRT)
+#   if OGRE_PLATFORM == OGRE_PLATFORM_WIN32
                 sampleDir += "\\";
 #   else
                 sampleDir += "/";
@@ -893,7 +850,7 @@ namespace OgreBites
 
                 mLoadedSamplePlugins.push_back(sampleDir + s);   // add to records
 #else
-                SamplePlugin* sp = mPluginNameMap[s];
+                SamplePlugin* sp = mPluginNameMap[s].get();
 #endif
 
                 // go through every sample in the plugin...
@@ -915,9 +872,9 @@ namespace OgreBites
             {
                 Ogre::String message = "These requested sample plugins were either missing, corrupt or invalid:";
 
-                for (unsigned int i = 0; i < unloadedSamplePlugins.size(); i++)
+                for (const auto& plugin : unloadedSamplePlugins)
                 {
-                    message += "\n- " + unloadedSamplePlugins[i];
+                    message += "\n- " + plugin;
                 }
 
                 mTrayMgr->showOkDialog("Error!", message);
@@ -932,9 +889,10 @@ namespace OgreBites
         virtual void unloadSamples()
         {
 #ifndef OGRE_STATIC_LIB
-            for (unsigned int i = 0; i < mLoadedSamplePlugins.size(); i++)
+            for (const auto& plugin : mLoadedSamplePlugins)
             {
-                mRoot->unloadPlugin(mLoadedSamplePlugins[i]);
+                if(!mRoot) break;
+                mRoot->unloadPlugin(plugin);
             }
 #endif
 
@@ -955,10 +913,10 @@ namespace OgreBites
             mTrayMgr->createSeparator(TL_RIGHT, "LogoSep");
             mTrayMgr->createButton(TL_RIGHT, "StartStop", "Start Sample", 120);
 
-#if (OGRE_PLATFORM != OGRE_PLATFORM_WINRT) && (OGRE_PLATFORM != OGRE_PLATFORM_ANDROID)
+#if (OGRE_PLATFORM != OGRE_PLATFORM_ANDROID)
             mTrayMgr->createButton(TL_RIGHT, "UnloadReload", mLoadedSamples.empty() ? "Reload Samples" : "Unload Samples");
 #endif
-#if (OGRE_PLATFORM != OGRE_PLATFORM_WINRT) && defined(HAVE_IMGUI)
+#if defined(HAVE_IMGUI)
             mTrayMgr->createButton(TL_RIGHT, "Configure", "Configure");
 #endif
 #if (OGRE_PLATFORM != OGRE_PLATFORM_ANDROID)
@@ -1068,11 +1026,7 @@ namespace OgreBites
 #if OGRE_PLATFORM == OGRE_PLATFORM_APPLE_IOS
             [mGestureView release];
 #endif
-            if (mTrayMgr)
-            {
-                delete mTrayMgr;
-                mTrayMgr = 0;
-            }
+            mTrayMgr.reset();
 
             if (!mCurrentSample && mRoot->getRenderSystem() != NULL) destroyDummyScene();
 
@@ -1127,7 +1081,7 @@ namespace OgreBites
             mHiddenOverlays.clear();
         }
 
-        TrayManager* mTrayMgr;                      // SDK tray interface
+        std::unique_ptr<TrayManager> mTrayMgr;      // SDK tray interface
         Ogre::StringVector mLoadedSamplePlugins;       // loaded sample plugins
         std::set<Ogre::String> mSampleCategories;      // sample categories
         SampleSet mLoadedSamples;                      // loaded samples

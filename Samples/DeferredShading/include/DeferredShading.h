@@ -41,8 +41,13 @@ The wiki article explaining this demo can be found here :
 #include "OgreRenderTargetListener.h"
 #include "GeomUtils.h"
 
+#include <memory>
+
 using namespace Ogre;
 using namespace OgreBites;
+
+class GBufferSchemeHandler;
+class DeferredLightCompositionPass;
 
 /** System to manage Deferred Shading for a camera/render target.
  *  @note With the changes to the compositor framework, this class just
@@ -100,8 +105,11 @@ protected:
     bool mSSAO;
 
     //Used to unregister compositor logics and free memory
-    typedef std::map<String, CompositorLogic*> CompositorLogicMap;
+    typedef std::map<String, std::unique_ptr<CompositorLogic>> CompositorLogicMap;
     CompositorLogicMap mCompositorLogics;
+
+    std::unique_ptr<GBufferSchemeHandler> mGBufferSchemeHandler;
+    std::unique_ptr<DeferredLightCompositionPass> mDeferredLightPass;
 
     void createResources();
     

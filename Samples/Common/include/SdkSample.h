@@ -54,14 +54,19 @@ namespace OgreBites
             return mouseMoved(e);
         }
         bool touchPressed(const TouchFingerEvent& evt) override {
-            MouseButtonEvent e;
-            e.button = BUTTON_LEFT;
-            return mousePressed(e);
+            return mousePressed(toMouseButton(evt));
         }
         bool touchReleased(const TouchFingerEvent& evt) override {
-            MouseButtonEvent e;
+            return mouseReleased(toMouseButton(evt));
+        }
+    private:
+        MouseButtonEvent toMouseButton(const TouchFingerEvent& evt) const {
+            MouseButtonEvent e = {};
+            e.x = evt.x * mWindow->getWidth();
+            e.y = evt.y * mWindow->getHeight();
             e.button = BUTTON_LEFT;
-            return mouseReleased(e);
+            e.clicks = 1;
+            return e;
         }
     };
 
@@ -168,7 +173,7 @@ namespace OgreBites
         -----------------------------------------------------------------------------*/
         void _setup(ApplicationContextBase* context) override
         {
-            mTrayMgr.reset(new TrayManager("SampleControls", context->getRenderWindow(), this));  // create a tray interface
+            mTrayMgr = std::make_unique<TrayManager>("SampleControls", context->getRenderWindow(), this);  // create a tray interface
             // show stats and logo and hide the cursor
             mTrayMgr->showFrameStats(TL_BOTTOMLEFT);
             mTrayMgr->showLogo(TL_BOTTOMRIGHT);
@@ -176,7 +181,7 @@ namespace OgreBites
 
             Sample::_setup(context);
 
-            mControls.reset(new AdvancedRenderControls(mTrayMgr.get(), mCamera));
+            mControls = std::make_unique<AdvancedRenderControls>(mTrayMgr.get(), mCamera);
 
             if (mInputListenerChain.empty()) // allow overrides
                 mInputListenerChain =
@@ -218,7 +223,7 @@ namespace OgreBites
             mCameraNode = mSceneMgr->getRootSceneNode()->createChildSceneNode();
             mCameraNode->attachObject(mCamera);
             mCameraNode->setFixedYawAxis(true);
-            mCameraMan.reset(new CameraMan(mCameraNode));   // create a default camera controller
+            mCameraMan = std::make_unique<CameraMan>(mCameraNode);   // create a default camera controller
 
             mViewport = mWindow->addViewport(mCamera);
             mCamera->setAspectRatio((Ogre::Real)mViewport->getActualWidth() / (Ogre::Real)mViewport->getActualHeight());
@@ -251,11 +256,11 @@ namespace OgreBites
             // Create material
             String matName = "Ogre/DebugTexture" + StringConverter::toString(i);
             MaterialPtr debugMat = MaterialManager::getSingleton().getByName(
-                matName, ResourceGroupManager::DEFAULT_RESOURCE_GROUP_NAME);
+                matName, RGN_DEFAULT);
             if (!debugMat)
             {
                 debugMat = MaterialManager::getSingleton().create(matName,
-                                                                  ResourceGroupManager::DEFAULT_RESOURCE_GROUP_NAME);
+                                                                  RGN_DEFAULT);
             }
             Pass* p = debugMat->getTechnique(0)->getPass(0);
             p->removeAllTextureUnitStates();
