@@ -217,6 +217,7 @@ namespace Ogre {
             KeyFrame* clonekf = k->_clone(clone);
             clone->mKeyFrames.push_back(clonekf);
         }
+        clone->_keyFrameDataChanged();
     }
     //---------------------------------------------------------------------
     //---------------------------------------------------------------------
