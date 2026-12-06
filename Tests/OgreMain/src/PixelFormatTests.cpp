@@ -155,6 +155,29 @@ TEST_F(PixelFormatTests,DepthPackUnpack)
     EXPECT_EQ(dst32f[1], src32f[1]);
 }
 //--------------------------------------------------------------------------
+TEST_F(PixelFormatTests,DepthIntegerPackUnpack)
+{
+    ColourValue dst;
+
+    uint32 depth32 = 0x80000000;
+    PixelUtil::unpackColour(dst, PF_DEPTH32, &depth32);
+    EXPECT_EQ(dst, ColourValue(0.5, 0.5, 0.5));
+    PixelUtil::packColour(ColourValue(0.25, 0.25, 0.25), PF_DEPTH32, &depth32);
+    EXPECT_EQ(depth32, 0x40000000u);
+    PixelUtil::packColour(ColourValue::White, PF_DEPTH32, &depth32);
+    EXPECT_EQ(depth32, 0xFFFFFFFFu);
+    PixelUtil::unpackColour(dst, PF_DEPTH32, &depth32);
+    EXPECT_EQ(dst, ColourValue::White);
+
+    // depth in the upper 24 bits, as GL_UNSIGNED_INT_24_8; stencil is ignored
+    uint32 depth24 = 0x800000AB;
+    PixelUtil::unpackColour(dst, PF_DEPTH24_STENCIL8, &depth24);
+    EXPECT_FLOAT_EQ(dst.r, 8388608.0f / 16777215);
+    EXPECT_EQ(dst.a, 1.0f);
+    PixelUtil::packColour(ColourValue(0.25, 0.25, 0.25), PF_DEPTH24_STENCIL8, &depth24);
+    EXPECT_EQ(depth24, 0x40000000u);
+}
+//--------------------------------------------------------------------------
 // Pure 32 bit float precision brute force pixel conversion; for comparison
 static void naiveBulkPixelConversion(const PixelBox &src, const PixelBox &dst)
 {
