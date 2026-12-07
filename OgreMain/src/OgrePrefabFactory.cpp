@@ -518,6 +518,8 @@ namespace Ogre {
             OGRE_EXCEPT(Exception::ERR_INVALIDPARAMS, "The upVector you supplied is parallel to the plane normal, so is not valid.");
         }
         xAxis.normalise();
+        // make the axes orthogonal, the up vector does not have to be
+        yAxis = zAxis.crossProduct(xAxis);
 
         rot3.FromAxes(xAxis, yAxis, zAxis);
         rot = rot3;
@@ -644,6 +646,8 @@ namespace Ogre {
             OGRE_EXCEPT(Exception::ERR_INVALIDPARAMS, "The upVector you supplied is parallel to the plane normal, so is not valid.");
         }
         xAxis.normalise();
+        // make the axes orthogonal, the up vector does not have to be
+        yAxis = zAxis.crossProduct(xAxis);
 
         rot3.FromAxes(xAxis, yAxis, zAxis);
         rot = rot3;
@@ -788,6 +792,8 @@ namespace Ogre {
             OGRE_EXCEPT(Exception::ERR_INVALIDPARAMS, "The upVector you supplied is parallel to the plane normal, so is not valid.");
         }
         xAxis.normalise();
+        // make the axes orthogonal, the up vector does not have to be
+        yAxis = zAxis.crossProduct(xAxis);
 
         rot3.FromAxes(xAxis, yAxis, zAxis);
         rot = rot3;
