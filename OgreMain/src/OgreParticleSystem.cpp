@@ -360,6 +360,11 @@ namespace Ogre {
         mIterationIntervalSet = rhs.mIterationIntervalSet;
         mNonvisibleTimeout = rhs.mNonvisibleTimeout;
         mNonvisibleTimeoutSet = rhs.mNonvisibleTimeoutSet;
+        mSpeedFactor = rhs.mSpeedFactor;
+        mBoundsAutoUpdate = rhs.mBoundsAutoUpdate;
+        mBoundsUpdateTime = rhs.mBoundsUpdateTime;
+        if (!rhs.mBoundsAutoUpdate)
+            setBounds(rhs.mAABB);
         // last frame visible and time since last visible should be left default
 
         setRenderer(rhs.getRendererName());
