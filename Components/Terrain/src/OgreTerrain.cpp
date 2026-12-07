@@ -914,6 +914,10 @@ namespace Ogre
             17 vertices (per side) or 33. This makes buffer re-use much easier while
             still giving the full range of LODs.
         */
+        // a batch can't be larger than the terrain
+        mMaxBatchSize = std::min(mMaxBatchSize, mSize);
+        mMinBatchSize = std::min(mMinBatchSize, mMaxBatchSize);
+
         mNumLodLevelsPerLeafNode = (uint16) (Math::Log2(mMaxBatchSize - 1.0f) - Math::Log2(mMinBatchSize - 1.0f) + 1.0f);
         mNumLodLevels = (uint16) (Math::Log2(mSize - 1.0f) - Math::Log2(mMinBatchSize - 1.0f) + 1.0f);
         //mTreeDepth = Math::Log2(mMaxBatchSize - 1) - Math::Log2(mMinBatchSize - 1) + 2;
