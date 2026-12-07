@@ -552,6 +552,18 @@ TEST_F(MeshTests, CurvedPlaneOddSegmentsCentred)
         EXPECT_FLOAT_EQ(p[2], pos[0][2]);
 }
 
+TEST_F(MeshTests, PlaneUpVectorNotPerpendicular)
+{
+    // 45 degree ramp with the default up vector UNIT_Y, which is not perpendicular to the normal
+    Plane plane(Vector3(0, 1, 1).normalisedCopy(), 0);
+    MeshPtr mesh = MeshManager::getSingleton().createPlane("Ramp", RGN_DEFAULT, plane, 2, 2, 1, 1, false, 0);
+
+    float pos[4][3];
+    mesh->sharedVertexData->vertexBufferBinding->getBuffer(0)->readData(0, sizeof(pos), pos);
+    for (auto& p : pos)
+        EXPECT_NEAR(plane.getDistance(Vector3(p[0], p[1], p[2])), 0, 1e-5);
+}
+
 typedef RootWithoutRenderSystemFixture SubMeshTests;
 TEST_F(SubMeshTests, ExtremesFromSharedVertices)
 {
