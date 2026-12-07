@@ -201,6 +201,22 @@ TEST_F(TerrainTests, blendTextureIndex)
         EXPECT_EQ(t.getBlendTextureIndex(i), t.getLayerBlendTextureIndex(i).first);
 }
 
+TEST_F(TerrainTests, maxBatchSizeLargerThanTerrain)
+{
+    Terrain::ImportData imp;
+    imp.terrainSize = 33;
+    imp.minBatchSize = 17;
+    imp.maxBatchSize = 65;
+    imp.worldSize = 100;
+    imp.constantHeight = 0;
+
+    Terrain t(mSceneMgr);
+    ASSERT_TRUE(t.prepare(imp));
+    EXPECT_EQ(t.getMaxBatchSize(), 33);
+    EXPECT_EQ(t.getNumLodLevels(), 2);
+    EXPECT_EQ(t.getNumLodLevelsPerLeaf(), 2);
+}
+
 TEST_F(TerrainTests, create)
 {
     Terrain* t = OGRE_NEW Terrain(mSceneMgr);
