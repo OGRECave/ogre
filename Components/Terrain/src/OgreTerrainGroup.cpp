@@ -519,14 +519,14 @@ namespace Ogre
             std::swap(offset.y, offset.z);
             break;
         case Terrain::ALIGN_Y_Z:
-            // x = z, z = y, y = -x
-            tmp.x = localRayDir.z;
+            // x = -z, z = y, y = x
+            tmp.x = -localRayDir.z;
             tmp.z = localRayDir.y;
-            tmp.y = -localRayDir.x;
+            tmp.y = localRayDir.x;
             localRayDir = tmp;
-            tmp.x = offset.z;
+            tmp.x = -offset.z;
             tmp.z = offset.y;
-            tmp.y = -offset.x;
+            tmp.y = offset.x;
             offset = tmp;
             break;
         case Terrain::ALIGN_X_Z:
