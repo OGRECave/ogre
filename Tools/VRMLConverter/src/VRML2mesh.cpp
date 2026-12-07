@@ -107,7 +107,6 @@ try
     LogManager log;
     log.createLog(path + "VRML2mesh.log");
 
-    Math math;
     ResourceGroupManager resGrpMgr;
     LodStrategyManager lodMgr;
     MeshManager meshMgr;
