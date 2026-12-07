@@ -25,6 +25,39 @@ jobs:
         git diff --check HEAD^
         # validate DotScene DTD
         python3 PlugIns/DotScene/misc/validate.py PlugIns/DotScene/misc/example.scene
+  style:
+    runs-on: ubuntu-24.04
+    steps:
+    - name: Install Dependencies
+      run: |
+        sudo apt update
+        sudo apt install -y clang-format-18 clang-tidy-18 libx11-dev libxrandr-dev libgl1-mesa-dev
+    - uses: actions/checkout@v7
+      with:
+        fetch-depth: 0
+    - name: Determine Base
+      run: |
+        BASE=${{ github.event.pull_request.base.sha || github.event.before }}
+        # new branches and tags have no previous commit
+        if [ -z "$BASE" ] || ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then BASE=HEAD^; fi
+        echo "BASE=$BASE" >> $GITHUB_ENV
+        git diff --name-only $BASE -- '*.h' '*.cpp' > changed.txt
+        cat changed.txt
+    - name: clang-format
+      run: |
+        # only check changed lines against .clang-format
+        git clang-format-18 --binary clang-format-18 --diff --extensions h,cpp $BASE > format.diff || true
+        cat format.diff
+        ! grep -q '^[-+]' format.diff
+    - name: clang-tidy
+      if: ${{ !cancelled() }}
+      run: |
+        test -s changed.txt || exit 0
+        cmake -Bbuild -DOGRE_BUILD_DEPENDENCIES=OFF -DSWIG_EXECUTABLE=none -DCMAKE_EXPORT_COMPILE_COMMANDS=ON .
+        # only report on changed lines, using .clang-tidy
+        set -o pipefail
+        git diff -U0 $BASE -- '*.cpp' '*.h' | clang-tidy-diff-18.py -p1 -path build -clang-tidy-binary clang-tidy-18 -j $(nproc) -quiet | tee tidy.log
+        ! grep -qE '(warning|error): ' tidy.log
   linux:
     runs-on: ubuntu-22.04
     steps:
