@@ -123,3 +123,28 @@ TEST_F(Instancing, ShaderBatchFromVertexAndIndexStart) {
     EXPECT_EQ(batchPositions[1], 11);
     EXPECT_EQ(batchPositions[2], 12);
 }
+
+TEST_F(Instancing, ReusedEntityStartsFresh) {
+    SceneManager* sceneMgr = mRoot->createSceneManager();
+    Entity* entity = sceneMgr->createEntity("robot.mesh");
+
+    MeshPtr mesh = entity->getMesh();
+    InstanceBatchShader batch(NULL, mesh, entity->getSubEntity(0)->getMaterial(), 1, NULL, "");
+    InstancedEntity instanced_entity(&batch, 0);
+    instanced_entity.setInUse(true);
+
+    instanced_entity.setPosition(Vector3(1, 2, 3));
+    instanced_entity.setOrientation(Quaternion(Degree(90), Vector3::UNIT_Y));
+    instanced_entity.setScale(Vector3(5, 5, 5));
+    instanced_entity.setVisible(false);
+
+    batch.removeInstancedEntity(&instanced_entity);
+    InstancedEntity* reused = batch.createInstancedEntity();
+    ASSERT_EQ(reused, &instanced_entity);
+
+    EXPECT_EQ(reused->getPosition(), Vector3::ZERO);
+    EXPECT_EQ(reused->getOrientation(), Quaternion::IDENTITY);
+    EXPECT_EQ(reused->getScale(), Vector3::UNIT_SCALE);
+    EXPECT_EQ(reused->getMaxScaleCoef(), 1);
+    EXPECT_TRUE(reused->getVisible());
+}
