@@ -1251,6 +1251,34 @@ TEST(Billboard, TextureCoords)
     }
 }
 
+typedef RootWithoutRenderSystemFixture BillboardSetTests;
+TEST_F(BillboardSetTests, PerpendicularCommonUpVectorNotPerpendicular)
+{
+    SceneManager* sceneMgr = mRoot->createSceneManager();
+    Camera* cam = sceneMgr->createCamera("cam");
+    sceneMgr->getRootSceneNode()->attachObject(cam);
+
+    // 45 degrees up, with the default common up vector UNIT_Y
+    BillboardSet* bbs = sceneMgr->createBillboardSet();
+    bbs->setBillboardType(BBT_PERPENDICULAR_COMMON);
+    bbs->setCommonDirection(Vector3(0, 1, 1).normalisedCopy());
+    bbs->setDefaultDimensions(2, 2);
+    sceneMgr->getRootSceneNode()->attachObject(bbs);
+    bbs->createBillboard(Vector3::ZERO);
+
+    bbs->_notifyCurrentCamera(cam);
+    bbs->beginBillboards(1);
+    bbs->injectBillboard(*bbs->getBillboard(0));
+    bbs->endBillboards();
+
+    RenderOperation op;
+    bbs->getRenderOperation(op);
+    float v[4][6]; // position, colour, uv; left-top, right-top, left-bottom, right-bottom
+    op.vertexData->vertexBufferBinding->getBuffer(0)->readData(0, sizeof(v), v);
+    EXPECT_NEAR((Vector3(v[1]) - Vector3(v[0])).length(), 2, 1e-5); // width
+    EXPECT_NEAR((Vector3(v[2]) - Vector3(v[0])).length(), 2, 1e-5); // height
+}
+
 struct ConstantRandom : public Math::RandomValueProvider
 {
     Real value;
