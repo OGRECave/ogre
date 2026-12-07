@@ -508,6 +508,18 @@ namespace Ogre
         mInUse = used;
         //Remove the use of local transform if the object is deleted
         mUseLocalTransform &= used;
+
+        if (!used)
+        {
+            // reset the state, so the entity is handed out like a new one again
+            mPosition = Vector3::ZERO;
+            mDerivedLocalPosition = Vector3::ZERO;
+            mOrientation = Quaternion::IDENTITY;
+            mScale = Vector3::UNIT_SCALE;
+            mMaxScaleLocal = 1;
+            markTransformDirty();
+            setVisible(true);
+        }
     }
     //---------------------------------------------------------------------------
     void InstancedEntity::setCustomParam( unsigned char idx, const Vector4f &newParam )

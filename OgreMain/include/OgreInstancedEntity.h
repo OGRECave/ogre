@@ -248,7 +248,11 @@ namespace Ogre
 
         /** Tells if the entity is in use. */
         bool isInUse() const { return mInUse; }
-        /** Sets whether the entity is in use. */
+        /** Sets whether the entity is in use.
+
+            Marking it as not in use also resets the position, orientation, scale and
+            visibility, so the entity starts fresh when it is handed out again.
+        */
         void setInUse(bool used);
 
         /** Returns the world transform of the instanced entity including local transform */
