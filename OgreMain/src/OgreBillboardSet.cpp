@@ -817,6 +817,7 @@ namespace Ogre {
             // X-axis is up-vector cross common direction
             // Y-axis is common direction cross X-axis
             *pX = mCommonUpVector.crossProduct(mCommonDirection);
+            pX->normalise();
             *pY = mCommonDirection.crossProduct(*pX);
             break;
 
