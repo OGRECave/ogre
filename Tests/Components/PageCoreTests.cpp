@@ -30,6 +30,8 @@ THE SOFTWARE.
 #include "OgreRoot.h"
 #include "OgrePageManager.h"
 #include "OgreGrid2DPageStrategy.h"
+#include "OgreGrid3DPageStrategy.h"
+#include "OgreStreamSerialiser.h"
 #include "OgreBuildSettings.h"
 
 
@@ -113,5 +115,36 @@ TEST_F(PageCoreTests, LoadSectionWithUnknownStrategy)
 
     auto stream = Root::openFileStream("unknownstrategy.world");
     EXPECT_THROW(mPageManager->loadWorld(stream), ItemIdentityException);
+}
+//--------------------------------------------------------------------------
+
+TEST_F(PageCoreTests, Grid3DOrigin)
+{
+    Grid3DPageStrategyData data;
+    data.setCellSize(Vector3(100, 100, 100));
+    data.setOrigin(Vector3(1000, 0, 0));
+
+    int32 x, y, z;
+    data.determineGridLocation(Vector3(1000, 0, 0), &x, &y, &z);
+    EXPECT_EQ(0, x);
+
+    Vector3 mid;
+    data.getMidPointGridSpace(0, 0, 0, mid);
+    EXPECT_EQ(Vector3(1000, 0, 0), mid);
+
+    // the origin survives a save / load round trip
+    DataStreamPtr stream(OGRE_NEW MemoryDataStream(1024, true));
+    {
+        StreamSerialiser ser(stream);
+        data.save(ser);
+    }
+    stream->seek(0);
+    Grid3DPageStrategyData loaded;
+    {
+        StreamSerialiser ser(stream);
+        loaded.load(ser);
+    }
+    loaded.getMidPointGridSpace(0, 0, 0, mid);
+    EXPECT_EQ(Vector3(1000, 0, 0), mid);
 }
 //--------------------------------------------------------------------------
