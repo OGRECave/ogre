@@ -358,8 +358,8 @@ namespace Ogre
             for (int i = 0; i < 8; ++i)
             {
                 corners[i].x = i&1 ? hSize.x : -hSize.x;
-                corners[i].z = i&2 ? hSize.y : -hSize.y;
-                corners[i].y = i&4 ? hSize.z : -hSize.z;
+                corners[i].z = i&2 ? hSize.z : -hSize.z;
+                corners[i].y = i&4 ? hSize.y : -hSize.y;
             }
 
             //--- Get a material
