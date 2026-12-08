@@ -111,6 +111,39 @@ TEST(MaterialTests, IterateRectLights)
     EXPECT_EQ(pass->getOnlyLightType(), Light::LT_RECTLIGHT);
 }
 
+TEST(MaterialTests, ColourOpExTwoManualColours)
+{
+    Root root("");
+    String src = "material Mat { technique { pass { texture_unit {"
+                 " colour_op_ex modulate src_manual src_manual 1 0 0 0 0 1 } } } }";
+    DataStreamPtr stream = std::make_shared<MemoryDataStream>("memory.material", &src[0], src.size());
+    MaterialManager::getSingleton().parseScript(stream, RGN_DEFAULT);
+
+    auto tus = MaterialManager::getSingleton().getByName("Mat")->getTechnique(0)->getPass(0)->getTextureUnitState(0);
+    EXPECT_EQ(tus->getColourBlendMode().colourArg1, ColourValue(1, 0, 0));
+    EXPECT_EQ(tus->getColourBlendMode().colourArg2, ColourValue(0, 0, 1));
+}
+
+TEST(MaterialTests, AlphaOpExManualArgsSerializer)
+{
+    Root root("");
+    auto mat = std::make_shared<Material>(nullptr, "Mat", 0, RGN_DEFAULT);
+    auto tus = mat->createTechnique()->createPass()->createTextureUnitState();
+    tus->setAlphaOperation(LBX_BLEND_MANUAL, LBS_MANUAL, LBS_MANUAL, 0.25, 0.75, 0.5);
+
+    MaterialSerializer ser;
+    ser.queueForExport(mat);
+    auto str = ser.getQueuedAsString();
+
+    DataStreamPtr stream = std::make_shared<MemoryDataStream>("memory.material", &str[0], str.size());
+    MaterialManager::getSingleton().parseScript(stream, RGN_DEFAULT);
+
+    auto mode = MaterialManager::getSingleton().getByName("Mat")->getTechnique(0)->getPass(0)->getTextureUnitState(0)->getAlphaBlendMode();
+    EXPECT_EQ(mode.factor, 0.5);
+    EXPECT_EQ(mode.alphaArg1, 0.25);
+    EXPECT_EQ(mode.alphaArg2, 0.75);
+}
+
 TEST(MaterialTests, DestroyedAfterRoot)
 {
     MaterialPtr material;
