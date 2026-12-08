@@ -109,6 +109,7 @@ namespace Ogre
     void Grid3DPageStrategyData::setOrigin(const Vector3& origin)
     {
         mWorldOrigin = origin;
+        mOrigin = origin;
     }
     //---------------------------------------------------------------------
     void Grid3DPageStrategyData::determineGridLocation(const Vector3& pos, int32 *x, int32 *y, int32 *z)
@@ -197,7 +198,9 @@ namespace Ogre
         if (!ser.readChunkBegin(CHUNK_ID, CHUNK_VERSION, "Grid3DPageStrategyData"))
             return false;
 
-        ser.read(&mOrigin);
+        Vector3 origin;
+        ser.read(&origin);
+        setOrigin(origin);
         ser.read(&mCellSize);
         ser.read(&mLoadRadius);
         ser.read(&mHoldRadius);
