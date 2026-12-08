@@ -1605,8 +1605,8 @@ namespace Ogre
             outTSpos->z = y;
             break;
         case ALIGN_Y_Z:
-            outTSpos->x = (z - mBase - mPos.z) / ((mSize - 1) * -mScale);
-            outTSpos->y = (y + mBase - mPos.y) / ((mSize - 1) * mScale);
+            outTSpos->x = (z + mBase - mPos.z) / ((mSize - 1) * -mScale);
+            outTSpos->y = (y - mBase - mPos.y) / ((mSize - 1) * mScale);
             outTSpos->z = x;
             break;
         case ALIGN_X_Y:
