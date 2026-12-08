@@ -900,7 +900,7 @@ namespace Ogre
         for (const auto& s : mTerrainSlots)
         {
             if (s.second->instance)
-                s.second->instance->update();
+                s.second->instance->update(synchronous);
         }
 
     }
@@ -919,7 +919,7 @@ namespace Ogre
         for (const auto& s : mTerrainSlots)
         {
             if (s.second->instance)
-                s.second->instance->updateDerivedData();
+                s.second->instance->updateDerivedData(synchronous, typeMask);
         }
     }
     //---------------------------------------------------------------------
