@@ -2649,6 +2649,9 @@ namespace Ogre{
                                 {
                                     if(!getColour(j, prop->values.end(), &arg1, 3))
                                         compiler->addError(*prop, "valid colour expected when src_manual is used");
+                                    else
+                                        for (int k = 0; k < 3 && j != prop->values.end(); ++k)
+                                            ++j;
                                 }
                                 else
                                 {
