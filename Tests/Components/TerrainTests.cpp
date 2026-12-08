@@ -185,6 +185,37 @@ TEST_F(TerrainTests, heightClampedToEdge)
     EXPECT_FLOAT_EQ(t.getHeightAtTerrainPosition(-0.5f, -0.5f), 0);
 }
 
+TEST_F(TerrainTests, heightAtWorldPositionAllAlignments)
+{
+    // height = x index of the point
+    const int N = 17;
+    std::vector<float> heights(N * N);
+    for (int i = 0; i < N * N; i++)
+        heights[i] = float(i % N);
+
+    for (auto align : {Terrain::ALIGN_X_Z, Terrain::ALIGN_X_Y, Terrain::ALIGN_Y_Z})
+    {
+        Terrain::ImportData imp;
+        imp.terrainAlign = align;
+        imp.terrainSize = N;
+        imp.maxBatchSize = 9;
+        imp.minBatchSize = 5;
+        imp.worldSize = 160;
+        imp.pos = Vector3(10, 20, 30);
+        imp.inputFloat = heights.data();
+
+        Terrain t(mSceneMgr);
+        ASSERT_TRUE(t.prepare(imp));
+
+        for (uint32 x : {2, 12})
+        {
+            Vector3 pos;
+            t.getPoint(x, 5, &pos);
+            EXPECT_FLOAT_EQ(t.getHeightAtWorldPosition(pos + t.getPosition()), float(x)) << "align " << align;
+        }
+    }
+}
+
 TEST_F(TerrainTests, blendTextureIndex)
 {
     Terrain t(mSceneMgr);
