@@ -8,6 +8,7 @@
 #include "OgreRoot.h"
 #include "OgreOverlaySystem.h"
 #include "OgreBorderPanelOverlayElement.h"
+#include "OgreTextAreaOverlayElement.h"
 
 using namespace Ogre;
 
@@ -46,4 +47,24 @@ TEST_F(OverlayTests, BorderSizeAspectAdjusted)
     copy.setParameter("metrics_mode", panel.getParameter("metrics_mode"));
     copy.setParameter("border_size", panel.getParameter("border_size"));
     EXPECT_EQ(copy.getParameter("border_size"), "100 200 50 25");
+}
+
+//--------------------------------------------------------------------------
+TEST_F(OverlayTests, TextAreaSizeAspectAdjusted)
+{
+    TextAreaOverlayElement text("text");
+    text.setMetricsMode(GMM_RELATIVE_ASPECT_ADJUSTED);
+    text.setCharHeight(300);
+    text.setSpaceWidth(120);
+
+    EXPECT_EQ(text.getCharHeight(), 300);
+    EXPECT_EQ(text.getSpaceWidth(), 120);
+
+    // instancing a template copies the parameters through their string form
+    TextAreaOverlayElement copy("copy");
+    copy.setParameter("metrics_mode", text.getParameter("metrics_mode"));
+    copy.setParameter("char_height", text.getParameter("char_height"));
+    copy.setParameter("space_width", text.getParameter("space_width"));
+    EXPECT_EQ(copy.getParameter("char_height"), "300");
+    EXPECT_EQ(copy.getParameter("space_width"), "120");
 }

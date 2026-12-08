@@ -437,7 +437,7 @@ namespace Ogre {
     }
     Real TextAreaOverlayElement::getCharHeight() const
     {
-        if (mMetricsMode == GMM_PIXELS)
+        if (mMetricsMode != GMM_RELATIVE)
         {
             return mPixelCharHeight;
         }
@@ -462,7 +462,7 @@ namespace Ogre {
     }
     Real TextAreaOverlayElement::getSpaceWidth() const
     {
-        if (mMetricsMode == GMM_PIXELS)
+        if (mMetricsMode != GMM_RELATIVE)
         {
             return mPixelSpaceWidth;
         }
