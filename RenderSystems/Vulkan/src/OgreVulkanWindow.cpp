@@ -380,14 +380,24 @@ namespace Ogre
     //-------------------------------------------------------------------------
     void VulkanWindow::destroy( void )
     {
+        // the destructor and RenderSystem::_shutdown both call us again, so this
+        // has to be idempotent
+        if( mClosed )
+            return;
+
         destroySwapchain();
         delete mTexture;
+        mTexture = 0;
         delete mDepthTexture;
+        mDepthTexture = 0;
         if( mSurfaceKHR )
         {
             vkDestroySurfaceKHR( mDevice->mInstance, mSurfaceKHR, 0 );
             mSurfaceKHR = 0;
         }
+
+        mActive = false;
+        mClosed = true;
     }
     //-------------------------------------------------------------------------
     void VulkanWindow::_setDevice( VulkanDevice *device )
