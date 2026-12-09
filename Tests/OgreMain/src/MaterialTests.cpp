@@ -144,6 +144,34 @@ TEST(MaterialTests, AlphaOpExManualArgsSerializer)
     EXPECT_EQ(mode.alphaArg2, 0.75);
 }
 
+TEST(MaterialTests, PassBlendOpColourWriteLineWidthSerializer)
+{
+    Root root("");
+    auto mat = std::make_shared<Material>(nullptr, "Mat", 0, RGN_DEFAULT);
+    auto pass = mat->createTechnique()->createPass();
+    pass->setSeparateSceneBlendingOperation(SBO_MAX, SBO_REVERSE_SUBTRACT);
+    pass->setColourWriteEnabled(true, false, true, false);
+    pass->setLineWidth(3);
+
+    MaterialSerializer ser;
+    ser.queueForExport(mat);
+    auto str = ser.getQueuedAsString();
+
+    DataStreamPtr stream = std::make_shared<MemoryDataStream>("memory.material", &str[0], str.size());
+    MaterialManager::getSingleton().parseScript(stream, RGN_DEFAULT);
+
+    auto pass2 = MaterialManager::getSingleton().getByName("Mat")->getTechnique(0)->getPass(0);
+    EXPECT_EQ(pass2->getSceneBlendingOperation(), SBO_MAX);
+    EXPECT_EQ(pass2->getSceneBlendingOperationAlpha(), SBO_REVERSE_SUBTRACT);
+    bool r, g, b, a;
+    pass2->getColourWriteEnabled(r, g, b, a);
+    EXPECT_TRUE(r);
+    EXPECT_FALSE(g);
+    EXPECT_TRUE(b);
+    EXPECT_FALSE(a);
+    EXPECT_EQ(pass2->getLineWidth(), 3);
+}
+
 TEST(MaterialTests, DestroyedAfterRoot)
 {
     MaterialPtr material;
