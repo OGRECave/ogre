@@ -328,6 +328,12 @@ void PerPixelLightingFactory::writeInstance(MaterialSerializer* ser, SubRenderSt
 {
     ser->writeAttribute(4, "lighting_stage");
     ser->writeValue("per_pixel");
+
+    auto lighting = static_cast<PerPixelLighting*>(subRenderState);
+    if (lighting->getTwoSidedLighting())
+        ser->writeValue("two_sided");
+    if (lighting->getNormaliseEnabled())
+        ser->writeValue("normalised");
 }
 
 //-----------------------------------------------------------------------
