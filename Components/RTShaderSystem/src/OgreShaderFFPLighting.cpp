@@ -399,6 +399,8 @@ void FFPLightingFactory::writeInstance(MaterialSerializer* ser, SubRenderState* 
 {
 	ser->writeAttribute(4, "lighting_stage");
 	ser->writeValue("ffp");
+	if (static_cast<FFPLighting*>(subRenderState)->getNormaliseEnabled())
+		ser->writeValue("normalised");
 }
 
 //-----------------------------------------------------------------------

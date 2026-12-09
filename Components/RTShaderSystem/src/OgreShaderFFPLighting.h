@@ -82,6 +82,8 @@ public:
      * see [this for details](http://www.rorydriscoll.com/2009/01/25/energy-conservation-in-games/)
      */
     void setNormaliseEnabled(bool enable) { mNormalisedEnable = enable; }
+    bool getNormaliseEnabled() const { return mNormalisedEnable; }
+    bool getTwoSidedLighting() const { return mTwoSidedLighting; }
 
     bool setParameter(const String& name, const String& value) override;
 
