@@ -281,6 +281,25 @@ namespace Ogre
 
     }
     //-----------------------------------------------------------------------
+    static String convertSceneBlendOperation(SceneBlendOperation op)
+    {
+        switch (op)
+        {
+        case SBO_ADD:
+            return "add";
+        case SBO_SUBTRACT:
+            return "subtract";
+        case SBO_REVERSE_SUBTRACT:
+            return "reverse_subtract";
+        case SBO_MIN:
+            return "min";
+        case SBO_MAX:
+            return "max";
+        }
+
+        return "add";
+    }
+    //-----------------------------------------------------------------------
     void MaterialSerializer::writePass(const Pass* pPass)
     {
         bool skipWriting = false;
@@ -504,6 +523,43 @@ namespace Ogre
                 writeAttribute(3, "separate_scene_blend");
                 writeSceneBlendFactor(pPass->getSourceBlendFactor(), pPass->getDestBlendFactor(),
                     pPass->getSourceBlendFactorAlpha(), pPass->getDestBlendFactorAlpha());
+            }
+
+            // scene blend operation
+            if (mDefaults ||
+                pPass->getSceneBlendingOperation() != SBO_ADD ||
+                pPass->getSceneBlendingOperationAlpha() != SBO_ADD)
+            {
+                writeAttribute(3, "separate_scene_blend_op");
+                writeValue(convertSceneBlendOperation(pPass->getSceneBlendingOperation()));
+                writeValue(convertSceneBlendOperation(pPass->getSceneBlendingOperationAlpha()));
+            }
+
+            // colour write
+            bool writeR, writeG, writeB, writeA;
+            pPass->getColourWriteEnabled(writeR, writeG, writeB, writeA);
+            if (mDefaults || !writeR || !writeG || !writeB || !writeA)
+            {
+                writeAttribute(3, "colour_write");
+                if (writeR == writeG && writeR == writeB && writeR == writeA)
+                {
+                    writeValue(writeR ? "on" : "off");
+                }
+                else
+                {
+                    writeValue(writeR ? "on" : "off");
+                    writeValue(writeG ? "on" : "off");
+                    writeValue(writeB ? "on" : "off");
+                    writeValue(writeA ? "on" : "off");
+                }
+            }
+
+            // line width
+            if (mDefaults ||
+                pPass->getLineWidth() != 1.0f)
+            {
+                writeAttribute(3, "line_width");
+                writeValue(StringConverter::toString(pPass->getLineWidth()));
             }
 
 
