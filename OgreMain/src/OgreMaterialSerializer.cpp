@@ -990,9 +990,9 @@ namespace Ogre
                 writeLayerBlendSource(pTex->getAlphaBlendMode().source2);
                 if (pTex->getAlphaBlendMode().operation == LBX_BLEND_MANUAL)
                     writeValue(StringConverter::toString(pTex->getAlphaBlendMode().factor));
-                else if (pTex->getAlphaBlendMode().source1 == LBS_MANUAL)
+                if (pTex->getAlphaBlendMode().source1 == LBS_MANUAL)
                     writeValue(StringConverter::toString(pTex->getAlphaBlendMode().alphaArg1));
-                else if (pTex->getAlphaBlendMode().source2 == LBS_MANUAL)
+                if (pTex->getAlphaBlendMode().source2 == LBS_MANUAL)
                     writeValue(StringConverter::toString(pTex->getAlphaBlendMode().alphaArg2));
             }
 
