@@ -30,6 +30,7 @@ THE SOFTWARE.
 #include "OgreShaderGenerator.h"
 #include "OgreShaderProgramManager.h"
 #include "OgreShaderFunctionAtom.h"
+#include "OgreMaterialSerializer.h"
 
 using namespace Ogre;
 
@@ -238,4 +239,18 @@ TEST_F(RTShaderSystem, NormalMapTextureUnitParameters)
 
     ScriptCompilerManager::getSingleton().setListener(NULL);
     EXPECT_EQ(errors.count, 0);
+}
+
+TEST_F(RTShaderSystem, PerPixelLightingFlagsSerializer)
+{
+    auto& shaderGen = RTShader::ShaderGenerator::getSingleton();
+    auto srs = shaderGen.createSubRenderState("SGX_PerPixelLighting");
+    srs->setParameter("two_sided", String("true"));
+    srs->setParameter("normalised", String("true"));
+
+    MaterialSerializer ser;
+    shaderGen.getSubRenderStateFactory("SGX_PerPixelLighting")->writeInstance(&ser, srs, (Pass*)NULL, (Pass*)NULL);
+    EXPECT_NE(ser.getQueuedAsString().find("lighting_stage per_pixel two_sided normalised"), String::npos);
+
+    shaderGen.destroySubRenderState(srs);
 }
