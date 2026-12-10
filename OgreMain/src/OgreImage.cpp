@@ -586,11 +586,11 @@ namespace Ogre {
                 PixelBox srcAlpha = alpha.getPixelBox(face, mip);
                 uchar* psrcAlpha = srcAlpha.data;
                 uchar* pdst = dst.data;
-                for (uint32 d = 0; d < mDepth; ++d)
+                for (uint32 d = 0; d < dst.getDepth(); ++d)
                 {
-                    for (uint32 y = 0; y < mHeight; ++y)
+                    for (uint32 y = 0; y < dst.getHeight(); ++y)
                     {
-                        for (uint32 x = 0; x < mWidth; ++x)
+                        for (uint32 x = 0; x < dst.getWidth(); ++x)
                         {
                             ColourValue colRGBA, colA;
                             // read RGB back from dest to save having another pointer
