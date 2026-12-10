@@ -33,6 +33,7 @@ THE SOFTWARE.
 #include "OgreCamera.h"
 #include "RootWithoutRenderSystemFixture.h"
 #include "OgreRectangle2D.h"
+#include "OgreRibbonTrail.h"
 #include "OgreStaticPluginLoader.h"
 
 #include "OgreTechnique.h"
@@ -288,6 +289,37 @@ TEST_F(SceneNodeTest, DestroyScreenSpaceRect)
 
     mSceneMgr->destroyMovableObject(rect);
     EXPECT_FALSE(mSceneMgr->hasScreenSpaceRect("quad"));
+}
+
+TEST_F(SceneNodeTest, RibbonTrailResetAfterRemoveNode)
+{
+    RibbonTrail* trail = mSceneMgr->createRibbonTrail("trail");
+    trail->setNumberOfChains(2);
+
+    SceneNode* a = mSceneMgr->getRootSceneNode()->createChildSceneNode();
+    SceneNode* b = mSceneMgr->getRootSceneNode()->createChildSceneNode();
+    trail->addNode(a);
+    trail->addNode(b);
+    size_t chainA = trail->getChainIndexForNode(a);
+    size_t chainB = trail->getChainIndexForNode(b);
+    ASSERT_NE(chainA, chainB);
+
+    // b is now the first tracked node, but still uses its own chain
+    trail->removeNode(a);
+    trail->setMaxChainElements(10); // resets all trails
+
+    EXPECT_EQ(trail->getNumChainElements(chainB), 2u);
+    EXPECT_EQ(trail->getNumChainElements(chainA), 0u);
+
+    // moving b must extend its own trail and leave the free chain alone
+    b->setPosition(1, 0, 0);
+    mSceneMgr->getRootSceneNode()->_update(true, false);
+
+    ASSERT_EQ(trail->getNumChainElements(chainB), 2u);
+    EXPECT_EQ(trail->getChainElement(chainB, 0).position, Vector3(1, 0, 0));
+    EXPECT_EQ(trail->getNumChainElements(chainA), 0u);
+
+    mSceneMgr->destroyMovableObject(trail);
 }
 
 struct SceneQueryTest : public RootWithoutRenderSystemFixture {
