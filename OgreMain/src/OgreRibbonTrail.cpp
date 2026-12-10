@@ -417,7 +417,7 @@ namespace Ogre
     {
         for (size_t i = 0; i < mNodeList.size(); ++i)
         {
-            resetTrail(i, mNodeList[i]);
+            resetTrail(mNodeToChainSegment[i], mNodeList[i]);
         }
     }
     //-----------------------------------------------------------------------
