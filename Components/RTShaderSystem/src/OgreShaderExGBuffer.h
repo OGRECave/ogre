@@ -85,6 +85,8 @@ public:
 
     void setParameter(const String& name, const Any& value) override;
 
+    const TargetBuffers& getOutBuffers() const { return mOutBuffers; }
+
     static String Type;
 
 private:
