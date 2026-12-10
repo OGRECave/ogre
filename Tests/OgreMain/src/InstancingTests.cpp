@@ -88,6 +88,28 @@ TEST_F(Instancing, UnshareVerticesBoneAssignments) {
     EXPECT_EQ(bones(mesh->getSubMesh(1)), (Bones{{0, 2}}));
 }
 
+TEST_F(Instancing, UnshareVerticesKeepsOwnVertices) {
+    MeshPtr mesh = MeshManager::getSingleton().createManual("OwnVertices", RGN_DEFAULT);
+    mesh->createVertexData();
+    mesh->sharedVertexData->vertexDeclaration->addElement(0, 0, VET_FLOAT1, VES_POSITION);
+    mesh->sharedVertexData->vertexBufferBinding->setBinding(
+        0, HardwareBufferManager::getSingleton().createVertexBuffer(sizeof(float), 1, HBU_CPU_TO_GPU));
+    mesh->sharedVertexData->vertexCount = 1;
+
+    SubMesh* sub = mesh->createSubMesh();
+    sub->useSharedVertices = false;
+    VertexData* ownVertices = sub->vertexData = new VertexData();
+    uint16 index = 0;
+    sub->indexData->indexBuffer = HardwareBufferManager::getSingleton().createIndexBuffer(
+        HardwareIndexBuffer::IT_16BIT, 1, HBU_CPU_TO_GPU);
+    sub->indexData->indexBuffer->writeData(0, sizeof(index), &index);
+    sub->indexData->indexCount = 1;
+
+    mRoot->createSceneManager()->createInstanceManager("OwnVertices", "OwnVertices", RGN_DEFAULT,
+                                                       InstanceManager::ShaderBased, 1);
+    EXPECT_EQ(sub->vertexData, ownVertices);
+}
+
 TEST_F(Instancing, ShaderBatchFromVertexAndIndexStart) {
     MeshPtr mesh = MeshManager::getSingleton().createManual("VertexStart", RGN_DEFAULT);
     SubMesh* sub = mesh->createSubMesh();
