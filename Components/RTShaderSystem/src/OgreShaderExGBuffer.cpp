@@ -64,6 +64,24 @@ static GBuffer::TargetLayout translate(const String& val)
     return GBuffer::TL_DIFFUSE_SPECULAR;
 }
 
+static String translate(GBuffer::TargetLayout val)
+{
+    switch(val)
+    {
+    case GBuffer::TL_DEPTH:
+        return "depth";
+    case GBuffer::TL_NORMAL:
+        return "normal";
+    case GBuffer::TL_VIEWPOS:
+        return "viewpos";
+    case GBuffer::TL_NORMAL_VIEWDEPTH:
+        return "normal_viewdepth";
+    case GBuffer::TL_DIFFUSE_SPECULAR:
+        return "diffuse_specular";
+    }
+    return "diffuse_specular";
+}
+
 void GBuffer::setParameter(const String& name, const Any& value)
 {
     if(name == "target_buffers")
@@ -245,7 +263,8 @@ void GBufferFactory::writeInstance(MaterialSerializer* ser, SubRenderState* subR
 {
     ser->writeAttribute(4, "lighting_stage");
     ser->writeValue("gbuffer");
-    ser->writeValue("depth");
+    for (auto buf : static_cast<GBuffer*>(subRenderState)->getOutBuffers())
+        ser->writeValue(translate(buf));
 }
 
 //-----------------------------------------------------------------------
