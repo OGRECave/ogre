@@ -363,6 +363,8 @@ namespace Ogre {
         {
             Animation *newAnim = i.second->clone(i.second->getName());
             newMesh->mAnimationsList[i.second->getName()] = newAnim;
+            for (const auto& t : newAnim->_getVertexTrackList())
+                t.second->setAssociatedVertexData(newMesh->getVertexDataByTrackHandle(t.first));
         }
         // Clone pose list
         for (auto & i : mPoseList)
