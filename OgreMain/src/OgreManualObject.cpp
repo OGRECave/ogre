@@ -361,7 +361,8 @@ ManualObject::ManualObject(const String& name)
                 if (vbuf->getNumVertices() >= rop->vertexData->vertexCount)
                     vbufNeedsCreating = false;
 
-                if (rop->useIndexes)
+                // the section may not have had indices before this update
+                if (rop->useIndexes && rop->indexData->indexBuffer)
                 {
                     if ((rop->indexData->indexBuffer->getNumIndexes() >= rop->indexData->indexCount) &&
                         (indexType == rop->indexData->indexBuffer->getType()))
