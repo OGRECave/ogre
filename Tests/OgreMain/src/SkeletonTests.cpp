@@ -42,3 +42,17 @@ TEST_F(SkeletonTests, MeshWithSkeletonDestroyedAfterRoot)
     // drop Root while the fixture, and with it the Mesh and its Skeleton, live on
     mRoot.reset();
 }
+
+TEST_F(SkeletonTests, CloneKeepsBlendMask)
+{
+    auto sceneMgr = mRoot->createSceneManager();
+    auto entity = sceneMgr->createEntity("jaiqua.mesh");
+    auto state = entity->getAllAnimationStates()->getAnimationStateIterator().begin()->second;
+    state->createBlendMask(entity->getSkeleton()->getNumBones());
+    state->setBlendMaskEntry(0, 0.0f);
+
+    auto clone = entity->clone("clone");
+    auto cloneState = clone->getAnimationState(state->getAnimationName());
+    ASSERT_TRUE(cloneState->hasBlendMask());
+    EXPECT_EQ(cloneState->getBlendMaskEntry(0), 0.0f);
+}
