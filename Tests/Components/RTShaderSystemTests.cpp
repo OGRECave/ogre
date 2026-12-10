@@ -254,3 +254,16 @@ TEST_F(RTShaderSystem, PerPixelLightingFlagsSerializer)
 
     shaderGen.destroySubRenderState(srs);
 }
+
+TEST_F(RTShaderSystem, GBufferTargetsSerializer)
+{
+    auto& shaderGen = RTShader::ShaderGenerator::getSingleton();
+    auto srs = shaderGen.createSubRenderState("GBuffer");
+    srs->setParameter("target_buffers", StringVector{"normal_viewdepth", "viewpos"});
+
+    MaterialSerializer ser;
+    shaderGen.getSubRenderStateFactory("GBuffer")->writeInstance(&ser, srs, (Pass*)NULL, (Pass*)NULL);
+    EXPECT_NE(ser.getQueuedAsString().find("lighting_stage gbuffer normal_viewdepth viewpos"), String::npos);
+
+    shaderGen.destroySubRenderState(srs);
+}
