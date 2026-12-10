@@ -485,4 +485,31 @@ TEST_F(MeshWithoutIndexDataTests,GenerateLodLevels)
     GTEST_SKIP() << "MeshLodGenerator is not built";
 #endif
 }
-//--------------------------------------------------------------------------//--------------------------------------------------------------------------
+//--------------------------------------------------------------------------
+TEST_F(MeshWithoutIndexDataTests, UpdateSectionAddingIndices)
+{
+    ManualObject* manObj = OGRE_NEW ManualObject("obj");
+    manObj->begin("BaseWhiteNoLighting", RenderOperation::OT_TRIANGLE_LIST);
+    manObj->position(0, 0, 0);
+    manObj->position(1, 0, 0);
+    manObj->position(0, 1, 0);
+    manObj->end();
+
+    // the section was created without indices, now add some
+    manObj->beginUpdate(0);
+    manObj->position(0, 0, 0);
+    manObj->position(1, 0, 0);
+    manObj->position(0, 1, 0);
+    manObj->triangle(0, 1, 2);
+    ManualObject::ManualObjectSection* sec = manObj->end();
+
+    ASSERT_TRUE(sec);
+    RenderOperation* rop = sec->getRenderOperation();
+    EXPECT_TRUE(rop->useIndexes);
+    ASSERT_TRUE(rop->indexData->indexBuffer);
+    EXPECT_EQ(rop->indexData->indexCount, 3u);
+    EXPECT_GE(rop->indexData->indexBuffer->getNumIndexes(), 3u);
+
+    OGRE_DELETE manObj;
+}
+//--------------------------------------------------------------------------
