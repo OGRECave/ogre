@@ -607,6 +607,18 @@ TEST_F(MeshTests, PlaneUpVectorNotPerpendicular)
         EXPECT_NEAR(plane.getDistance(Vector3(p[0], p[1], p[2])), 0, 1e-5);
 }
 
+TEST_F(MeshTests, CloneKeepsVertexTrackData)
+{
+    auto mesh = MeshManager::getSingleton().createManual("morph", RGN_DEFAULT);
+    mesh->sharedVertexData = new VertexData();
+    mesh->sharedVertexData->vertexCount = 3;
+    mesh->createAnimation("anim", 1)->createVertexTrack(0, mesh->sharedVertexData, VAT_MORPH);
+
+    auto clone = mesh->clone("morphClone");
+    auto track = clone->getAnimation("anim")->getVertexTrack(0);
+    EXPECT_EQ(track->getAssociatedVertexData(), clone->sharedVertexData);
+}
+
 typedef RootWithoutRenderSystemFixture SubMeshTests;
 TEST_F(SubMeshTests, ExtremesFromSharedVertices)
 {
