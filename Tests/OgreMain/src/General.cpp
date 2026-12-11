@@ -1323,6 +1323,17 @@ TEST_F(BillboardSetTests, PerpendicularCommonUpVectorNotPerpendicular)
     EXPECT_NEAR((Vector3(v[2]) - Vector3(v[0])).length(), 2, 1e-5); // height
 }
 
+TEST_F(BillboardSetTests, BoundsIncludeOwnDimensions)
+{
+    SceneManager* sceneMgr = mRoot->createSceneManager();
+    BillboardSet* bbs = sceneMgr->createBillboardSet();
+    bbs->setDefaultDimensions(1, 1);
+    bbs->createBillboard(Vector3::ZERO)->setDimensions(1000, 1000);
+    bbs->_updateBounds();
+
+    EXPECT_TRUE(bbs->getBoundingBox().contains(Vector3(500, 500, 0)));
+}
+
 struct ConstantRandom : public Math::RandomValueProvider
 {
     Real value;
