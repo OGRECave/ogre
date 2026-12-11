@@ -44,7 +44,7 @@ class LodInputProviderBuffer :
     public LodInputProvider
 {
 public:
-    LodInputProviderBuffer(MeshPtr mesh);
+    LodInputProviderBuffer(const MeshPtr& mesh);
     
 protected:
     LodInputBuffer mBuffer;

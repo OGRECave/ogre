@@ -163,7 +163,7 @@ namespace Ogre {
             return (mMax.x - mMin.x) * (mMax.y - mMin.y) * (mMax.z - mMin.z);
         }
 
-        void extend (float *v)
+        void extend (const float *v)
         {
             if (v [0] < mMin.x) mMin.x = v [0];
             if (v [1] < mMin.y) mMin.y = v [1];
