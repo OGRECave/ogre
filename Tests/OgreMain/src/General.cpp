@@ -619,6 +619,15 @@ TEST_F(MeshTests, CloneKeepsVertexTrackData)
     EXPECT_EQ(track->getAssociatedVertexData(), clone->sharedVertexData);
 }
 
+TEST_F(MeshTests, CloneKeepsBuildEdgesEnabled)
+{
+    auto mesh = MeshManager::getSingleton().createManual("noEdges", RGN_DEFAULT);
+    mesh->createSubMesh()->setBuildEdgesEnabled(false);
+
+    auto clone = mesh->clone("noEdgesClone");
+    EXPECT_FALSE(clone->getSubMesh(0)->isBuildEdgesEnabled());
+}
+
 typedef RootWithoutRenderSystemFixture SubMeshTests;
 TEST_F(SubMeshTests, ExtremesFromSharedVertices)
 {
