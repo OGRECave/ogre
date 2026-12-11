@@ -1090,6 +1090,24 @@ TEST_F(TextureTests, Blank)
     EXPECT_EQ(tus->isHardwareGammaEnabled(), false);
 }
 
+TEST_F(TextureTests, TexCoordModifierGetValue)
+{
+    auto mat = std::make_shared<Material>(nullptr, "Material Name", 0, "Group");
+    auto tus = mat->createTechnique()->createPass()->createTextureUnitState();
+
+    TexCoordModifierControllerValue scale(tus, false, false, true);
+    scale.setValue(2);
+    EXPECT_FLOAT_EQ(scale.getValue(), 2);
+
+    TexCoordModifierControllerValue scroll(tus, true);
+    scroll.setValue(0.25);
+    EXPECT_FLOAT_EQ(scroll.getValue(), 0.25);
+
+    TexCoordModifierControllerValue rotate(tus, false, false, false, false, true);
+    rotate.setValue(0.25);
+    EXPECT_FLOAT_EQ(rotate.getValue(), 0.25);
+}
+
 TEST(GpuSharedParameters, align)
 {
     Root root("");
