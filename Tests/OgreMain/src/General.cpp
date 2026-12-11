@@ -333,6 +333,19 @@ TEST_F(SceneNodeTest, BillboardChainBoundingRadius)
     mSceneMgr->destroyMovableObject(chain);
 }
 
+TEST_F(SceneNodeTest, AutoTrackOffsetInTargetSpace)
+{
+    SceneNode* root = mSceneMgr->getRootSceneNode();
+    SceneNode* target = root->createChildSceneNode(Vector3(0, 0, -10));
+    target->yaw(Degree(90));
+    SceneNode* tracker = root->createChildSceneNode();
+    tracker->setAutoTracking(true, target, Vector3::NEGATIVE_UNIT_Z, Vector3(5, 0, 0));
+    root->_update(true, false);
+    tracker->_autoTrack();
+
+    EXPECT_TRUE((tracker->getOrientation() * Vector3::NEGATIVE_UNIT_Z).positionEquals(Vector3::NEGATIVE_UNIT_Z));
+}
+
 struct SceneQueryTest : public RootWithoutRenderSystemFixture {
     SceneManager* mSceneMgr;
     Camera* mCamera;
