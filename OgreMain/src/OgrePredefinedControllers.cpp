@@ -110,22 +110,25 @@ namespace Ogre
     //-----------------------------------------------------------------------
     float TexCoordModifierControllerValue::getValue() const
     {
-        const Matrix4& pMat = mTextureLayer->getTextureTransform();
         if (mTransU)
         {
-            return pMat[0][3];
+            return mTextureLayer->getTextureUScroll();
         }
         else if (mTransV)
         {
-            return pMat[1][3];
+            return mTextureLayer->getTextureVScroll();
         }
         else if (mScaleU)
         {
-            return pMat[0][0];
+            return mTextureLayer->getTextureUScale();
         }
         else if (mScaleV)
         {
-            return pMat[1][1];
+            return mTextureLayer->getTextureVScale();
+        }
+        else if (mRotate)
+        {
+            return mTextureLayer->getTextureRotate().valueRadians() / Math::TWO_PI;
         }
         // Shouldn't get here
         return 0;
