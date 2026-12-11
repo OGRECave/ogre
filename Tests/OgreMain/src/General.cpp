@@ -322,6 +322,17 @@ TEST_F(SceneNodeTest, RibbonTrailResetAfterRemoveNode)
     mSceneMgr->destroyMovableObject(trail);
 }
 
+TEST_F(SceneNodeTest, BillboardChainBoundingRadius)
+{
+    BillboardChain* chain = mSceneMgr->createBillboardChain("chain");
+    chain->addChainElement(0, BillboardChain::Element(Vector3::ZERO, 0, 0, ColourValue::White, Quaternion::IDENTITY));
+    chain->addChainElement(0, BillboardChain::Element(Vector3(-10, 10, 0), 0, 0, ColourValue::White, Quaternion::IDENTITY));
+
+    EXPECT_FLOAT_EQ(chain->getBoundingRadius(), Vector3(-10, 10, 0).length());
+
+    mSceneMgr->destroyMovableObject(chain);
+}
+
 struct SceneQueryTest : public RootWithoutRenderSystemFixture {
     SceneManager* mSceneMgr;
     Camera* mCamera;
