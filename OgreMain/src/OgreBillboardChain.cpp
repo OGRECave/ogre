@@ -413,9 +413,7 @@ namespace Ogre {
             }
             else
             {
-                mRadius = Math::Sqrt(
-                    std::max(mAABB.getMinimum().squaredLength(),
-                    mAABB.getMaximum().squaredLength()));
+                mRadius = Math::boundingRadiusFromAABB(mAABB);
             }
 
             mBoundsDirty = false;
@@ -618,6 +616,7 @@ namespace Ogre {
     //-----------------------------------------------------------------------
     Real BillboardChain::getBoundingRadius(void) const
     {
+        updateBoundingBox();
         return mRadius;
     }
     //-----------------------------------------------------------------------
