@@ -424,6 +424,11 @@ ManualObject::ManualObject(const String& name)
         mCurrentSection = 0;
         resetTempAreas();
 
+        // the geometry changed, so rebuild the edge list and shadow renderables on demand
+        OGRE_DELETE mEdgeList;
+        mEdgeList = 0;
+        clearShadowRenderableList(mShadowRenderables);
+
         // Tell parent if present
         if (mParentNode)
         {

@@ -33,6 +33,7 @@ THE SOFTWARE.
 #include "OgreArchiveManager.h"
 #include "MeshWithoutIndexDataTests.h"
 #include "OgreLodStrategyManager.h"
+#include "OgreEdgeListBuilder.h"
 
 #ifdef OGRE_BUILD_COMPONENT_MESHLODGENERATOR
 #include "OgreLodConfig.h"
@@ -509,6 +510,47 @@ TEST_F(MeshWithoutIndexDataTests, UpdateSectionAddingIndices)
     ASSERT_TRUE(rop->indexData->indexBuffer);
     EXPECT_EQ(rop->indexData->indexCount, 3u);
     EXPECT_GE(rop->indexData->indexBuffer->getNumIndexes(), 3u);
+
+    OGRE_DELETE manObj;
+}
+//--------------------------------------------------------------------------
+TEST_F(MeshWithoutIndexDataTests, EdgeListAfterUpdate)
+{
+    ManualObject* manObj = OGRE_NEW ManualObject("obj");
+    manObj->begin("BaseWhiteNoLighting", RenderOperation::OT_TRIANGLE_LIST);
+    manObj->position(0, 0, 0);
+    manObj->position(1, 0, 0);
+    manObj->position(0, 1, 0);
+    manObj->triangle(0, 1, 2);
+    manObj->end();
+
+    ASSERT_TRUE(manObj->getEdgeList());
+    EXPECT_EQ(manObj->getEdgeList()->triangles.size(), 1u);
+
+    // update the section with two triangles
+    manObj->beginUpdate(0);
+    manObj->position(0, 0, 0);
+    manObj->position(1, 0, 0);
+    manObj->position(0, 1, 0);
+    manObj->position(1, 1, 0);
+    manObj->triangle(0, 1, 2);
+    manObj->triangle(2, 1, 3);
+    manObj->end();
+
+    ASSERT_TRUE(manObj->getEdgeList());
+    EXPECT_EQ(manObj->getEdgeList()->triangles.size(), 2u);
+
+    // add a second section
+    manObj->begin("BaseWhiteNoLighting", RenderOperation::OT_TRIANGLE_LIST);
+    manObj->position(0, 0, 1);
+    manObj->position(1, 0, 1);
+    manObj->position(0, 1, 1);
+    manObj->triangle(0, 1, 2);
+    manObj->end();
+
+    ASSERT_TRUE(manObj->getEdgeList());
+    EXPECT_EQ(manObj->getEdgeList()->triangles.size(), 3u);
+    EXPECT_EQ(manObj->getEdgeList()->edgeGroups.size(), 2u);
 
     OGRE_DELETE manObj;
 }
