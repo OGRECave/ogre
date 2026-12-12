@@ -208,7 +208,7 @@ namespace Ogre {
                     continue;
 
                 // Do sphere / sphere test
-                if (mSphere.intersects(a->getWorldBoundingSphere()))
+                if (mSphere.intersects(a->getWorldBoundingSphere(true)))
                 {
                     if (!listener->queryResult(a)) return;
                 }
