@@ -428,6 +428,8 @@ namespace Ogre {
             if (invert)
                 invWorld = getParentSceneNode()->_getFullTransform().inverse();
 
+            // Adjust for billboard size
+            Real adjust = std::max(mDefaultWidth, mDefaultHeight);
             for (auto i = mBillboardPool.begin(); i != iend; ++i)
             {
                 Vector3 pos = (*i)->getPosition();
@@ -436,9 +438,9 @@ namespace Ogre {
                     pos = invWorld * pos;
 
                 mAABB.merge(pos);
+                if ((*i)->hasOwnDimensions())
+                    adjust = std::max<Real>(adjust, std::max((*i)->getOwnWidth(), (*i)->getOwnHeight()));
             }
-            // Adjust for billboard size
-            Real adjust = std::max(mDefaultWidth, mDefaultHeight);
             Vector3 vecAdjust(adjust, adjust, adjust);
 
             mAABB.setExtents(mAABB.getMinimum() - vecAdjust, mAABB.getMaximum() + vecAdjust);
