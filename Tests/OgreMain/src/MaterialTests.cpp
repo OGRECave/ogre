@@ -172,6 +172,31 @@ TEST(MaterialTests, PassBlendOpColourWriteLineWidthSerializer)
     EXPECT_EQ(pass2->getLineWidth(), 3);
 }
 
+TEST(MaterialTests, TextureUnitGammaCompareUnorderedAccessSerializer)
+{
+    Root root("");
+    DefaultTextureManager texMgr;
+    auto mat = std::make_shared<Material>(nullptr, "Mat", 0, RGN_DEFAULT);
+    auto tus = mat->createTechnique()->createPass()->createTextureUnitState("tex.png");
+    tus->setHardwareGammaEnabled(true);
+    tus->setTextureCompareEnabled(true);
+    tus->setTextureCompareFunction(CMPF_GREATER);
+    tus->setUnorderedAccessMipLevel(1);
+
+    MaterialSerializer ser;
+    ser.queueForExport(mat);
+    auto str = ser.getQueuedAsString();
+
+    DataStreamPtr stream = std::make_shared<MemoryDataStream>("memory.material", &str[0], str.size());
+    MaterialManager::getSingleton().parseScript(stream, RGN_DEFAULT);
+
+    auto tus2 = MaterialManager::getSingleton().getByName("Mat")->getTechnique(0)->getPass(0)->getTextureUnitState(0);
+    EXPECT_TRUE(tus2->isHardwareGammaEnabled());
+    EXPECT_TRUE(tus2->getTextureCompareEnabled());
+    EXPECT_EQ(tus2->getTextureCompareFunction(), CMPF_GREATER);
+    EXPECT_EQ(tus2->getUnorderedAccessMipLevel(), 1);
+}
+
 TEST(MaterialTests, DestroyedAfterRoot)
 {
     MaterialPtr material;
