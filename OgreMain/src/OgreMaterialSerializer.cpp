@@ -929,6 +929,11 @@ namespace Ogre
                 {
                     writeValue(PixelUtil::getFormatName(pTex->getDesiredFormat()));
                 }
+
+                if (pTex->isHardwareGammaEnabled())
+                {
+                    writeValue("gamma");
+                }
             }
 
             //anim. texture
@@ -1009,6 +1014,20 @@ namespace Ogre
                 writeAttribute(4, "mipmap_bias");
                 writeValue(
                     StringConverter::toString(pTex->getTextureMipmapBias()));
+            }
+
+            if (pTex->getTextureCompareEnabled())
+            {
+                writeAttribute(4, "compare_test");
+                writeValue("on");
+                writeAttribute(4, "comp_func");
+                writeCompareFunction(pTex->getTextureCompareFunction());
+            }
+
+            if (pTex->getUnorderedAccessMipLevel() != -1)
+            {
+                writeAttribute(4, "unordered_access_mip");
+                writeValue(StringConverter::toString(pTex->getUnorderedAccessMipLevel()));
             }
 
             // colour_op_ex
