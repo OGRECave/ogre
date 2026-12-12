@@ -398,6 +398,15 @@ TEST_F(SceneQueryTest, Ray) {
     ASSERT_EQ("397", results[1].movable->getName());
 }
 
+TEST_F(SceneQueryTest, Sphere) {
+    Entity* ent = mSceneMgr->getEntity("397");
+    SphereSceneQuery* sphereQuery =
+        mSceneMgr->createSphereQuery(Sphere(ent->getParentNode()->_getDerivedPosition(), 1));
+
+    const auto& movables = sphereQuery->execute().movables;
+    EXPECT_NE(std::find(movables.begin(), movables.end(), ent), movables.end());
+}
+
 struct MeshSerializerBufferRange : public RootWithoutRenderSystemFixture
 {
 };
