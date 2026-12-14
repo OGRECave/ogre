@@ -1016,10 +1016,16 @@ namespace Ogre
                     StringConverter::toString(pTex->getTextureMipmapBias()));
             }
 
-            if (pTex->getTextureCompareEnabled())
+            if (mDefaults ||
+                pTex->getTextureCompareEnabled())
             {
                 writeAttribute(4, "compare_test");
-                writeValue("on");
+                writeValue(pTex->getTextureCompareEnabled() ? "on" : "off");
+            }
+
+            if (mDefaults ||
+                pTex->getTextureCompareFunction() != CMPF_GREATER_EQUAL)
+            {
                 writeAttribute(4, "comp_func");
                 writeCompareFunction(pTex->getTextureCompareFunction());
             }
