@@ -1331,7 +1331,11 @@ TEST_F(BillboardSetTests, BoundsIncludeOwnDimensions)
     bbs->createBillboard(Vector3::ZERO)->setDimensions(1000, 1000);
     bbs->_updateBounds();
 
+    bbs->createBillboard(Vector3(5000, 0, 0));
+    bbs->_updateBounds();
+
     EXPECT_TRUE(bbs->getBoundingBox().contains(Vector3(500, 500, 0)));
+    EXPECT_EQ(bbs->getBoundingBox().getMaximum().x, 5001);
 }
 
 struct ConstantRandom : public Math::RandomValueProvider
