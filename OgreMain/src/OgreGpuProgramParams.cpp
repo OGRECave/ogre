@@ -2087,9 +2087,12 @@ namespace Ogre
                                           source->getLightSpecularColour(l), ac.elementCount);
                     break;
                 case ACT_LIGHT_DIFFUSE_COLOUR_POWER_SCALED_ARRAY:
-                    _writeRawConstants(ac.physicalIndex, source->getLightDiffuseColourPowerScaledArray(ac.data),
-                                       ac.data);
+                {
+                    const ColourValue* colours = source->getLightDiffuseColourPowerScaledArray(ac.data);
+                    for (size_t l = 0; l < ac.data; ++l)
+                        _writeRawConstant(ac.physicalIndex + l*sizeof(ColourValue), colours[l], ac.elementCount);
                     break;
+                }
 
                 case ACT_LIGHT_SPECULAR_COLOUR_POWER_SCALED_ARRAY:
                     for (size_t l = 0; l < ac.data; ++l)
