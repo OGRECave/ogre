@@ -556,7 +556,7 @@ namespace Ogre {
         // NB assumes that all scene nodes have been updated
         if (mAutoTrackTarget)
         {
-            lookAt(mAutoTrackTarget->_getDerivedPosition() + mAutoTrackOffset, 
+            lookAt(mAutoTrackTarget->convertLocalToWorldPosition(mAutoTrackOffset),
                 TS_WORLD, mAutoTrackLocalDirection);
             // update self & children
             _update(true, true);
