@@ -99,7 +99,12 @@ namespace Ogre
     //---------------------------------------------------------------------
     void PropertySet::removeProperty(const String& name)
     {
-        mPropertyMap.erase(name);
+        PropertyMap::iterator i = mPropertyMap.find(name);
+        if (i != mPropertyMap.end())
+        {
+            OGRE_DELETE i->second;
+            mPropertyMap.erase(i);
+        }
     }
     //---------------------------------------------------------------------
     PropertyValueMap PropertySet::getValueMap() const
