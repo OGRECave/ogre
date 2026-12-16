@@ -45,8 +45,8 @@ jobs:
       shell: bash
     - name: Install Dependencies
       run: |
-        curl -LO https://sdk.lunarg.com/sdk/download/1.3.296.0/windows/VulkanSDK-1.3.296.0-Installer.exe
-        .\VulkanSDK-1.3.296.0-Installer.exe --accept-licenses --default-answer --confirm-command install
+        curl -fLO https://sdk.lunarg.com/sdk/download/1.4.328.1/windows/vulkansdk-windows-X64-1.4.328.1.exe
+        .\vulkansdk-windows-X64-1.4.328.1.exe --accept-licenses --default-answer --confirm-command install
     - name: Build
       shell: bash
       run: |
@@ -56,7 +56,7 @@ jobs:
         pypi-attestations sign *.whl
         python -m twine upload --attestations --repository pypi *.whl *.attestation
       env:
-        VULKAN_SDK: C:\VulkanSDK\1.3.296.0
+        VULKAN_SDK: C:\VulkanSDK\1.4.328.1
         SKBUILD_BUILD_OPTIONS: -j4
         PYTHONUTF8: "1"  # pypi-attestations writes UTF-8 JSON via Path.write_text
   macos:
