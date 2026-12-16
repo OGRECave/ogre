@@ -1562,3 +1562,28 @@ TEST(GpuProgramParams, ShadowSceneDepthRangeArray)
     EXPECT_EQ(Vector4f(ranges), Vector4f(source.getShadowSceneDepthRange(0).ptr()));
     EXPECT_EQ(Vector4f(ranges + 4), Vector4f(source.getShadowSceneDepthRange(1).ptr()));
 }
+
+TEST(GpuProgramParams, LinearColoursDiffusePowerScaledArray)
+{
+    Light light;
+    light.setDiffuseColour(ColourValue(0.5, 0.5, 0.5));
+    LightList lights{&light};
+    AutoParamDataSource source;
+    source.setCurrentLightList(&lights);
+
+    auto constants = std::make_shared<GpuNamedConstants>();
+    auto& def = constants->map["colour"];
+    def.constType = GCT_FLOAT4;
+    def.physicalIndex = 0;
+    def.elementSize = 4;
+    def.arraySize = 1;
+    constants->bufferSize = 4;
+
+    GpuProgramParameters params;
+    params._setNamedConstants(constants);
+    params.setUseLinearColours(true);
+    params.setNamedAutoConstant("colour", GpuProgramParameters::ACT_LIGHT_DIFFUSE_COLOUR_POWER_SCALED_ARRAY, 1);
+    params._updateAutoParams(&source, GPV_ALL);
+
+    EXPECT_EQ(Vector4f(params.getFloatPointer(0)), Vector4f(light.getDiffuseColour().gammaToLinear().ptr()));
+}
