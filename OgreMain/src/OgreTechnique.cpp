@@ -38,7 +38,7 @@ namespace Ogre {
     }
     //-----------------------------------------------------------------------------
     Technique::Technique(Material* parent, const Technique& oth)
-        : mParent(parent), mLodIndex(0), mSchemeIndex(0)
+        : mParent(parent), mIlluminationPassesCompilationPhase(IPS_NOT_COMPILED), mLodIndex(0), mSchemeIndex(0)
     {
         // Copy using operator=
         *this = oth;
@@ -46,6 +46,7 @@ namespace Ogre {
     //-----------------------------------------------------------------------------
     Technique::~Technique()
     {
+        mIlluminationPassesCompilationPhase = IPS_NOT_COMPILED;
         removeAllPasses();
         clearIlluminationPasses();
     }
@@ -310,6 +311,11 @@ namespace Ogre {
     {
         Pass* newPass = OGRE_NEW Pass(this, static_cast<unsigned short>(mPasses.size()));
         mPasses.push_back(newPass);
+        if (mIlluminationPassesCompilationPhase == IPS_COMPILED)
+        {
+            clearIlluminationPasses();
+            mIlluminationPassesCompilationPhase = IPS_NOT_COMPILED;
+        }
         return newPass;
     }
     //-----------------------------------------------------------------------------
@@ -335,6 +341,11 @@ namespace Ogre {
         {
             (*i)->_notifyIndex(index);
         }
+        if (mIlluminationPassesCompilationPhase == IPS_COMPILED)
+        {
+            clearIlluminationPasses();
+            mIlluminationPassesCompilationPhase = IPS_NOT_COMPILED;
+        }
     }
     //-----------------------------------------------------------------------------
     void Technique::removeAllPasses(void)
@@ -344,6 +355,11 @@ namespace Ogre {
             p->queueForDeletion();
         }
         mPasses.clear();
+        if (mIlluminationPassesCompilationPhase == IPS_COMPILED)
+        {
+            clearIlluminationPasses();
+            mIlluminationPassesCompilationPhase = IPS_NOT_COMPILED;
+        }
     }
 
     //-----------------------------------------------------------------------------
@@ -382,6 +398,11 @@ namespace Ogre {
             {
                 mPasses[index]->_notifyIndex(index);
             }
+            if (mIlluminationPassesCompilationPhase == IPS_COMPILED)
+            {
+                clearIlluminationPasses();
+                mIlluminationPassesCompilationPhase = IPS_NOT_COMPILED;
+            }
             moveSuccessful = true;
         }
 
@@ -411,6 +432,7 @@ namespace Ogre {
         this->mGPUDeviceNameRules = rhs.mGPUDeviceNameRules;
 
         // copy passes
+        mIlluminationPassesCompilationPhase = IPS_NOT_COMPILED;
         removeAllPasses();
         for (auto *rp : rhs.mPasses)
         {
@@ -419,7 +441,6 @@ namespace Ogre {
         }
         // Compile for categorised illumination on demand
         clearIlluminationPasses();
-        mIlluminationPassesCompilationPhase = IPS_NOT_COMPILED;
         return *this;
     }
     //-----------------------------------------------------------------------------
