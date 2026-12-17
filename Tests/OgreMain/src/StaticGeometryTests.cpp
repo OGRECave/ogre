@@ -10,7 +10,7 @@ using namespace Ogre;
 
 typedef RootWithoutRenderSystemFixture StaticGeometryTests;
 
-TEST_F(StaticGeometryTests, BuildOneVertexGeometry)
+TEST_F(StaticGeometryTests, SkipDegenerateGeometry)
 {
     SceneManager* sceneMgr = mRoot->createSceneManager();
     MeshPtr mesh = MeshManager::getSingleton().createManual("OneVertexMesh", RGN_DEFAULT);
@@ -34,5 +34,13 @@ TEST_F(StaticGeometryTests, BuildOneVertexGeometry)
 
     StaticGeometry* sg = sceneMgr->createStaticGeometry("Test");
     sg->addEntity(sceneMgr->createEntity("OneVertexEntity", mesh), Vector3::ZERO);
-    EXPECT_NO_THROW(sg->build());
+    sg->build();
+
+    struct Visitor : Renderable::Visitor
+    {
+        size_t count = 0;
+        void visit(Renderable*, ushort, bool, Any*) override { ++count; }
+    } visitor;
+    sg->visitRenderables(&visitor);
+    EXPECT_EQ(visitor.count, 0u);
 }
