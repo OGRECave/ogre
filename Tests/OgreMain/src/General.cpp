@@ -1055,8 +1055,12 @@ TEST(Image, Compressed)
 #endif
 
 #if OGRE_NO_DDS_CODEC == 0
+    img.load(Root::openFileStream(testPath+"/BumpyMetal_dxt1.dds"), "dds");
+    EXPECT_EQ(img.getFormat(), PF_BYTE_RGB); // no RenderSystem available, will decompress
+    EXPECT_EQ(img.getWidth(), 512u);
     img.load(Root::openFileStream(testPath+"/ogreborderUp_dxt3.dds"), "dds");
     EXPECT_EQ(img.getFormat(), PF_BYTE_RGBA); // no RenderSystem available, will decompress
+    EXPECT_EQ(img.getWidth(), 256u);
 #endif
 }
 
