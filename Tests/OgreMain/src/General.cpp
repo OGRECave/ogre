@@ -652,6 +652,33 @@ TEST_F(MeshTests, PlaneUpVectorNotPerpendicular)
         EXPECT_NEAR(plane.getDistance(Vector3(p[0], p[1], p[2])), 0, 1e-5);
 }
 
+TEST_F(MeshTests, BuildTangentsOnAnimatedMesh)
+{
+    MeshPtr mesh = MeshManager::getSingleton().load("ninja.mesh", RGN_DEFAULT);
+    ASSERT_TRUE(mesh->hasSkeleton());
+
+    mesh->buildTangentVectors();
+
+    auto hasTangent = [](const VertexData* vdata) {
+        return vdata && vdata->vertexDeclaration->findElementBySemantic(VES_TANGENT);
+    };
+    bool hasGeometry = false;
+    if (mesh->sharedVertexData)
+    {
+        EXPECT_TRUE(hasTangent(mesh->sharedVertexData));
+        hasGeometry = true;
+    }
+    for (auto* sub : mesh->getSubMeshes())
+    {
+        if (!sub->useSharedVertices)
+        {
+            EXPECT_TRUE(hasTangent(sub->vertexData));
+            hasGeometry = true;
+        }
+    }
+    EXPECT_TRUE(hasGeometry);
+}
+
 TEST_F(MeshTests, CloneKeepsVertexTrackData)
 {
     auto mesh = MeshManager::getSingleton().createManual("morph", RGN_DEFAULT);
