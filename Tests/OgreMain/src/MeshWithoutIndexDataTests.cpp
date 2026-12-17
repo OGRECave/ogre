@@ -514,6 +514,78 @@ TEST_F(MeshWithoutIndexDataTests, UpdateSectionAddingIndices)
     OGRE_DELETE manObj;
 }
 //--------------------------------------------------------------------------
+TEST_F(MeshWithoutIndexDataTests, UpdateIndexedSectionSizes)
+{
+    ManualObject* manObj = OGRE_NEW ManualObject("obj");
+    auto addPositions = [](ManualObject* mo, size_t count) {
+        for (size_t i = 0; i < count; ++i)
+            mo->position(static_cast<Real>(i), 0, 0);
+    };
+
+    manObj->begin("BaseWhiteNoLighting", RenderOperation::OT_TRIANGLE_LIST);
+    addPositions(manObj, 4);
+    manObj->quad(0, 1, 2, 3);
+    ManualObject::ManualObjectSection* sec = manObj->end();
+    ASSERT_TRUE(sec);
+    RenderOperation* rop = sec->getRenderOperation();
+    EXPECT_EQ(rop->vertexData->vertexCount, 4u);
+    EXPECT_EQ(rop->indexData->indexCount, 6u);
+
+    manObj->beginUpdate(0);
+    addPositions(manObj, 8);
+    manObj->quad(0, 1, 2, 3);
+    manObj->quad(4, 5, 6, 7);
+    sec = manObj->end();
+    ASSERT_TRUE(sec);
+    rop = sec->getRenderOperation();
+    EXPECT_EQ(rop->vertexData->vertexCount, 8u);
+    EXPECT_EQ(rop->indexData->indexCount, 12u);
+
+    manObj->beginUpdate(0);
+    addPositions(manObj, 3);
+    manObj->triangle(0, 1, 2);
+    sec = manObj->end();
+    ASSERT_TRUE(sec);
+    rop = sec->getRenderOperation();
+    EXPECT_EQ(rop->vertexData->vertexCount, 3u);
+    EXPECT_EQ(rop->indexData->indexCount, 3u);
+
+    OGRE_DELETE manObj;
+}
+//--------------------------------------------------------------------------
+TEST_F(MeshWithoutIndexDataTests, UpdateNonIndexedSectionSizes)
+{
+    ManualObject* manObj = OGRE_NEW ManualObject("obj");
+    auto addPositions = [](ManualObject* mo, size_t count) {
+        for (size_t i = 0; i < count; ++i)
+            mo->position(static_cast<Real>(i), 0, 0);
+    };
+
+    manObj->begin("BaseWhiteNoLighting", RenderOperation::OT_TRIANGLE_LIST);
+    addPositions(manObj, 6);
+    ManualObject::ManualObjectSection* sec = manObj->end();
+    ASSERT_TRUE(sec);
+    RenderOperation* rop = sec->getRenderOperation();
+    EXPECT_FALSE(rop->useIndexes);
+    EXPECT_EQ(rop->vertexData->vertexCount, 6u);
+
+    manObj->beginUpdate(0);
+    addPositions(manObj, 12);
+    sec = manObj->end();
+    ASSERT_TRUE(sec);
+    rop = sec->getRenderOperation();
+    EXPECT_EQ(rop->vertexData->vertexCount, 12u);
+
+    manObj->beginUpdate(0);
+    addPositions(manObj, 3);
+    sec = manObj->end();
+    ASSERT_TRUE(sec);
+    rop = sec->getRenderOperation();
+    EXPECT_EQ(rop->vertexData->vertexCount, 3u);
+
+    OGRE_DELETE manObj;
+}
+//--------------------------------------------------------------------------
 TEST_F(MeshWithoutIndexDataTests, EdgeListAfterUpdate)
 {
     ManualObject* manObj = OGRE_NEW ManualObject("obj");
