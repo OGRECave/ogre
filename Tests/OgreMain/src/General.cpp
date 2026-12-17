@@ -281,6 +281,30 @@ TEST_F(SceneNodeTest, setDirection) {
     EXPECT_DIR_EQ(child->getOrientation() * Vector3::NEGATIVE_UNIT_Z, Vector3::UNIT_X);
 }
 
+TEST_F(SceneNodeTest, lookAt) {
+    SceneNode* root = mSceneMgr->getRootSceneNode();
+
+    SceneNode* node = root->createChildSceneNode();
+    node->setPosition(Vector3(1, 2, 3));
+    node->lookAt(Vector3(4, 2, 3), Node::TS_PARENT);
+    EXPECT_DIR_EQ(node->getOrientation() * Vector3::NEGATIVE_UNIT_Z, Vector3::UNIT_X);
+
+    SceneNode* parent = root->createChildSceneNode();
+    parent->setOrientation(Quaternion(Degree(90), Vector3::UNIT_Y));
+    SceneNode* child = parent->createChildSceneNode();
+    child->lookAt(Vector3(0, 0, -10), Node::TS_WORLD);
+    EXPECT_DIR_EQ(child->_getDerivedOrientation() * Vector3::NEGATIVE_UNIT_Z, Vector3::NEGATIVE_UNIT_Z);
+
+    Camera* cam = mSceneMgr->createCamera("cam");
+    SceneNode* camNode = root->createChildSceneNode(Vector3(200, 1000, 1000));
+    camNode->attachObject(cam);
+    camNode->setFixedYawAxis(true);
+    Vector3 target(100, 200, -300);
+    camNode->lookAt(target, Node::TS_PARENT);
+    root->_update(true, true);
+    EXPECT_DIR_EQ(cam->getDerivedDirection(), (target - Vector3(200, 1000, 1000)).normalisedCopy());
+}
+
 static void createRandomEntityClones(Entity* ent, size_t cloneCount, const Vector3& min,
                                      const Vector3& max, SceneManager* mgr)
 {
