@@ -150,6 +150,29 @@ TEST_F(SceneNodeTest, detachAllObjects){
     EXPECT_EQ(child->numAttachedObjects(), 1);
 }
 
+TEST_F(SceneNodeTest, clearScene)
+{
+    auto ent = mSceneMgr->createEntity("sinbad", "Sinbad.mesh");
+    SceneNode* node = mSceneMgr->getRootSceneNode()->createChildSceneNode("parent");
+    node->attachObject(ent);
+    node->createChildSceneNode("child");
+    auto cam = mSceneMgr->createCamera("cam");
+    mSceneMgr->getRootSceneNode()->attachObject(cam);
+    mSceneMgr->createLight("light");
+    mSceneMgr->createStaticGeometry("sg");
+
+    mSceneMgr->clearScene();
+
+    EXPECT_FALSE(mSceneMgr->hasEntity("sinbad"));
+    EXPECT_FALSE(mSceneMgr->hasSceneNode("parent"));
+    EXPECT_FALSE(mSceneMgr->hasSceneNode("child"));
+    EXPECT_FALSE(cam->isAttached());
+    EXPECT_FALSE(mSceneMgr->hasLight("light"));
+    EXPECT_FALSE(mSceneMgr->hasStaticGeometry("sg"));
+    EXPECT_EQ(mSceneMgr->getRootSceneNode()->numChildren(), 0u);
+    EXPECT_EQ(mSceneMgr->getRootSceneNode()->numAttachedObjects(), 0u);
+}
+
 TEST_F(SceneNodeTest, destroyAllChildrenAndObjects)
 {
 	auto sinbad = mSceneMgr->createEntity("sinbad", "Sinbad.mesh");
