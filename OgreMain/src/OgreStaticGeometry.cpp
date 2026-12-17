@@ -268,6 +268,39 @@ namespace Ogre {
         return AxisAlignedBox(min, max);
     }
     //--------------------------------------------------------------------------
+    template <typename T>
+    static bool hasNonDegenerateTriangle(const IndexData* indexData)
+    {
+        HardwareBufferLockGuard indexLock(indexData->indexBuffer,
+                                          indexData->indexStart * indexData->indexBuffer->getIndexSize(),
+                                          indexData->indexCount * indexData->indexBuffer->getIndexSize(),
+                                          HardwareBuffer::HBL_READ_ONLY);
+        const T* pIndex = static_cast<const T*>(indexLock.pData);
+        for (size_t i = 0; i + 2 < indexData->indexCount; i += 3)
+        {
+            if (pIndex[i] != pIndex[i + 1] && pIndex[i + 1] != pIndex[i + 2] &&
+                pIndex[i + 2] != pIndex[i])
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+    //--------------------------------------------------------------------------
+    static bool hasNonDegenerateTriangle(const VertexData* vertexData, const IndexData* indexData)
+    {
+        // StaticGeometry only supports indexed triangle lists
+        if (!indexData || !indexData->indexBuffer || vertexData->vertexCount < 3 ||
+            indexData->indexCount < 3)
+        {
+            return false;
+        }
+
+        if (indexData->indexBuffer->getType() == HardwareIndexBuffer::IT_32BIT)
+            return hasNonDegenerateTriangle<uint32>(indexData);
+        return hasNonDegenerateTriangle<uint16>(indexData);
+    }
+    //--------------------------------------------------------------------------
     void StaticGeometry::addEntity(Entity* ent, const Vector3& position,
         const Quaternion& orientation, const Vector3& scale)
     {
@@ -366,6 +399,14 @@ namespace Ogre {
             }
         }
 
+        for (auto& geomLink : *lodList)
+        {
+            // Mark geometry without any non-degenerate triangles so it is
+            // skipped when assigning LOD buckets, e.g. the dummy triangle
+            // emitted by MeshLodGenerator for an empty LOD level.
+            if (!hasNonDegenerateTriangle(geomLink.vertexData, geomLink.indexData))
+                geomLink.indexData = 0;
+        }
 
         return lodList;
     }
@@ -955,22 +996,27 @@ namespace Ogre {
     //--------------------------------------------------------------------------
     void StaticGeometry::LODBucket::assign(QueuedSubMesh* qmesh, ushort atLod)
     {
-        QueuedGeometry* q = OGRE_NEW QueuedGeometry();
-        mQueuedGeometryList.push_back(q);
-        q->position = qmesh->position;
-        q->orientation = qmesh->orientation;
-        q->scale = qmesh->scale;
+        SubMeshLodGeometryLink* geom;
         if (qmesh->geometryLodList->size() > atLod)
         {
             // This submesh has enough lods, use the right one
-            q->geometry = &(*qmesh->geometryLodList)[atLod];
+            geom = &(*qmesh->geometryLodList)[atLod];
         }
         else
         {
             // Not enough lods, use the lowest one we have
-            q->geometry =
-                &(*qmesh->geometryLodList)[qmesh->geometryLodList->size() - 1];
+            geom = &(*qmesh->geometryLodList)[qmesh->geometryLodList->size() - 1];
         }
+
+        if (!geom->indexData)
+            return; // no non-degenerate triangles
+
+        QueuedGeometry* q = OGRE_NEW QueuedGeometry();
+        mQueuedGeometryList.push_back(q);
+        q->geometry = geom;
+        q->position = qmesh->position;
+        q->orientation = qmesh->orientation;
+        q->scale = qmesh->scale;
         // Locate a material bucket
         MaterialBucket* mbucket = 0;
         MaterialBucketMap::iterator m =
