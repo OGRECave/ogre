@@ -1372,11 +1372,10 @@ namespace Ogre {
     //--------------------------------------------------------------------------
     bool StaticGeometry::GeometryBucket::assign(QueuedGeometry* qgeom)
     {
-        // Do we have enough space?
-        // -2 first to avoid overflow (-1 to adjust count to index, -1 to ensure
-        // no overflow at 32 bits and use >= instead of >)
-        if ((mVertexData->vertexCount - 2 + qgeom->geometry->vertexData->vertexCount)
-            >= mMaxVertexIndex)
+        // The highest vertex index after adding must fit the index type
+        const size_t add = qgeom->geometry->vertexData->vertexCount;
+        if (mVertexData->vertexCount > mMaxVertexIndex ||
+            (add > 0 && add - 1 > mMaxVertexIndex - mVertexData->vertexCount))
         {
             return false;
         }
