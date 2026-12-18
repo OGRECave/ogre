@@ -13,6 +13,8 @@ jobs:
         pyver: [cp314-cp314, cp312-cp312]
     steps:
     - uses: actions/checkout@v7
+      with:
+        persist-credentials: false
     - name: Docker Image
       run: docker build SDK -t pypi
     - name: Build
@@ -33,6 +35,8 @@ jobs:
       ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION: true
     steps:
     - uses: actions/checkout@v7
+      with:
+        persist-credentials: false
     - uses: ilammy/msvc-dev-cmd@v1
       with:
         toolset: 14.2
@@ -66,6 +70,8 @@ jobs:
         pyver: ['3.14', '3.12']
     steps:
     - uses: actions/checkout@v7
+      with:
+        persist-credentials: false
     - uses: actions/setup-python@v7
       with:
         python-version: ${{ matrix.pyver }}
