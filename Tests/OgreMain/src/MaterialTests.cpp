@@ -208,6 +208,22 @@ TEST(MaterialTests, DestroyedAfterRoot)
     material.reset();
 }
 
+TEST(MaterialTests, RemovePassResetsIlluminationPasses)
+{
+    Root root("");
+    auto mat = MaterialManager::getSingleton().create("RemovePass", RGN_DEFAULT);
+    auto tech = mat->createTechnique();
+    tech->createPass()->setLightingEnabled(false);
+    auto pass = tech->createPass();
+    pass->setLightingEnabled(false);
+    mat->load();
+    ASSERT_EQ(tech->getIlluminationPasses().size(), 2u);
+
+    tech->removePass(1);
+    ASSERT_EQ(tech->getIlluminationPasses().size(), 1u);
+    EXPECT_NE(tech->getIlluminationPasses()[0]->originalPass, pass);
+}
+
 TEST(MaterialTests, BestTechniqueKeepsMaterialLoaded)
 {
     Root root("");
