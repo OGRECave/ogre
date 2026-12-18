@@ -138,6 +138,7 @@ void DotSceneLoader::load(DataStreamPtr& stream, const String& groupName, SceneN
 {
     m_sGroupName = groupName;
     mSceneMgr = rootNode->getCreator();
+    mItemPrefix.clear();
 
     pugi::xml_document XMLDoc; // character type defaults to char
 
@@ -331,10 +332,10 @@ void DotSceneLoader::processLight(pugi::xml_node& XMLNode, SceneNode* pParent)
     // Process attributes
     String name = getAttrib(XMLNode, "name");
 
-    LogManager::getSingleton().logMessage("[DotSceneLoader] Processing Light: " + name, LML_TRIVIAL);
+    LogManager::getSingleton().logMessage("[DotSceneLoader] Processing Light: " + mItemPrefix + name, LML_TRIVIAL);
 
     // Create the light
-    Light* pLight = mSceneMgr->createLight(name);
+    Light* pLight = mSceneMgr->createLight(mItemPrefix + name);
     if (pParent)
         pParent->attachObject(pLight);
 
@@ -390,18 +391,18 @@ void DotSceneLoader::processCamera(pugi::xml_node& XMLNode, SceneNode* pParent)
     // Process attributes
     String name = getAttrib(XMLNode, "name");
 
-    LogManager::getSingleton().logMessage("[DotSceneLoader] Processing Camera: " + name, LML_TRIVIAL);
+    LogManager::getSingleton().logMessage("[DotSceneLoader] Processing Camera: " + mItemPrefix + name, LML_TRIVIAL);
 
     // Real fov = getAttribReal(XMLNode, "fov", 45);
     Real aspectRatio = getAttribReal(XMLNode, "aspectRatio", 1.3333);
     String projectionType = getAttrib(XMLNode, "projectionType", "perspective");
 
     // Create the camera
-    Camera* pCamera = mSceneMgr->createCamera(name);
+    Camera* pCamera = mSceneMgr->createCamera(mItemPrefix + name);
 
     // construct a scenenode is no parent
     if (!pParent)
-        pParent = mAttachNode->createChildSceneNode(name);
+        pParent = mAttachNode->createChildSceneNode(mItemPrefix + name);
 
     pParent->attachObject(pCamera);
 
@@ -438,7 +439,7 @@ void DotSceneLoader::processNode(pugi::xml_node& XMLNode, SceneNode* pParent)
     // Construct the node's name
     String name = getAttrib(XMLNode, "name");
 
-    LogManager::getSingleton().logMessage("[DotSceneLoader] Processing Node: " + name, LML_TRIVIAL);
+    LogManager::getSingleton().logMessage("[DotSceneLoader] Processing Node: " + mItemPrefix + name, LML_TRIVIAL);
 
     // Create the scene node
     SceneNode* pNode;
@@ -545,7 +546,7 @@ void DotSceneLoader::processLookTarget(pugi::xml_node& XMLNode, SceneNode* pPare
     // Process attributes
     String nodeName = getAttrib(XMLNode, "nodeName");
 
-    LogManager::getSingleton().logMessage("[DotSceneLoader] Processing Look Target, nodeName: " + nodeName, LML_TRIVIAL);
+    LogManager::getSingleton().logMessage("[DotSceneLoader] Processing Look Target, nodeName: " + mItemPrefix + nodeName, LML_TRIVIAL);
 
     Node::TransformSpace relativeTo = Node::TS_PARENT;
     String sValue = getAttrib(XMLNode, "relativeTo");
@@ -571,7 +572,7 @@ void DotSceneLoader::processLookTarget(pugi::xml_node& XMLNode, SceneNode* pPare
     {
         if (!nodeName.empty())
         {
-            SceneNode* pLookNode = mSceneMgr->getSceneNode(nodeName);
+            SceneNode* pLookNode = mSceneMgr->getSceneNode(mItemPrefix + nodeName);
             position = pLookNode->_getDerivedPosition();
         }
 
@@ -588,7 +589,7 @@ void DotSceneLoader::processTrackTarget(pugi::xml_node& XMLNode, SceneNode* pPar
     // Process attributes
     String nodeName = getAttrib(XMLNode, "nodeName");
 
-    LogManager::getSingleton().logMessage("[DotSceneLoader] Processing Track Target, nodeName: " + nodeName, LML_TRIVIAL);
+    LogManager::getSingleton().logMessage("[DotSceneLoader] Processing Track Target, nodeName: " + mItemPrefix + nodeName, LML_TRIVIAL);
 
     // Process localDirection (?)
     Vector3 localDirection = Vector3::NEGATIVE_UNIT_Z;
@@ -603,7 +604,7 @@ void DotSceneLoader::processTrackTarget(pugi::xml_node& XMLNode, SceneNode* pPar
     // Setup the track target
     try
     {
-        SceneNode* pTrackNode = mSceneMgr->getSceneNode(nodeName);
+        SceneNode* pTrackNode = mSceneMgr->getSceneNode(mItemPrefix + nodeName);
         pParent->setAutoTracking(true, pTrackNode, localDirection, offset);
     }
     catch (const Exception& e)
@@ -635,7 +636,7 @@ void DotSceneLoader::processEntity(pugi::xml_node& XMLNode, SceneNode* pParent)
         if (!instancedManager.empty())
         {
             LogManager::getSingleton().logMessage(
-                "[DotSceneLoader] Adding entity: " + name + " to Instance Manager: " + instancedManager, LML_TRIVIAL);
+                "[DotSceneLoader] Adding entity: " + mItemPrefix + name + " to Instance Manager: " + instancedManager, LML_TRIVIAL);
 
             // Load the Mesh to get the material name of the first submesh
             Ogre::MeshPtr mesh = MeshManager::getSingletonPtr()->load(meshFile, m_sGroupName);
@@ -664,14 +665,14 @@ void DotSceneLoader::processEntity(pugi::xml_node& XMLNode, SceneNode* pParent)
             if (!staticGeometry.empty())
             {
                 LogManager::getSingleton().logMessage(
-                    "[DotSceneLoader] Adding entity: " + name + " to Static Group: " + staticGeometry, LML_TRIVIAL);
+                    "[DotSceneLoader] Adding entity: " + mItemPrefix + name + " to Static Group: " + staticGeometry, LML_TRIVIAL);
                 mSceneMgr->getStaticGeometry(staticGeometry)
                     ->addEntity(static_cast<Entity*>(pEntity), pParent->_getDerivedPosition(),
                                 pParent->_getDerivedOrientation(), pParent->_getDerivedScale());
             }
             else
             {
-                LogManager::getSingleton().logMessage("[DotSceneLoader] pParent->attachObject(): " + name, LML_TRIVIAL);
+                LogManager::getSingleton().logMessage("[DotSceneLoader] pParent->attachObject(): " + mItemPrefix + name, LML_TRIVIAL);
                 pParent->attachObject(static_cast<Entity*>(pEntity));
             }
         }
@@ -692,7 +693,7 @@ void DotSceneLoader::processParticleSystem(pugi::xml_node& XMLNode, SceneNode* p
     // Process attributes
     String name = getAttrib(XMLNode, "name");
 
-    LogManager::getSingleton().logMessage("[DotSceneLoader] Processing Particle System: " + name, LML_TRIVIAL);
+    LogManager::getSingleton().logMessage("[DotSceneLoader] Processing Particle System: " + mItemPrefix + name, LML_TRIVIAL);
 
     String templateName = getAttrib(XMLNode, "template");
 
@@ -702,7 +703,7 @@ void DotSceneLoader::processParticleSystem(pugi::xml_node& XMLNode, SceneNode* p
     // Create the particle system
     try
     {
-        ParticleSystem* pParticles = mSceneMgr->createParticleSystem(name, templateName);
+        ParticleSystem* pParticles = mSceneMgr->createParticleSystem(mItemPrefix + name, templateName);
         pParent->attachObject(pParticles);
     }
     catch (const Exception& e)
@@ -720,7 +721,7 @@ void DotSceneLoader::processPlane(pugi::xml_node& XMLNode, SceneNode* pParent)
 {
     String name = getAttrib(XMLNode, "name");
 
-    LogManager::getSingleton().logMessage("[DotSceneLoader] Processing Plane: " + name, LML_TRIVIAL);
+    LogManager::getSingleton().logMessage("[DotSceneLoader] Processing Plane: " + mItemPrefix + name, LML_TRIVIAL);
 
     Real distance = getAttribReal(XMLNode, "distance");
     Real width = getAttribReal(XMLNode, "width");
@@ -736,10 +737,10 @@ void DotSceneLoader::processPlane(pugi::xml_node& XMLNode, SceneNode* pParent)
     Vector3 up = parseVector3(XMLNode.child("upVector"));
 
     Plane plane(normal, distance);
-    MeshPtr res =
-        MeshManager::getSingletonPtr()->createPlane(name + "mesh", m_sGroupName, plane, width, height, xSegments,
-                                                    ySegments, hasNormals, numTexCoordSets, uTile, vTile, up);
-    Entity* ent = mSceneMgr->createEntity(name, name + "mesh");
+    MeshPtr res = MeshManager::getSingletonPtr()->createPlane(mItemPrefix + name + "mesh", m_sGroupName, plane, width,
+                                                              height, xSegments, ySegments, hasNormals,
+                                                              numTexCoordSets, uTile, vTile, up);
+    Entity* ent = mSceneMgr->createEntity(mItemPrefix + name, mItemPrefix + name + "mesh");
 
     ent->setMaterialName(material);
 
@@ -916,11 +917,11 @@ void DotSceneLoader::processNodeAnimation(pugi::xml_node& XMLNode, SceneNode* pP
     // Construct the animation name
     String name = getAttrib(XMLNode, "name");
 
-    LogManager::getSingleton().logMessage("[DotSceneLoader] Processing Node Animation: " + name, LML_TRIVIAL);
+    LogManager::getSingleton().logMessage("[DotSceneLoader] Processing Node Animation: " + mItemPrefix + name, LML_TRIVIAL);
 
     Real length = getAttribReal(XMLNode, "length");
 
-    Animation* anim = mSceneMgr->createAnimation(name, length);
+    Animation* anim = mSceneMgr->createAnimation(mItemPrefix + name, length);
 
     bool enable = getAttribBool(XMLNode, "enable", false);
     bool loop = getAttribBool(XMLNode, "loop", false);
@@ -954,7 +955,7 @@ void DotSceneLoader::processNodeAnimation(pugi::xml_node& XMLNode, SceneNode* pP
     }
 
     // create a new animation state to track this
-    auto animState = mSceneMgr->createAnimationState(name);
+    auto animState = mSceneMgr->createAnimationState(mItemPrefix + name);
     animState->setEnabled(enable);
     animState->setLoop(loop);
 }
