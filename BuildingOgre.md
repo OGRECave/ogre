@@ -69,6 +69,19 @@ sudo dnf install pkgconfig wayland-devel egl-wayland
 sudo dnf install SDL2-devel doxygen
 ```
 
+@par openSUSE
+
+```py
+sudo zypper install Mesa-libGL-devel Mesa-libEGL-devel Mesa-libGLESv2-devel vulkan-devel glslang-devel
+# with OGRE_USE_WAYLAND=OFF
+sudo zypper install libXrandr-devel
+# with OGRE_USE_WAYLAND=ON
+sudo zypper install pkg-config wayland-devel
+
+# Optional dependencies
+sudo zypper install SDL2-devel doxygen
+```
+
 The optional dependencies will enable input handling and allow building the documentation.
 
 ### Recommended dependencies
