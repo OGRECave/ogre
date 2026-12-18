@@ -95,7 +95,7 @@ namespace Ogre
         }
     }
 
-    void LodInputBuffer::fillBuffer( Ogre::MeshPtr mesh )
+    void LodInputBuffer::fillBuffer( const Ogre::MeshPtr& mesh )
     {
         meshName = mesh->getName();
         boundingSphereRadius = mesh->getBoundingSphereRadius();

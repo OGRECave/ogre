@@ -83,7 +83,7 @@ protected:
     void initializeStringMaps();
 
     /** Write a function parameter. */
-    void writeFunctionParameter(std::ostream& os, ParameterPtr parameter);
+    void writeFunctionParameter(std::ostream& os, const ParameterPtr& parameter);
 
     /** Write a function declaration. */
     void writeFunctionDeclaration(std::ostream& os, Function* function);

@@ -30,7 +30,7 @@
 
 namespace Ogre
 {
-    LodInputProviderBuffer::LodInputProviderBuffer( MeshPtr mesh )
+    LodInputProviderBuffer::LodInputProviderBuffer( const MeshPtr& mesh )
     {
         mBuffer.fillBuffer(mesh);
     }

@@ -30,7 +30,7 @@
 
 namespace Ogre
 {
-    LodInputProviderMesh::LodInputProviderMesh( MeshPtr mesh ) : mMesh(mesh)
+    LodInputProviderMesh::LodInputProviderMesh( const MeshPtr& mesh ) : mMesh(mesh)
     {
 
     }

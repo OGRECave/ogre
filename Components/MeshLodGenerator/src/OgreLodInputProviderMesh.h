@@ -45,7 +45,7 @@ class LodInputProviderMesh :
     public LodInputProvider
 {
 public:
-    LodInputProviderMesh(MeshPtr mesh);
+    LodInputProviderMesh(const MeshPtr& mesh);
 
 protected:
     MeshPtr mMesh;

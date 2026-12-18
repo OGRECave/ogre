@@ -61,7 +61,7 @@ struct LodInputBuffer
     LodVertexBuffer sharedVertexBuffer;
     String meshName;
     Real boundingSphereRadius;
-    void fillBuffer(Ogre::MeshPtr mesh);
+    void fillBuffer(const Ogre::MeshPtr& mesh);
 };
 /// Data representing the output of the Mesh reduction. Used by LodOutputProviderBuffer.
 struct LodOutputBuffer {
