@@ -64,7 +64,7 @@ namespace Ogre {
             if(c == quote)
                 lastQuote = line;
             
-            if(state == READY || state == WORD || state == VAR)
+            if(state == READY || state == WORD || state == VAR || state == POSSIBLECOMMENT)
             {
                 if(c == openbrace)
                 {
