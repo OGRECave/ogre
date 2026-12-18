@@ -18,7 +18,7 @@ jobs:
       run: |
         sudo apt update
         sudo apt install -y python3-lxml
-    - uses: actions/checkout@v7
+    - uses: actions/checkout@v7.0.1
       with:
         fetch-depth: 2
         persist-credentials: false
@@ -43,7 +43,7 @@ jobs:
           mono-mcs python3-dev \
           python3-lxml python3-numpy
         sudo pip3 install swig
-    - uses: actions/checkout@v7
+    - uses: actions/checkout@v7.0.1
       with:
         persist-credentials: false
     - name: Build
@@ -90,7 +90,7 @@ jobs:
       run: |
         sudo apt update
         sudo apt install -y libx11-dev texlive-binaries texlive-base graphviz doxygen
-    - uses: actions/checkout@v7
+    - uses: actions/checkout@v7.0.1
       with:
         persist-credentials: false
     - name: Build
@@ -105,10 +105,10 @@ jobs:
   android:
     runs-on: ubuntu-22.04
     steps:
-    - uses: actions/checkout@v7
+    - uses: actions/checkout@v7.0.1
       with:
         persist-credentials: false
-    - uses: actions/cache@v6
+    - uses: actions/cache@v6.1.0
       with:
         path: android-ndk-r25c
         key: ${{ runner.os }}-android-ndk-r25c
@@ -138,7 +138,7 @@ jobs:
     steps:
     - name: Install Dependencies
       run: brew update && brew install sdl2 pugixml
-    - uses: actions/checkout@v7
+    - uses: actions/checkout@v7.0.1
       with:
         persist-credentials: false
     - name: Build
@@ -152,11 +152,11 @@ jobs:
   ios:
     runs-on: macos-15
     steps:
-    - uses: actions/checkout@v7
+    - uses: actions/checkout@v7.0.1
       with:
         persist-credentials: false
     - name: Cache Built Dependencies
-      uses: actions/cache@v6
+      uses: actions/cache@v6.1.0
       with:
         path: ogredeps
         key: ios-deps-${{ hashFiles('CMake/Dependencies.cmake', 'CMake/toolchain/ios.toolchain.xcode.cmake') }}
@@ -169,7 +169,7 @@ jobs:
   emscripten:
     runs-on: ubuntu-22.04
     steps:
-    - uses: actions/checkout@v7
+    - uses: actions/checkout@v7.0.1
       with:
         persist-credentials: false
     - uses: emscripten-core/setup-emsdk@v16
@@ -177,7 +177,7 @@ jobs:
         version: 7.0.1
         actions-cache-folder: emsdk-cache
     - name: Cache Built Dependencies
-      uses: actions/cache@v6
+      uses: actions/cache@v6.1.0
       with:
         path: ogredeps
         key: emscripten-deps-7.0.1-${{ hashFiles('CMake/Dependencies.cmake') }}
@@ -195,7 +195,7 @@ jobs:
         sudo apt update
         sudo apt install -y libwayland-dev libwayland-egl1 pkg-config libegl-dev \
           qtwayland5 qtbase5-private-dev
-    - uses: actions/checkout@v7
+    - uses: actions/checkout@v7.0.1
       with:
         persist-credentials: false
     - name: Build
@@ -208,18 +208,18 @@ jobs:
       # TODO: Remove once ilammy/msvc-dev-cmd is updated to support Node.js 24
       ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION: true
     steps:
-    - uses: actions/checkout@v7
+    - uses: actions/checkout@v7.0.1
       with:
         persist-credentials: false
-    - uses: ilammy/msvc-dev-cmd@v1
+    - uses: ilammy/msvc-dev-cmd@v1.13.0
       with:
         toolset: 14.2
-    - uses: actions/setup-python@v7
+    - uses: actions/setup-python@v7.1.0
       with:
         python-version: '3.10'
     - name: Cache SDKs
       id: cache-sdks
-      uses: actions/cache@v6
+      uses: actions/cache@v6.1.0
       with:
         path: |
           C:\Qt
@@ -228,7 +228,7 @@ jobs:
           C:\Program Files (x86)\Microsoft DirectX SDK (June 2010)\Lib
         key: sdks-qt-6.8.3-cg-3.1-dxsdk-jun10
     - name: Cache Cargo
-      uses: actions/cache@v6
+      uses: actions/cache@v6.1.0
       with:
         path: |
           ~\.cargo\registry\index
@@ -252,7 +252,7 @@ jobs:
         Start-Process -Wait -FilePath .\DXSDK_Jun10.exe -ArgumentList "/U"
     - name: Cache Built Dependencies
       id: cache-folder
-      uses: actions/cache@v6
+      uses: actions/cache@v6.1.0
       with:
         path: ogredeps
         key: cache-${{ hashFiles('CMake/Dependencies.cmake') }}
