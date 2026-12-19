@@ -21,6 +21,11 @@ except ImportError:
     Bites = None
 
 try:
+    import _ImGui as ImGui  # noqa: E402
+except ImportError:
+    ImGui = None
+
+try:
     import numpy as np  # noqa: E402
 except ImportError:
     np = None
@@ -69,6 +74,45 @@ class SequenceTest(unittest.TestCase):
         self.assertEqual(tuple(light.getCustomParameter(1)), (5.0, 6.0, 7.0, 8.0))
         with self.assertRaises(TypeError):
             light.setCustomParameter(2, (1.0, 2.0, 3.0))
+
+
+@unittest.skipUnless(ImGui, "ImGui bindings not built")
+class ImGuiSequenceTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        ImGui.CreateContext()
+
+    @classmethod
+    def tearDownClass(cls):
+        ImGui.DestroyContext()
+
+    def test_imvec4_arguments(self):
+        style = ImGui.GetStyle()
+        cases = (([0.1, 0.2, 0.3, 0.4], (0.1, 0.2, 0.3, 0.4)),
+                 ((0.5, 0.6, 0.7, 0.8), (0.5, 0.6, 0.7, 0.8)),
+                 (ImGui.ImVec4(0.2, 0.3, 0.4, 0.5), (0.2, 0.3, 0.4, 0.5)))
+        for i, (value, expected) in enumerate(cases):
+            style.setColor(i, value)
+            color = style.getColor(i)
+            self.assertAlmostEqual(color.x, expected[0], places=5)
+            self.assertAlmostEqual(color.y, expected[1], places=5)
+            self.assertAlmostEqual(color.z, expected[2], places=5)
+            self.assertAlmostEqual(color.w, expected[3], places=5)
+
+        for invalid in ([0.1, 0.2, 0.3], (0.1, 0.2, 0.3, 0.4, 0.5), 5, ("a", 0.2, 0.3, 0.4), ImGui.ImVec2(1, 2)):
+            with self.assertRaises(TypeError):
+                style.setColor(0, invalid)
+
+    def test_imvec2_arguments(self):
+        ImGui.SetNextWindowPos([1, 2])
+        ImGui.SetNextWindowSize((3, 4))
+        ImGui.SetNextWindowPos(ImGui.ImVec2(1, 2), 0, [0.5, 0.5])
+        ImGui.PushStyleVar(ImGui.StyleVar_FramePadding, [6, 4])
+        ImGui.PopStyleVar()
+
+        for invalid in ([1], (1, 2, 3), 5, ("a", 2), ImGui.ImVec4(1, 2, 3, 4)):
+            with self.assertRaises(TypeError):
+                ImGui.SetNextWindowSize(invalid)
 
 
 @unittest.skipUnless(np, "numpy not installed")
