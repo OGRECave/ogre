@@ -81,7 +81,9 @@ ManualObject::ManualObject(const String& name)
     {
         // Calculate byte size
         // Use decl if we know it by now, otherwise default size to pos/norm/texcoord*2
-        size_t newSize = (mFirstVertex ? TEMP_VERTEXSIZE_GUESS : mDeclSize) * numVerts;
+        size_t vertexCount = std::max<size_t>(numVerts, mEstVertexCount);
+        size_t vertexSize = mDeclSize != 0 ? mDeclSize : TEMP_VERTEXSIZE_GUESS;
+        size_t newSize = vertexSize * vertexCount;
 
         if(newSize <= mTempVertexSize && mTempVertexBuffer) {
             return;
@@ -126,8 +128,9 @@ ManualObject::ManualObject(const String& name)
     //-----------------------------------------------------------------------------
     void ManualObject::estimateVertexCount(uint32 vcount)
     {
-        resizeTempVertexBufferIfNeeded(vcount);
         mEstVertexCount = vcount;
+        if (mCurrentSection && !mFirstVertex)
+            resizeTempVertexBufferIfNeeded(vcount);
     }
     //-----------------------------------------------------------------------------
     void ManualObject::estimateIndexCount(uint32 icount)
