@@ -1,2 +1,2 @@
 [build-system]
-requires = ["setuptools", "wheel", "scikit-build", "cmake", "pip", "swig"]
+requires = ["setuptools", "wheel", "scikit-build<1", "cmake", "pip", "swig"]
