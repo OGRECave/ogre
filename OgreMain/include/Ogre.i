@@ -661,59 +661,18 @@ CS_VECTOR_OPS(4);
 }
 
 
-%define TYPEMAP_SEQUENCE_FOR(TYPE, LEN_CHECK, DESCRIPTION)
-%typemap(in) const TYPE& (TYPE temp) {
-    void *argp = 0;
-    int res = SWIG_ConvertPtr($input, &argp, $descriptor, $disown);
-    if (SWIG_IsOK(res)) {
-        $1 = ($ltype)(argp);
-    } else {
-        // overload resolution checks the length, but plain functions do not
-        Py_ssize_t len = PySequence_Check($input) ? PySequence_Length($input) : -1;
-        if (len < 0 || !(LEN_CHECK)) {
-            %argument_fail(SWIG_TypeError, DESCRIPTION, $symname, $argnum);
-        }
-        for (Py_ssize_t i = 0; i < len; i++) {
-            PyObject *o = PySequence_GetItem($input, i);
-            double v = o ? PyFloat_AsDouble(o) : -1;
-            Py_XDECREF(o);
-            if (v == -1 && PyErr_Occurred()) {
-                %argument_fail(SWIG_TypeError, DESCRIPTION, $symname, $argnum);
-            }
-            temp.ptr()[i] = (float)v;
-        }
-        $1 = &temp;
-    }
-}
-%typecheck(SWIG_TYPECHECK_STRING) const TYPE& {
-    if (SWIG_CheckState(SWIG_ConvertPtr($input, 0, $descriptor, SWIG_POINTER_NO_NULL))) {
-        $1 = true;
-    }
-    // do not treat other wrapped types as sequences, e.g. a ColourValue is not a Quaternion
-    else if (SWIG_Python_GetSwigThis($input)) {
-        $1 = false;
-    }
-    else if (PySequence_Check($input))
-    {
-        int len = PySequence_Length($input);
-        $1 = (LEN_CHECK);
-    }
-    else {
-        $1 = false;
-    }
-}
-%enddef
-TYPEMAP_SEQUENCE_FOR(Ogre::Vector2, len == 2, "Sequence[float] of length 2")
-TYPEMAP_SEQUENCE_FOR(Ogre::Vector3, len == 3, "Sequence[float] of length 3")
-TYPEMAP_SEQUENCE_FOR(Ogre::Vector4, len == 4, "Sequence[float] of length 4")
+%include "OgreSwigTypemaps.i"
+TYPEMAP_SEQUENCE_FOR(Ogre::Vector2, len == 2, "Sequence[float] of length 2", temp.ptr())
+TYPEMAP_SEQUENCE_FOR(Ogre::Vector3, len == 3, "Sequence[float] of length 3", temp.ptr())
+TYPEMAP_SEQUENCE_FOR(Ogre::Vector4, len == 4, "Sequence[float] of length 4", temp.ptr())
 // The float typedefs are distinct names to SWIG even when Real is float, so
 // methods declared with them (Pose::addVertex, Renderable::setCustomParameter)
 // need their own sequence typemaps.
-TYPEMAP_SEQUENCE_FOR(Ogre::Vector2f, len == 2, "Sequence[float] of length 2")
-TYPEMAP_SEQUENCE_FOR(Ogre::Vector3f, len == 3, "Sequence[float] of length 3")
-TYPEMAP_SEQUENCE_FOR(Ogre::Vector4f, len == 4, "Sequence[float] of length 4")
-TYPEMAP_SEQUENCE_FOR(Ogre::Quaternion, len == 4, "Sequence[float] of length 4")
-TYPEMAP_SEQUENCE_FOR(Ogre::ColourValue, len >= 3 && len <= 4, "Sequence[float] of length 3 or 4")
+TYPEMAP_SEQUENCE_FOR(Ogre::Vector2f, len == 2, "Sequence[float] of length 2", temp.ptr())
+TYPEMAP_SEQUENCE_FOR(Ogre::Vector3f, len == 3, "Sequence[float] of length 3", temp.ptr())
+TYPEMAP_SEQUENCE_FOR(Ogre::Vector4f, len == 4, "Sequence[float] of length 4", temp.ptr())
+TYPEMAP_SEQUENCE_FOR(Ogre::Quaternion, len == 4, "Sequence[float] of length 4", temp.ptr())
+TYPEMAP_SEQUENCE_FOR(Ogre::ColourValue, len >= 3 && len <= 4, "Sequence[float] of length 3 or 4", temp.ptr())
 #endif
 
 %ignore Ogre::Matrix3::Orthonormalize;

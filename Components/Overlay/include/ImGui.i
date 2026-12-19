@@ -65,6 +65,11 @@
     $1 = true; // actual check in the typemap
 }
 
+// accept sequences instead of ImVec2/ImVec4, like the Ogre Vector typemaps
+%include "OgreSwigTypemaps.i"
+TYPEMAP_SEQUENCE_FOR(ImVec2, len == 2, "Sequence[float] of length 2", &temp.x)
+TYPEMAP_SEQUENCE_FOR(ImVec4, len == 4, "Sequence[float] of length 4", &temp.x)
+
 %typemap(in) float[4], float[3], float[2] {
     void* argp;
     int res = SWIG_ConvertPtr($input, &argp, $descriptor(ImVec4*), $disown);
