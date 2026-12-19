@@ -59,8 +59,10 @@ namespace Ogre
 #endif
 
     VulkanWindow::VulkanWindow( const String &title, uint32 width, uint32 height, bool fullscreenMode ) :
-        mLowestLatencyVSync( false ),
         mHdrDisplay( false ),
+        mVisible( false ),
+        mHidden( false ),
+        mVSync( true ),
         mDevice( 0 ),
         mTexture( 0 ),
         mDepthTexture( 0 ),
@@ -517,7 +519,12 @@ namespace Ogre
                 mVSync = StringConverter::parseBool( opt->second );
             opt = miscParams->find( "vsyncInterval" );
             if( opt != end )
-                mVSyncInterval = StringConverter::parseUnsignedInt( opt->second );
+            {
+                const auto interval = StringConverter::parseUnsignedInt( opt->second );
+                if( interval > 1u )
+                    LogManager::getSingleton().logError(
+                        "Vulkan: vsyncInterval > 1 is not supported, ignoring value " + opt->second );
+            }
             opt = miscParams->find( "FSAA" );
             if( opt != end )
                 mFSAA = StringConverter::parseUnsignedInt(opt->second);
@@ -597,20 +604,18 @@ namespace Ogre
     }
 
     //-------------------------------------------------------------------------
-    void VulkanWindow::setVSync( bool vSync, uint32 vSyncInterval )
+    void VulkanWindow::setVSyncEnabled( bool vSync )
     {
-        // mVSyncInterval is ignored at least for now
-        // (we'd need VK_GOOGLE_display_timing or VK_MESA_present_period)
-        mVSyncInterval = vSyncInterval & 0x7FFFFFFFu;
-        mLowestLatencyVSync = vSyncInterval & 0x80000000u;
-
         if( mVSync == vSync )
             return;
 
         mVSync = vSync;
 
-        destroySwapchain();
-        createSwapchain();
+        if( mSwapchain )
+        {
+            destroySwapchain();
+            createSwapchain();
+        }
     }
     //-------------------------------------------------------------------------
     void VulkanWindow::swapBuffers( void )
