@@ -137,6 +137,20 @@ class ImGuiSequenceTest(unittest.TestCase):
         finally:
             self.end_frame()
 
+    def test_input_text_buffers(self):
+        self.begin_frame()
+        try:
+            buf = bytearray(b"hello\0" + b"\0" * 58)
+            self.assertIsInstance(ImGui.InputText(self.id(), buf), bool)
+            self.assertIsInstance(ImGui.InputTextMultiline(self.id(), buf, (100, 20)), bool)
+            self.assertIsInstance(ImGui.InputTextWithHint(self.id(), "hint", buf), bool)
+            with self.assertRaises(TypeError):
+                ImGui.InputText(self.id(), "immutable")
+            with self.assertRaises(TypeError):
+                ImGui.InputText(self.id(), bytearray(b"no null"))
+        finally:
+            self.end_frame()
+
 
 @unittest.skipUnless(np, "numpy not installed")
 class NumpyTest(unittest.TestCase):
