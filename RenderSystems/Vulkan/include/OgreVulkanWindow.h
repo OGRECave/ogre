@@ -60,7 +60,6 @@ namespace Ogre
             SwapchainReleased
         };
 
-        bool mLowestLatencyVSync;
         bool mHdrDisplay;
         float mContentScalingFactor = 1.0f;
 
@@ -68,7 +67,6 @@ namespace Ogre
         bool mHidden;
 
         bool mVSync;
-        int mVSyncInterval;
         size_t mWindowHandle = 0;
 
         VulkanDevice *mDevice;
@@ -150,7 +148,8 @@ namespace Ogre
 
         const std::vector<VkImageView>& getSwapchainImageViews() const { return mSwapchainImageViews; }
 
-        virtual void setVSync( bool vSync, uint32 vSyncInterval );
+        void setVSyncEnabled( bool vsync ) override;
+        bool isVSyncEnabled( void ) const override { return mVSync; }
 
         /// Tells our VulkanDevice that the next commitAndNextCommandBuffer call should present us
         /// Calling swapBuffers during the command buffer that is rendering to us is key for
