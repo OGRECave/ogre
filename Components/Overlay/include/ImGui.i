@@ -109,6 +109,31 @@ TYPEMAP_SEQUENCE_FOR(ImVec4, len == 4, "Sequence[float] of length 4", &temp.x)
     $1 = true; // actual check in the typemap
 }
 
+// Allow using a writable buffer as the InputText buffer. Its length is used as buf_size.
+%typemap(in) (char* buf, size_t buf_size) (Py_buffer view, bool has_view = false)
+{
+    if (!PyObject_CheckBuffer($input)) {
+        %argument_fail(SWIG_TypeError, "writable buffer", $symname, $argnum);
+    }
+    int res = PyObject_GetBuffer($input, &view, PyBUF_CONTIG | PyBUF_FORMAT);
+    if (res < 0) {
+        PyErr_Clear();
+        %argument_fail(SWIG_TypeError, "writable buffer", $symname, $argnum);
+    }
+    has_view = true;
+    if (view.itemsize != 1 || view.len <= 0 || !memchr(view.buf, '\0', (size_t)view.len)) {
+        %argument_fail(SWIG_TypeError, "null-terminated writable byte buffer", $symname, $argnum);
+    }
+    $1 = (char*)view.buf;
+    $2 = (size_t)view.len;
+}
+%typemap(freearg) (char* buf, size_t buf_size) {
+    if (has_view$argnum) PyBuffer_Release(&view$argnum);
+}
+%typecheck(SWIG_TYPECHECK_STRING) (char* buf, size_t buf_size) {
+    $1 = PyObject_CheckBuffer($input);
+}
+
 %typecheck(SWIG_TYPECHECK_STRING) float[4], float[3], float[2] {
     $1 = true; // actual check in the typemap
 }
