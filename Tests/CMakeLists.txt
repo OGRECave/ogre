@@ -94,6 +94,9 @@ if (OGRE_BUILD_TESTS)
         add_test(NAME Test_Python_Ogre
             COMMAND ${PYTHON_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/Python/ogre_test.py
             WORKING_DIRECTORY $<TARGET_FILE_DIR:Ogre>)
+        add_test(NAME Test_Python_EglSrgb
+            COMMAND ${PYTHON_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/Python/egl_srgb_test.py
+            WORKING_DIRECTORY $<TARGET_FILE_DIR:Ogre>)
     endif()
 
     if(ANDROID)

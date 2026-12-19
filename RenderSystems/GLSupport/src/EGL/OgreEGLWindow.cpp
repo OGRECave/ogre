@@ -163,6 +163,10 @@ namespace Ogre {
             {
                 samples = StringConverter::parseUnsignedInt(opt->second);
             }
+            if ((opt = miscParams->find("gamma")) != miscParams->end())
+            {
+                mHwGamma = StringConverter::parseBool(opt->second);
+            }
         }
 
         int minAttribs[] = {
@@ -192,10 +196,27 @@ namespace Ogre {
         int pbufferAttribs[] = {
                 EGL_WIDTH, int(width),
                 EGL_HEIGHT, int(height),
-                EGL_NONE,
+                EGL_NONE, EGL_NONE, EGL_NONE,
         };
+        const bool wantSrgb = mHwGamma && mGLSupport->checkExtension("EGL_KHR_gl_colorspace");
+        if (wantSrgb)
+        {
+            pbufferAttribs[4] = EGL_GL_COLORSPACE_KHR;
+            pbufferAttribs[5] = EGL_GL_COLORSPACE_SRGB_KHR;
+        }
 
         mEglSurface = eglCreatePbufferSurface(mEglDisplay, mEglConfig, pbufferAttribs);
+        if (mEglSurface == EGL_NO_SURFACE && wantSrgb)
+        {
+            // not every EGL implementation accepts the colorspace attribute on pbuffers
+            mHwGamma = false;
+            pbufferAttribs[4] = EGL_NONE;
+            mEglSurface = eglCreatePbufferSurface(mEglDisplay, mEglConfig, pbufferAttribs);
+        }
+        else if (mEglSurface == EGL_NO_SURFACE)
+        {
+            mHwGamma = false;
+        }
         mContext = createEGLContext(NULL);
         mIsExternalGLControl = true; // dont want swapBuffers
         mName = name;
