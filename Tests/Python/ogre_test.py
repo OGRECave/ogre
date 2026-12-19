@@ -81,10 +81,22 @@ class ImGuiSequenceTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         ImGui.CreateContext()
+        io = ImGui.GetIO()
+        io.DisplaySize = ImGui.ImVec2(800, 600)
+        io.DeltaTime = 1.0 / 60.0
+        io.BackendFlags |= ImGui.BackendFlags_RendererHasTextures
 
     @classmethod
     def tearDownClass(cls):
         ImGui.DestroyContext()
+
+    def begin_frame(self):
+        ImGui.NewFrame()
+        ImGui.Begin(self.id())
+
+    def end_frame(self):
+        ImGui.End()
+        ImGui.Render()
 
     def test_imvec4_arguments(self):
         style = ImGui.GetStyle()
@@ -113,6 +125,17 @@ class ImGuiSequenceTest(unittest.TestCase):
         for invalid in ([1], (1, 2, 3), 5, ("a", 2), ImGui.ImVec4(1, 2, 3, 4)):
             with self.assertRaises(TypeError):
                 ImGui.SetNextWindowSize(invalid)
+
+    def test_plot_buffer_arguments(self):
+        self.begin_frame()
+        try:
+            values = memoryview(bytearray(12)).cast("f", (3,))
+            ImGui.PlotLines(self.id(), values)
+            ImGui.PlotHistogram(self.id(), values)
+            with self.assertRaises(TypeError):
+                ImGui.PlotLines(self.id(), memoryview(bytearray(3)))
+        finally:
+            self.end_frame()
 
 
 @unittest.skipUnless(np, "numpy not installed")

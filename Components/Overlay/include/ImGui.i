@@ -86,14 +86,13 @@ TYPEMAP_SEQUENCE_FOR(ImVec4, len == 4, "Sequence[float] of length 4", &temp.x)
 }
 
 // for PlotHistogram, PlotLines
-%typemap(in) (const float* values, int values_count)
+%typemap(in) (const float* values, int values_count) (Py_buffer view, bool has_view = false)
 {
-    Py_buffer view;
     int res = PyObject_GetBuffer($input, &view, PyBUF_CONTIG_RO | PyBUF_FORMAT);
     if (res < 0) {
         SWIG_fail;
     }
-    PyBuffer_Release(&view);
+    has_view = true;
 
     if(view.ndim != 1 || strcmp(view.format, "f") != 0) {
         %argument_fail(SWIG_TypeError, "array(f)", $symname, $argnum);
@@ -101,6 +100,9 @@ TYPEMAP_SEQUENCE_FOR(ImVec4, len == 4, "Sequence[float] of length 4", &temp.x)
 
     $1 = ($ltype)view.buf;
     $2 = view.len / sizeof(float);
+}
+%typemap(freearg) (const float* values, int values_count) {
+    if (has_view$argnum) PyBuffer_Release(&view$argnum);
 }
 
 %typecheck(SWIG_TYPECHECK_STRING) (const float* values, int values_count) {
