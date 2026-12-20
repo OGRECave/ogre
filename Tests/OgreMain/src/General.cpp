@@ -33,6 +33,7 @@ THE SOFTWARE.
 #include "OgreCamera.h"
 #include "RootWithoutRenderSystemFixture.h"
 #include "OgreRectangle2D.h"
+#include "OgreManualObject.h"
 #include "OgreRibbonTrail.h"
 #include "OgreStaticPluginLoader.h"
 
@@ -368,6 +369,46 @@ TEST_F(SceneNodeTest, RibbonTrailResetAfterRemoveNode)
     EXPECT_EQ(trail->getNumChainElements(chainA), 0u);
 
     mSceneMgr->destroyMovableObject(trail);
+}
+
+TEST_F(SceneNodeTest, DefaultBoundingRadius)
+{
+    struct BoxRenderable : SimpleRenderable
+    {
+        Real getSquaredViewDepth(const Camera*) const override { return 0; }
+    } object;
+
+    EXPECT_EQ(object.getBoundingRadius(), 0);
+    object.setBoundingBox(AxisAlignedBox(Vector3(-3, -1, 0), Vector3(1, 4, 0)));
+    EXPECT_FLOAT_EQ(object.getBoundingRadius(), 5);
+
+    SceneNode* node = mSceneMgr->getRootSceneNode()->createChildSceneNode(Vector3(1, 2, 3));
+    node->setScale(2, -4, 1);
+    node->attachObject(&object);
+    const Sphere& sphere = object.getWorldBoundingSphere(true);
+    EXPECT_EQ(sphere.getCenter(), Vector3(1, 2, 3));
+    EXPECT_FLOAT_EQ(sphere.getRadius(), 20);
+
+    object.setBoundingBox(AxisAlignedBox::BOX_INFINITE);
+    EXPECT_EQ(object.getBoundingRadius(), Math::POS_INFINITY);
+    object.setBoundingBox(AxisAlignedBox::BOX_NULL);
+    EXPECT_EQ(object.getBoundingRadius(), 0);
+    EXPECT_EQ(object.getWorldBoundingSphere(true).getRadius(), 0);
+}
+
+TEST_F(SceneNodeTest, ManualObjectKeepsVertexRadius)
+{
+    ManualObject line("line");
+    line.begin(MaterialManager::getSingleton().getDefaultMaterial(), RenderOperation::OT_LINE_LIST);
+    line.position(-3, 0, 0);
+    line.position(0, 4, 0);
+    line.end();
+    EXPECT_FLOAT_EQ(line.getBoundingRadius(), 4);
+    MeshPtr mesh = line.convertToMesh("line.mesh");
+    EXPECT_FLOAT_EQ(mesh->getBoundingSphereRadius(), 4);
+    EXPECT_FLOAT_EQ(mSceneMgr->createEntity(mesh)->getBoundingRadius(), 4);
+    line.setBoundingBox(AxisAlignedBox::BOX_INFINITE);
+    EXPECT_FLOAT_EQ(line.getBoundingRadius(), 4);
 }
 
 TEST_F(SceneNodeTest, BillboardChainBoundingRadius)

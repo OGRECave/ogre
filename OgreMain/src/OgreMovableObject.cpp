@@ -274,6 +274,11 @@ namespace Ogre {
         return Affine3::IDENTITY;
     }
 
+    Real MovableObject::getBoundingRadius() const
+    {
+        return Math::boundingRadiusFromAABB(getBoundingBox());
+    }
+
     Real MovableObject::getBoundingRadiusScaled() const
     {
         const Vector3& scl = mParentNode->_getDerivedScale();
