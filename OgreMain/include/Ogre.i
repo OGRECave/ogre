@@ -514,6 +514,10 @@ CS_VECTOR_OPS(4);
          SWIG_CheckState(SWIG_AsVal_float($input, NULL));
 }
 
+%typemap(doc, type="buffer") const void* pSource "";
+%typemap(doc, type="writable buffer") void* pDest "";
+%typemap(doc, type="writable buffer") void* pixelData "";
+
 %typemap(in) void*, Ogre::uchar* {
     void* argp;
     // always allow uchar* as thats how pixel data is usually passed around
@@ -620,6 +624,7 @@ CS_VECTOR_OPS(4);
     $1 = PyObject_CheckBuffer($input);
 }
 
+%typemap(doc, type="buffer") (Ogre::uchar* data, Ogre::uint32 width, Ogre::uint32 height, Ogre::uint32 depth, Ogre::PixelFormat format) "";
 %typemap(in) (Ogre::uchar* data, Ogre::uint32 width, Ogre::uint32 height, Ogre::uint32 depth, Ogre::PixelFormat format) {
     Py_buffer view;
     PYBUFFER_TO_IMAGE_DATA(view, $2, $3, $4, $5, $1)
@@ -634,6 +639,7 @@ CS_VECTOR_OPS(4);
     $1 = PyObject_CheckBuffer($input);
 }
 
+%typemap(doc, type="buffer", name="data") (Ogre::uint32 width, Ogre::uint32 height, Ogre::uint32 depth, Ogre::PixelFormat pixelFormat, void *pixelData) "";
 %typemap(in) (Ogre::uint32 width, Ogre::uint32 height, Ogre::uint32 depth, Ogre::PixelFormat pixelFormat, void *pixelData) {
     Py_buffer view;
     PYBUFFER_TO_IMAGE_DATA(view, $1, $2, $3, $4, $5)
@@ -688,6 +694,7 @@ ADD_REPR(Matrix3)
 #ifdef SWIGPYTHON
 // m[row, column]
 %feature("python:slot", "mp_subscript", functype="binaryfunc") Ogre::Matrix4::__getitem__;
+%typemap(doc, type="tuple[int, int]", name="index") (int row, int column) "";
 %typemap(in) (int row, int column) {
     if (!PyTuple_Check($input) || !PyArg_ParseTuple($input, "ii", &$1, &$2)) {
         %argument_fail(SWIG_TypeError, "tuple (row, column)", $symname, $argnum);
