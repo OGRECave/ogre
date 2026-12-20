@@ -116,6 +116,8 @@ namespace Ogre {
         String getResourceLogName() const;
 
         void prepareImpl(void) override;
+        // createParameters() can compile the shader while it is still prepared.
+        void unprepareImpl() override { unloadHighLevel(); }
 
         /// Attached Shader names
         String mAttachedShaderNames;
