@@ -252,10 +252,12 @@ namespace Ogre {
         */
         virtual const AxisAlignedBox& getBoundingBox(void) const = 0;
 
-        /** Retrieves the radius of the origin-centered bounding sphere 
-             for this object.
+        /** Retrieves the radius of the bounding sphere centered at the local origin.
+
+            By default the sphere encloses getBoundingBox(). Override this if a tighter
+            sphere is available or the object uses a custom radius.
         */
-        virtual Real getBoundingRadius(void) const = 0;
+        virtual Real getBoundingRadius(void) const;
 
         /// as getBoundingRadius, but with scaling applied
         Real getBoundingRadiusScaled() const;
