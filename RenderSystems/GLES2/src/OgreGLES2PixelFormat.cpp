@@ -39,7 +39,7 @@ namespace Ogre {
     static GLPixelFormatDescription _pixelFormatsSized[] = {
             {GL_NONE},                                           // PF_UNKNOWN
             {GL_RED, GL_UNSIGNED_BYTE, GL_R8},                   // PF_L8
-            {GL_RED, GL_UNSIGNED_SHORT, GL_R16UI},               // PF_L16
+            {GL_RED, GL_UNSIGNED_SHORT, GL_R16_EXT},             // PF_L16
             {GL_RED, GL_UNSIGNED_BYTE, GL_R8},                   // PF_A8
             {GL_RG, GL_UNSIGNED_BYTE, GL_RG8},                   // PF_BYTE_LA
             {GL_RGB, GL_UNSIGNED_SHORT_5_6_5, GL_RGB565},        // PF_R5G6B5
@@ -80,14 +80,14 @@ namespace Ogre {
             {GL_NONE},                                           // PF_R8G8B8A8
 #endif
             {GL_DEPTH_COMPONENT, GL_UNSIGNED_SHORT, GL_DEPTH_COMPONENT16}, // PF_DEPTH16
-            {GL_RGBA, GL_UNSIGNED_SHORT, GL_RGBA16UI},           // PF_SHORT_RGBA
+            {GL_RGBA, GL_UNSIGNED_SHORT, GL_RGBA16_EXT},         // PF_SHORT_RGBA
             {GL_NONE},                                           // PF_R3G3B2
             {GL_RED, GL_HALF_FLOAT, GL_R16F},                    // PF_FLOAT16_R
             {GL_RED, GL_FLOAT, GL_R32F},                         // PF_FLOAT32_R
-            {GL_RG, GL_UNSIGNED_SHORT, GL_RG16UI},               // PF_SHORT_GR
+            {GL_RG, GL_UNSIGNED_SHORT, GL_RG16_EXT},             // PF_SHORT_GR
             {GL_RG, GL_HALF_FLOAT, GL_RG16F},                    // PF_FLOAT16_GR
             {GL_RG, GL_FLOAT, GL_RG32F},                         // PF_FLOAT32_GR
-            {GL_RGB, GL_UNSIGNED_SHORT, GL_RGB16UI},             // PF_SHORT_RGB
+            {GL_RGB, GL_UNSIGNED_SHORT, GL_RGB16_EXT},           // PF_SHORT_RGB
             {GL_NONE, GL_NONE, GL_COMPRESSED_RGB_PVRTC_2BPPV1_IMG}, // PF_PVRTC_RGB2
             {GL_NONE, GL_NONE, GL_COMPRESSED_RGBA_PVRTC_2BPPV1_IMG},// PF_PVRTC_RGBA2
             {GL_NONE, GL_NONE, GL_COMPRESSED_RGB_PVRTC_4BPPV1_IMG}, // PF_PVRTC_RGB4
@@ -267,7 +267,7 @@ namespace Ogre {
             {GL_NONE, GL_NONE, GL_NONE}, // PF_DEPTH24_STENCIL8
     };
 
-    void GLES2PixelUtil::useSizedFormats()
+    void GLES2PixelUtil::useSizedFormats(bool hasTextureNorm16)
     {
         memcpy(_pixelFormats, _pixelFormatsSized, sizeof(_pixelFormatsSized));
 #if OGRE_PLATFORM == OGRE_PLATFORM_EMSCRIPTEN
@@ -276,6 +276,14 @@ namespace Ogre {
         _pixelFormats[PF_L16].internalFormat = GL_NONE;
         _pixelFormats[PF_BYTE_LA].internalFormat = GL_NONE;
 #endif
+        if(!hasTextureNorm16)
+        {
+            // ES3 has no core normalized 16-bit formats; they come from GL_EXT_texture_norm16
+            _pixelFormats[PF_L16].internalFormat = GL_NONE;
+            _pixelFormats[PF_SHORT_GR].internalFormat = GL_NONE;
+            _pixelFormats[PF_SHORT_RGB].internalFormat = GL_NONE;
+            _pixelFormats[PF_SHORT_RGBA].internalFormat = GL_NONE;
+        }
     }
 
     //-----------------------------------------------------------------------------

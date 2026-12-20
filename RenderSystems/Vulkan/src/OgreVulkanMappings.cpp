@@ -308,7 +308,7 @@ namespace Ogre
         //case PF_A8B8G8R8_SNORM:           return VK_FORMAT_R8G8B8A8_SNORM;
         //case PF_A8B8G8R8_SINT:            return VK_FORMAT_R8G8B8A8_SINT;
         case PF_FLOAT16_GR:            return VK_FORMAT_R16G16_SFLOAT;
-        //case PF_R16G16_UNORM:            return VK_FORMAT_R16G16_UNORM;
+        case PF_SHORT_GR:              return VK_FORMAT_R16G16_UNORM;
         case PF_R16G16_UINT:             return VK_FORMAT_R16G16_UINT;
         case PF_R16G16_SNORM:            return VK_FORMAT_R16G16_SNORM;
         case PF_R16G16_SINT:             return VK_FORMAT_R16G16_SINT;

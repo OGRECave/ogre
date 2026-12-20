@@ -540,6 +540,7 @@ namespace Ogre
         case PF_FLOAT32_R:      return DXGI_FORMAT_R32_FLOAT;
         case PF_FLOAT32_RGBA:   return DXGI_FORMAT_R32G32B32A32_FLOAT;
         case PF_SHORT_RGBA:     return DXGI_FORMAT_R16G16B16A16_UNORM;
+        case PF_SHORT_GR:       return DXGI_FORMAT_R16G16_UNORM;
         case PF_DXT1:           return DXGI_FORMAT_BC1_UNORM;
         case PF_DXT2:           return DXGI_FORMAT_BC1_UNORM;
         case PF_DXT3:           return DXGI_FORMAT_BC2_UNORM;
