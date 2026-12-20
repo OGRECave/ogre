@@ -43,6 +43,7 @@ THE SOFTWARE.
 #include "OgreSTBICodec.h"
 #include "OgreHighLevelGpuProgramManager.h"
 #include "OgreMeshManager.h"
+#include "OgrePatchMesh.h"
 #include "OgreMeshSerializer.h"
 #include "OgreMesh.h"
 #include "OgreSubMesh.h"
@@ -722,6 +723,29 @@ TEST_F(MeshTests, CloneKeepsBuildEdgesEnabled)
 
     auto clone = mesh->clone("noEdgesClone");
     EXPECT_FALSE(clone->getSubMesh(0)->isBuildEdgesEnabled());
+}
+
+TEST_F(MeshTests, PatchUpdateRefreshesBoundsAndIndexCount)
+{
+    VertexDeclaration* decl = HardwareBufferManager::getSingleton().createVertexDeclaration();
+    decl->addElement(0, 0, VET_FLOAT3, VES_POSITION);
+    float pts[9][3] = {};
+    for (int i = 0; i < 9; ++i)
+    {
+        pts[i][0] = i % 3;
+        pts[i][2] = i / 3;
+    }
+    auto patch = MeshManager::getSingleton().createBezierPatch("Patch", RGN_DEFAULT, pts, decl, 3, 3, 1, 1);
+    HardwareBufferManager::getSingleton().destroyVertexDeclaration(decl);
+    patch->load();
+    size_t fullIndexCount = patch->getSubMesh(0)->indexData->indexCount;
+
+    patch->setSubdivision(0);
+    pts[4][1] = 4;
+    patch->update(pts, 3, 3, 1, 1, PatchSurface::VS_FRONT);
+
+    EXPECT_EQ(patch->getSubMesh(0)->indexData->indexCount, fullIndexCount);
+    EXPECT_GE(patch->getBounds().getMaximum().y, 1);
 }
 
 typedef RootWithoutRenderSystemFixture SubMeshTests;
