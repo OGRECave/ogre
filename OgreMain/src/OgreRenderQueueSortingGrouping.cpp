@@ -355,7 +355,7 @@ namespace {
         }
         else if (mOrganisationMode & OM_PASS_GROUP)
         {
-            // cluster by submesh
+            // An instanced draw shares one submesh and one index buffer.
             for(auto& it : mGrouped)
             {
                 auto instanced = it.first->hasVertexProgram() && it.first->getVertexProgram()->isInstancingIncluded();
@@ -363,17 +363,20 @@ namespace {
                     continue;
 
                 // a sort instead of a map of lists, which allocated per SubMesh every frame
-                std::vector<std::pair<SubMesh*, Renderable*>> bySubMesh;
+                using Key = std::pair<SubMesh*, ushort>;
+                std::vector<std::pair<Key, Renderable*>> bySubMesh;
                 bySubMesh.reserve(it.second.size());
                 for (auto* rend : it.second)
                 {
                     // as dynamic_cast, without walking the class hierarchy: SubEntity is never derived from
                     auto subEntity = typeid(*rend) == typeid(SubEntity) ? static_cast<SubEntity*>(rend) : nullptr;
-                    bySubMesh.emplace_back(subEntity ? subEntity->getSubMesh() : 0, rend);
+                    Key key{};
+                    if (subEntity)
+                        key = {subEntity->getSubMesh(), subEntity->getParent()->getCurrentLodIndex()};
+                    bySubMesh.emplace_back(key, rend);
                 }
                 std::stable_sort(bySubMesh.begin(), bySubMesh.end(),
-                                 [](const std::pair<SubMesh*, Renderable*>& a,
-                                    const std::pair<SubMesh*, Renderable*>& b) { return a.first < b.first; });
+                                 [](const auto& a, const auto& b) { return a.first < b.first; });
                 for (size_t i = 0; i < bySubMesh.size(); i++)
                     it.second[i] = bySubMesh[i].second;
             }

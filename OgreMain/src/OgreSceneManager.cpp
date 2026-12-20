@@ -1343,7 +1343,7 @@ void SceneManager::SceneMgrQueuedRenderableVisitor::visit(const Pass* p, Rendera
 
     OgreGpuEventScope(mUsedPass->getParent()->getParent()->getName());
 
-    SubMesh* lastsm = 0;
+    std::pair<SubMesh*, ushort> last{};
     RenderableList instances;
 
     bool useInstancing = mUsedPass->hasVertexProgram() && mUsedPass->getVertexProgram()->isInstancingIncluded();
@@ -1358,20 +1358,21 @@ void SceneManager::SceneMgrQueuedRenderableVisitor::visit(const Pass* p, Rendera
         {
             if(auto se = dynamic_cast<SubEntity*>(r))
             {
-                if(lastsm == se->getSubMesh())
+                auto key = std::make_pair(se->getSubMesh(), se->getParent()->getCurrentLodIndex());
+                if (last == key)
                 {
                     instances.push_back(r);
                     continue;
                 }
 
-                // different SubMesh -> flush and restart instances
+                // A different submesh or LOD needs a different render operation.
                 if(!instances.empty())
                 {
                     targetSceneMgr->renderInstancedObject(instances, mUsedPass, scissoring, autoLights, manualLightList);
                     instances.clear();
                 }
 
-                lastsm = se->getSubMesh();
+                last = key;
                 instances.push_back(r);
                 continue;
             }
