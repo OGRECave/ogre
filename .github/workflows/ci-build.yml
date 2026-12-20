@@ -67,6 +67,7 @@ jobs:
         # run the python tests, they import the modules from the current directory
         python ../../Tests/Python/ogre_test.py
         python ../../Tests/Python/egl_srgb_test.py
+        python ../../Tests/Python/highpy_test.py
     - name: Tools Tests
       if: ${{ !cancelled() && steps.build.outcome == 'success' }}
       run: |

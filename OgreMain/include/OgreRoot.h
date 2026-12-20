@@ -670,9 +670,6 @@ namespace Ogre
             you should call this method to ensure that FrameListener objects are notified
             of frame events; processes like texture animation and particle systems rely on
             this.
-        @par
-            Calling this method also increments the frame number, which is
-            important for keeping some elements of the engine up to date.
         @note
             This method takes an event object as a parameter, so you can specify the times
             yourself. If you are happy for OGRE to automatically calculate the frame time
@@ -718,9 +715,6 @@ namespace Ogre
             you should call this method to ensure that FrameListener objects are notified
             of frame events; processes like texture animation and particle systems rely on
             this.
-        @par
-            Calling this method also increments the frame number, which is
-            important for keeping some elements of the engine up to date.
         @note
             This method calculates the frame timing information for you based on the elapsed
             time. If you want to specify elapsed times yourself you should call the other
@@ -733,11 +727,9 @@ namespace Ogre
 
             This method is only for internal use when you use OGRE's inbuilt rendering
             loop (Root::startRendering). However, if you run your own rendering loop then
-            you you may want to call this method too, although nothing in OGRE relies on this
-            particular event. Really if you're running your own rendering loop at
-            this level of detail then you can get the same effect as doing your
-            updates in a frameRenderingQueued callback by just calling
-            RenderWindow::update with the 'swapBuffers' option set to false.
+            call this after updating your render targets and before _fireFrameEnded().
+            This advances the frame number used to cache skeletal animation results.
+            If you swap buffers separately, call this before the swap.
         */
         bool _fireFrameRenderingQueued();
         /** Method for raising frame ended events.
