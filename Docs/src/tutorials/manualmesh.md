@@ -4,6 +4,8 @@ There are two ways to create your own mesh. The first way is to create a Ogre::M
 
 The second way is the high level Ogre::ManualObject interface. Instead of filling position and color buffers, you simply call the "position" and "colour" functions.
 
+For a complete example using NumPy arrays and CPU buffers, see @ref python-offline-mesh.
+
 # Using Manual Object
 
 @copydetails Ogre::ManualObject
