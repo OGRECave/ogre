@@ -43,16 +43,6 @@ THE SOFTWARE.
 
 namespace Ogre
 {
-    namespace
-    {
-        RTShader::SubRenderState* createShadowMapping(PSSMShadowCameraSetup* pssmSetup)
-        {
-            auto pssm = RTShader::ShaderGenerator::getSingleton().createSubRenderState(RTShader::SRS_SHADOW_MAPPING);
-            if (pssmSetup)
-                pssm->setParameter("split_points", pssmSetup->getSplitPoints());
-            return pssm;
-        }
-    }
     //---------------------------------------------------------------------
     TerrainMaterialGeneratorA::TerrainMaterialGeneratorA() :
         mLightmapEnabled(true),
@@ -90,7 +80,7 @@ namespace Ogre
         mMainRenderState.reset(new RenderState());
         mMainRenderState->setLightCount(1);
         mMainRenderState->addTemplateSubRenderStates(
-            {"TerrainTransform", "TerrainSurface", SRS_PER_PIXEL_LIGHTING, SRS_FOG});
+            {"TerrainTransform", "TerrainSurface", SRS_PER_PIXEL_LIGHTING, SRS_FOG, SRS_SHADOW_MAPPING});
     }
     //---------------------------------------------------------------------
     TerrainMaterialGeneratorA::~TerrainMaterialGeneratorA()
@@ -272,6 +262,8 @@ namespace Ogre
             if (mPSSM)
                 numShadowTextures = static_cast<uint8>(mPSSM->getSplitCount());
         }
+        // The shadow mapping stage checks this flag before adding its texture units.
+        mat->setReceiveShadows(numShadowTextures != 0);
         if (getRequiredLayers(terrain, numShadowTextures) > rsc->getNumTextureUnits())
         {
             setLayerNormalMappingEnabled(false);
@@ -294,21 +286,25 @@ namespace Ogre
 
         using namespace RTShader;
         auto mainRenderState = std::make_shared<TargetRenderState>();
-        auto tplRS = static_cast<TerrainMaterialGeneratorA*>(mParent)->getMainRenderState();
+        auto tplRS = mParent->getMainRenderState();
         mainRenderState->setLightCount(tplRS->getLightCount());
         mainRenderState->setHaveAreaLights(tplRS->haveAreaLights());
 
         if(auto surface = tplRS->getSubRenderState("TerrainSurface"))
             surface->setParameter("use_normal_mapping", std::to_string(mLayerNormalMappingEnabled));
 
+        auto shadow = tplRS->getSubRenderState(SRS_SHADOW_MAPPING);
         try
         {
-            RenderState shadowRS;
-            if(isShadowingEnabled(HIGH_LOD, terrain))
-                shadowRS.addTemplateSubRenderState(createShadowMapping(mPSSM));
+            if (shadow && mat->getReceiveShadows())
+            {
+                // Reset to one shadow map when switching away from PSSM.
+                static const PSSMShadowCameraSetup::SplitPointList singleMap = {0, 0};
+                const auto& splits = mPSSM ? mPSSM->getSplitPoints() : singleMap;
+                shadow->setParameter("split_points", std::vector<float>(splits.begin(), splits.end()));
+            }
 
             mainRenderState->link(*tplRS, pass, pass);
-            mainRenderState->link(shadowRS, pass, pass);
             auto surface = mainRenderState->getSubRenderState("TerrainSurface");
             OgreAssert(surface, "TerrainSurface SubRenderState not found");
             surface->setParameter("use_parallax_mapping", std::to_string(mLayerParallaxMappingEnabled));
@@ -341,12 +337,13 @@ namespace Ogre
             try
             {
                 lod1RenderState->link({"TerrainTransform", SRS_VERTEX_COLOUR, SRS_TEXTURING, SRS_FOG}, pass, pass);
-                if (isShadowingEnabled(LOW_LOD, terrain))
+                if (shadow && isShadowingEnabled(LOW_LOD, terrain))
                 {
                     // light count needed to enable PSSM3
                     lod1RenderState->setLightCount(1);
                     RenderState shadowRS;
-                    shadowRS.addTemplateSubRenderState(createShadowMapping(mPSSM));
+                    shadowRS.addTemplateSubRenderStates({SRS_SHADOW_MAPPING});
+                    shadowRS.getSubRenderState(SRS_SHADOW_MAPPING)->copyFrom(*shadow);
                     lod1RenderState->link(shadowRS, pass, pass);
                 }
                 lod1RenderState->acquirePrograms(pass);

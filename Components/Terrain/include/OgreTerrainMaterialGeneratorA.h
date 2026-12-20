@@ -66,6 +66,12 @@ namespace Ogre
         TerrainMaterialGeneratorA();
         virtual ~TerrainMaterialGeneratorA();
 
+        /** Template for the main terrain technique. Configure the shadow filter for both LODs with
+            @code
+            getMainRenderState()->getSubRenderState(RTShader::SRS_SHADOW_MAPPING)->setParameter("filter", "pcf16");
+            @endcode
+            Call _markChanged() after editing the template if materials have already been generated.
+        */
         RTShader::RenderState* getMainRenderState() const { return mMainRenderState.get(); }
 
         /** Shader model 2 profile target. 
