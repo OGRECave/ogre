@@ -18,11 +18,35 @@ spec.loader.exec_module(Ogre)
 import Ogre.HighPy as ohi
 
 
+def close_app():
+    ohi._ctx.closeApp()
+    ohi._ctx = None
+
+
 class HighPyTest(unittest.TestCase):
+    def test_shutdown_with_retained_shaders(self):
+        ohi.window_create("view", (64, 64))
+        self.addCleanup(close_app)
+        manager = Ogre.GpuProgramManager.getSingleton()
+        code = "#version 150\nvoid main() { gl_Position = vec4(0.0); }"
+        args = code, Ogre.GPT_VERTEX_PROGRAM, "glsl"
+        loaded = manager.loadFromString("loaded", Ogre.RGN_DEFAULT, *args)
+        Ogre.ResourceGroupManager.getSingleton().createResourceGroup("private", False)
+        prepared = manager.createProgramFromString("prepared", "private", *args)
+        prepared.createParameters()
+        self.assertTrue(loaded.isLoaded())
+        self.assertTrue(prepared.isPrepared())
+
+        # Keep both references until after the renderer has been destroyed.
+        self.doCleanups()
+        self.assertFalse(loaded.isLoaded())
+        self.assertFalse(prepared.isPrepared())
+        del loaded, prepared
+
     def test_animation_in_one_window(self):
         ohi.user_resource_locations.add(source / "Samples/Media/models")
         ohi.window_create("view", (160, 120))
-        self.addCleanup(ohi._ctx.closeApp)
+        self.addCleanup(close_app)
         ohi.window_create("other", (64, 64))
         Ogre.MaterialManager.getSingleton().create("Examples/Robot", Ogre.RGN_DEFAULT).setLightingEnabled(False)
         ohi.mesh_show("view", "robot.mesh", position=(0, -50, -180))

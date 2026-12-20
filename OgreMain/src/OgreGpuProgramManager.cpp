@@ -145,6 +145,21 @@ namespace {
         ResourceGroupManager::getSingleton()._unregisterResourceManager(mResourceType);
     }
     //---------------------------------------------------------------------------
+    void GpuProgramManager::removeAll()
+    {
+        OGRE_LOCK_AUTO_MUTEX;
+
+        // Detach programs from all groups before unloading them, since a
+        // high-level program may remove its assembler program on unload.
+        ResourceHandleMap programs;
+        programs.swap(mResourcesByHandle);
+        ResourceManager::removeAll();
+
+        // Materials can retain shaders beyond the lifetime of the renderer.
+        for (const auto& entry : programs)
+            entry.second->unload();
+    }
+    //---------------------------------------------------------------------------
     GpuProgramPtr GpuProgramManager::load(const String& name,
         const String& groupName, const String& filename, 
         GpuProgramType gptype, const String& syntaxCode)
