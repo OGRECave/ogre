@@ -20,23 +20,19 @@ Start with a battle-tested, flexible rendering backend that scales from embedded
 
 ## Instant Prototyping with Python
 
-Experience rapid prototyping with our high-level Python bindings ([HighPy](https://ogrecave.github.io/ogre/api/latest/namespace_python_1_1_high_py.html)). Get a PBR scene running in seconds:
+[HighPy](https://ogrecave.github.io/ogre/api/latest/working-with-numpy.html#python-highpy) sets up the renderer, scene and camera. Try the built-in cube without downloading any assets.
 
 ```python
 # pip install ogre-python
 import Ogre.HighPy as ohi
 
-# Create a window
 ohi.window_create("Ogre", window_size=(1280, 720))
+ohi.mesh_show("Ogre", "Prefab_Cube", position=(0, 0, -250))
+ohi.point_light("Ogre", position=(100, 150, 0))
 
-# Load a mesh (glTF 2.0, OBJ, or Ogre Mesh)
-ohi.mesh_show("Ogre", "DamagedHelmet.glb", position=(0, 0, -3))
-ohi.point_light("Ogre", position=(0, 10, 0))
-# Main Loop
-while ohi.window_draw("Ogre") != 27: # Press ESC to exit
+while ohi.window_draw("Ogre") != 27:  # Press Escape to exit
     pass
 ```
-
 
 ## Features
 

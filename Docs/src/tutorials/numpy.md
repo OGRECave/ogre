@@ -10,29 +10,39 @@ Additionally, %Ogre provides a high-level API called HighPy, designed for conven
 
 # HighPy: A High-Level API {#python-highpy}
 
-The HighPy module transforms %Ogre into a lightweight %Python renderer. As its name suggests, HighPy provides a high-level API that lets you get started quickly, even without extensive prior knowledge of the %Ogre internals.
+HighPy sets up OGRE for you. Each window has its own scene manager, camera and
+viewport. The following example renders one frame using OGRE's built-in cube.
 
-For instance, rendering a mesh is as simple as:
 ```py
 import Ogre.HighPy as ohi
 
-# Add the path to your mesh files
-ohi.user_resource_locations.add("your/meshes/path")
-
-# Create a window and display the mesh
-ohi.window_create("ohi_world", (800, 600))
-ohi.mesh_show("ohi_world", "DamagedHelmet.glb", position=(0, 0, -3))
-
-# Start the rendering loop
-while ohi.window_draw("ohi_world") != 27: pass
+ohi.window_create("view", (800, 600))
+ohi.mesh_show("view", "Prefab_Cube", position=(0, 0, -250))
+ohi.point_light("view", position=(100, 150, 0))
+ohi.window_draw("view")
+ohi.imwrite("preview.png", ohi.window_pixel_data("view"))
 ```
 
-Want to display a background image? It's just one line:
-```py
-ohi.imshow("ohi_world", "image.png")
-```
+On Linux with EGL, GL3+ and SDL, run this script without a display using
+`env -u DISPLAY -u WAYLAND_DISPLAY SDL_VIDEODRIVER=dummy python preview.py`.
+OGRE renders into an EGL pbuffer. The PNG example requires an image codec
+such as Codec_STBI.
 
-Integrating an ImGui-based user interface is also straightforward. Simply define a callback and enable ImGui for your window:
+## Working with the scene
+
+- **Load your own mesh.** Add `ohi.user_resource_locations.add("assets")` before
+  the first `window_create()`. Pass a resource name such as `"robot.mesh"` to
+  `mesh_show()`. The Assimp codec also loads glTF and OBJ.
+- **Use a calibrated camera.** Pass `ohi.AXES_ZFORWARD_YDOWN` to `window_create()`
+  for OpenCV coordinates and call `ohi.camera_intrinsics("view", K, (width, height))`.
+- **Work with images.** Use `ohi.imshow("view", image)` for a background image.
+  After drawing, `numpy.asarray(ohi.window_pixel_data("view"))` gives an RGB array.
+  To read a depth texture, enable its compositor with `window_compositor()`
+  and pass the compositor and texture names to `window_pixel_data()`.
+
+To add an interactive ImGui overlay, replace the draw and save calls above
+with the following code. HighPy calls `ui_callback()` each time it draws the
+window. Add your own widgets there.
 
 ```py
 import Ogre.ImGui as ImGui
@@ -40,10 +50,12 @@ import Ogre.ImGui as ImGui
 def ui_callback():
     ImGui.ShowDemoWindow()
 
-ohi.window_use_imgui("ohi_world", ui_callback)
+ohi.window_use_imgui("view", ui_callback)
+while ohi.window_draw("view") != 27:
+    pass
 ```
 
-For all details, please refer to the Python.HighPy module documentation.
+See Python.HighPy for the complete API and @ref python-numpy for buffer access.
 
 # NumPy Interoperability {#python-numpy}
 
