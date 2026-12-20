@@ -210,7 +210,8 @@ public:
     /**
     Get the fog mode the shaders of the given scheme were built for.
 
-    Unlike the active scene manager, this keeps the mode once a scene manager enabled it.
+    Managed schemes keep the mode once a scene manager enables it. Passes linked
+    directly outside an RTSS scheme use the active scene manager's fog mode.
     @param schemeName The scheme name to check.
     */
     FogMode getFogMode(const String& schemeName) const
@@ -218,7 +219,7 @@ public:
         if (auto scheme = getScheme(schemeName))
             return scheme->mFogMode;
 
-        return FOG_NONE;
+        return mActiveSceneMgr ? mActiveSceneMgr->getFogMode() : FOG_NONE;
     }
 
     /** 

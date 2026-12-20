@@ -119,6 +119,31 @@ TEST_F(RTShaderSystem, FogModeSharedBetweenSceneManagers)
     shaderGen.removeSceneManager(plain);
 }
 
+TEST_F(RTShaderSystem, FogWithoutManagedScheme)
+{
+    using namespace RTShader;
+    auto& shaderGen = ShaderGenerator::getSingleton();
+    auto mat = MaterialManager::getSingleton().create("TestMat", RGN_DEFAULT);
+    auto pass = mat->getTechnique(0)->getPass(0);
+    EXPECT_EQ(shaderGen.getFogMode(MSN_DEFAULT), FOG_NONE);
+
+    auto scene = mRoot->createSceneManager();
+    shaderGen.addSceneManager(scene);
+    scene->setFog(FOG_LINEAR, ColourValue::Black, 0, 10, 20);
+    EXPECT_EQ(shaderGen.getFogMode(MSN_DEFAULT), FOG_LINEAR);
+    EXPECT_EQ(shaderGen.getFogMode(MSN_SHADERGEN), FOG_NONE);
+
+    // Terrain links the fog stage directly into a pass on the default material scheme.
+    TargetRenderState target;
+    target.link({SRS_FOG}, pass, pass);
+    EXPECT_NE(target.getSubRenderState(SRS_FOG), nullptr);
+
+    pass->setFog(true, FOG_NONE);
+    target.link({SRS_FOG}, pass, pass);
+    EXPECT_EQ(target.getSubRenderState(SRS_FOG), nullptr);
+    shaderGen.removeSceneManager(scene);
+}
+
 TEST_F(RTShaderSystem, MaterialSerializer)
 {
     auto& shaderGen = RTShader::ShaderGenerator::getSingleton();
