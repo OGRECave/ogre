@@ -263,6 +263,13 @@ EXTENSION_MAPPING      = material=C++ compositor=C++ particle=C++ txt=Python gls
 
 MARKDOWN_SUPPORT       = YES
 
+# If IMPLICIT_DIR_DOCS is set to YES, a README.md file in a subdirectory is used
+# as the directory documentation instead of a page. We feed some plugin READMEs
+# to doxygen as regular pages, so this has to be disabled. Doxygen versions
+# before 1.13 ignore this option and already treated such files as pages.
+
+IMPLICIT_DIR_DOCS      = NO
+
 # When enabled doxygen tries to link words that correspond to documented classes,
 # or namespaces to their corresponding documentation. Such a link can be
 # prevented in individual cases by by putting a % sign in front of the word or
