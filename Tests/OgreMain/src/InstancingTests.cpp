@@ -170,3 +170,40 @@ TEST_F(Instancing, ReusedEntityStartsFresh) {
     EXPECT_EQ(reused->getMaxScaleCoef(), 1);
     EXPECT_TRUE(reused->getVisible());
 }
+
+#if !OGRE_NO_MESHLOD
+TEST_F(Instancing, GroupByMeshLod)
+{
+    auto scene = mRoot->createSceneManager();
+    auto camera = scene->createCamera("camera");
+    scene->getRootSceneNode()->attachObject(camera);
+    auto mat = MaterialManager::getSingleton().create("Instanced", "General");
+    auto pass = mat->getTechnique(0)->getPass(0);
+    auto program = GpuProgramManager::getSingleton().createProgram("InstancedVS", "General", "null", GPT_VERTEX_PROGRAM);
+    program->setInstancingIncluded(true);
+    pass->setGpuProgram(GPT_VERTEX_PROGRAM, program);
+
+    QueuedRenderableCollection queue;
+    queue.addOrganisationMode(QueuedRenderableCollection::OM_PASS_GROUP);
+    RenderableList objects;
+    for (ushort level : {1, 0, 1, 0})
+    {
+        auto entity = scene->createEntity("robot.mesh");
+        scene->getRootSceneNode()->createChildSceneNode()->attachObject(entity);
+        entity->setMeshLodBias(1, level, level);
+        entity->_notifyCurrentCamera(camera);
+        ASSERT_EQ(level, entity->getCurrentLodIndex());
+        objects.push_back(entity->getSubEntity(0));
+        queue.addRenderable(pass, objects.back());
+    }
+    struct Visitor : QueuedRenderableVisitor
+    {
+        RenderableList order;
+        void visit(RenderablePass*) override { FAIL(); }
+        void visit(const Pass*, RenderableList& rs) override { order = rs; }
+    } visitor;
+    queue.sort(camera);
+    queue.acceptVisitor(&visitor, QueuedRenderableCollection::OM_PASS_GROUP);
+    EXPECT_EQ((RenderableList{objects[1], objects[3], objects[0], objects[2]}), visitor.order);
+}
+#endif
