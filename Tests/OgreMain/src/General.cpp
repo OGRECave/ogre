@@ -414,10 +414,13 @@ TEST_F(SceneNodeTest, ManualObjectKeepsVertexRadius)
 TEST_F(SceneNodeTest, BillboardChainBoundingRadius)
 {
     BillboardChain* chain = mSceneMgr->createBillboardChain("chain");
+    EXPECT_EQ(chain->getBoundingRadius(), 0);
     chain->addChainElement(0, BillboardChain::Element(Vector3::ZERO, 0, 0, ColourValue::White, Quaternion::IDENTITY));
     chain->addChainElement(0, BillboardChain::Element(Vector3(-10, 10, 0), 0, 0, ColourValue::White, Quaternion::IDENTITY));
 
     EXPECT_FLOAT_EQ(chain->getBoundingRadius(), Vector3(-10, 10, 0).length());
+    chain->clearChain(0);
+    EXPECT_EQ(chain->getBoundingRadius(), 0);
 
     mSceneMgr->destroyMovableObject(chain);
 }
