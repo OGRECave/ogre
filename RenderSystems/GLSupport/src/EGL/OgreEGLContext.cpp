@@ -94,8 +94,6 @@ namespace Ogre {
         {
             OGRE_EXCEPT(Exception::ERR_RENDERINGAPI_ERROR, "Unable to obtain an EGLContext");
         }
-
-        setCurrent();
     }
     
 #if OGRE_PLATFORM == OGRE_PLATFORM_ANDROID

@@ -21,9 +21,9 @@ import Ogre.HighPy as ohi
 class HighPyTest(unittest.TestCase):
     def test_animation_in_one_window(self):
         ohi.user_resource_locations.add(source / "Samples/Media/models")
-        ohi.window_create("other", (64, 64))
         ohi.window_create("view", (160, 120))
         self.addCleanup(ohi._ctx.closeApp)
+        ohi.window_create("other", (64, 64))
         Ogre.MaterialManager.getSingleton().create("Examples/Robot", Ogre.RGN_DEFAULT).setLightingEnabled(False)
         ohi.mesh_show("view", "robot.mesh", position=(0, -50, -180))
         root = Ogre.Root.getSingleton()
