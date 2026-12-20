@@ -3,6 +3,20 @@
 # of this distribution and at https://www.ogre3d.org/licensing.
 # SPDX-License-Identifier: MIT
 
+"""! Render meshes and images with OGRE from Python.
+
+- Start with window_create(), mesh_show(), point_light() and window_draw().
+- Use camera_intrinsics() and AXES_ZFORWARD_YDOWN for OpenCV coordinates.
+- Display arrays with imshow(), read frames or compositor textures with
+  window_pixel_data() and save them with imwrite().
+- Add UI with window_use_imgui().
+
+Set user_resource_locations before creating the first window. Each window has
+its own scene and camera.
+
+For offline mesh export without a renderer, see Samples/Python/offline_mesh.py.
+"""
+
 import os
 import math
 import struct
@@ -157,10 +171,12 @@ user_resource_locations = set()
 
 def window_create(window_name: str, window_size, flags: int = AXES_ZBACKWARD_YUP):
     """!
-    create a window
+    Create a window with its own scene manager and camera.
+    Set user_resource_locations before the first call. For a built-in test
+    mesh, call mesh_show(window_name, "Prefab_Cube", position=(0, 0, -250)).
     @param window_name: name of the window
     @param window_size: size of the window in pixels
-    @param flags: window create options
+    @param flags: AXES_ZBACKWARD_YUP (default) or AXES_ZFORWARD_YDOWN (OpenCV)
     """
     if _ctx is None:
         _init_ogre(window_name, window_size)
@@ -226,7 +242,9 @@ def window_compositor(window_name: str, compositor_name: str):
 
 def window_pixel_data(window_name: str, compositor_name: str | None = None, texture_name: str | None = None, mrt_index: int = 0):
     """!
-    get the pixel data from the window or the active compositor
+    Read pixels after window_draw(). Use imwrite() to save the result or
+    numpy.asarray() to access it as an array. For a compositor texture,
+    pass the names of the active compositor and its output texture.
     @param window_name: name of the window
     @param compositor_name: name of the compositor
     @param texture_name: name of the texture
