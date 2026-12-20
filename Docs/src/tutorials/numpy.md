@@ -87,6 +87,19 @@ Now we can store the image to disk using pyplot.
 
 ![](numpy_final.png)
 
+# Export a mesh without a window {#python-offline-mesh}
+
+Run `Samples/Python/offline_mesh.py` to write `quad.mesh` using CPU buffers.
+The vertex declaration matches the three `float32` coordinates in each row.
+The index buffer holds one `uint16` per index, so two triangles need six entries.
+
+Ogre::HardwareBuffer::writeData accepts a writable, C-contiguous NumPy array
+directly. The offset and length are in bytes. Use `array.nbytes` for the length.
+Once the positions are in the buffer, `_updateBoundsFromVertexBuffers(False)`
+computes the box and the radius about the mesh origin without adding padding.
+
+@include Samples/Python/offline_mesh.py
+
 # Running Background Threads {#python-background-threads}
 
 By default, the Python bindings do not release the GIL (Global Interpreter Lock) during rendering.
