@@ -406,16 +406,7 @@ namespace Ogre {
 
             }
 
-            // Set the current radius
-            if (mAABB.isNull())
-            {
-                mRadius = 0.0f;
-            }
-            else
-            {
-                mRadius = Math::boundingRadiusFromAABB(mAABB);
-            }
-
+            mRadius = Math::boundingRadiusFromAABB(mAABB);
             mBoundsDirty = false;
         }
     }
