@@ -760,6 +760,11 @@ namespace Ogre
     //---------------------------------------------------------------------
     Real Math::boundingRadiusFromAABB(const AxisAlignedBox& aabb)
     {
+        if (aabb.isNull())
+            return 0.0f;
+        if (aabb.isInfinite())
+            return Math::POS_INFINITY;
+
         const Vector3& max = aabb.getMaximum();
         const Vector3& min = aabb.getMinimum();
 
@@ -773,6 +778,11 @@ namespace Ogre
 
     Real Math::boundingRadiusFromAABBCentered(const AxisAlignedBox& aabb)
     {
+        if (aabb.isNull())
+            return 0.0f;
+        if (aabb.isInfinite())
+            return Math::POS_INFINITY;
+
         const Vector3& max = aabb.getMaximum();
         const Vector3& min = aabb.getMinimum();
 

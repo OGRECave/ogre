@@ -1595,6 +1595,18 @@ TEST_F(ParticleSystemTests, BoundingRadiusFollowsBounds)
     mRoot->destroySceneManager(sceneMgr);
 }
 
+TEST(Math, BoundingRadiusFromAABB)
+{
+    AxisAlignedBox finite(Vector3(-1, -1, -1), Vector3(1, 1, 1));
+    EXPECT_FLOAT_EQ(Math::boundingRadiusFromAABB(finite), Vector3(1, 1, 1).length());
+    EXPECT_FLOAT_EQ(Math::boundingRadiusFromAABB(AxisAlignedBox::BOX_NULL), 0);
+    EXPECT_EQ(Math::boundingRadiusFromAABB(AxisAlignedBox::BOX_INFINITE), Math::POS_INFINITY);
+
+    EXPECT_FLOAT_EQ(Math::boundingRadiusFromAABBCentered(finite), Vector3(1, 1, 1).length());
+    EXPECT_FLOAT_EQ(Math::boundingRadiusFromAABBCentered(AxisAlignedBox::BOX_NULL), 0);
+    EXPECT_EQ(Math::boundingRadiusFromAABBCentered(AxisAlignedBox::BOX_INFINITE), Math::POS_INFINITY);
+}
+
 TEST(ConfigFile, MissingKeyReturnsDefault)
 {
     static char text[] = "b = 2\n";
