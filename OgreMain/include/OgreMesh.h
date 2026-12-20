@@ -388,23 +388,19 @@ namespace Ogre {
         /** Gets the radius used to inflate the bounding box around the bones. */
         Real getBoneBoundingRadius() const;
 
-        /** Manually set the bounding box for this Mesh.
+        /** Set the local bounding box and derive an origin-centered bounding sphere.
 
-            Calling this method is required when building manual meshes now, because OGRE can no longer 
-            update the bounds for you, because it cannot necessarily read vertex data back from 
-            the vertex buffers which this mesh uses (they very well might be write-only, and even
-            if they are not, reading data from a hardware buffer is a bottleneck).
-            @param bounds The axis-aligned bounding box for this mesh
-            @param pad If true, a certain padding will be added to the bounding box to separate it from the mesh
+            Use this when building a manual mesh if you already know the bounds or
+            the vertex buffers are write-only. For readable position data you can
+            instead call _updateBoundsFromVertexBuffers().
+            @param bounds The axis-aligned bounding box in mesh coordinates.
+            @param pad Expand both bounds by the MeshManager bounds padding factor.
         */
         void _setBounds(const AxisAlignedBox& bounds, bool pad = true);
 
-        /** Manually set the bounding radius. 
-
-            Calling this method is required when building manual meshes now, because OGRE can no longer 
-            update the bounds for you, because it cannot necessarily read vertex data back from 
-            the vertex buffers which this mesh uses (they very well might be write-only, and even
-            if they are not, reading data from a hardware buffer is a bottleneck).
+        /** Override the bounding sphere radius calculated by _setBounds() or
+            _updateBoundsFromVertexBuffers(). This is optional.
+            @param radius Must be at least the distance from the mesh origin to the farthest vertex.
         */
         void _setBoundingSphereRadius(Real radius);
 
@@ -421,20 +417,16 @@ namespace Ogre {
         */
         void _computeBoneBoundingRadius();
 
-        /** Automatically update the bounding radius and bounding box for this Mesh.
+        /** Compute the bounding box and origin-centered sphere from all vertex positions.
 
-        Calling this method is required when building manual meshes. However it is recommended to
-        use _setBounds and _setBoundingSphereRadius instead, because the vertex buffer may not have
-        a shadow copy in the memory. Reading back the buffer from video memory is very slow!
-        @param pad If true, a certain padding will be added to the bounding box to separate it from the mesh
+            Requires readable vertex buffers with float3 positions. Reading back
+            GPU buffers can be expensive. Use _setBounds() if the box is known.
+            @param pad Expand both bounds by the MeshManager bounds padding factor.
         */
         void _updateBoundsFromVertexBuffers(bool pad = false);
 
-        /** Calculates 
-
-        Calling this method is required when building manual meshes. However it is recommended to
-        use _setBounds and _setBoundingSphereRadius instead, because the vertex buffer may not have
-        a shadow copy in the memory. Reading back the buffer from video memory is very slow!
+        /** Calculate bounds from one set of readable float3 positions.
+            If updateOnly is true, extend the supplied box and radius.
         */
         void _calcBoundsFromVertexBuffer(VertexData* vertexData, AxisAlignedBox& outAABB, Real& outRadius, bool updateOnly = false);
         /** Sets the name of the skeleton this Mesh uses for animation.
