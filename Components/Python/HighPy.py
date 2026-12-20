@@ -177,10 +177,13 @@ def window_draw(window_name: str) -> int:
     """
     assert _ctx is not None, "call window_create first"
     assert window_name in _ctx.windows, f"no window named: {window_name}"
-    _ctx.pollEvents()
-
     window_data = _ctx.windows[window_name]
-    window_data.window.update()
+    # Run the frame callbacks for animation, but update only the requested window.
+    root = _ctx.getRoot()
+    if root._fireFrameStarted():  # Bites polls input here
+        window_data.window.update()
+        root._fireFrameRenderingQueued()  # advances the frame number used by skeletal animation
+        root._fireFrameEnded()
     ret = window_data.last_key
     window_data.last_key = 0
     return ret
