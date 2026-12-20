@@ -196,7 +196,11 @@ namespace Ogre {
 
         int width, height, components;
         const int size = static_cast<int>(contents.size());
-        const bool is16Bit = stbi_is_16_bit_from_memory((const uchar*)contents.data(), size) != 0;
+        bool is16Bit = stbi_is_16_bit_from_memory((const uchar*)contents.data(), size) != 0;
+
+        // there is no 16-bit luminance-alpha format, so grey + alpha is decoded with 8 bits
+        if (is16Bit && stbi_info_from_memory((const uchar*)contents.data(), size, &width, &height, &components))
+            is16Bit = components != 2;
 
         // stb_image always decodes to 8 bits unless explicitly asked for 16 bits
         void* pixelData = is16Bit
@@ -226,8 +230,7 @@ namespace Ogre {
                 format = is16Bit ? PF_L16 : PF_BYTE_L;
                 break;
             case 2:
-                // no dedicated 16-bit luminance-alpha format, use the 2-channel short format
-                format = is16Bit ? PF_SHORT_GR : PF_BYTE_LA;
+                format = PF_BYTE_LA;
                 break;
             case 3:
                 format = is16Bit ? PF_SHORT_RGB : PF_BYTE_RGB;
