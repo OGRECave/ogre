@@ -1744,6 +1744,7 @@ void SceneManager::renderInstancedObject(const RenderableList& rends, const Pass
 
     injectGlobalInstancingDeclaration(ro, mSchemeInstancingData);
 
+    mDestRenderSystem->setCurrentPassIterationCount(pass->getPassIterationCount());
     mDestRenderSystem->_render(ro);
 
     rends.front()->postRender(this, mDestRenderSystem);
