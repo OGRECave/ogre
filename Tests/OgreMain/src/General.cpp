@@ -1626,13 +1626,21 @@ TEST_F(ParticleSystemTests, BoundingRadiusFollowsBounds)
     ParticleSystemManager::getSingleton()._initialise();
     SceneManager* sceneMgr = mRoot->createSceneManager();
     ParticleSystem* ps = sceneMgr->createParticleSystem(1);
+    EXPECT_EQ(ps->getBoundingRadius(), 0);
+    ps->setBounds(AxisAlignedBox(Vector3(-3, -1, 0), Vector3(1, 4, 0)));
+    EXPECT_FLOAT_EQ(ps->getBoundingRadius(), 5);
     sceneMgr->getRootSceneNode()->attachObject(ps);
     ps->_update(0);
+    EXPECT_EQ(ps->getBoundingRadius(), 0);
 
     ps->createParticle()->mPosition = Vector3(50, 0, 0);
     ps->_update(0);
 
     EXPECT_FLOAT_EQ(ps->getBoundingRadius(), 50);
+    ps->setBoundsAutoUpdated(false, 1);
+    ps->setBounds(AxisAlignedBox(Vector3(0, -120, 0), Vector3::ZERO));
+    ps->_update(0);
+    EXPECT_FLOAT_EQ(ps->getBoundingRadius(), 130);
     mRoot->destroySceneManager(sceneMgr);
 }
 
