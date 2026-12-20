@@ -147,7 +147,7 @@ namespace Ogre {
     //-----------------------------------------------------------------------
     ParticleSystem::ParticleSystem() 
       : mAABB(),
-        mBoundingRadius(1.0f),
+        mBoundingRadius(0.0f),
         mBoundsAutoUpdate(true),
         mBoundsUpdateTime(10.0f),
         mUpdateRemainTime(0),
@@ -180,7 +180,7 @@ namespace Ogre {
     ParticleSystem::ParticleSystem(const String& name, const String& resourceGroup)
       : MovableObject(name),
         mAABB(),
-        mBoundingRadius(1.0f),
+        mBoundingRadius(0.0f),
         mBoundsAutoUpdate(true),
         mBoundsUpdateTime(10.0f),
         mUpdateRemainTime(0),
@@ -880,31 +880,14 @@ namespace Ogre {
                 mWorldAABB.setExtents(min, max);
             }
 
+            AxisAlignedBox localBounds(mWorldAABB);
+            if (!mLocalSpace)
+                localBounds.transform(mParentNode->_getFullTransform().inverse());
 
-            if (mLocalSpace)
-            {
-                if (mBoundsAutoUpdate)
-                    mAABB = mWorldAABB;
-                else
-                    // Merge calculated box with current AABB to preserve any user-set AABB
-                    mAABB.merge(mWorldAABB);
-            }
-            else
-            {
-                // We've already put particles in world space to decouple them from the
-                // node transform, so reverse transform back since we're expected to 
-                // provide a local AABB
-                AxisAlignedBox newAABB(mWorldAABB);
-                newAABB.transform(mParentNode->_getFullTransform().inverse());
-
-                if (mBoundsAutoUpdate)
-                    mAABB = newAABB;
-                else
-                    // Merge calculated box with current AABB to preserve any user-set AABB
-                    mAABB.merge(newAABB);
-            }
-
-            mBoundingRadius = Math::boundingRadiusFromAABB(mAABB);
+            // Preserve user-set bounds while accumulating the worst case.
+            if (!mBoundsAutoUpdate)
+                localBounds.merge(mAABB);
+            setBounds(localBounds);
 
             mParentNode->needUpdate();
 
@@ -1155,7 +1138,6 @@ namespace Ogre {
     {
         mAABB = aabb;
         mBoundingRadius = Math::boundingRadiusFromAABB(mAABB);
-
     }
     //-----------------------------------------------------------------------
     void ParticleSystem::setBoundsAutoUpdated(bool autoUpdate, Real stopIn)
