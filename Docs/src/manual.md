@@ -354,7 +354,8 @@ Each exporter has to be written specifically for the modeller in question, altho
 
 Full documentation for each exporter is provided along with the exporter itself, and there is a [selection of the currently supported modelling tools at OGRECave](https://github.com/OGRECave).
 
-<a name="autotoc_md32"></a> <!-- legacy anchor by tools of Ogre 14.2.5 and earlier -->
+<!-- legacy anchor by tools of Ogre 14.2.5 and earlier -->
+@htmlonly <a name="autotoc_md32"></a> @endhtmlonly
 ## Empty material names {#empty-material-names}
 
 All mesh files are required to have a material name set, otherwise most mesh tools will fail with an exception.
