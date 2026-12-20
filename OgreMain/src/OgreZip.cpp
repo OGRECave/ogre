@@ -46,6 +46,9 @@ namespace {
         return stream->read(buf, n);
     }
 
+    /// Maximum uncompressed size of a single zip entry in bytes
+    static constexpr size_t MAX_ENTRY_SIZE = size_t(512) << 20; // 512 MiB
+
     class ZipArchive : public Archive
     {
     protected:
@@ -224,15 +227,20 @@ namespace {
                             mz_zip_get_error_string(mz_zip_get_last_error(&mZipArchive)));
         }
 
+        if (stat.m_uncomp_size > MAX_ENTRY_SIZE)
+        {
+            OGRE_EXCEPT(Exception::ERR_INVALIDPARAMS,
+                        "zip entry exceeds maximum uncompressed size of " +
+                            StringConverter::toString(MAX_ENTRY_SIZE) + " bytes: " + lookUpFileName);
+        }
+
         // Construct & return stream
         size_t entrySize = stat.m_uncomp_size;
         size_t compSize  = stat.m_comp_size;
-        // repetitive log files have a typical ratio of ~50:1, XML 30:1, images 5:1
-        const size_t MAX_RATIO = 100;
-        if ((entrySize > 0 && (compSize == 0 || entrySize / compSize > MAX_RATIO)) || compSize > mStream->size())
+        if ((entrySize > 0 && compSize == 0) || compSize > mStream->size())
         {
             OGRE_EXCEPT(Exception::ERR_INVALIDPARAMS,
-                        "zip entry has suspicious compression ratio (possible decompression bomb): " + lookUpFileName);
+                        "zip entry has invalid compressed size: " + lookUpFileName);
         }
         auto ret = std::make_shared<MemoryDataStream>(lookUpFileName, entrySize, true, true);
 
