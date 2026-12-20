@@ -31,7 +31,8 @@ THE SOFTWARE.
 #include "OgreTerrain.h"
 #include "OgreTerrainQuadTreeNode.h"
 #include "OgreTerrainGroup.h"
-#include "OgreTerrainMaterialGenerator.h"
+#include "OgreTerrainMaterialGeneratorA.h"
+#include "OgreShaderGenerator.h"
 #include "OgreMaterialManager.h"
 #include "OgreWorkQueue.h"
 #include "OgreRay.h"
@@ -96,9 +97,21 @@ void TerrainTests::TearDown()
 {
     STBIImageCodec::shutdown();
     OGRE_DELETE mTerrainOpts;
+    RTShader::ShaderGenerator::destroy();
     OGRE_DELETE mRoot;
 }
 //--------------------------------------------------------------------------
+TEST_F(TerrainTests, shadowFilter)
+{
+    using namespace RTShader;
+    ASSERT_TRUE(ShaderGenerator::initialize());
+    TerrainMaterialGeneratorA generator;
+    auto shadow = generator.getMainRenderState()->getSubRenderState(SRS_SHADOW_MAPPING);
+    ASSERT_NE(shadow, nullptr);
+    EXPECT_TRUE(shadow->setParameter("filter", "pcf16"));
+    EXPECT_TRUE(shadow->setParameter("filter", "pcf4"));
+}
+
 TEST_F(TerrainTests, rayIntersectsAllAlignments)
 {
     const Terrain::Alignment aligns[] = {
