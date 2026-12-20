@@ -33,12 +33,17 @@ In case you need multiple Ogre::Entities of the plane, you should call Ogre::Man
 
 This time we are going to create a plane using the lower level Ogre::HardwareBuffer primitives.
 
-We start by creating a Mesh object. As this is a manual Mesh, we have to set the bounds of it explicitly.
+For this plane the bounds are known in advance. Ogre::Mesh::_setBounds sets the
+box and derives a sphere centered on the mesh origin. If you have readable
+position buffers, you can instead call Ogre::Mesh::_updateBoundsFromVertexBuffers
+after filling them. Both methods set the radius, so a separate call to
+Ogre::Mesh::_setBoundingSphereRadius is optional.
+
 ```cpp
 using namespace Ogre;
 
-        MeshPtr mesh = MeshManager::getSingleton().createManual(yourMeshName, RGN_DEFAULT);
-        mesh->_setBounds(AxisAlignedBox({-100,-100,0}, {100,100,0});
+MeshPtr mesh = MeshManager::getSingleton().createManual(yourMeshName, RGN_DEFAULT);
+mesh->_setBounds(AxisAlignedBox({-100,-100,0}, {100,100,0}));
 ```
 
 Next we define what should end up in our vertex and index buffer. We will store all data interleaved in one buffer. This typically has some advantages due to cache coherency and also is what ManualObject does automatically for us.
