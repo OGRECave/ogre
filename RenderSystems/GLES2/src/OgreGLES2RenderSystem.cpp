@@ -1364,7 +1364,7 @@ namespace Ogre {
 
         if(hasMinGLVersion(3, 0)) {
             gl2ext_to_gl3core();
-            GLES2PixelUtil::useSizedFormats();
+            GLES2PixelUtil::useSizedFormats(checkExtension("GL_EXT_texture_norm16"));
         }
 
         LogManager::getSingleton().logMessage("**************************************");

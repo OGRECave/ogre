@@ -40,7 +40,7 @@ namespace Ogre {
     {
         public:
             /// use sized pixel formats. (to be used with GLES3)
-            static void useSizedFormats();
+            static void useSizedFormats(bool hasTextureNorm16 = false);
 
             /** Takes the OGRE pixel format and returns the appropriate GL one
                 @returns a GLenum describing the format, or 0 if there is no exactly matching 

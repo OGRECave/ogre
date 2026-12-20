@@ -78,9 +78,9 @@ namespace Ogre
         case PF_FLOAT32_RGBA:           return MTLPixelFormatRGBA32Float;
         case PF_FLOAT16_GR:             return MTLPixelFormatRG16Float;
         case PF_FLOAT32_GR:             return MTLPixelFormatRG32Float;
-        case PF_SHORT_RGBA:             return MTLPixelFormatRGBA16Snorm;
-        case PF_SHORT_GR:               return MTLPixelFormatRG16Snorm;
-        case PF_SHORT_RGB:              return MTLPixelFormatRGBA16Snorm;
+        case PF_SHORT_RGBA:             return MTLPixelFormatRGBA16Unorm;
+        case PF_SHORT_GR:               return MTLPixelFormatRG16Unorm;
+        case PF_SHORT_RGB:              return MTLPixelFormatRGBA16Unorm;
 #if OGRE_PLATFORM == OGRE_PLATFORM_APPLE_IOS
         case PF_PVRTC_RGB2:             return !isGamma ? MTLPixelFormatPVRTC_RGB_2BPP  : MTLPixelFormatPVRTC_RGB_2BPP_sRGB;
         case PF_PVRTC_RGBA2:            return !isGamma ? MTLPixelFormatPVRTC_RGBA_2BPP : MTLPixelFormatPVRTC_RGBA_2BPP_sRGB;
