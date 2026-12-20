@@ -194,16 +194,25 @@ namespace Ogre {
         auto image = any_cast<Image*>(output);
         String contents = input->getAsString();
 
-        int width, height, components;
+        const uchar* data = reinterpret_cast<const uchar*>(contents.data());
         const int size = static_cast<int>(contents.size());
-        const bool is16Bit = stbi_is_16_bit_from_memory((const uchar*)contents.data(), size) != 0;
+        const bool is16Bit = stbi_is_16_bit_from_memory(data, size) != 0;
+
+        int width = 0, height = 0;
+        int sourceComponents = 0;
+        const bool hasInfo = stbi_info_from_memory(data, size, &width, &height, &sourceComponents) != 0;
+
+        // OGRE has no 16-bit luminance-alpha format, so expand 16-bit grey + alpha to RGBA16
+        const bool expand16BitLA = is16Bit && hasInfo && sourceComponents == 2;
+        const int requestedComponents = expand16BitLA ? 4 : 0;
 
         // stb_image always decodes to 8 bits unless explicitly asked for 16 bits
+        int components = 0;
         void* pixelData = is16Bit
-            ? static_cast<void*>(stbi_load_16_from_memory((const uchar*)contents.data(), size,
-                                                          &width, &height, &components, 0))
-            : static_cast<void*>(stbi_load_from_memory((const uchar*)contents.data(), size,
-                                                       &width, &height, &components, 0));
+            ? static_cast<void*>(stbi_load_16_from_memory(data, size, &width, &height,
+                                                          &components, requestedComponents))
+            : static_cast<void*>(stbi_load_from_memory(data, size, &width, &height,
+                                                       &components, 0));
 
         if (!pixelData)
         {
@@ -219,27 +228,16 @@ namespace Ogre {
                         StringUtil::format("Image has invalid dimensions: %dx%d", width, height));
         }
 
-        PixelFormat format = PF_UNKNOWN;
-        switch( components )
+        const int outputComponents = expand16BitLA ? 4 : components;
+        if (outputComponents < 1 || outputComponents > 4)
         {
-            case 1:
-                format = is16Bit ? PF_L16 : PF_BYTE_L;
-                break;
-            case 2:
-                // no dedicated 16-bit luminance-alpha format, use the 2-channel short format
-                format = is16Bit ? PF_SHORT_GR : PF_BYTE_LA;
-                break;
-            case 3:
-                format = is16Bit ? PF_SHORT_RGB : PF_BYTE_RGB;
-                break;
-            case 4:
-                format = is16Bit ? PF_SHORT_RGBA : PF_BYTE_RGBA;
-                break;
-            default:
-                stbi_image_free(pixelData);
-                OGRE_EXCEPT(Exception::ERR_INVALIDPARAMS, "Only 1..4 channels supported");
-                break;
+            stbi_image_free(pixelData);
+            OGRE_EXCEPT(Exception::ERR_INVALIDPARAMS, "Only 1..4 channels supported");
         }
+
+        static const PixelFormat byteFormats[] = {PF_BYTE_L, PF_BYTE_LA, PF_BYTE_RGB, PF_BYTE_RGBA};
+        static const PixelFormat shortFormats[] = {PF_L16, PF_SHORT_GR, PF_SHORT_RGB, PF_SHORT_RGBA};
+        const PixelFormat format = (is16Bit ? shortFormats : byteFormats)[outputComponents - 1];
         
         image->loadDynamicImage(static_cast<uchar*>(pixelData), width, height, 1, format, true);
     }

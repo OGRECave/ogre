@@ -24,7 +24,12 @@ pub extern "C" fn rs_image_decode(
     let ext_str = unsafe { CStr::from_ptr(ext).to_str().unwrap() };
     let format = image::ImageFormat::from_extension(ext_str).unwrap();
 
-    let img = image::load_from_memory_with_format(slice, format).unwrap();
+    let mut img = image::load_from_memory_with_format(slice, format).unwrap();
+
+    if img.color() == image::ColorType::La16 {
+        // OGRE has no 16-bit luminance-alpha format, so expand it to RGBA16
+        img = image::DynamicImage::ImageRgba16(img.into_rgba16());
+    }
 
     unsafe {
         *width = img.width();

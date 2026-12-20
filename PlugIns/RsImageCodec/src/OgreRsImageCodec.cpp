@@ -165,8 +165,8 @@ void RsImageCodec::decode(const DataStreamPtr& input, const Any& output) const
         format = PF_L16;
         break;
     case La16:
-        // no dedicated 16-bit luminance-alpha format, use the 2-channel short format
-        format = PF_SHORT_GR;
+        // rs_image_decode expands 16-bit luminance-alpha to RGBA16
+        format = PF_SHORT_RGBA;
         break;
     case Rgb16:
         format = PF_SHORT_RGB;
