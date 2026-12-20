@@ -46,8 +46,17 @@ namespace {
         return stream->read(buf, n);
     }
 
-    /// Maximum uncompressed size of a single zip entry in bytes
-    static constexpr size_t MAX_ENTRY_SIZE = size_t(512) << 20; // 512 MiB
+    /// Maximum uncompressed size of a single zip entry in bytes.
+    /// Can be overridden with the OGRE_ZIP_MAX_ENTRY_SIZE environment variable.
+    static size_t getMaxZipEntrySize()
+    {
+        const size_t defaultSize = size_t(512) << 20; // 512 MiB
+#if OGRE_PLATFORM != OGRE_PLATFORM_WINRT
+        if (const char* val = getenv("OGRE_ZIP_MAX_ENTRY_SIZE"))
+            return StringConverter::parseSizeT(val, defaultSize);
+#endif
+        return defaultSize;
+    }
 
     class ZipArchive : public Archive
     {
@@ -227,11 +236,12 @@ namespace {
                             mz_zip_get_error_string(mz_zip_get_last_error(&mZipArchive)));
         }
 
-        if (stat.m_uncomp_size > MAX_ENTRY_SIZE)
+        const size_t maxEntrySize = getMaxZipEntrySize();
+        if (stat.m_uncomp_size > maxEntrySize)
         {
             OGRE_EXCEPT(Exception::ERR_INVALIDPARAMS,
                         "zip entry exceeds maximum uncompressed size of " +
-                            StringConverter::toString(MAX_ENTRY_SIZE) + " bytes: " + lookUpFileName);
+                            StringConverter::toString(maxEntrySize) + " bytes: " + lookUpFileName);
         }
 
         // Construct & return stream
