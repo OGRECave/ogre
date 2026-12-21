@@ -69,6 +69,10 @@ namespace Ogre {
 
         // Build patch with new control points
         mSurface.build(vbuf, 0, sm->indexData->indexBuffer, 0);
+        sm->indexData->indexCount = mSurface.getCurrentIndexCount();
+
+        this->_setBounds(mSurface.getBounds(), true);
+        this->_setBoundingSphereRadius(mSurface.getBoundingSphereRadius());
     }
     //-----------------------------------------------------------------------
     void PatchMesh::setSubdivision(Real factor)
