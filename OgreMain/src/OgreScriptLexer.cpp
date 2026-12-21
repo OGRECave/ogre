@@ -121,6 +121,13 @@ namespace Ogre {
                     lexeme = c;
                     state = VAR;
                 }
+                else if(c == openbrace || c == closebrace)
+                {
+                    // Emit braces as standalone tokens, even when followed by a word
+                    lexeme = c;
+                    setToken(lexeme, line, tokens);
+                    lexeme.clear();
+                }
                 else if(isNewline(c))
                 {
                     lexeme = c;
