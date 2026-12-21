@@ -55,6 +55,7 @@ namespace Ogre {
     private:
         void bindSurfaceImpl(size_t attachment, RenderTexture *target) override;
         void unbindSurfaceImpl(size_t attachment) override;
+        void updateSurfaceProperties();
         std::unique_ptr<GLFrameBufferObjectCommon> fbo;
     };
 

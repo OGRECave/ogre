@@ -47,18 +47,24 @@ namespace Ogre {
         assert(fbobj);
         fbo->setRenderTargetPool(mDepthBufferPoolId);
         fbo->bindSurface(attachment, fbobj->getSurface(0));
-
-        // Set width and height
-        mWidth = fbo->getWidth();
-        mHeight = fbo->getHeight();
-        mFSAA = fbo->getFSAA();
+        updateSurfaceProperties();
     }
 
     void GLMultiRenderTarget::unbindSurfaceImpl(size_t attachment)
     {
         fbo->unbindSurface(attachment);
+        updateSurfaceProperties();
+    }
 
-        // Set width and height
+    void GLMultiRenderTarget::updateSurfaceProperties()
+    {
+        // FBO dimensions are only defined while attachment zero is bound.
+        if (!fbo->getSurface(0).buffer)
+        {
+            mWidth = mHeight = mFSAA = 0;
+            return;
+        }
+
         mWidth = fbo->getWidth();
         mHeight = fbo->getHeight();
         mFSAA = fbo->getFSAA();
