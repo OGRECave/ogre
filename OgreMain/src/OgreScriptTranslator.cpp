@@ -43,6 +43,8 @@ THE SOFTWARE.
 #include "OgreGpuProgramUsage.h"
 
 namespace Ogre{
+    static const size_t MAX_ANIM_TEXTURE_FRAMES = 1024;
+
     using ResourceType = ProcessResourceNameScriptCompilerEvent::ResourceType;
     static String processResourceName(ScriptCompiler* compiler, ResourceType type, const String& name)
     {
@@ -2489,7 +2491,15 @@ namespace Ogre{
                             Real val2;
                             if(nframes && getValue(*i0, val0) && getValue(*i2, val2))
                             {
-                                mUnit->setAnimatedTextureName(processResourceName(compiler, ResourceType::TEXTURE, val0), nframes, val2);
+                                if (nframes > MAX_ANIM_TEXTURE_FRAMES)
+                                {
+                                    compiler->addError(*prop, "anim_texture frame count exceeds maximum of " +
+                                                                   StringConverter::toString(MAX_ANIM_TEXTURE_FRAMES));
+                                }
+                                else
+                                {
+                                    mUnit->setAnimatedTextureName(processResourceName(compiler, ResourceType::TEXTURE, val0), nframes, val2);
+                                }
                             }
                             else
                             {
@@ -2516,8 +2526,16 @@ namespace Ogre{
                                     ++j;
                                 }
 
-                                processResourceNames(compiler, ResourceType::TEXTURE, names);
-                                mUnit->setAnimatedTextureName(names, duration);
+                                if (names.size() > MAX_ANIM_TEXTURE_FRAMES)
+                                {
+                                    compiler->addError(*prop, "anim_texture frame count exceeds maximum of " +
+                                                                   StringConverter::toString(MAX_ANIM_TEXTURE_FRAMES));
+                                }
+                                else
+                                {
+                                    processResourceNames(compiler, ResourceType::TEXTURE, names);
+                                    mUnit->setAnimatedTextureName(names, duration);
+                                }
                             }
                             else
                             {
