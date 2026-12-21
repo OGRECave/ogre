@@ -589,6 +589,9 @@ namespace Ogre
         bool allLayers = buffer->getParentTexture()->getUsage() & TU_TARGET_ALL_LAYERS;
 
         RTVDesc.Format = buffer->getParentTexture()->getShaderResourceViewDesc().Format;
+        mHwGamma = RTVDesc.Format == DXGI_FORMAT_R8G8B8A8_UNORM_SRGB ||
+                   RTVDesc.Format == DXGI_FORMAT_B8G8R8A8_UNORM_SRGB ||
+                   RTVDesc.Format == DXGI_FORMAT_B8G8R8X8_UNORM_SRGB;
         switch(buffer->getParentTexture()->getShaderResourceViewDesc().ViewDimension)
         {
         case D3D11_SRV_DIMENSION_BUFFER:
