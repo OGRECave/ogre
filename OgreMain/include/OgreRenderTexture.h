@@ -64,7 +64,7 @@ namespace Ogre
         at once. Surfaces can be bound and unbound at will, as long as the following constraints
         are met:
         - All bound surfaces have the same size
-        - All bound surfaces have the same bit depth
+        - Colour attachments have compatible bit depths for the render system
         - Target 0 is bound
     */
     class _OgreExport MultiRenderTarget: public RenderTarget
@@ -76,9 +76,8 @@ namespace Ogre
             @param attachment   0 .. mCapabilities->getNumMultiRenderTargets()-1
             @param target       RenderTexture to bind.
 
-            It does not bind the surface and fails with an exception (ERR_INVALIDPARAMS) if:
-            - Not all bound surfaces have the same size
-            - Not all bound surfaces have the same internal format 
+            For shader-readable scene depth, bind colour at slot 0 and a @c PF_DEPTH
+            render texture at slot 1. Sample the depth texture in a later pass.
         */
         void bindSurface(size_t attachment, RenderTexture *target);
 

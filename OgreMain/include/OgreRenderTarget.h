@@ -109,6 +109,10 @@ namespace Ogre {
         //Returns the pool ID this RenderTarget should query from. @see DepthBuffer
         uint16 getDepthBufferPool() const { return mDepthBufferPoolId; }
 
+        /** Return the attached DepthBuffer, if any.
+            To sample scene depth in a shader, bind a @c PF_DEPTH texture via
+            MultiRenderTarget::bindSurface or use a @ref compositor-texture "compositor texture".
+        */
         DepthBuffer* getDepthBuffer() const { return mDepthBuffer; }
 
         //Returns false if couldn't attach

@@ -347,7 +347,8 @@ The number of slices in the texture. This is only relevant for @c 2d_array textu
 @param PixelFormat
 The Ogre::PixelFormat of the render texture. This affects how much memory it will take, what colour channels will be available, and what precision you will have within those channels.
 You can in fact repeat this element if you wish. If you do so, that means that this render texture becomes a Multiple Render Target (MRT), when the GPU writes to multiple textures at once.
-If you use a depth format here, the texture will be used as the depth attachment instead of the depth-buffer. Use the MRT format to specify both the depth and the colour attachments.
+For shader-readable depth, declare `texture scene target_width target_height PF_BYTE_RGBA PF_DEPTH16`.
+Sample the depth attachment with `input 1 scene 1` in a later pass. See `DoF` in `Examples.compositor`.
 
 
 @param pooled
@@ -389,7 +390,8 @@ Example: texture rt1 target\_width target\_height PF\_FLOAT32\_RGB
 Example : texture mrt\_output target\_width target\_height PF\_FLOAT16\_RGBA PF\_FLOAT16\_RGBA chain\_scope
 
 @note
-It is imperative that if you use MRT that the shaders that render to it render to ALL the targets. Not doing so can cause undefined results. It is also important to note that although you can use different pixel formats for each target in a MRT, each one should have the same total bit depth since most cards do not support independent bit depths. If you try to use this feature on cards that do not support the number of MRTs you’ve asked for, the technique will be skipped (so you ought to write a fallback technique).
+Write a shader output for each colour attachment. Depth is written automatically when enabled.
+Some devices require matching colour bit depths. Provide a fallback for unsupported MRT counts.
 
 
 <a name="compositor_005ftexture_005fref"></a><a name="texture_005fref"></a>
