@@ -642,7 +642,7 @@ namespace Ogre
         size_t mTempVertexSize;
         /// System-memory buffer whilst we establish the size required
         uint32* mTempIndexBuffer;
-        /// System memory allocation size, in bytes
+        /// Requested index count before allocation, then buffer size in bytes
         size_t mTempIndexSize;
         /// Current declaration vertex size
         size_t mDeclSize;
