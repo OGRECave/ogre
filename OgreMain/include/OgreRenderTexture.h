@@ -66,6 +66,8 @@ namespace Ogre
         - All bound surfaces have the same size
         - Colour attachments have compatible bit depths for the render system
         - Target 0 is bound
+
+        isHardwareGammaEnabled() is true if any bound colour surface uses sRGB writes.
     */
     class _OgreExport MultiRenderTarget: public RenderTarget
     {
@@ -88,6 +90,7 @@ namespace Ogre
             if (attachment < mBoundSurfaces.size())
                 mBoundSurfaces[attachment] = 0;
             unbindSurfaceImpl(attachment);
+            updateHwGamma();
         }
 
         using RenderTarget::copyContentsToMemory;
@@ -115,7 +118,14 @@ namespace Ogre
         /// Implementation of unbindSurface, must be provided
         virtual void unbindSurfaceImpl(size_t attachment) = 0;
 
-
+    private:
+        void updateHwGamma()
+        {
+            // Compositors may request gamma on depth textures too.
+            mHwGamma = std::any_of(mBoundSurfaces.begin(), mBoundSurfaces.end(), [](const RenderTexture* rt) {
+                return rt && rt->isHardwareGammaEnabled() && !PixelUtil::isDepth(rt->suggestPixelFormat());
+            });
+        }
     };
     /** @} */
     /** @} */

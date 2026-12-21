@@ -79,6 +79,7 @@ namespace Ogre
         mBoundSurfaces[attachment] = target;
 
         bindSurfaceImpl(attachment, target);
+        updateHwGamma();
     }
 
     //-----------------------------------------------------------------------------
