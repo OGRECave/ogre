@@ -638,7 +638,7 @@ namespace Ogre
         bool mTempVertexPending;
         /// System-memory buffer whilst we establish the size required
         char* mTempVertexBuffer;
-        /// System memory allocation size, in bytes
+        /// Requested vertex count before allocation, then buffer size in bytes
         size_t mTempVertexSize;
         /// System-memory buffer whilst we establish the size required
         uint32* mTempIndexBuffer;
