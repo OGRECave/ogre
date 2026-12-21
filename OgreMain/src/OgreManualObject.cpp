@@ -38,7 +38,7 @@ namespace Ogre {
 ManualObject::ManualObject(const String& name)
     : MovableObject(name), mBufferUsage(HBU_GPU_ONLY), mCurrentSection(0),
       mCurrentUpdating(false), mFirstVertex(true), mTempVertexPending(false), mTempVertexBuffer(0),
-      mTempVertexSize(TEMP_INITIAL_VERTEX_SIZE), mTempIndexBuffer(0),
+      mTempVertexSize(0), mTempIndexBuffer(0),
       mTempIndexSize(TEMP_INITIAL_INDEX_SIZE), mDeclSize(0), mEstVertexCount(0), mEstIndexCount(0),
       mTexCoordIndex(0), mRadius(0), mAnyIndexed(false), mEdgeList(0), mUseIdentityProjection(false),
       mUseIdentityView(false), mKeepDeclarationOrder(false)
@@ -73,22 +73,22 @@ ManualObject::ManualObject(const String& name)
         OGRE_FREE(mTempIndexBuffer, MEMCATEGORY_GEOMETRY);
         mTempVertexBuffer = 0;
         mTempIndexBuffer = 0;
-        mTempVertexSize = TEMP_INITIAL_VERTEX_SIZE;
+        mTempVertexSize = 0;
         mTempIndexSize = TEMP_INITIAL_INDEX_SIZE;
     }
     //-----------------------------------------------------------------------------
     void ManualObject::resizeTempVertexBufferIfNeeded(size_t numVerts)
     {
-        // Calculate byte size
-        // Use decl if we know it by now, otherwise default size to pos/norm/texcoord*2
-        size_t newSize = (mFirstVertex ? TEMP_VERTEXSIZE_GUESS : mDeclSize) * numVerts;
+        // Before allocation, mTempVertexSize holds the estimated vertex count.
+        if (!mTempVertexBuffer)
+            numVerts = std::max(numVerts, mTempVertexSize);
 
-        if(newSize <= mTempVertexSize && mTempVertexBuffer) {
+        size_t newSize = mDeclSize * numVerts;
+        if (mTempVertexBuffer && newSize <= mTempVertexSize)
             return;
-        }
 
         // init or increase to at least double current
-        newSize = std::max(newSize, mTempVertexBuffer ? mTempVertexSize*2 : mTempVertexSize);
+        newSize = std::max(newSize, mTempVertexBuffer ? mTempVertexSize * 2 : TEMP_INITIAL_VERTEX_SIZE);
 
         // copy old data
         char* tmp = mTempVertexBuffer;
@@ -126,7 +126,11 @@ ManualObject::ManualObject(const String& name)
     //-----------------------------------------------------------------------------
     void ManualObject::estimateVertexCount(uint32 vcount)
     {
-        resizeTempVertexBufferIfNeeded(vcount);
+        // Only the hardware buffer estimate persists across sections.
+        if (mTempVertexBuffer)
+            resizeTempVertexBufferIfNeeded(vcount);
+        else
+            mTempVertexSize = vcount;
         mEstVertexCount = vcount;
     }
     //-----------------------------------------------------------------------------
