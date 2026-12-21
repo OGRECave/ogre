@@ -39,7 +39,7 @@ ManualObject::ManualObject(const String& name)
     : MovableObject(name), mBufferUsage(HBU_GPU_ONLY), mCurrentSection(0),
       mCurrentUpdating(false), mFirstVertex(true), mTempVertexPending(false), mTempVertexBuffer(0),
       mTempVertexSize(0), mTempIndexBuffer(0),
-      mTempIndexSize(TEMP_INITIAL_INDEX_SIZE), mDeclSize(0), mEstVertexCount(0), mEstIndexCount(0),
+      mTempIndexSize(0), mDeclSize(0), mEstVertexCount(0), mEstIndexCount(0),
       mTexCoordIndex(0), mRadius(0), mAnyIndexed(false), mEdgeList(0), mUseIdentityProjection(false),
       mUseIdentityView(false), mKeepDeclarationOrder(false)
 {
@@ -74,7 +74,7 @@ ManualObject::ManualObject(const String& name)
         mTempVertexBuffer = 0;
         mTempIndexBuffer = 0;
         mTempVertexSize = 0;
-        mTempIndexSize = TEMP_INITIAL_INDEX_SIZE;
+        mTempIndexSize = 0;
     }
     //-----------------------------------------------------------------------------
     void ManualObject::resizeTempVertexBufferIfNeeded(size_t numVerts)
@@ -88,7 +88,10 @@ ManualObject::ManualObject(const String& name)
             return;
 
         // init or increase to at least double current
-        newSize = std::max(newSize, mTempVertexBuffer ? mTempVertexSize * 2 : TEMP_INITIAL_VERTEX_SIZE);
+        if (mTempVertexBuffer)
+            newSize = std::max(newSize, mTempVertexSize * 2);
+        else if (mTempVertexSize == 0) // no estimate given
+            newSize = std::max(newSize, TEMP_INITIAL_VERTEX_SIZE);
 
         // copy old data
         char* tmp = mTempVertexBuffer;
@@ -104,14 +107,20 @@ ManualObject::ManualObject(const String& name)
     //-----------------------------------------------------------------------------
     void ManualObject::resizeTempIndexBufferIfNeeded(size_t numInds)
     {
+        // Before allocation, mTempIndexSize holds the estimated index count.
+        if (!mTempIndexBuffer)
+            numInds = std::max(numInds, mTempIndexSize);
+
         size_t newSize = numInds * sizeof(uint32);
 
-        if(newSize <= mTempIndexSize && mTempIndexBuffer) {
+        if (mTempIndexBuffer && newSize <= mTempIndexSize)
             return;
-        }
 
         // init or increase to at least double current
-        newSize = std::max(newSize, mTempIndexBuffer ? mTempIndexSize*2 : mTempIndexSize);
+        if (mTempIndexBuffer)
+            newSize = std::max(newSize, mTempIndexSize * 2);
+        else if (mTempIndexSize == 0) // no estimate given
+            newSize = std::max(newSize, TEMP_INITIAL_INDEX_SIZE);
 
         numInds = newSize / sizeof(uint32);
         uint32* tmp = mTempIndexBuffer;
@@ -136,7 +145,11 @@ ManualObject::ManualObject(const String& name)
     //-----------------------------------------------------------------------------
     void ManualObject::estimateIndexCount(uint32 icount)
     {
-        resizeTempIndexBufferIfNeeded(icount);
+        // Only the hardware buffer estimate persists across sections.
+        if (mTempIndexBuffer)
+            resizeTempIndexBufferIfNeeded(icount);
+        else
+            mTempIndexSize = icount;
         mEstIndexCount = icount;
     }
     //-----------------------------------------------------------------------------
