@@ -904,6 +904,8 @@ namespace Ogre {
                     mAABB.merge(newAABB);
             }
 
+            mBoundingRadius = Math::boundingRadiusFromAABB(mAABB);
+
             mParentNode->needUpdate();
 
             if (mRenderer)

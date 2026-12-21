@@ -1579,6 +1579,22 @@ TEST_F(ParticleSystemTests, SelfAssignmentKeepsSettings)
     EXPECT_EQ(ps.getRenderer()->getParameter("billboard_type"), "oriented_self");
 }
 
+TEST_F(ParticleSystemTests, BoundingRadiusFollowsBounds)
+{
+    ControllerManager controllerMgr;
+    ParticleSystemManager::getSingleton()._initialise();
+    SceneManager* sceneMgr = mRoot->createSceneManager();
+    ParticleSystem* ps = sceneMgr->createParticleSystem(1);
+    sceneMgr->getRootSceneNode()->attachObject(ps);
+    ps->_update(0);
+
+    ps->createParticle()->mPosition = Vector3(50, 0, 0);
+    ps->_update(0);
+
+    EXPECT_FLOAT_EQ(ps->getBoundingRadius(), 50);
+    mRoot->destroySceneManager(sceneMgr);
+}
+
 TEST(ConfigFile, MissingKeyReturnsDefault)
 {
     static char text[] = "b = 2\n";
