@@ -259,29 +259,39 @@ namespace Ogre {
     unsigned short Serializer::readChunk(const DataStreamPtr& stream)
     {
         size_t pos = stream->tell();
-        unsigned short id;
+        size_t size = stream->size();
+        bool completeHeader = pos <= size && size - pos >= calcChunkHeaderSize();
+
+        unsigned short id = 0;
         readShorts(stream, &id, 1);
-        
         readInts(stream, &mCurrentstreamLen, 1);
 
-        if (!stream->eof())
+        if (!completeHeader)
         {
-            // chunk size cant be smaller than the header size, and must fit within the stream
-            if (mCurrentstreamLen < calcChunkHeaderSize())
+            // preserve eof state of the stream, but do not expose stale values
+            mCurrentstreamLen = 0;
+            if (pos < size)
+                OGRE_EXCEPT(Exception::ERR_INTERNAL_ERROR, "Truncated chunk header");
+            return 0;
+        }
+
+        // chunk size cant be smaller than the header size, and must fit within the stream.
+        // validate even if the header ends at the end of the stream, otherwise an oversized
+        // chunk length would remain unchecked and could be used to size allocations.
+        if (mCurrentstreamLen < calcChunkHeaderSize())
+            OGRE_EXCEPT(Exception::ERR_INTERNAL_ERROR, "Corrupt chunk length");
+
+        if (mCurrentstreamLen > size - pos)
+        {
+            if (mReportChunkErrors)
                 OGRE_EXCEPT(Exception::ERR_INTERNAL_ERROR, "Corrupt chunk length");
 
-            if (pos + mCurrentstreamLen > stream->size())
-            {
-                if (mReportChunkErrors)
-                    OGRE_EXCEPT(Exception::ERR_INTERNAL_ERROR, "Corrupt chunk length");
-
-                // legacy exporters wrote chunk sizes that do not match the data they wrote.
-                // all reads are still bounded by the stream, so just clamp the chunk end.
-                LogManager::getSingleton().stream(LML_WARNING)
-                    << "Chunk " << id << " in '" << stream->getName()
-                    << "' extends past the end of the stream, clamping to stream size";
-                mCurrentstreamLen = static_cast<uint32>(stream->size() - pos);
-            }
+            // legacy exporters wrote chunk sizes that do not match the data they wrote.
+            // all reads are still bounded by the stream, so just clamp the chunk end.
+            LogManager::getSingleton().stream(LML_WARNING)
+                << "Chunk " << id << " in '" << stream->getName()
+                << "' extends past the end of the stream, clamping to stream size";
+            mCurrentstreamLen = static_cast<uint32>(size - pos);
         }
 
 #if OGRE_SERIALIZER_VALIDATE_CHUNKSIZE
