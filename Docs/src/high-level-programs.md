@@ -150,7 +150,7 @@ layout(binding = 0) uniform sampler2D diffuseMap;
 uniform sampler2D diffuseMap;
 ```
 
-@note as we cannot always detect the presence of explicit binding, you should add the `has_sampler_binding true` option to the program definition, so your locations are not overriden
+@note as we cannot always detect the presence of explicit binding, you should add the `has_sampler_binding true` option to the program definition, so your locations are not overridden
 
 Binding the sampler in material script is done as:
 
@@ -916,7 +916,7 @@ In general, you have to do the following changes compared to regular GLSL:
 - Add the `#include <OgreUnifiedShader.h>` directive at the top of the file
 - Use the `MAIN_PARAMETERS` and `MAIN_DECLARATION` directives instead of `void main()`
 - Use the `IN`/ `OUT` macros to specify non-uniform parameters that are passed to the main function.
-- Wrap the uniform paramters in the `OGRE_UNIFORMS` macro
+- Wrap the uniform parameters in the `OGRE_UNIFORMS` macro
 - Declare Samplers with `SAMPLER2D/3D/CUBE/..` macros instead of `sampler2D/3D/Cube/..`
 - Use `mtxFromRows` / `mtxFromCols` to construct matrices from vectors
 - Use the HLSL style `mul` instead of `*` to multiply matrices
