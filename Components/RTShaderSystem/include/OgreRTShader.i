@@ -29,6 +29,10 @@
 %ignore Ogre::RTShader::ShaderGenerator::createShaderBasedTechnique(const String&, const String&, const String&, bool);
 %ignore Ogre::RTShader::ShaderGenerator::removeShaderBasedTechnique(const String&, const String&, const String&);
 %template(RenderStateCreateOrRetrieveResult) std::pair<Ogre::RTShader::RenderState*, bool>;
+#ifdef SWIGPYTHON
+// Only ShaderGenerator::destroy() deletes the singleton. Let -builtin free the wrapper.
+%unrefobject Ogre::RTShader::ShaderGenerator { }
+#endif
 %include "OgreShaderGenerator.h"
 %include "OgreShaderRenderState.h"
 %include "OgreShaderExLayeredBlending.h"
