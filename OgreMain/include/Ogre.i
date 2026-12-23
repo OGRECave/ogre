@@ -1184,6 +1184,11 @@ PTR_TRAITS(Ogre::Texture)
     %ignore Ogre::SubEntity::getIndexDataStartIndex;
     %ignore Ogre::SubEntity::setIndexDataEndIndex;
     %ignore Ogre::SubEntity::getIndexDataEndIndex;
+#ifdef SWIGPYTHON
+    // Entity owns its SubEntities. With a private destructor, SWIG -builtin
+    // otherwise uses BadDealloc, which leaks even non-owning Python wrappers.
+    %unrefobject Ogre::SubEntity { }
+#endif
     %include "OgreSubEntity.h"
     %ignore Ogre::ParticleSystemRenderer::_createVisualData;
     %ignore Ogre::ParticleSystemRenderer::_destroyVisualData;
