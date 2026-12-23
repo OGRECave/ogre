@@ -1222,6 +1222,10 @@ PTR_TRAITS(Ogre::Texture)
     %template(SubEntityList) std::vector<Ogre::SubEntity*>;
     PTR_TRAITS(Ogre::Entity)
 %template(EntitySet) std::set<Ogre::Entity*>;
+#ifdef SWIGPYTHON
+    // SceneManager owns the Entity. Let -builtin free the Python wrapper.
+    %unrefobject Ogre::Entity { }
+#endif
     %include "OgreEntity.h"
     %ignore Ogre::SubEntity::getAttachedObjectIterator;
     %ignore Ogre::SubEntity::setIndexDataStartIndex;

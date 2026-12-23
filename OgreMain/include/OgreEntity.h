@@ -67,9 +67,9 @@ namespace Ogre {
         relationship between SubEntity instances and the SubMesh instances
         associated with the Mesh the Entity is based on.
 
-        Entity and SubEntity classes are never created directly. Use the
-        createEntity method of the SceneManager (passing a model name) to
-        create one.
+        Use SceneManager::createEntity to create an Entity and
+        SceneManager::destroyEntity to destroy it. The Entity owns its
+        SubEntities.
 
         Entities are included in the scene by associating them with a
         SceneNode, using the @ref SceneNode::attachObject method.
@@ -94,6 +94,7 @@ namespace Ogre {
         /** Private constructor - specify name (the usual constructor used).
         */
         Entity( const String& name, const MeshPtr& mesh);
+        ~Entity() override;
 
         /** The Mesh that this Entity is based on.
         */
@@ -361,10 +362,6 @@ namespace Ogre {
             bool isVisible(void) const override;
         };
     public:
-        /** Default destructor.
-        */
-        ~Entity();
-
         /** Gets the Mesh that this Entity is based on.
         */
         const MeshPtr& getMesh(void) const;
