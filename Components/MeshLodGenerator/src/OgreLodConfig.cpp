@@ -35,6 +35,8 @@ LodConfig::Advanced::Advanced() :
     useBackgroundQueue(false),
             useCompression(true),
             useVertexNormals(true),
+            preventPunchingHoles(false),
+            preventBreakingLines(false),
             outsideWeight(0.0),
             outsideWalkAngle(0.0)
 {
