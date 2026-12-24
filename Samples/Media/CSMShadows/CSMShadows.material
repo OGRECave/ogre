@@ -1,9 +1,8 @@
 // CASTER pass
-vertex_program ShadowCasterVP cg hlsl
+vertex_program ShadowCasterVP glsl hlsl cg
 {
-    source pssm.cg
-    entry_point shadow_caster_vs
-    target vs_3_0 arbvp1
+    source CSMShadowCaster.vert
+    target vs_4_0 vs_3_0 arbvp1
 
     default_params
     {
@@ -11,11 +10,10 @@ vertex_program ShadowCasterVP cg hlsl
     }
 }
 
-fragment_program ShadowCasterFP cg hlsl
+fragment_program ShadowCasterFP glsl hlsl cg
 {
-    source pssm.cg
-    entry_point shadow_caster_ps
-    target ps_3_0 arbfp1
+    source CSMShadowCaster.frag
+    target ps_4_0 ps_3_0 arbfp1
 }
 
 material CSMShadows/Caster
@@ -36,17 +34,16 @@ material CSMShadows/Caster
 }
 
 // RECEIVER pass
-vertex_program ShadowReceiverVP cg hlsl
+vertex_program ShadowReceiverVP glsl hlsl cg
 {
-    source ShadowReceiver.cg
-    entry_point main_vp
-    target vs_3_0 arbvp1
+    source CSMShadowReceiver.vert
+    target vs_4_0 vs_3_0 arbvp1
 
     default_params
     {
         param_named_auto worldViewProj worldviewproj_matrix
-        param_named_auto worldMat world_matrix
-        param_named_auto texMatrix0 texture_viewproj_matrix 0
+        param_named_auto worldIT inverse_transpose_world_matrix
+        param_named_auto texWorldViewProj texture_worldviewproj_matrix 0
     }
 }
 
@@ -55,11 +52,10 @@ shared_params params_shadowMatrixScaleBias
     // filled by code
 }
 
-fragment_program ShadowReceiverFP cg hlsl
+fragment_program ShadowReceiverFP glsl hlsl cg
 {
-    source ShadowReceiver.cg
-    entry_point main_fp
-    target ps_3_0 arbfp1
+    source CSMShadowReceiver.frag
+    target ps_4_0 ps_3_0 arbfp1
 
     default_params
     {
@@ -69,10 +65,10 @@ fragment_program ShadowReceiverFP cg hlsl
 
         shared_params_ref params_shadowMatrixScaleBias
 
-        param_named fixedDepthBias float4 0.0005, 0.001, 0.001, 0.003;
-        param_named gradientScaleBias float4 0.0005, 0.001, 0.001, 0.003;
-        param_named shadowFadeDist float 500;
-        param_named shadowMaxDist float 6000;
+        param_named fixedDepthBias float4 0.0005 0.001 0.001 0.003
+        param_named gradientScaleBias float4 0.0005 0.001 0.001 0.003
+        param_named shadowFadeDist float 500
+        param_named shadowMaxDist float 6000
     }
 }
 

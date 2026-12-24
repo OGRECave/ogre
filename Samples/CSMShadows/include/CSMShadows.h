@@ -27,6 +27,7 @@ public:
     {
         mSceneMgr->removeShadowTextureListener(mGpuConstants.get());
         mGpuConstants.reset();
+        MeshManager::getSingleton().remove("CSMShadows/Plane", RGN_DEFAULT);
     }
 
     enum {
@@ -36,6 +37,7 @@ public:
     void testCapabilities(const Ogre::RenderSystemCapabilities* caps) override
     {
         requireMaterial("CSMShadows/Rockwall");
+        requireMaterial("CSMShadows/Athene");
     }
 
     void setupContent() override
@@ -99,13 +101,12 @@ private:
         MovablePlane plane("*mPlane");
         plane.normal = Vector3::UNIT_Y;
         plane.d = 107 * scale;
-        MeshManager::getSingleton().createPlane(
-            "MyPlane", RGN_DEFAULT, plane, 6000, 6000, 50, 50, true,
-            1, 25.0f / scale, 25.0f / scale, Vector3::UNIT_Z);
-        Entity* pPlaneEnt = mSceneMgr->createEntity("plane", "MyPlane");
-        pPlaneEnt->setMaterialName("CSMShadows/Rockwall");
-        pPlaneEnt->setCastShadows(false);
-        mSceneMgr->getRootSceneNode()->createChildSceneNode()->attachObject(pPlaneEnt);
+        MeshManager::getSingleton().createPlane("CSMShadows/Plane", RGN_DEFAULT, plane, 6000, 6000, 50, 50, true, 1,
+                                                25.0f / scale, 25.0f / scale, Vector3::UNIT_Z);
+        Entity* planeEntity = mSceneMgr->createEntity("plane", "CSMShadows/Plane");
+        planeEntity->setMaterialName("CSMShadows/Rockwall");
+        planeEntity->setCastShadows(false);
+        mSceneMgr->getRootSceneNode()->createChildSceneNode()->attachObject(planeEntity);
     }
 
     void setupLights()
@@ -123,6 +124,19 @@ private:
 
     void setupShadows()
     {
+        // GLSL before 4.20 and monolithic programs need explicit sampler assignments.
+        for (auto name : {"CSMShadows/Athene", "CSMShadows/Rockwall"})
+        {
+            auto mat = MaterialManager::getSingleton().getByName(name);
+            auto params = mat->getTechnique(0)->getPass(0)->getFragmentProgramParameters();
+            if (params->_findNamedConstantDefinition("shadowTexture0", false))
+            {
+                for (int i = 0; i < NUM_CASCADES; ++i)
+                    params->setNamedConstant("shadowTexture" + StringConverter::toString(i), i + 1);
+                params->setNamedConstant("jitterMapUnit", NUM_CASCADES + 1);
+            }
+        }
+
         // Scene manager shadow settings
         mSceneMgr->setShadowTechnique(SHADOWTYPE_TEXTURE_MODULATIVE_INTEGRATED);
         mSceneMgr->setShadowCasterRenderBackFaces(false);
