@@ -170,6 +170,68 @@ TEST_F(MeshLodTests, VertexStart)
     }
 }
 //--------------------------------------------------------------------------
+/// loses the previous contents when locked with HBL_DISCARD, as D3D11 does
+class DiscardingBuffer : public DefaultHardwareBuffer
+{
+public:
+    using DefaultHardwareBuffer::DefaultHardwareBuffer;
+    void* lock(size_t offset, size_t length, LockOptions options) override
+    {
+        void* data = DefaultHardwareBuffer::lock(offset, length, options);
+        if (options == HBL_DISCARD)
+            memset(data, 0xCD, length);
+        return data;
+    }
+};
+
+class DiscardingBufferManager : public DefaultHardwareBufferManagerBase
+{
+public:
+    HardwareIndexBufferPtr createIndexBuffer(HardwareIndexBuffer::IndexType type, size_t numIndexes,
+                                             HardwareBuffer::Usage usage, bool useShadowBuffer) override
+    {
+        return std::make_shared<HardwareIndexBuffer>(
+            this, type, numIndexes, new DiscardingBuffer(HardwareIndexBuffer::indexSize(type) * numIndexes));
+    }
+};
+//--------------------------------------------------------------------------
+TEST_F(MeshLodTests, EmptySubMeshes)
+{
+    DiscardingBufferManager bufferManager;
+    mMesh->setHardwareBufferManager(&bufferManager);
+    // building it would read the vertices at the generated indices
+    mMesh->freeEdgeList();
+
+    for (bool useCompression : {false, true})
+    {
+        LodConfig config;
+        setTestLodConfig(config);
+        // the small submeshes have no triangles left in both levels
+        config.levels.clear();
+        config.createGeneratedLodLevel(10, 0.9);
+        config.createGeneratedLodLevel(9, 0.95);
+        config.advanced.useCompression = useCompression;
+        MeshLodGenerator::getSingleton().generateLodLevels(config);
+
+        size_t dummyCount = 0;
+        for (auto subMesh : mMesh->getSubMeshes())
+        {
+            EXPECT_EQ(subMesh->mLodFaceList.size(), config.levels.size());
+            for (auto lod : subMesh->mLodFaceList)
+            {
+                std::vector<uint16> indices(lod->indexCount);
+                lod->indexBuffer->readData(lod->indexStart * sizeof(uint16), indices.size() * sizeof(uint16),
+                                           indices.data());
+                EXPECT_LT(*std::max_element(indices.begin(), indices.end()), subMesh->vertexData->vertexCount);
+                dummyCount += indices == std::vector<uint16>{0, 0, 0};
+            }
+        }
+        EXPECT_GT(dummyCount, 0u);
+    }
+
+    mMesh->setHardwareBufferManager(nullptr);
+}
+//--------------------------------------------------------------------------
 void MeshLodTests::blockedWaitForLodGeneration(const MeshPtr& mesh)
 {
     bool success = false;

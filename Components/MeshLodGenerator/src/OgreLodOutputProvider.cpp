@@ -144,6 +144,10 @@ namespace Ogre
 
             createSubMeshLodIndexData(i, lodIndex, indexBuffer, 0, indexBuffer->getNumIndexes());
 
+            // If empty, there is nothing to write and HBL_DISCARD would lose the "dummy" triangle.
+            if (indexCount == 0)
+                continue;
+
             data->mIndexBufferInfoList[i].buf.pshort = (unsigned short*) indexBuffer->lock(HardwareBuffer::HBL_DISCARD);
 
             lockedBuffers.push_back(indexBuffer);
@@ -217,10 +221,15 @@ namespace Ogre
             assert(data->mIndexBufferInfoList[i].prevIndexCount >= data->mIndexBufferInfoList[i].indexCount);
             assert(data->mIndexBufferInfoList[i].prevIndexCount >= data->mIndexBufferInfoList[i].prevOnlyIndexCount);
 
-            HardwareIndexBufferPtr indexBuffer = createIndexBuffer(data->mIndexBufferInfoList[i].indexCount + data->mIndexBufferInfoList[i].prevOnlyIndexCount);
-            lockedBuffers.push_back(indexBuffer);
+            size_t totalIndexCount = data->mIndexBufferInfoList[i].indexCount + data->mIndexBufferInfoList[i].prevOnlyIndexCount;
+            HardwareIndexBufferPtr indexBuffer = createIndexBuffer(totalIndexCount);
 
-            data->mIndexBufferInfoList[i].buf.pshort = (unsigned short*) indexBuffer->lock(HardwareBuffer::HBL_DISCARD);
+            // If empty, there is nothing to write and HBL_DISCARD would lose the "dummy" triangle.
+            if (totalIndexCount != 0)
+            {
+                lockedBuffers.push_back(indexBuffer);
+                data->mIndexBufferInfoList[i].buf.pshort = (unsigned short*) indexBuffer->lock(HardwareBuffer::HBL_DISCARD);
+            }
 
             // Set up one Lod
             size_t indexCount = std::max<size_t>(data->mIndexBufferInfoList[i].prevIndexCount, 3u);
