@@ -413,10 +413,10 @@ namespace Ogre {
             // OGRE_CHECK_GL_ERROR(glGetIntegerv(GL_MAX_COMPUTE_WORK_GROUP_INVOCATIONS, &workgroupInvocations));
         }
 
-        if (checkExtension("GL_NV_mesh_shader"))
-        {
+        if (mDrawMeshTasksEXT || mDrawMeshTasksNV)
             rsc->setCapability(RSC_MESH_PROGRAM);
-        }
+        if (mDrawMeshTasksEXT)
+            rsc->setCapability(RSC_GL_EXT_MESH_SHADER);
 
         if (hasMinGLVersion(4, 1) || checkExtension("GL_ARB_get_program_binary"))
         {
@@ -1058,9 +1058,14 @@ namespace Ogre {
         {
             OgreAssert(op.indexData, "indexData required for mesh shader");
 
-            typedef void (APIENTRYP PFNGLDRAWMESHTASKSNVPROC) (GLuint first, GLuint count);
-            auto glDrawMeshTasksNV = (PFNGLDRAWMESHTASKSNVPROC)mGLSupport->getProcAddress("glDrawMeshTasksNV");
-            OGRE_CHECK_GL_ERROR(glDrawMeshTasksNV(0, op.indexData->indexCount));
+            if (mDrawMeshTasksEXT)
+            {
+                OGRE_CHECK_GL_ERROR(mDrawMeshTasksEXT(op.indexData->indexCount, 1, 1));
+            }
+            else
+            {
+                OGRE_CHECK_GL_ERROR(mDrawMeshTasksNV(0, op.indexData->indexCount));
+            }
         }
         else if (op.useIndexes)
         {
@@ -1773,5 +1778,14 @@ namespace Ogre {
             log << str << " ";
             mExtensionList.insert(str);
         }
+
+        mDrawMeshTasksEXT = nullptr;
+        mDrawMeshTasksNV = nullptr;
+        if (checkExtension("GL_EXT_mesh_shader"))
+            mDrawMeshTasksEXT =
+                reinterpret_cast<decltype(mDrawMeshTasksEXT)>(mGLSupport->getProcAddress("glDrawMeshTasksEXT"));
+        if (!mDrawMeshTasksEXT && checkExtension("GL_NV_mesh_shader"))
+            mDrawMeshTasksNV =
+                reinterpret_cast<decltype(mDrawMeshTasksNV)>(mGLSupport->getProcAddress("glDrawMeshTasksNV"));
     }
 }

@@ -1,6 +1,6 @@
 #version 450
 
-#ifndef VULKAN
+#if !defined(VULKAN) && !defined(OGRE_EXT_MESH_SHADER)
 #extension GL_NV_mesh_shader : require
 #define gl_MeshVerticesEXT gl_MeshVerticesNV
 #define SetMeshOutputsEXT(verts, prims) gl_PrimitiveCountNV = (prims)
@@ -42,7 +42,7 @@ float data[] = {
 #else
 //![vertexbuffer]
 // buffer at index 0, which is expected to contain float data
-layout(binding = 3) readonly buffer VertexDataIn
+layout(std430, binding = 3) readonly buffer VertexDataIn
 {
     float data[];
 };
@@ -64,7 +64,7 @@ void main()
         v_out[i].color = vec3(data[i * 8 + 6], data[i * 8 + 7], sin(mod((t + frac) * 3.14, 3.14)));
     }
 
-#ifdef VULKAN
+#if defined(VULKAN) || defined(OGRE_EXT_MESH_SHADER)
     gl_PrimitiveTriangleIndicesEXT[0] = uvec3(0, 1, 2);
     gl_PrimitiveTriangleIndicesEXT[1] = uvec3(0, 2, 3);
 #else

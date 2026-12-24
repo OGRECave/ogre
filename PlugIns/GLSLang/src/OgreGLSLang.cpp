@@ -5,6 +5,7 @@
 
 #include "OgreGLSLangProgramManager.h"
 #include "OgreRoot.h"
+#include "OgreRenderSystem.h"
 
 #include "OgreLogManager.h"
 
@@ -398,8 +399,12 @@ void GLSLangProgram::prepareImpl()
     String defines = appendBuiltinDefines(mPreprocessorDefines);
     String preamble = "#extension GL_GOOGLE_cpp_style_line_directive: enable\n";
 
+    const bool meshStage = mType == GPT_MESH_PROGRAM || mType == GPT_TASK_PROGRAM;
     if(mSyntaxCode == "spirv")
         preamble += "#define VULKAN 100\n";
+    else if(meshStage && mSyntaxCode == "gl_spirv" &&
+            Root::getSingleton().getRenderSystem()->getCapabilities()->hasCapability(RSC_GL_EXT_MESH_SHADER))
+        preamble += "#define OGRE_EXT_MESH_SHADER 1\n";
 
     for (auto def : parseDefines(defines))
     {
@@ -423,15 +428,11 @@ void GLSLangProgram::prepareImpl()
     if(mSyntaxCode == "gl_spirv")
         shader.setEnvClient(glslang::EShClientOpenGL, glslang::EShTargetOpenGL_450);
     else if(mSyntaxCode == "spirv")
-    {
-        shader.setEnvClient(glslang::EShClientVulkan, glslang::EShTargetVulkan_1_0);
+        shader.setEnvClient(glslang::EShClientVulkan,
+                            meshStage ? glslang::EShTargetVulkan_1_2 : glslang::EShTargetVulkan_1_0);
 
-        if(mType == GPT_MESH_PROGRAM || mType == GPT_TASK_PROGRAM)
-        {
-            shader.setEnvClient(glslang::EShClientVulkan, glslang::EShTargetVulkan_1_2);
-            shader.setEnvTarget(glslang::EShTargetSpv, glslang::EShTargetSpv_1_4);
-        }
-    }
+    if(meshStage)
+        shader.setEnvTarget(glslang::EShTargetSpv, glslang::EShTargetSpv_1_4);
 
     // minimal version is 430 for explicit uniform location, but we use latest to get all features
     if (!shader.parse(&DefaultTBuiltInResource, 460, false, EShMsgSpvRules))

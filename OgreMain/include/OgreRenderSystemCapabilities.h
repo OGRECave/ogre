@@ -208,6 +208,8 @@ namespace Ogre
         RSC_DEBUG = OGRE_CAPS_VALUE(CAPS_CATEGORY_GL, 4),
         /// RS can map driver buffer storage directly instead of using a shadow buffer
         RSC_MAPBUFFER = OGRE_CAPS_VALUE(CAPS_CATEGORY_GL, 5),
+        /// Mesh and task shaders use GL_EXT_mesh_shader instead of GL_NV_mesh_shader
+        RSC_GL_EXT_MESH_SHADER = OGRE_CAPS_VALUE(CAPS_CATEGORY_GL, 6),
 
         // deprecated caps, all aliasing to RSC_VERTEX_PROGRAM
         /// @deprecated assume present
