@@ -46,6 +46,11 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
 
   global_init();
 
+  // Limit the size of entries we inflate. The production default (512 MiB) is
+  // large enough that a single crafted archive can exceed the fuzzing timeout
+  // while decompressing entries, especially when several files are opened.
+  setenv("OGRE_ZIP_MAX_ENTRY_SIZE", "1048576", 1);
+
   Ogre::String name = "fuzz.zip";
   g_zipFactory->addEmbbeddedFile(name, data, size, nullptr);
 
