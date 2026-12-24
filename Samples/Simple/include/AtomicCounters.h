@@ -18,9 +18,10 @@ same license as the rest of the engine.
 using namespace Ogre;
 using namespace OgreBites;
 
-class _OgreSampleClassExport Sample_AtomicCounters : public SdkSample
+/// Visualise fragment execution order over a fixed number of pixels.
+class _OgreSampleClassExport Sample_AtomicCounters : public SdkSample, private Ogre::Viewport::Listener
 {
- public:
+public:
     Sample_AtomicCounters()
     {
         mInfo["Title"] = "Atomic Counters";
@@ -44,14 +45,38 @@ class _OgreSampleClassExport Sample_AtomicCounters : public SdkSample
     {
         mViewport->setBackgroundColour(ColourValue(0.3, 0.3, 0.3));
 
-        float w = 480.0 / mWindow->getWidth();
-        float h = 480.0 / mWindow->getHeight();
-
-        auto rect = mSceneMgr->createScreenSpaceRect();
-        rect->setCorners(-w, h, w, -h, false);
+        mRectangle = mSceneMgr->createScreenSpaceRect();
+        viewportDimensionsChanged(mViewport);
+        mViewport->addListener(this);
 
         MaterialPtr mat = MaterialManager::getSingleton().getByName("Example/RasterizationOrder");
-        rect->setMaterial(mat);
-        mSceneMgr->getRootSceneNode()->createChildSceneNode()->attachObject(rect);
+        mRectangle->setMaterial(mat);
+        mSceneMgr->getRootSceneNode()->createChildSceneNode()->attachObject(mRectangle);
     }
+
+    /// Stop listening before the scene destroys the rectangle.
+    void cleanupContent() override
+    {
+        mViewport->removeListener(this);
+        mRectangle = nullptr;
+    }
+
+private:
+    /** Keep the pixel count in sync with the divisor in RasterizationOrderFp.glsl.
+        @param viewport The viewport containing the sample rectangle.
+    */
+    void viewportDimensionsChanged(Ogre::Viewport* viewport) override
+    {
+        const auto width = viewport->getActualWidth();
+        const auto height = viewport->getActualHeight();
+        if (!width || !height)
+            return;
+
+        constexpr float sizeInPixels = 480.0f;
+        const float halfWidth = sizeInPixels / width;
+        const float halfHeight = sizeInPixels / height;
+        mRectangle->setCorners(-halfWidth, halfHeight, halfWidth, -halfHeight, false);
+    }
+
+    Ogre::Rectangle2D* mRectangle = nullptr;
 };
