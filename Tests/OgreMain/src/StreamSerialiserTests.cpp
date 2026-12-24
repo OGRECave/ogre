@@ -26,6 +26,7 @@ THE SOFTWARE.
 -----------------------------------------------------------------------------
 */
 #include <gtest/gtest.h>
+#include <limits>
 #include "OgreStreamSerialiser.h"
 #include "OgreFileSystem.h"
 #include "OgreException.h"
@@ -93,3 +94,39 @@ TEST(StreamSerialiserTests,WriteBasic)
     factory.destroyInstance(arch);
 }
 //--------------------------------------------------------------------------
+
+TEST(MemoryDataStreamTests, SkipAndSeekClampToExtents)
+{
+    MemoryDataStream stream(64, true, false);
+    char buf[16];
+    memset(buf, 'A', sizeof(buf));
+    stream.write(buf, sizeof(buf));
+
+    // rewinding past the start clamps to the start
+    stream.seek(0);
+    stream.skip(-100);
+    EXPECT_EQ(stream.tell(), 0u);
+    EXPECT_EQ(stream.write(buf, sizeof(buf)), sizeof(buf));
+
+    // seeking past the end (including values that would wrap the
+    // internal pointer) clamps to the end
+    stream.seek(1000000);
+    EXPECT_EQ(stream.tell(), 64u);
+    EXPECT_TRUE(stream.eof());
+    stream.seek(static_cast<size_t>(-50));
+    EXPECT_EQ(stream.tell(), 64u);
+    EXPECT_TRUE(stream.eof());
+    EXPECT_EQ(stream.write(buf, sizeof(buf)), 0u);
+
+    // skipping past the end clamps to the end
+    stream.seek(0);
+    stream.skip(1000000);
+    EXPECT_EQ(stream.tell(), 64u);
+
+    // extreme counts clamp without overflowing the position arithmetic
+    stream.seek(16);
+    stream.skip(std::numeric_limits<long>::max());
+    EXPECT_EQ(stream.tell(), 64u);
+    stream.skip(std::numeric_limits<long>::min());
+    EXPECT_EQ(stream.tell(), 0u);
+}
