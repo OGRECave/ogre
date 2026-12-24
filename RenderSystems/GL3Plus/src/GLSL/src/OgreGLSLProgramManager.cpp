@@ -173,8 +173,17 @@ namespace Ogre {
             for (int index = 0; index < blockCount; index++)
             {
                 OGRE_CHECK_GL_ERROR(glGetProgramResourceName(programObject, GL_SHADER_STORAGE_BLOCK, index, uniformLength, NULL, uniformName));
-                bufferInfoMap[uniformName] = {index, GL_SHADER_STORAGE_BLOCK};
-                OGRE_CHECK_GL_ERROR(glShaderStorageBlockBinding(programObject, index, index));
+                // Preserve nonzero bindings such as the mesh shader vertex buffer at binding 3.
+                const GLenum bindingProperty = GL_BUFFER_BINDING;
+                GLint binding = 0;
+                OGRE_CHECK_GL_ERROR(glGetProgramResourceiv(programObject, GL_SHADER_STORAGE_BLOCK, index, 1,
+                                                           &bindingProperty, 1, nullptr, &binding));
+                if (!binding)
+                {
+                    binding = index;
+                    OGRE_CHECK_GL_ERROR(glShaderStorageBlockBinding(programObject, index, binding));
+                }
+                bufferInfoMap[uniformName] = {binding, GL_SHADER_STORAGE_BLOCK};
             }
         }
     }

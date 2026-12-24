@@ -28,12 +28,12 @@ material Example/RasterizationOrder
 }
 
 // Mesh shader
-fragment_program Ogre/MeshShaderFp glslang
+fragment_program Ogre/MeshShaderFp glsl glslang
 {
 	source MeshShaderFp.frag
 }
 
-mesh_program Ogre/MeshShader glslang
+mesh_program Ogre/MeshShader glsl glslang
 {
 	source MeshProgram.glsl
 
