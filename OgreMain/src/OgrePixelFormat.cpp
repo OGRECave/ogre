@@ -99,7 +99,7 @@ namespace Ogre {
     //-----------------------------------------------------------------------
     static size_t astc_slice_size(uint32 width, uint32 height, uint32 blockWidth, uint32 blockHeight)
     {
-        return ((width + blockWidth - 1) / blockWidth) *
+        return size_t((width + blockWidth - 1) / blockWidth) *
                ((height + blockHeight - 1) / blockHeight) * 16;
     }
     size_t PixelUtil::getMemorySize(uint32 width, uint32 height, uint32 depth, PixelFormat format)
@@ -111,21 +111,21 @@ namespace Ogre {
                 // DXT formats work by dividing the image into 4x4 blocks, then encoding each
                 // 4x4 block with a certain number of bytes. 
                 case PF_DXT1:
-                    return ((width+3)/4)*((height+3)/4)*8 * depth;
+                    return size_t((width+3)/4)*((height+3)/4)*8 * depth;
                 case PF_DXT2:
                 case PF_DXT3:
                 case PF_DXT4:
                 case PF_DXT5:
-                    return ((width+3)/4)*((height+3)/4)*16 * depth;
+                    return size_t((width+3)/4)*((height+3)/4)*16 * depth;
                 case PF_BC4_SNORM:
                 case PF_BC4_UNORM:
-                    return ((width+3)/4)*((height+3)/4)*8 * depth;
+                    return size_t((width+3)/4)*((height+3)/4)*8 * depth;
                 case PF_BC5_SNORM:
                 case PF_BC5_UNORM:
                 case PF_BC6H_SF16:
                 case PF_BC6H_UF16:
                 case PF_BC7_UNORM:
-                    return ((width+3)/4)*((height+3)/4)*16 * depth;
+                    return size_t((width+3)/4)*((height+3)/4)*16 * depth;
 
                 // Size calculations from the PVRTC OpenGL extension spec
                 // http://www.khronos.org/registry/gles/extensions/IMG/IMG_texture_compression_pvrtc.txt
@@ -133,22 +133,22 @@ namespace Ogre {
                 case PF_PVRTC_RGB2:
                 case PF_PVRTC_RGBA2:
                 case PF_PVRTC2_2BPP:
-                    return (std::max((int)width, 16) * std::max((int)height, 8) * 2 + 7) / 8;
+                    return (size_t(std::max(width, 16u)) * std::max(height, 8u) * 2 + 7) / 8;
                 case PF_PVRTC_RGB4:
                 case PF_PVRTC_RGBA4:
                 case PF_PVRTC2_4BPP:
-                    return (std::max((int)width, 8) * std::max((int)height, 8) * 4 + 7) / 8;
+                    return (size_t(std::max(width, 8u)) * std::max(height, 8u) * 4 + 7) / 8;
 
                 // see https://registry.khronos.org/OpenGL-Refpages/es3/html/glCompressedTexImage2D.xhtml
                 case PF_ETC1_RGB8:
                 case PF_ETC2_RGB8:
                 case PF_ETC2_RGB8A1:
                 case PF_ATC_RGB:
-                    return ((width + 3) / 4) * ((height + 3) / 4) * 8;
+                    return size_t((width + 3) / 4) * ((height + 3) / 4) * 8;
                 case PF_ETC2_RGBA8:
                 case PF_ATC_RGBA_EXPLICIT_ALPHA:
                 case PF_ATC_RGBA_INTERPOLATED_ALPHA:
-                    return ((width + 3) / 4) * ((height + 3) / 4) * 16;
+                    return size_t((width + 3) / 4) * ((height + 3) / 4) * 16;
 
                 case PF_ASTC_RGBA_4X4_LDR:
                     return astc_slice_size(width, height, 4, 4) * depth;
