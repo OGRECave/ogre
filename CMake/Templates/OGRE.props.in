@@ -2,7 +2,7 @@
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ImportGroup Label="PropertySheets" />
   <PropertyGroup Label="UserMacros">
-    <OGRE_HOME>@CMAKE_INSTALL_PREFIX@</OGRE_HOME>
+    <OGRE_HOME>$(MSBuildThisFileDirectory)</OGRE_HOME>
     <OGRE_INCLUDE>$(OGRE_HOME)/include</OGRE_INCLUDE>
     <OGRE_LIB>$(OGRE_HOME)/lib</OGRE_LIB>
     <OGRE_BIN>$(OGRE_HOME)/bin</OGRE_BIN>
