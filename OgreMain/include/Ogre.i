@@ -964,6 +964,11 @@ SHARED_PTR(HardwarePixelBuffer);
 %ignore Ogre::HardwareBufferManagerBase::_forceReleaseBufferCopies(HardwareVertexBuffer* sourceBuffer);
 %include "OgreHardwareBufferManager.h"
 %include "OgreDefaultHardwareBufferManager.h"
+// Caller-owned clones
+%newobject Ogre::VertexData::clone;
+%newobject Ogre::IndexData::clone;
+%newobject Ogre::Pose::clone;
+%newobject Ogre::Animation::clone;
 %include "OgreVertexIndexData.h"
 // managers
 %ignore Ogre::ResourceGroupManager::openResource(const String&, const String&, bool, Resource*) const;
