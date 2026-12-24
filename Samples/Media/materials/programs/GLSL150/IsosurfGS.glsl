@@ -11,12 +11,9 @@
 // Copyright (c) NVIDIA Corporation. All rights reserved.
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 
-// Size of the sampling grid
-in VertexData 
-{
-    vec3 N;
-    vec2 Field;
-} VertexIn[];
+// Per-vertex normals and field values from IsosurfVS.glsl.
+in vec3 N[];
+in vec2 oField[];
 
 out vec3 oNormal;
 
@@ -50,12 +47,11 @@ void CalcIntersection(vec4 Pos0,
 // outputs: zero, one or two triangles depending if isosurface intersects tetrahedron
 void main()
 {
-
     // Construct index for this tetrahedron.
-    uint index = uint((uint(VertexIn[0].Field.y) << 3) |
-                      (uint(VertexIn[1].Field.y) << 2) |
-                      (uint(VertexIn[2].Field.y) << 1) |
-                      uint(VertexIn[3].Field.y));
+    uint index = uint((uint(oField[0].y) << 3) |
+                      (uint(oField[1].y) << 2) |
+                      (uint(oField[2].y) << 1) |
+                      uint(oField[3].y));
 
     // Don't bother if all vertices out or all vertices inside isosurface.
     if (index > uint(0) && index < uint(15))
@@ -71,19 +67,20 @@ void main()
         ivec4 e0 = ivec4((edgeVal >> 14) & three, (edgeVal >> 12) & three, (edgeVal >> 10) & three, (edgeVal >> 8) & three);
         ivec4 e1 = ivec4((edgeVal >> 6) & three, (edgeVal >> 4) & three, (edgeVal >> 2) & three, (edgeVal >> 0) & three);
 
-        CalcIntersection(gl_in[e0.x].gl_Position, VertexIn[e0.x].N, VertexIn[e0.x].Field,
-                         gl_in[e0.y].gl_Position, VertexIn[e0.y].N, VertexIn[e0.y].Field);
-        CalcIntersection(gl_in[e0.z].gl_Position, VertexIn[e0.z].N, VertexIn[e0.z].Field,
-                         gl_in[e0.w].gl_Position, VertexIn[e0.w].N, VertexIn[e0.w].Field);
-        CalcIntersection(gl_in[e1.x].gl_Position, VertexIn[e1.x].N, VertexIn[e1.x].Field,
-                         gl_in[e1.y].gl_Position, VertexIn[e1.y].N, VertexIn[e1.y].Field);
+        CalcIntersection(gl_in[e0.x].gl_Position, N[e0.x], oField[e0.x],
+                         gl_in[e0.y].gl_Position, N[e0.y], oField[e0.y]);
+        CalcIntersection(gl_in[e0.z].gl_Position, N[e0.z], oField[e0.z],
+                         gl_in[e0.w].gl_Position, N[e0.w], oField[e0.w]);
+        CalcIntersection(gl_in[e1.x].gl_Position, N[e1.x], oField[e1.x],
+                         gl_in[e1.y].gl_Position, N[e1.y], oField[e1.y]);
 
         // Emit additional triangle, if necessary.
-        if (e1.z != -1) {
-             CalcIntersection(gl_in[e1.z].gl_Position, VertexIn[e1.z].N, VertexIn[e1.z].Field,
-                              gl_in[e1.w].gl_Position, VertexIn[e1.w].N, VertexIn[e1.w].Field);
-         }
+        if (e1.z != -1)
+        {
+            CalcIntersection(gl_in[e1.z].gl_Position, N[e1.z], oField[e1.z],
+                             gl_in[e1.w].gl_Position, N[e1.w], oField[e1.w]);
+        }
 
-         EndPrimitive();
-     }
+        EndPrimitive();
+    }
 }
