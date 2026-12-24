@@ -361,8 +361,9 @@ namespace Ogre {
             written = count;
             // we only allow writing within the extents of allocated memory
             // check for buffer overrun & disallow
-            if (mPos + written > mEnd)
-                written = mEnd - mPos;
+            size_t remaining = static_cast<size_t>(mEnd - mPos);
+            if (written > remaining)
+                written = remaining;
             if (written == 0)
                 return 0;
 
@@ -431,17 +432,25 @@ namespace Ogre {
     //-----------------------------------------------------------------------
     void MemoryDataStream::skip(long count)
     {
-        // will underflow to size_t max if we skip below 0
-        size_t newpos = (size_t)( ( mPos - mData ) + count );
+        // clamp to the extents of allocated memory in both directions:
+        // rewinding past the start lands at the start, skipping past the
+        // end lands at the end (and triggers eof). Compare the count
+        // against the remaining extents first so extreme counts cannot
+        // overflow the position arithmetic.
+        ptrdiff_t pos = mPos - mData;
+        ptrdiff_t size = mEnd - mData;
 
-        if (mData + newpos > mEnd)
-            newpos = static_cast<size_t>(mEnd - mData); // will trigger eof
-        mPos = mData + newpos;
+        if (count < -pos)
+            mPos = mData;
+        else if (count > size - pos)
+            mPos = mEnd;
+        else
+            mPos = mData + pos + count;
     }
     //-----------------------------------------------------------------------
     void MemoryDataStream::seek( size_t pos )
     {
-        if (mData + pos > mEnd)
+        if (pos > static_cast<size_t>(mEnd - mData))
             pos = static_cast<size_t>(mEnd - mData); // will trigger eof
         mPos = mData + pos;
     }
