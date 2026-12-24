@@ -1,9 +1,21 @@
 // CASTER pass
-vertex_program ShadowCasterVP cg hlsl
+vertex_program ShadowCasterVPGLSL glsl
+{
+    source CSMShadowCaster.glsl
+    syntax glsl150
+}
+
+vertex_program ShadowCasterVPLegacy cg hlsl
 {
     source pssm.cg
     entry_point shadow_caster_vs
     target vs_3_0 arbvp1
+}
+
+vertex_program ShadowCasterVP unified
+{
+    delegate ShadowCasterVPGLSL
+    delegate ShadowCasterVPLegacy
 
     default_params
     {
@@ -11,11 +23,23 @@ vertex_program ShadowCasterVP cg hlsl
     }
 }
 
-fragment_program ShadowCasterFP cg hlsl
+fragment_program ShadowCasterFPGLSL glsl
+{
+    source CSMShadowCaster.glsl
+    syntax glsl150
+}
+
+fragment_program ShadowCasterFPLegacy cg hlsl
 {
     source pssm.cg
     entry_point shadow_caster_ps
     target ps_3_0 arbfp1
+}
+
+fragment_program ShadowCasterFP unified
+{
+    delegate ShadowCasterFPGLSL
+    delegate ShadowCasterFPLegacy
 }
 
 material CSMShadows/Caster
@@ -36,11 +60,23 @@ material CSMShadows/Caster
 }
 
 // RECEIVER pass
-vertex_program ShadowReceiverVP cg hlsl
+vertex_program ShadowReceiverVPGLSL glsl
+{
+    source CSMShadowReceiver.glsl
+    syntax glsl150
+}
+
+vertex_program ShadowReceiverVPLegacy cg hlsl
 {
     source ShadowReceiver.cg
     entry_point main_vp
     target vs_3_0 arbvp1
+}
+
+vertex_program ShadowReceiverVP unified
+{
+    delegate ShadowReceiverVPGLSL
+    delegate ShadowReceiverVPLegacy
 
     default_params
     {
@@ -55,11 +91,33 @@ shared_params params_shadowMatrixScaleBias
     // filled by code
 }
 
-fragment_program ShadowReceiverFP cg hlsl
+fragment_program ShadowReceiverFPGLSL glsl
+{
+    source CSMShadowReceiver.glsl
+    syntax glsl150
+
+    default_params
+    {
+        param_named diffuseTexture int 0
+        param_named shadowTexture0 int 1
+        param_named shadowTexture1 int 2
+        param_named shadowTexture2 int 3
+        param_named shadowTexture3 int 4
+        param_named jitterMapUnit int 5
+    }
+}
+
+fragment_program ShadowReceiverFPLegacy cg hlsl
 {
     source ShadowReceiver.cg
     entry_point main_fp
     target ps_3_0 arbfp1
+}
+
+fragment_program ShadowReceiverFP unified
+{
+    delegate ShadowReceiverFPGLSL
+    delegate ShadowReceiverFPLegacy
 
     default_params
     {
@@ -69,10 +127,10 @@ fragment_program ShadowReceiverFP cg hlsl
 
         shared_params_ref params_shadowMatrixScaleBias
 
-        param_named fixedDepthBias float4 0.0005, 0.001, 0.001, 0.003;
-        param_named gradientScaleBias float4 0.0005, 0.001, 0.001, 0.003;
-        param_named shadowFadeDist float 500;
-        param_named shadowMaxDist float 6000;
+        param_named fixedDepthBias float4 0.0005 0.001 0.001 0.003
+        param_named gradientScaleBias float4 0.0005 0.001 0.001 0.003
+        param_named shadowFadeDist float 500
+        param_named shadowMaxDist float 6000
     }
 }
 
