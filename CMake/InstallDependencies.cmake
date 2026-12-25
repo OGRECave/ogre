@@ -98,7 +98,24 @@ if (OGRE_INSTALL_DEPENDENCIES)
       install(FILES DESTINATION lib/minsizerel CONFIGURATIONS MinSizeRel)
     elseif(UNIX)
       if (EXISTS ${OGRE_DEP_DIR}/lib/)
-        install(DIRECTORY ${OGRE_DEP_DIR}/lib/ DESTINATION ${OGRE_LIB_DIRECTORY})
+        file(GLOB OGRE_SDL2_RUNTIME_LIB "${OGRE_DEP_DIR}/lib/libSDL2-2.0.so.0.*")
+        file(GLOB OGRE_ZLIB_RUNTIME_LIB "${OGRE_DEP_DIR}/lib/libz.1.*.dylib")
+        if (SKBUILD AND OGRE_SDL2_RUNTIME_LIB)
+          # scikit-build-core resolves manifest symlinks, so install the
+          # versioned SDL2 library directly under its SONAME
+          install(DIRECTORY ${OGRE_DEP_DIR}/lib/ DESTINATION ${OGRE_LIB_DIRECTORY}
+            PATTERN "libSDL2*" EXCLUDE)
+          install(FILES ${OGRE_SDL2_RUNTIME_LIB} DESTINATION ${OGRE_LIB_DIRECTORY}
+            RENAME libSDL2-2.0.so.0)
+        elseif (SKBUILD AND OGRE_ZLIB_RUNTIME_LIB)
+          # same for macOS zlib, whose install name omits the patch version
+          install(DIRECTORY ${OGRE_DEP_DIR}/lib/ DESTINATION ${OGRE_LIB_DIRECTORY}
+            PATTERN "libz*" EXCLUDE)
+          install(FILES ${OGRE_ZLIB_RUNTIME_LIB} DESTINATION ${OGRE_LIB_DIRECTORY}
+            RENAME libz.1.dylib)
+        else ()
+          install(DIRECTORY ${OGRE_DEP_DIR}/lib/ DESTINATION ${OGRE_LIB_DIRECTORY})
+        endif ()
       endif()
     endif()
 

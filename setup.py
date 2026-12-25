@@ -58,11 +58,11 @@ def main():
                        "-DOGRE_BUILD_PLUGIN_GLSLANG=ON",
                        "-DPYTHON_LIBRARY=dontcare", # workaround issue with cmake & manylinux
                        "-DCMAKE_CXX_FLAGS=-s", # strip assimp
-                       "-DCMAKE_INSTALL_RPATH=$ORIGIN;$ORIGIN/OGRE"]
+                       "-DCMAKE_INSTALL_RPATH=$ORIGIN;$ORIGIN/OGRE;$ORIGIN/.."]
     elif sys.platform == "darwin":
         cmake_args += ["-DOGRE_BUILD_LIBS_AS_FRAMEWORKS=OFF",
                        "-DCMAKE_OSX_ARCHITECTURES=arm64",
-                       "-DCMAKE_INSTALL_RPATH=@loader_path;@loader_path/OGRE"]
+                       "-DCMAKE_INSTALL_RPATH=@loader_path;@loader_path/OGRE;@loader_path/.."]
 
     version = re.search(r"project\(OGRE VERSION (\S+)\)", open("CMakeLists.txt").read()).group(1)
     # version += ".dev0"
