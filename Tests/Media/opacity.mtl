@@ -1,0 +1,7 @@
+newmtl glass
+Kd 0.2 0.4 0.6
+d 0.25
+
+newmtl frame
+Kd 0.8 0.8 0.8
+d 1

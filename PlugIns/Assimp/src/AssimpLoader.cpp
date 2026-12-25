@@ -1131,7 +1131,16 @@ static MaterialPtr createMaterial(const aiMaterial* mat, const Ogre::String &gro
 
     // diffuse
     clr = aiColor4D(1.0f, 1.0f, 1.0f, 1.0f);
-    if (AI_SUCCESS == aiGetMaterialColor(mat, AI_MATKEY_COLOR_DIFFUSE, &clr))
+    aiReturn hasDiffuse = aiGetMaterialColor(mat, AI_MATKEY_COLOR_DIFFUSE, &clr);
+
+    // depending on the format, the transparency is stored here instead of in the diffuse alpha
+    float opacity = 1.0f;
+    if (AI_SUCCESS == aiGetMaterialFloat(mat, AI_MATKEY_OPACITY, &opacity))
+    {
+        clr.a = std::min(clr.a, opacity);
+    }
+
+    if (AI_SUCCESS == hasDiffuse || clr.a < 1.0f)
     {
         omat->setDiffuse(clr.r, clr.g, clr.b, clr.a);
     }
