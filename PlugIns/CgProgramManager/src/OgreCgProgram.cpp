@@ -182,6 +182,9 @@ namespace Ogre {
 	{
 		selectProfile();
 
+		// handle includes before creating the cache key, so the cached source matches
+		mSource = _resolveIncludes(mSource, this, mFilename, true);
+
 		// need to differentiate between target profiles
 		// also HLSL and Cg shaders sources are identical
         uint32 hash = HashCombine(0, mSelectedCgProfile);
@@ -327,10 +330,8 @@ namespace Ogre {
 			return;
 		}
 		buildArgs();
-		// deal with includes
-		String sourceToUse = _resolveIncludes(mSource, this, mFilename, true);
 
-		cgProgram = cgCreateProgram(mCgContext, CG_SOURCE, sourceToUse.c_str(),
+		cgProgram = cgCreateProgram(mCgContext, CG_SOURCE, mSource.c_str(),
 			mSelectedCgProfile, mEntryPoint.c_str(), const_cast<const char**>(mCgArguments));
 
 		// Test
