@@ -12,6 +12,13 @@ def cmake_process_manifest_hook(cmake_manifest):
 def main():
     os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
+    if sys.platform == "darwin":
+        import sysconfig
+        platform = sysconfig.get_platform()
+        if platform.endswith("-universal2"):
+            # CMake builds arm64 only, so keep the wheel tag consistent
+            os.environ["_PYTHON_HOST_PLATFORM"] = platform[: -len("universal2")] + "arm64"
+
     os.makedirs("Ogre", exist_ok=True)
 
     long_description = open("README.md", encoding="utf-8").read()
