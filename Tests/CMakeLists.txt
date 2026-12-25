@@ -69,6 +69,11 @@ if (OGRE_BUILD_TESTS)
       list(APPEND SOURCE_FILES Components/RTShaderSystemTests.cpp)
     endif ()
     
+    if (OGRE_BUILD_PLUGIN_ASSIMP)
+      set(OGRE_LIBRARIES ${OGRE_LIBRARIES} Codec_Assimp)
+      list(APPEND SOURCE_FILES PlugIns/AssimpTests.cpp)
+    endif ()
+
     if(TARGET OgreGLSupport)
       set(OGRE_LIBRARIES ${OGRE_LIBRARIES} OgreGLSupport)
       list(APPEND SOURCE_FILES RenderSystems/GLSupport/GLSLTests.cpp)
