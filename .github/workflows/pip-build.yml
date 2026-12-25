@@ -19,9 +19,10 @@ jobs:
       run: docker build SDK -t pypi
     - name: Build
       run: |
-        docker run -e PYVER=${{ matrix.pyver }} -e CMAKE_BUILD_PARALLEL_LEVEL=$(nproc) --rm -v `pwd`:/workspace pypi
-        f=`ls *.whl`
-        mv $f ${f/linux/manylinux_2_28}
+        mkdir -p wheelhouse repaired
+        docker run -e PYVER=${{ matrix.pyver }} -e CMAKE_BUILD_PARALLEL_LEVEL=$(nproc) --rm -v `pwd`:/workspace pypi bash -c 'PATH="/opt/python/$PYVER/bin/:$PATH" pip wheel . --verbose -w /workspace/wheelhouse && auditwheel repair --plat manylinux_2_28_x86_64 -w /workspace/repaired /workspace/wheelhouse/*.whl'
+        mv repaired/*.whl .
+        rm -rf wheelhouse repaired
         pip3 install twine pypi-attestations
         pypi-attestations sign *.whl
         python -m twine upload --attestations --repository pypi *.whl *.attestation
@@ -55,8 +56,12 @@ jobs:
       shell: bash
       run: |
         python -m pip install --upgrade pip==24.0
-        pip install twine pypi-attestations
-        pip wheel . --verbose
+        pip install delvewheel twine pypi-attestations
+        mkdir -p wheelhouse repaired
+        pip wheel . --verbose -w wheelhouse
+        delvewheel repair -w repaired wheelhouse/*.whl
+        mv repaired/*.whl .
+        rm -rf wheelhouse repaired
         pypi-attestations sign *.whl
         python -m twine upload --attestations --repository pypi *.whl *.attestation
       env:
@@ -77,8 +82,12 @@ jobs:
         python-version: ${{ matrix.pyver }}
     - name: Build
       run: |
-        pip install twine pypi-attestations
-        pip wheel . --verbose
+        pip install delocate twine pypi-attestations
+        mkdir -p wheelhouse repaired
+        pip wheel . --verbose -w wheelhouse
+        delocate-wheel -v -w repaired wheelhouse/*.whl
+        mv repaired/*.whl .
+        rm -rf wheelhouse repaired
         pypi-attestations sign *.whl
         python -m twine upload --attestations --repository pypi *.whl *.attestation
       env:
