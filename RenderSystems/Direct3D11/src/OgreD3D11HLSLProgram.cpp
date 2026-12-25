@@ -63,6 +63,9 @@ namespace Ogre {
 
         mSyntaxCode = getCompatibleTarget();
 
+        // handle includes before creating the cache key, so the cached source matches
+        mSource = _resolveIncludes(mSource, this, mFilename, true);
+
         uint32 hash = getNameForMicrocodeCache();
         if ( GpuProgramManager::getSingleton().isMicrocodeAvailableInCache(hash) )
         {
@@ -300,9 +303,6 @@ namespace Ogre {
 
         ComPtr<ID3DBlob> pMicroCode;
         ComPtr<ID3DBlob> errors;
-
-        // handle includes
-        mSource = _resolveIncludes(mSource, this, mFilename, true);
 
         HRESULT hr = D3DCompile(
             mSource.c_str(),      // [in] Pointer to the shader in memory. 

@@ -46,6 +46,10 @@ namespace Ogre {
         HighLevelGpuProgram::prepareImpl();
 
         mSyntaxCode = getTarget();
+
+        // handle includes before creating the cache key, so the cached source matches
+        mSource = _resolveIncludes(mSource, this, mFilename, true);
+
         uint32 seed = FastHash(mSyntaxCode.c_str(), mSyntaxCode.length());
         uint32 hash = _getHash(seed);
         if ( GpuProgramManager::getSingleton().isMicrocodeAvailableInCache(hash) )
@@ -171,9 +175,6 @@ namespace Ogre {
 
 
         LPD3DXBUFFER errors = 0;
-
-        // handle includes
-        mSource = _resolveIncludes(mSource, this, mFilename, true);
 
         LPD3DXCONSTANTTABLE pConstTable;
 
