@@ -59,7 +59,7 @@ jobs:
         pip install delvewheel twine pypi-attestations
         mkdir -p wheelhouse repaired
         pip wheel . --verbose -w wheelhouse
-        delvewheel repair -w repaired wheelhouse/*.whl
+        delvewheel repair --ignore-existing -w repaired wheelhouse/*.whl
         mv repaired/*.whl .
         rm -rf wheelhouse repaired
         pypi-attestations sign *.whl
