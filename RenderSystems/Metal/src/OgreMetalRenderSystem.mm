@@ -837,12 +837,15 @@ namespace Ogre
         [vertexDescriptor reset];
 
         size_t unused;
+        uint32 uvCount = 0;
         for (auto elem : mCurrentVertexBuffer->vertexDeclaration->getElements())
         {
             auto bufferIdx = elem.getSource();
             if (!mCurrentVertexBuffer->vertexBufferBinding->isBufferBound(bufferIdx))
                 continue; // skip unbound elements
             auto elementIdx = MetalProgram::getAttributeIndex(elem.getSemantic());
+            if (elem.getSemantic() == VES_TEXTURE_COORDINATES)
+                elementIdx += uvCount++;
 
             auto hwbuf = mCurrentVertexBuffer->vertexBufferBinding->getBuffer(bufferIdx).get();
 
