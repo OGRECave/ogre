@@ -1,2 +1,3 @@
 [build-system]
-requires = ["setuptools", "wheel", "scikit-build<1", "cmake", "pip", "swig"]
+requires = ["scikit-build>=1", "cmake", "swig"]
+build-backend = "scikit_build_core.setuptools.build_meta"

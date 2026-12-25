@@ -3,13 +3,6 @@ import sys
 import os.path
 import re
 import skbuild
-from skbuild import cmaker
-
-# This creates a list which is empty but returns a length of 1.
-# Should make the wheel a binary distribution and platlib compliant.
-class EmptyListWithLength(list):
-    def __len__(self):
-        return 1
 
 def cmake_process_manifest_hook(cmake_manifest):
     return [name for name in cmake_manifest
@@ -20,8 +13,6 @@ def main():
     os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
     os.makedirs("Ogre", exist_ok=True)
-
-    cmaker.CMaker.check_for_bad_installs = lambda: None # barks at our self-built deps
 
     long_description = open("README.md", encoding="utf-8").read()
     long_description = long_description.replace("![](Other", "![](https://raw.githubusercontent.com/OGRECave/ogre/master/Other")
@@ -73,28 +64,26 @@ def main():
                        "-DCMAKE_OSX_ARCHITECTURES=arm64",
                        "-DCMAKE_INSTALL_RPATH=@loader_path;@loader_path/OGRE"]
 
-    version = re.search("project\(OGRE VERSION (\S+)\)", open("CMakeLists.txt").read()).group(1)
+    version = re.search(r"project\(OGRE VERSION (\S+)\)", open("CMakeLists.txt").read()).group(1)
     # version += ".dev0"
 
     skbuild.setup(
         name="ogre-python",
         version=version,
-        url="https://www.ogre3d.org",
         project_urls={
+            'Homepage': 'https://www.ogre3d.org',
             'Documentation': 'https://ogrecave.github.io/ogre/api/latest/manual.html',
             'Source code': 'https://github.com/OGRECave/ogre',
             'Issues': 'https://github.com/OGRECave/ogre/issues',
             "Funding": "https://www.patreon.com/ogre1"
         },
-        license="MIT",
+        license_expression="MIT",
         description="Object-Oriented Graphics Rendering Engine - python package",
         long_description=long_description,
         long_description_content_type="text/markdown",
         packages=["Ogre"],
-        package_data={"Ogre": ["py.typed", "*.pyi"]},
         maintainer="Pavel Rojtberg",
-        ext_modules=EmptyListWithLength(),
-        python_requires=">=3.6",
+        python_requires=">=3.11",
         classifiers=[
             "Development Status :: 5 - Production/Stable",
             "Environment :: Console",
@@ -109,6 +98,7 @@ def main():
             "Operating System :: Microsoft :: Windows",
             "Operating System :: POSIX :: Linux",
             "Programming Language :: Python :: 3",
+            "Programming Language :: Python :: 3 :: Only",
             "Programming Language :: C++",
             "Programming Language :: Python :: Implementation :: CPython",
             "Topic :: Scientific/Engineering",

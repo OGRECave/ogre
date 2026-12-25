@@ -19,7 +19,7 @@ jobs:
       run: docker build SDK -t pypi
     - name: Build
       run: |
-        docker run -e PYVER=${{ matrix.pyver }} -e SKBUILD_BUILD_OPTIONS=-j$(nproc) --rm -v `pwd`:/workspace pypi
+        docker run -e PYVER=${{ matrix.pyver }} -e CMAKE_BUILD_PARALLEL_LEVEL=$(nproc) --rm -v `pwd`:/workspace pypi
         f=`ls *.whl`
         mv $f ${f/linux/manylinux_2_28}
         pip3 install twine pypi-attestations
@@ -55,13 +55,13 @@ jobs:
       shell: bash
       run: |
         python -m pip install --upgrade pip==24.0
-        pip install setuptools wheel twine pypi-attestations
+        pip install twine pypi-attestations
         pip wheel . --verbose
         pypi-attestations sign *.whl
         python -m twine upload --attestations --repository pypi *.whl *.attestation
       env:
         VULKAN_SDK: C:\VulkanSDK\1.4.328.1
-        SKBUILD_BUILD_OPTIONS: -j4
+        CMAKE_BUILD_PARALLEL_LEVEL: 4
         PYTHONUTF8: "1"  # pypi-attestations writes UTF-8 JSON via Path.write_text
   macos:
     runs-on: macos-15
@@ -77,9 +77,9 @@ jobs:
         python-version: ${{ matrix.pyver }}
     - name: Build
       run: |
-        pip install setuptools wheel twine pypi-attestations
+        pip install twine pypi-attestations
         pip wheel . --verbose
         pypi-attestations sign *.whl
         python -m twine upload --attestations --repository pypi *.whl *.attestation
       env:
-        SKBUILD_BUILD_OPTIONS: -j3
+        CMAKE_BUILD_PARALLEL_LEVEL: 3
