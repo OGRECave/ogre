@@ -59,6 +59,14 @@ namespace Ogre
     };
     static CmdEntryPoint msCmdEntryPoint;
 
+    class CmdIgnore : public ParamCommand
+    {
+    public:
+        String doGet(const void* target) const override { return {}; }
+        void doSet(void* target, const String& val) override {}
+    };
+    static CmdIgnore msCmdIgnore;
+
     void HighLevelGpuProgram::setupBaseParamDictionary()
     {
         GpuProgram::setupBaseParamDictionary();
@@ -66,6 +74,8 @@ namespace Ogre
 
         dict->addParameter("preprocessor_defines", &msCmdPreprocessorDefines);
         dict->addParameter("entry_point", &msCmdEntryPoint);
+        // allow specifying target in multi-language programs; backends with actual support override it
+        dict->addParameter("target", &msCmdIgnore);
     }
 
     //---------------------------------------------------------------------------
