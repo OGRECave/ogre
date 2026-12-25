@@ -444,8 +444,13 @@ mark_as_advanced(
 ###################################################################
 include(ConfigureBuild)
 
-set(CMAKE_INSTALL_RPATH "${CMAKE_INSTALL_RPATH};${CMAKE_INSTALL_PREFIX}/${OGRE_LIB_DIRECTORY}")
-set(CMAKE_INSTALL_RPATH_USE_LINK_PATH TRUE)
+if (SKBUILD)
+  # wheels are relocatable and provide their own $ORIGIN based RPATH
+  set(CMAKE_INSTALL_RPATH_USE_LINK_PATH FALSE)
+else ()
+  set(CMAKE_INSTALL_RPATH "${CMAKE_INSTALL_RPATH};${CMAKE_INSTALL_PREFIX}/${OGRE_LIB_DIRECTORY}")
+  set(CMAKE_INSTALL_RPATH_USE_LINK_PATH TRUE)
+endif ()
 
 ###################################################################
 # disable way too common compiler warnings on project level
