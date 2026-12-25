@@ -64,7 +64,8 @@ namespace Ogre {
 
     void ParamDictionary::addParameter(const String& name, ParamCommand* paramCmd)
     {
-        mParamDefs.push_back(name);
+        if (mParamCommands.find(name) == mParamCommands.end())
+            mParamDefs.push_back(name);
         mParamCommands[name] = paramCmd;
     }
 
