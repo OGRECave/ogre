@@ -55,6 +55,35 @@ namespace Ogre
         friend class VulkanSampler;
         friend class VulkanTextureGpu;
 
+        /** The contents of a descriptor set: the descriptors written to it, by binding
+
+            The key of the descriptor set caches. The hash only picks the bucket; keys are compared
+            in full, as two different sets may have the same hash.
+        */
+        struct DescriptorSetKey
+        {
+            struct Entry
+            {
+                uint32 binding;
+                VkDescriptorImageInfo image;   ///< for image descriptors, zero otherwise
+                VkDescriptorBufferInfo buffer; ///< for buffer descriptors, zero otherwise
+            };
+            /// enough for the graphics and the compute descriptor set layouts
+            static const size_t MaxEntries = 2 + 3 * OGRE_MAX_TEXTURE_LAYERS;
+            std::array<Entry, MaxEntries> entries;
+            uint32 numEntries = 0;
+            /// hash of the entries, computed by assign
+            uint32 hash = 0;
+
+            /// sets the key to the descriptors these writes write
+            void assign( const VkWriteDescriptorSet *writes, size_t count );
+            bool operator==( const DescriptorSetKey &o ) const;
+        };
+        struct DescriptorSetKeyHash
+        {
+            size_t operator()( const DescriptorSetKey &k ) const { return k.hash; }
+        };
+
         /// descriptor set and pipeline layout shared by all graphics or all compute pipelines
         struct DescriptorSetProfile
         {
@@ -64,18 +93,19 @@ namespace Ogre
             VkDescriptorSetLayout layout;
             VkPipelineLayout pipelineLayout;
             /// descriptor sets created while recording the current frame, keyed on their contents
-            std::unordered_map<uint32, VkDescriptorSet> cache;
+            std::unordered_map<DescriptorSetKey, VkDescriptorSet, DescriptorSetKeyHash> cache;
             /// one pool per frame in flight; a set is only referenced by the frame that allocated it
             std::vector<std::shared_ptr<VulkanDescriptorPool>> pools;
             /// frame index the pools and the cache were last reset for, 0xFF before the first frame
             uint8 poolsFrameIdx = 0xFF;
 
-            /// Returns the cached set for hash. The cache and the pool of frameIdx are reset first
-            /// if that frame index is being reused. Returns VK_NULL_HANDLE on a miss.
-            VkDescriptorSet acquire( uint32 hash, uint8 frameIdx, VulkanDevice *device );
+            /// Returns the cached set with these contents. The cache and the pool of frameIdx are
+            /// reset first if that frame index is being reused. Returns VK_NULL_HANDLE on a miss.
+            VkDescriptorSet acquire( const DescriptorSetKey &key, uint8 frameIdx,
+                                     VulkanDevice *device );
             /// Allocates a set from the current frame's pool
             VkDescriptorSet allocate();
-            void insert( uint32 hash, VkDescriptorSet set ) { cache[hash] = set; }
+            void insert( const DescriptorSetKey &key, VkDescriptorSet set ) { cache[key] = set; }
             /// Drops the cached sets, e.g. because the buffer they refer to changed
             void invalidate() { cache.clear(); }
             /// Drops the pools and the cached sets. Call before the device is destroyed.
@@ -146,6 +176,8 @@ namespace Ogre
         std::array<uint32, GPT_COUNT> mBoundGpuPrograms;
 
         std::array<DescriptorSetProfile, DSP_COUNT> mDescriptorSetProfiles;
+        /// Reused for every descriptor set lookup to avoid initialising a key each time
+        DescriptorSetKey mDescriptorSetKey;
         std::array<VkDescriptorBufferInfo, 2> mUBOInfo;
         std::array<uint32, 2> mUBODynOffsets;
         std::array<VkDescriptorImageInfo, OGRE_MAX_TEXTURE_LAYERS> mImageInfos;
