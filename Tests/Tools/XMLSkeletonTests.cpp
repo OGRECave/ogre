@@ -62,7 +62,9 @@ TEST_F(XMLSkeletonTests, RoundTrip)
             auto copy = dst->getBone(bone->getHandle());
             EXPECT_EQ(bone->getName(), copy->getName());
             if (auto parent = static_cast<Bone*>(bone->getParent()))
+            {
                 EXPECT_EQ(dst->getBone(parent->getHandle()), copy->getParent());
+            }
         }
         auto restored = dst->getAnimation("pose")->getNodeTrack(child->getHandle());
         EXPECT_EQ(dst->getBone(1), restored->getAssociatedNode());
