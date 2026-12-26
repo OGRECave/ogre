@@ -12,7 +12,8 @@
 - Add UI with window_use_imgui().
 
 Set user_resource_locations before creating the first window. Each window has
-its own scene and camera.
+its own scene and camera. See @ref setupHeadless for EGL pbuffer capture
+and @ref python-rtt for rendering to an independent texture.
 
 For offline mesh export without a renderer, see Samples/Python/offline_mesh.py.
 """
@@ -187,7 +188,8 @@ def window_create(window_name: str, window_size, flags: int = AXES_ZBACKWARD_YUP
 
 def window_draw(window_name: str) -> int:
     """!
-    draw the window
+    Draw this window and its compositor chain. Independent render textures
+    need their own update() call. See @ref python-rtt.
     @param window_name: name of the window
     @return last key pressed inside the window
     """

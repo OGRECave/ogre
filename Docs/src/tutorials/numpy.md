@@ -26,7 +26,7 @@ ohi.imwrite("preview.png", ohi.window_pixel_data("view"))
 On Linux with EGL, GL3+ and SDL, run this script without a display using
 `env -u DISPLAY -u WAYLAND_DISPLAY SDL_VIDEODRIVER=dummy python preview.py`.
 OGRE renders into an EGL pbuffer. The PNG example requires an image codec
-such as Codec_STBI.
+such as Codec_STBI. See @ref setupHeadless for the SDL and EGL requirements.
 
 ## Working with the scene
 
@@ -56,6 +56,35 @@ while ohi.window_draw("view") != 27:
 ```
 
 See Python.HighPy for the complete API and @ref python-numpy for buffer access.
+
+## Render to a texture {#python-rtt}
+
+For a screenshot, use `window_pixel_data()` as above. To use the result in
+another material or render at a different resolution, create a texture with
+Ogre::TU_RENDERTARGET. This works with a desktop window or an EGL pbuffer.
+
+Run this after the cube example. The texture shares the camera of the
+HighPy window named `view` and uses the same aspect ratio.
+
+@snippet{trimleft} Tests/Python/highpy_test.py highpy_rtt
+
+- `ohi.window_draw("view")` updates that window and its compositor chain.
+  Call `target.update()` when the independent texture needs a new frame.
+  With an Ogre::Root::renderOneFrame loop, omit `setAutoUpdated(False)`
+  to update the texture every frame.
+- To sample the result on the GPU, bind `texture.getName()` to a texture
+  unit in the consuming pass. Keep the receiving object out of the texture's
+  viewport to avoid sampling the texture while writing to it.
+- For a file, call `target.writeContentsToFile("texture.png")`. For CPU
+  access, use Ogre::RenderTarget::copyContentsToMemory as in @ref python-numpy.
+  If a compositor already renders the texture, use
+  `ohi.window_pixel_data("view", compositor_name, texture_name)` after
+  `window_draw()` instead of creating another target.
+
+When managing your own OgreBites::ApplicationContext, release Python
+references to renderer resources such as textures and GPU programs before
+calling `closeApp()`. A Python reference can keep a resource alive after
+the plugin that implements it has been unloaded.
 
 # NumPy Interoperability {#python-numpy}
 
