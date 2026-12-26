@@ -14,8 +14,9 @@ CSMGpuConstants::CSMGpuConstants(size_t cascadeCount)
         GpuProgramManager::getSingleton().getSharedParameters("params_shadowMatrixScaleBias");
     for (size_t i = 1; i < cascadeCount; i++)
     {
-        mParamsScaleBias->addConstantDefinition("texMatrixScaleBias" + StringConverter::toString(i),
-                                                GCT_FLOAT4);
+        const String name = "texMatrixScaleBias" + StringConverter::toString(i);
+        if (!mParamsScaleBias->getConstantDefinitions().map.count(name))
+            mParamsScaleBias->addConstantDefinition(name, GCT_FLOAT4);
     }
 }
 

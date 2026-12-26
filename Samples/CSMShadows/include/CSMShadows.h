@@ -27,6 +27,7 @@ public:
     {
         mSceneMgr->removeShadowTextureListener(mGpuConstants.get());
         mGpuConstants.reset();
+        MeshManager::getSingleton().remove("CSMShadows/Plane", RGN_DEFAULT);
     }
 
     enum {
@@ -99,13 +100,12 @@ private:
         MovablePlane plane("*mPlane");
         plane.normal = Vector3::UNIT_Y;
         plane.d = 107 * scale;
-        MeshManager::getSingleton().createPlane(
-            "MyPlane", RGN_DEFAULT, plane, 6000, 6000, 50, 50, true,
-            1, 25.0f / scale, 25.0f / scale, Vector3::UNIT_Z);
-        Entity* pPlaneEnt = mSceneMgr->createEntity("plane", "MyPlane");
-        pPlaneEnt->setMaterialName("CSMShadows/Rockwall");
-        pPlaneEnt->setCastShadows(false);
-        mSceneMgr->getRootSceneNode()->createChildSceneNode()->attachObject(pPlaneEnt);
+        MeshManager::getSingleton().createPlane("CSMShadows/Plane", RGN_DEFAULT, plane, 6000, 6000, 50, 50, true, 1,
+                                                25.0f / scale, 25.0f / scale, Vector3::UNIT_Z);
+        Entity* planeEntity = mSceneMgr->createEntity("plane", "CSMShadows/Plane");
+        planeEntity->setMaterialName("CSMShadows/Rockwall");
+        planeEntity->setCastShadows(false);
+        mSceneMgr->getRootSceneNode()->createChildSceneNode()->attachObject(planeEntity);
     }
 
     void setupLights()
