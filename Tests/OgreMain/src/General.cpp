@@ -1359,15 +1359,15 @@ TEST(Math, SphereRayIntersection)
 {
     const Sphere sphere(Vector3::ZERO, 2);
     const Ray ray(Vector3(-4, 0, 0), Vector3(2, 0, 0));
-    EXPECT_EQ(RayTestResult(true, 1), ray.intersects(sphere));
+    EXPECT_EQ(RayTestResult(true, Real(1)), ray.intersects(sphere));
     EXPECT_FALSE(Ray(Vector3(4, 0, 0), Vector3::UNIT_X).intersects(sphere).first);
     EXPECT_FALSE(Ray(Vector3(4, 2, 0), Vector3::UNIT_X).intersects(sphere).first);
     EXPECT_FALSE(Ray(Vector3(4, 0, 0), Vector3::ZERO).intersects(sphere).first);
 
     const Ray inside(Vector3(-1, 0, 0), Vector3::UNIT_X);
-    EXPECT_EQ(RayTestResult(true, 0), inside.intersects(sphere));
-    EXPECT_EQ(RayTestResult(true, 3), inside.intersects(sphere, false));
-    EXPECT_EQ(RayTestResult(true, 0), Ray(Vector3(2, 0, 0), Vector3::UNIT_X).intersects(sphere, false));
+    EXPECT_EQ(RayTestResult(true, Real(0)), inside.intersects(sphere));
+    EXPECT_EQ(RayTestResult(true, Real(3)), inside.intersects(sphere, false));
+    EXPECT_EQ(RayTestResult(true, Real(0)), Ray(Vector3(2, 0, 0), Vector3::UNIT_X).intersects(sphere, false));
 }
 
 TEST(Math, TriangleRayIntersection)
