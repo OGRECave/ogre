@@ -1,6 +1,6 @@
 //===============================================================
 // AMBIENT
-vertex_program Ogre/AmbientNoTessellation_vs hlsl
+vertex_program Ogre/AmbientNoTessellation_vs_HLSL hlsl
 {
 	source  NoTessellation.hlsl
 	entry_point ambient_color_vs
@@ -12,7 +12,23 @@ vertex_program Ogre/AmbientNoTessellation_vs hlsl
 	}
 }
 
-fragment_program Ogre/AmbientNoTessellation_ps hlsl
+vertex_program Ogre/AmbientNoTessellation_vs_GLSL glsl
+{
+	source NoTessellationVp.glsl
+	syntax glsl400
+	default_params
+	{
+		param_named_auto worldViewProj worldviewproj_matrix
+	}
+}
+
+vertex_program Ogre/AmbientNoTessellation_vs unified
+{
+	delegate Ogre/AmbientNoTessellation_vs_HLSL
+	delegate Ogre/AmbientNoTessellation_vs_GLSL
+}
+
+fragment_program Ogre/AmbientNoTessellation_ps_HLSL hlsl
 {
 	source NoTessellation.hlsl
 	entry_point ambient_color_ps
@@ -23,9 +39,25 @@ fragment_program Ogre/AmbientNoTessellation_ps hlsl
         param_named_auto g_AmbientLightColour ambient_light_colour
 	}
 }
+
+fragment_program Ogre/AmbientNoTessellation_ps_GLSL glsl
+{
+	source NoTessellationFp.glsl
+	syntax glsl400
+	default_params
+	{
+		param_named_auto ambient ambient_light_colour
+	}
+}
+
+fragment_program Ogre/AmbientNoTessellation_ps unified
+{
+	delegate Ogre/AmbientNoTessellation_ps_HLSL
+	delegate Ogre/AmbientNoTessellation_ps_GLSL
+}
 //===============================================================
 // PER-LIGHT
-vertex_program Ogre/PerLightNoTessellation_vs hlsl
+vertex_program Ogre/PerLightNoTessellation_vs_HLSL hlsl
 {
 	source  NoTessellation.hlsl
 	entry_point perlight_color_vs
@@ -40,7 +72,24 @@ vertex_program Ogre/PerLightNoTessellation_vs hlsl
 	}
 }
 
-fragment_program Ogre/PerLightNoTessellation_ps hlsl
+vertex_program Ogre/PerLightNoTessellation_vs_GLSL glsl
+{
+	source NoTessellationVp.glsl
+	syntax glsl400
+	preprocessor_defines OGRE_PER_LIGHT
+	default_params
+	{
+		param_named_auto worldViewProj worldviewproj_matrix
+	}
+}
+
+vertex_program Ogre/PerLightNoTessellation_vs unified
+{
+	delegate Ogre/PerLightNoTessellation_vs_HLSL
+	delegate Ogre/PerLightNoTessellation_vs_GLSL
+}
+
+fragment_program Ogre/PerLightNoTessellation_ps_HLSL hlsl
 {
 	source NoTessellation.hlsl
 	entry_point perlight_color_ps
@@ -57,6 +106,30 @@ fragment_program Ogre/PerLightNoTessellation_ps hlsl
 		param_named g_SpecularPower float 10.0f
 		param_named g_FresnelPower float 10.0f
 	}
+}
+
+fragment_program Ogre/PerLightNoTessellation_ps_GLSL glsl
+{
+	source NoTessellationFp.glsl
+	syntax glsl400
+	preprocessor_defines OGRE_PER_LIGHT
+	default_params
+	{
+		param_named normalMap int 0
+		param_named diffuseMap int 1
+		param_named specularMap int 2
+		param_named_auto cameraPosition camera_position_object_space
+		param_named_auto lightPosition light_position_object_space 0
+		param_named_auto lightDiffuse light_diffuse_colour 0
+		param_named_auto surfaceDiffuse surface_diffuse_colour
+		param_named_auto surfaceSpecular surface_specular_colour
+	}
+}
+
+fragment_program Ogre/PerLightNoTessellation_ps unified
+{
+	delegate Ogre/PerLightNoTessellation_ps_HLSL
+	delegate Ogre/PerLightNoTessellation_ps_GLSL
 }
 
 //==============================================================
@@ -113,7 +186,7 @@ material Ogre/NoTessellation
 
 // Simple tessellation - new shaders
 
-vertex_program Ogre/PNTrianglesTessellation/simple_tessellation_vs hlsl
+vertex_program Ogre/PNTrianglesTessellation/simple_tessellation_vs_HLSL hlsl
 {
 	source simple_tessellation.hlsl
 	entry_point simple_tessellation_vs
@@ -125,7 +198,19 @@ vertex_program Ogre/PNTrianglesTessellation/simple_tessellation_vs hlsl
 	}	
 }
 
-tessellation_hull_program Ogre/PNTrianglesTessellation/simple_tessellation_hs hlsl
+vertex_program Ogre/PNTrianglesTessellation/simple_tessellation_vs_GLSL glsl
+{
+	source PNTrianglesVp.glsl
+	syntax glsl400
+}
+
+vertex_program Ogre/PNTrianglesTessellation/simple_tessellation_vs unified
+{
+	delegate Ogre/PNTrianglesTessellation/simple_tessellation_vs_HLSL
+	delegate Ogre/PNTrianglesTessellation/simple_tessellation_vs_GLSL
+}
+
+tessellation_hull_program Ogre/PNTrianglesTessellation/simple_tessellation_hs_HLSL hlsl
 {
 	source simple_tessellation.hlsl
 	entry_point simple_tessellation_hs
@@ -137,7 +222,23 @@ tessellation_hull_program Ogre/PNTrianglesTessellation/simple_tessellation_hs hl
 	}
 }
 
-tessellation_domain_program Ogre/PNTrianglesTessellation/simple_tessellation_ds hlsl
+tessellation_hull_program Ogre/PNTrianglesTessellation/simple_tessellation_hs_GLSL glsl
+{
+	source PNTrianglesTh.glsl
+	syntax glsl400
+	default_params
+	{
+		param_named g_tessellationAmount float 1
+	}
+}
+
+tessellation_hull_program Ogre/PNTrianglesTessellation/simple_tessellation_hs unified
+{
+	delegate Ogre/PNTrianglesTessellation/simple_tessellation_hs_HLSL
+	delegate Ogre/PNTrianglesTessellation/simple_tessellation_hs_GLSL
+}
+
+tessellation_domain_program Ogre/PNTrianglesTessellation/simple_tessellation_ds_HLSL hlsl
 {
 	source simple_tessellation.hlsl
 	entry_point simple_tessellation_ds
@@ -152,7 +253,23 @@ tessellation_domain_program Ogre/PNTrianglesTessellation/simple_tessellation_ds 
 	}
 }
 
-fragment_program Ogre/PNTrianglesTessellation/simple_tessellation_ps hlsl
+tessellation_domain_program Ogre/PNTrianglesTessellation/simple_tessellation_ds_GLSL glsl
+{
+	source PNTrianglesTd.glsl
+	syntax glsl400
+	default_params
+	{
+		param_named_auto worldViewProj worldviewproj_matrix
+	}
+}
+
+tessellation_domain_program Ogre/PNTrianglesTessellation/simple_tessellation_ds unified
+{
+	delegate Ogre/PNTrianglesTessellation/simple_tessellation_ds_HLSL
+	delegate Ogre/PNTrianglesTessellation/simple_tessellation_ds_GLSL
+}
+
+fragment_program Ogre/PNTrianglesTessellation/simple_tessellation_ps_HLSL hlsl
 {
 	source simple_tessellation.hlsl
 	entry_point simple_tessellation_ps
@@ -161,6 +278,22 @@ fragment_program Ogre/PNTrianglesTessellation/simple_tessellation_ps hlsl
 	default_params
 	{
 	}	
+}
+
+fragment_program Ogre/PNTrianglesTessellation/simple_tessellation_ps_GLSL glsl
+{
+	source PNTrianglesFp.glsl
+	syntax glsl400
+	default_params
+	{
+		param_named diffuseMap int 0
+	}
+}
+
+fragment_program Ogre/PNTrianglesTessellation/simple_tessellation_ps unified
+{
+	delegate Ogre/PNTrianglesTessellation/simple_tessellation_ps_HLSL
+	delegate Ogre/PNTrianglesTessellation/simple_tessellation_ps_GLSL
 }
 
 material Ogre/SimpleTessellation
@@ -196,7 +329,7 @@ material Ogre/SimpleTessellation
 // Adaptive tessellation - new shaders
 // just the hull shader is different from the simple tessellation
 
-tessellation_hull_program Ogre/PNTrianglesTessellation/adaptive_tessellation_hs hlsl
+tessellation_hull_program Ogre/PNTrianglesTessellation/adaptive_tessellation_hs_HLSL hlsl
 {
 	source adaptive_tessellation.hlsl
 	entry_point color_tessellation_hs
@@ -208,6 +341,24 @@ tessellation_hull_program Ogre/PNTrianglesTessellation/adaptive_tessellation_hs 
 		param_named tessellationAmounts float4 16 16 100 200
 		param_named_auto cameraPosition camera_position
 	}
+}
+
+tessellation_hull_program Ogre/PNTrianglesTessellation/adaptive_tessellation_hs_GLSL glsl
+{
+	source PNTrianglesTh.glsl
+	syntax glsl400
+	preprocessor_defines OGRE_ADAPTIVE
+	default_params
+	{
+		param_named tessellationAmounts float4 16 16 100 200
+		param_named_auto cameraPosition camera_position_object_space
+	}
+}
+
+tessellation_hull_program Ogre/PNTrianglesTessellation/adaptive_tessellation_hs unified
+{
+	delegate Ogre/PNTrianglesTessellation/adaptive_tessellation_hs_HLSL
+	delegate Ogre/PNTrianglesTessellation/adaptive_tessellation_hs_GLSL
 }
 
 material Ogre/AdaptiveTessellation
@@ -247,7 +398,7 @@ material Ogre/AdaptiveTessellation
 
 // Adaptive PN-Triangles tessellation - new shaders
 
-vertex_program Ogre/PNTrianglesTessellation/adaptivePNTriangles_tessellation_vs hlsl
+vertex_program Ogre/PNTrianglesTessellation/adaptivePNTriangles_tessellation_vs_HLSL hlsl
 {
 	source adaptivePNTriangles_tessellation.hlsl
 	entry_point color_tessellation_vs
@@ -262,7 +413,13 @@ vertex_program Ogre/PNTrianglesTessellation/adaptivePNTriangles_tessellation_vs 
 	}
 }
 
-tessellation_hull_program Ogre/PNTrianglesTessellation/adaptivePNTriangles_tessellation_hs hlsl
+vertex_program Ogre/PNTrianglesTessellation/adaptivePNTriangles_tessellation_vs unified
+{
+	delegate Ogre/PNTrianglesTessellation/adaptivePNTriangles_tessellation_vs_HLSL
+	delegate Ogre/PNTrianglesTessellation/simple_tessellation_vs_GLSL
+}
+
+tessellation_hull_program Ogre/PNTrianglesTessellation/adaptivePNTriangles_tessellation_hs_HLSL hlsl
 {
 	source adaptivePNTriangles_tessellation.hlsl
 	entry_point color_tessellation_hs
@@ -276,7 +433,25 @@ tessellation_hull_program Ogre/PNTrianglesTessellation/adaptivePNTriangles_tesse
 	}
 }
 
-tessellation_domain_program Ogre/PNTrianglesTessellation/adaptivePNTriangles_tessellation_ds hlsl
+tessellation_hull_program Ogre/PNTrianglesTessellation/adaptivePNTriangles_tessellation_hs_GLSL glsl
+{
+	source PNTrianglesTh.glsl
+	syntax glsl400
+	preprocessor_defines OGRE_ADAPTIVE,OGRE_PN_TRIANGLES
+	default_params
+	{
+		param_named tessellationAmounts float4 16 16 100 200
+		param_named_auto cameraPosition camera_position_object_space
+	}
+}
+
+tessellation_hull_program Ogre/PNTrianglesTessellation/adaptivePNTriangles_tessellation_hs unified
+{
+	delegate Ogre/PNTrianglesTessellation/adaptivePNTriangles_tessellation_hs_HLSL
+	delegate Ogre/PNTrianglesTessellation/adaptivePNTriangles_tessellation_hs_GLSL
+}
+
+tessellation_domain_program Ogre/PNTrianglesTessellation/adaptivePNTriangles_tessellation_ds_HLSL hlsl
 {
 	source adaptivePNTriangles_tessellation.hlsl
 	entry_point color_tessellation_ds
@@ -290,7 +465,24 @@ tessellation_domain_program Ogre/PNTrianglesTessellation/adaptivePNTriangles_tes
 	}
 }
 
-fragment_program Ogre/PNTrianglesTessellation/adaptivePNTriangles_tessellation_ps hlsl
+tessellation_domain_program Ogre/PNTrianglesTessellation/adaptivePNTriangles_tessellation_ds_GLSL glsl
+{
+	source PNTrianglesTd.glsl
+	syntax glsl400
+	preprocessor_defines OGRE_PN_TRIANGLES
+	default_params
+	{
+		param_named_auto worldViewProj worldviewproj_matrix
+	}
+}
+
+tessellation_domain_program Ogre/PNTrianglesTessellation/adaptivePNTriangles_tessellation_ds unified
+{
+	delegate Ogre/PNTrianglesTessellation/adaptivePNTriangles_tessellation_ds_HLSL
+	delegate Ogre/PNTrianglesTessellation/adaptivePNTriangles_tessellation_ds_GLSL
+}
+
+fragment_program Ogre/PNTrianglesTessellation/adaptivePNTriangles_tessellation_ps_HLSL hlsl
 {
 	source adaptivePNTriangles_tessellation.hlsl
 	entry_point color_tessellation_ps
@@ -308,6 +500,26 @@ fragment_program Ogre/PNTrianglesTessellation/adaptivePNTriangles_tessellation_p
         param_named_auto surfaceShininess surface_shininess
         //param_named_auto cameraPosition camera_position
 	}	
+}
+
+fragment_program Ogre/PNTrianglesTessellation/adaptivePNTriangles_tessellation_ps_GLSL glsl
+{
+	source PNTrianglesFp.glsl
+	syntax glsl400
+	preprocessor_defines OGRE_PN_TRIANGLES
+	default_params
+	{
+		param_named diffuseMap int 0
+		param_named_auto lightPosition light_position_object_space 0
+		param_named_auto lightDiffuse light_diffuse_colour 0
+		param_named_auto surfaceDiffuse surface_diffuse_colour
+	}
+}
+
+fragment_program Ogre/PNTrianglesTessellation/adaptivePNTriangles_tessellation_ps unified
+{
+	delegate Ogre/PNTrianglesTessellation/adaptivePNTriangles_tessellation_ps_HLSL
+	delegate Ogre/PNTrianglesTessellation/adaptivePNTriangles_tessellation_ps_GLSL
 }
 
 material Ogre/AdaptivePNTrianglesTessellation
