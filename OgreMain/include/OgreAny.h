@@ -55,7 +55,7 @@ namespace Ogre
     */
     /** Variant type that can hold Any other type.
     */
-    class Any 
+    class _OgreMaybeExport Any
     {
     public: // constructors
 
