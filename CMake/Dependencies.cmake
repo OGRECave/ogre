@@ -281,6 +281,12 @@ if(OGRE_BUILD_DEPENDENCIES AND NOT EXISTS ${OGREDEPS_PATH})
     message(STATUS "Building Bullet")
     ogre_download_dependency(BULLET_SOURCE_DIR bullet3-${OGREDEPS_BULLET_VERSION}
         https://github.com/bulletphysics/bullet3/archive/refs/tags/${OGREDEPS_BULLET_VERSION}.tar.gz)
+    # FindBullet requires an unsuffixed library, but also recognises _Debug.
+    # Keep both variants when Debug and Release share the install directory.
+    set(BULLET_DEBUG_POSTFIX "")
+    if(OGRE_GENERATOR_IS_MULTI_CONFIG AND NOT CMAKE_BUILD_TYPE)
+        set(BULLET_DEBUG_POSTFIX "_Debug")
+    endif()
     execute_process(COMMAND ${BUILD_COMMAND_COMMON}
         -DBUILD_SHARED_LIBS=OFF
         -DINSTALL_LIBS=ON
@@ -295,7 +301,7 @@ if(OGRE_BUILD_DEPENDENCIES AND NOT EXISTS ${OGREDEPS_PATH})
         -DBUILD_ENET=OFF
         -DBUILD_UNIT_TESTS=OFF
         -DCMAKE_RELWITHDEBINFO_POSTFIX= # fixes FindBullet on MSVC
-        -DCMAKE_DEBUG_POSTFIX= # need to remove postfix so default find_package detects Bullet correctly
+        -DCMAKE_DEBUG_POSTFIX=${BULLET_DEBUG_POSTFIX}
         -DBUILD_CLSOCKET=OFF
         -DCMAKE_POLICY_VERSION_MINIMUM=3.5
         ${BULLET_SOURCE_DIR}
