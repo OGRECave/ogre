@@ -59,6 +59,26 @@ while ohi.window_draw("view") != 27:
 
 See Python.HighPy for the complete API and @ref python-numpy for buffer access.
 
+## Render to a texture {#python-rtt}
+
+To render at a different resolution or sample the result in a material, create
+a texture with Ogre::TU_RENDERTARGET. The code below reuses the camera from
+the cube example and keeps the window's aspect ratio.
+
+@snippet{trimleft} Tests/Python/highpy_test.py highpy_rtt
+
+`ohi.window_draw("view")` updates only the window and its compositor chain.
+Call `target.update()` for each new frame. If you use Ogre::Root::renderOneFrame,
+omit `setAutoUpdated(False)` for automatic updates.
+
+To use the texture in a material, bind `texture.getName()` to a texture unit.
+Keep objects that sample the texture out of its viewport.
+
+@note If you manage OgreBites::ApplicationContext yourself, release %Python
+references to textures and GPU programs before `closeApp()`.
+
+@see @ref python-readback
+
 # NumPy Interoperability {#python-numpy}
 
 The %Python bindings support the standard python protocols.
