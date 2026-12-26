@@ -118,6 +118,115 @@ TEST_F(PageCoreTests, LoadSectionWithUnknownStrategy)
 }
 //--------------------------------------------------------------------------
 
+struct RecordingPageProvider : PageProvider
+{
+    String events;
+    bool handlesLoad = true;
+    PageStrategy* strategy = nullptr;
+    SceneManager* scene = nullptr;
+
+    bool prepareProceduralPage(Page*, PagedWorldSection*) override
+    {
+        events += "prepare ";
+        return true;
+    }
+    bool loadProceduralPage(Page*, PagedWorldSection* section) override
+    {
+        strategy = section->getStrategy();
+        scene = section->getSceneManager();
+        events += "load ";
+        return handlesLoad;
+    }
+    bool unloadProceduralPage(Page*, PagedWorldSection* section) override
+    {
+        EXPECT_EQ(strategy, section->getStrategy());
+        EXPECT_NE(nullptr, section->getStrategyData());
+        EXPECT_EQ(scene, section->getSceneManager());
+        events += "unload ";
+        return true;
+    }
+    bool unprepareProceduralPage(Page*, PagedWorldSection*) override
+    {
+        events += "unprepare ";
+        return true;
+    }
+};
+//--------------------------------------------------------------------------
+TEST_F(PageCoreTests, ProceduralPageUnload)
+{
+    RecordingPageProvider provider;
+    auto section = mPageManager->createWorld()->createSection("Grid2D", mSceneMgr);
+    mPageManager->setPageProvider(&provider);
+    section->loadPage(1, true);
+    section->unloadPage(1);
+    EXPECT_EQ("prepare load unload unprepare ", provider.events);
+}
+//--------------------------------------------------------------------------
+TEST_F(PageCoreTests, ProceduralPageReloadAndDestroy)
+{
+    RecordingPageProvider provider;
+    auto section = mPageManager->createWorld()->createSection("Grid2D", mSceneMgr);
+    section->setPageProvider(&provider);
+    section->loadPage(1, true);
+    section->getPage(1)->load(true);
+    section->removeAllPages();
+    EXPECT_EQ("prepare load unload unprepare prepare load unload unprepare ", provider.events);
+}
+//--------------------------------------------------------------------------
+TEST_F(PageCoreTests, ProceduralPageSectionChanges)
+{
+    RecordingPageProvider provider;
+    auto world = mPageManager->createWorld();
+    auto section = world->createSection("Grid2D", mSceneMgr);
+    section->setPageProvider(&provider);
+    section->loadPage(1, true);
+    mPageManager->setPagingOperationsEnabled(false);
+    section->removeAllPages();
+    EXPECT_NE(nullptr, section->getPage(1));
+    section->setStrategy("Grid3D");
+    mPageManager->setPagingOperationsEnabled(true);
+    section->loadPage(2, true);
+    section->setSceneManager(mRoot->createSceneManager());
+    section->loadPage(3, true);
+    mPageManager->setPagingOperationsEnabled(false);
+    world->destroySection(section);
+    const String cycle = "prepare load unload unprepare ";
+    EXPECT_EQ(cycle + cycle + cycle, provider.events);
+}
+//--------------------------------------------------------------------------
+TEST_F(PageCoreTests, ProceduralPageDeferredLoad)
+{
+    RecordingPageProvider provider;
+    auto section = mPageManager->createWorld()->createSection("Grid2D", mSceneMgr);
+    section->setPageProvider(&provider);
+    auto queue = static_cast<DefaultWorkQueueBase*>(mRoot->getWorkQueue());
+    for (bool handlesLoad : {false, true})
+    {
+        provider.handlesLoad = handlesLoad;
+        provider.events.clear();
+        section->loadPage(1, false);
+        queue->_processNextRequest();
+        queue->processMainThreadTasks();
+        section->unloadPage(1);
+        EXPECT_EQ(handlesLoad ? "prepare load unload unprepare " : "prepare load unprepare ", provider.events);
+    }
+}
+//--------------------------------------------------------------------------
+TEST_F(PageCoreTests, ProceduralPageCancelAfterPrepare)
+{
+    RecordingPageProvider provider;
+    auto section = mPageManager->createWorld()->createSection("Grid2D", mSceneMgr);
+    section->setPageProvider(&provider);
+    Page page(1, section);
+    auto queue = static_cast<DefaultWorkQueueBase*>(mRoot->getWorkQueue());
+    page.load(false);
+    // Root has not started its workers. Run preparation before cancelling the main-thread load.
+    queue->_processNextRequest();
+    page.unload();
+    queue->processMainThreadTasks();
+    EXPECT_EQ("prepare unprepare ", provider.events);
+}
+//--------------------------------------------------------------------------
 TEST_F(PageCoreTests, Grid3DOrigin)
 {
     Grid3DPageStrategyData data;

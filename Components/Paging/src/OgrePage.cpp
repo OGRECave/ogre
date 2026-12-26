@@ -60,7 +60,7 @@ namespace Ogre
     //---------------------------------------------------------------------
     Page::~Page()
     {
-        destroyAllContentCollections();
+        unload();
         if (mDebugNode)
         {
             // destroy while we have the chance
@@ -170,7 +170,7 @@ namespace Ogre
     {
         if (!mDeferredProcessInProgress)
         {
-            destroyAllContentCollections();
+            Page::unload();
             mDeferredProcessInProgress = true;
             mInUnload = false;
 
@@ -182,11 +182,20 @@ namespace Ogre
             }
             else
             {
-                Root::getSingleton().getWorkQueue()->addTask([this]() {
-                    auto res = handleRequest(NULL, NULL);
-                    Root::getSingleton().getWorkQueue()->addMainThreadTask([this, res]() {
-                        handleResponse(res, NULL);
-                        delete res;
+                auto request = mRequest = std::make_shared<PageRequest>(this);
+                auto queue = Root::getSingleton().getWorkQueue();
+                queue->addTask([request, queue]() {
+                    OGRE_WQ_LOCK_MUTEX(request->mutex);
+                    if (!request->srcPage)
+                        return;
+
+                    request->response.reset(request->srcPage->handleRequest(NULL, NULL));
+                    queue->addMainThreadTask([request]() {
+                        if (auto page = request->srcPage)
+                        {
+                            page->mRequest.reset();
+                            page->handleResponse(request->response.get(), NULL);
+                        }
                     });
                 });
             }
@@ -198,6 +207,27 @@ namespace Ogre
     void Page::unload()
     {
         mInUnload = true;
+        if (mRequest)
+        {
+            // Wait only for preparation already running. Queued tasks can outlive the page.
+            auto request = mRequest;
+            OGRE_WQ_LOCK_MUTEX(request->mutex);
+            request->srcPage = nullptr;
+            if (request->response)
+                handleResponse(request->response.get(), NULL);
+            mRequest.reset();
+            mDeferredProcessInProgress = false;
+        }
+        if (mProceduralLoaded)
+        {
+            mProceduralLoaded = false;
+            mParent->_unloadProceduralPage(this);
+        }
+        if (mProceduralPrepared)
+        {
+            mProceduralPrepared = false;
+            mParent->_unprepareProceduralPage(this);
+        }
         destroyAllContentCollections();
     }
     //---------------------------------------------------------------------
@@ -236,6 +266,8 @@ namespace Ogre
             loadImpl();
         }
 
+        for (auto cc : pres.pageData->collectionsToAdd)
+            delete cc;
         OGRE_DELETE pres.pageData;
 
         mDeferredProcessInProgress = false;
@@ -245,7 +277,8 @@ namespace Ogre
     bool Page::prepareImpl(PageData* dataToPopulate)
     {
         // Procedural preparation
-        if (mParent->_prepareProceduralPage(this))
+        mProceduralPrepared = mParent->_prepareProceduralPage(this);
+        if (mProceduralPrepared)
             return true;
         else
         {
@@ -263,7 +296,7 @@ namespace Ogre
     //---------------------------------------------------------------------
     void Page::loadImpl()
     {
-        mParent->_loadProceduralPage(this);
+        mProceduralLoaded = mParent->_loadProceduralPage(this);
 
         for (auto & cc : mContentCollections)
         {

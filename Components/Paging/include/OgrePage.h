@@ -60,6 +60,8 @@ namespace Ogre
 
         SceneNode* mDebugNode;
         bool mInUnload;
+        bool mProceduralPrepared = false;
+        bool mProceduralLoaded = false;
 
         void updateDebugDisplay();
 
@@ -70,9 +72,12 @@ namespace Ogre
         /// Structure for holding background page requests
         struct PageRequest
         {
+            OGRE_WQ_MUTEX(mutex);
             Page* srcPage;
+            std::unique_ptr<WorkQueue::Response> response;
             PageRequest(Page* p): srcPage(p) {}
         };
+        std::shared_ptr<PageRequest> mRequest;
         struct PageResponse
         {
             PageData* pageData;
