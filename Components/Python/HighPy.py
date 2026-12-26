@@ -15,6 +15,8 @@ Set user_resource_locations before creating the first window. Each window has
 its own scene and camera.
 
 For offline mesh export without a renderer, see Samples/Python/offline_mesh.py.
+
+@see @ref setupHeadless, @ref python-rtt
 """
 
 import os
@@ -188,8 +190,11 @@ def window_create(window_name: str, window_size, flags: int = AXES_ZBACKWARD_YUP
 def window_draw(window_name: str) -> int:
     """!
     draw the window
+
+    This also updates its compositor chain. Update separate render textures explicitly.
     @param window_name: name of the window
     @return last key pressed inside the window
+    @see @ref python-rtt
     """
     assert _ctx is not None, "call window_create first"
     assert window_name in _ctx.windows, f"no window named: {window_name}"
