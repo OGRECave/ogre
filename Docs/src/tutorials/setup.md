@@ -77,22 +77,24 @@ On Unix they are split into @c share/OGRE for configuration files, @c lib/ for l
 ## Running without a display {#setupHeadless}
 
 On Linux with the EGL backend you do not need `xvfb-run` to run an application on a machine without a display.
-If `DISPLAY` is unset or points to a server that does not exist, %Ogre renders into an EGL pbuffer instead of a window:
+Without a native display, %Ogre backs the Ogre::RenderWindow with an EGL
+pbuffer. OgreBites::ApplicationContext also uses SDL for windowing and
+input. Select SDL's dummy video driver for headless capture.
 
 ```sh
-# before
-xvfb-run ./your_app --args
-
-# after
-DISPLAY=:123 ./your_app --args
+env -u DISPLAY -u WAYLAND_DISPLAY SDL_VIDEODRIVER=dummy ./your_app --args
 ```
 
 @note A GLX-only build still requires a display.
 
-OgreBites::ApplicationContext uses SDL for windowing and input, so it still needs a video driver.
-For applications that only need the rendered image, derive from OgreBites::ApplicationContextBase or use Ogre::Root directly, and render into a texture created with Ogre::TU_RENDERTARGET.
-Ogre::RenderTarget::writeContentsToFile saves the result as an image, while Ogre::RenderTarget::copyContentsToMemory gives you the pixels.
-`Samples/Python/numpy_sample.ipynb` demonstrates this in Python.
+Choose the pbuffer dimensions when creating the window. You can read
+the window directly with Ogre::RenderTarget::writeContentsToFile or
+Ogre::RenderTarget::copyContentsToMemory. If you need a separate image
+size or want to sample the result on the GPU, see @ref python-rtt.
+
+Applications using OgreBites::ApplicationContextBase or Ogre::Root
+directly can omit SDL. See @ref python-highpy for a Python capture example
+and `Samples/Python/numpy_sample.ipynb` for NumPy readback.
 
 ## Configuration Files
 
