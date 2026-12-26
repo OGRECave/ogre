@@ -128,6 +128,14 @@ namespace Ogre
         */
         virtual void windowMovedOrResized() {}
 
+        /** Update the position reported by getMetrics() after the native window has moved.
+        */
+        void _notifyPosition(int left, int top)
+        {
+            mLeft = left;
+            mTop = top;
+        }
+
         /** Reposition the window.
 
         @note Only implemented by few RenderSystems. Prefer native windowing API.

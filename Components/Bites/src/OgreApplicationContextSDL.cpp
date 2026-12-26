@@ -213,7 +213,7 @@ void ApplicationContextSDL::pollEvents()
             mRoot->queueEndRendering();
             break;
         case SDL_WINDOWEVENT:
-            if(event.window.event != SDL_WINDOWEVENT_RESIZED)
+            if(event.window.event != SDL_WINDOWEVENT_RESIZED && event.window.event != SDL_WINDOWEVENT_MOVED)
                 continue;
 
             for(auto & window : mWindows)
@@ -222,8 +222,17 @@ void ApplicationContextSDL::pollEvents()
                     continue;
 
                 Ogre::RenderWindow* win = window.render;
-                win->resize(event.window.data1, event.window.data2);
-                windowResized(win);
+                if(event.window.event == SDL_WINDOWEVENT_MOVED)
+                {
+                    win->_notifyPosition(event.window.data1, event.window.data2);
+                    windowMoved(win);
+                }
+                else
+                {
+                    win->resize(event.window.data1, event.window.data2);
+                    windowResized(win);
+                }
+                break;
             }
             break;
         case SDL_JOYDEVICEADDED:
