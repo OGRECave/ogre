@@ -29,6 +29,12 @@ THE SOFTWARE.
 #include "OgreAnimation.h"
 #include "OgreAnimationTrack.h"
 #include "OgreKeyFrame.h"
+#include "OgreBone.h"
+#include "OgreSceneManager.h"
+#include "OgreSkeletonInstance.h"
+#include "OgreSubEntity.h"
+#include "OgreVertexIndexData.h"
+#include "RootWithoutRenderSystemFixture.h"
 
 using namespace Ogre;
 
@@ -50,4 +56,49 @@ TEST(AnimationTests, CloneSplineNodeTrack)
     copy->getNodeTrack(0)->getInterpolatedKeyFrame(copy->_getTimeIndex(0.5), &actual);
 
     EXPECT_TRUE(actual.getTranslate().positionEquals(expected.getTranslate()));
+}
+
+typedef RootWithoutRenderSystemFixture EntityAnimationTests;
+
+TEST_F(EntityAnimationTests, ManualBoneUpdatesSharedEntities)
+{
+    auto scene = mRoot->createSceneManager();
+    auto first = scene->createEntity("jaiqua.mesh");
+    auto second = scene->createEntity("jaiqua.mesh");
+    auto third = scene->createEntity("jaiqua.mesh");
+    second->shareSkeletonInstanceWith(first);
+    third->shareSkeletonInstanceWith(first);
+    auto bone = first->getSkeleton()->getRootBones().front();
+    bone->setManuallyControlled(true);
+
+    auto firstVertexX = [](Entity* entity) {
+        auto data = entity->getSubEntity(0)->getVertexDataForBinding();
+        auto pos = data->vertexDeclaration->findElementBySemantic(VES_POSITION);
+        auto buffer = data->vertexBufferBinding->getBuffer(pos->getSource());
+        float x;
+        buffer->readData(data->vertexStart * buffer->getVertexSize() + pos->getOffset(), sizeof(x), &x);
+        return x;
+    };
+
+    first->_updateAnimation();
+    second->_updateAnimation();
+    third->_updateAnimation();
+    auto dirtyFrame = first->getAllAnimationStates()->getDirtyFrameNumber();
+    mRoot->_fireFrameRenderingQueued();
+
+    // Move twice in one frame and reverse which entity consumes the manual change.
+    for (int i = 0; i < 2; ++i)
+    {
+        float before = firstVertexX(first);
+        bone->translate(10, 0, 0);
+        first->_updateAnimation();
+        second->_updateAnimation();
+        third->_updateAnimation();
+
+        EXPECT_NE(before, firstVertexX(first));
+        EXPECT_FLOAT_EQ(firstVertexX(first), firstVertexX(second));
+        EXPECT_FLOAT_EQ(firstVertexX(first), firstVertexX(third));
+        EXPECT_EQ(dirtyFrame, first->getAllAnimationStates()->getDirtyFrameNumber());
+        std::swap(first, third);
+    }
 }

@@ -1319,6 +1319,18 @@ namespace Ogre {
         if ((*mFrameBonesLastUpdated != currentFrameNumber) ||
             (hasSkeleton() && getSkeleton()->getManualBonesDirty()))
         {
+            // Reading the matrices clears the manual flag. Invalidate each
+            // sharer's skinning buffers without changing the animation state.
+            if (mSharedSkeletonEntities && mSkeletonInstance->getManualBonesDirty())
+            {
+                const auto dirtyFrame = mAnimationState->getDirtyFrameNumber();
+                for (auto entity : *mSharedSkeletonEntities)
+                {
+                    if (entity->mFrameAnimationLastUpdated == dirtyFrame)
+                        entity->mFrameAnimationLastUpdated = dirtyFrame - 1;
+                }
+            }
+
             if ((!mSkipAnimStateUpdates) && (*mFrameBonesLastUpdated != currentFrameNumber))
                 mSkeletonInstance->setAnimationState(*mAnimationState);
             mSkeletonInstance->_getBoneMatrices(mBoneMatrices);
