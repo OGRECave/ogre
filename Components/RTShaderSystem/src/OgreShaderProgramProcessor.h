@@ -88,7 +88,7 @@ protected:
         void clear();
         
         /** Add source parameter to this merged */
-        void addSourceParameter(ParameterPtr srcParam, Operand::OpMask mask);
+        void addSourceParameter(const ParameterPtr& srcParam, Operand::OpMask mask);
 
         /** Return the source parameter count. */
         size_t getSourceParameterCount() const { return mSrcParameterCount; }
@@ -103,7 +103,7 @@ protected:
         Operand::OpMask getDestinationParameterMask(unsigned int index) const { return mDstParameterMask[index]; }
 
         /** Return the number of used floats. */ 
-        int getUsedFloatCount();
+        int getUsedFloatCount() const;
         
         /** Return the destination parameter. */
         ParameterPtr getDestinationParameter(int index);
@@ -248,9 +248,9 @@ protected:
     static Operand::OpMask getParameterMaskByFloatCount(int floatCount);
     
     /** Bind the auto parameters for a given CPU and GPU program set. */
-    void bindAutoParameters(Program* pCpuProgram, GpuProgramPtr pGpuProgram);
+    void bindAutoParameters(Program* pCpuProgram, const GpuProgramPtr& pGpuProgram);
 
-    void bindTextureSamplers(Program* pCpuProgram, GpuProgramPtr pGpuProgram);
+    void bindTextureSamplers(Program* pCpuProgram, const GpuProgramPtr& pGpuProgram);
 protected:
     // Merging combinations defs.
     MergeCombinationList mParamMergeCombinations;

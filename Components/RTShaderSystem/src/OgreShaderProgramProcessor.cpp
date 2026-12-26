@@ -73,7 +73,7 @@ bool ProgramProcessor::postCreateGpuPrograms(ProgramSet* programSet)
 }
 
 //-----------------------------------------------------------------------------
-void ProgramProcessor::bindAutoParameters(Program* pCpuProgram, GpuProgramPtr pGpuProgram)
+void ProgramProcessor::bindAutoParameters(Program* pCpuProgram, const GpuProgramPtr& pGpuProgram)
 {
     GpuProgramParametersSharedPtr pGpuParams = pGpuProgram->getDefaultParameters();
 
@@ -135,7 +135,7 @@ void ProgramProcessor::bindAutoParameters(Program* pCpuProgram, GpuProgramPtr pG
     }
 }
 
-void ProgramProcessor::bindTextureSamplers(Program* pCpuProgram, GpuProgramPtr pGpuProgram)
+void ProgramProcessor::bindTextureSamplers(Program* pCpuProgram, const GpuProgramPtr& pGpuProgram)
 {
     if (StringConverter::parseBool(pGpuProgram->getParameter("has_sampler_binding")))
         return;
@@ -913,7 +913,7 @@ ProgramProcessor::MergeParameter::MergeParameter()
 }
 
 //-----------------------------------------------------------------------------
-void ProgramProcessor::MergeParameter::addSourceParameter(ParameterPtr srcParam, Operand::OpMask mask)
+void ProgramProcessor::MergeParameter::addSourceParameter(const ParameterPtr& srcParam, Operand::OpMask mask)
 {
     // Case source count exceeded maximum
     if (mSrcParameterCount >= 4)
@@ -954,7 +954,7 @@ void ProgramProcessor::MergeParameter::addSourceParameter(ParameterPtr srcParam,
 }
 
 //-----------------------------------------------------------------------------
-int ProgramProcessor::MergeParameter::getUsedFloatCount()
+int ProgramProcessor::MergeParameter::getUsedFloatCount() const
 {
     return mUsedFloatCount;
 }

@@ -96,25 +96,25 @@ void HardwareSkinningTechnique::setDoBoneCalculations(bool doBoneCalculations)
 }
 
 //-----------------------------------------------------------------------
-ushort HardwareSkinningTechnique::getBoneCount()
+ushort HardwareSkinningTechnique::getBoneCount() const
 {
     return mBoneCount;
 }
 
 //-----------------------------------------------------------------------
-ushort HardwareSkinningTechnique::getWeightCount()
+ushort HardwareSkinningTechnique::getWeightCount() const
 {
     return mWeightCount;
 }
 
 //-----------------------------------------------------------------------
-bool HardwareSkinningTechnique::hasCorrectAntipodalityHandling()
+bool HardwareSkinningTechnique::hasCorrectAntipodalityHandling() const
 {
     return mCorrectAntipodalityHandling;
 }
 
 //-----------------------------------------------------------------------
-bool HardwareSkinningTechnique::hasScalingShearingSupport()
+bool HardwareSkinningTechnique::hasScalingShearingSupport() const
 {
     return mScalingShearingSupport;
 }
