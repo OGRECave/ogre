@@ -824,6 +824,20 @@ Skeletons and the animations which go with them are held in `.skeleton` files, w
 
 Skeletal animation can be performed in software, or implemented in shaders (hardware skinning). Clearly the latter is preferable, since it takes some of the work away from the CPU and gives it to the graphics card, and also means that the vertex data does not need to be re-uploaded every frame. This is especially important for large, detailed models. You should try to use hardware skinning wherever possible; this basically means assigning a material which has a vertex program powered technique. See @ref Skeletal-Animation-in-Vertex-Programs for more details. Skeletal animation can be combined with vertex animation, See @ref Combining-Skeletal-and-Vertex-Animation.
 
+## Debugging skeletal animation {#Debugging-Skeletal-Animation}
+
+To inspect the pose of an animated mesh, enable skeleton display on its Ogre::Entity.
+
+```cpp
+entity->setDisplaySkeleton(true);
+```
+
+The skeleton is hidden by default. Pass `false` to hide it again.
+In the [Skeletal Animation sample](https://github.com/OGRECave/ogre/blob/master/Samples/Simple/include/SkeletalAnimation.h),
+the **Show skeleton** checkbox toggles the bones for all models.
+
+@see Ogre::Entity::setDisplaySkeleton, Ogre::DefaultDebugDrawer::drawBone, Ogre::DefaultDebugDrawer::setBoneAxesSize
+
 # SceneNode Animation {#SceneNode-Animation}
 
 SceneNode animation is created from the SceneManager in order to animate the movement of SceneNodes, to make any attached objects move around automatically. You can see this performing a camera swoop in the CameraTrack Sample, or controlling how the fish move around in the pond in the Fresnel Sample.
