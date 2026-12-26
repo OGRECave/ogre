@@ -5,9 +5,11 @@ import re
 import skbuild
 
 def cmake_process_manifest_hook(cmake_manifest):
+    # The wheel uses static plugins, so omit the generated plugins.cfg.
     return [name for name in cmake_manifest
-            if os.path.splitext(name)[1] not in (".a", ".h", ".i", ".pc", ".cmake", ".lib")
-            or "media/" in name.replace("\\", "/").lower()]
+            if os.path.basename(name.replace("\\", "/")).lower() != "plugins.cfg"
+            and (os.path.splitext(name)[1] not in (".a", ".h", ".i", ".pc", ".cmake", ".lib")
+                 or "media/" in name.replace("\\", "/").lower())]
 
 def main():
     os.chdir(os.path.dirname(os.path.abspath(__file__)))
