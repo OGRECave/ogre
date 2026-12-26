@@ -45,15 +45,34 @@ namespace Ogre
     {
     }
     //---------------------------------------------------------------------
+    static void destroyPages(PagedWorldSection::PageMap& pages)
+    {
+        PagedWorldSection::PageMap removed;
+        removed.swap(pages);
+        for (auto& p : removed)
+        {
+            p.second->unload();
+            OGRE_DELETE p.second;
+        }
+    }
+    //---------------------------------------------------------------------
+    void PagedWorldSection::invalidatePages()
+    {
+        // A pause prevents normal removal, but pages cannot outlive the section data.
+        if (getManager()->getPagingOperationsEnabled())
+            removeAllPages();
+        else
+            destroyPages(mPages);
+    }
+    //---------------------------------------------------------------------
     PagedWorldSection::~PagedWorldSection()
     {
+        destroyPages(mPages);
         if (mStrategy)
         {
             mStrategy->destroyData(mStrategyData);
             mStrategyData = 0;
         }
-
-        removeAllPages();
     }
     //---------------------------------------------------------------------
     PageManager* PagedWorldSection::getManager() const
@@ -75,6 +94,7 @@ namespace Ogre
     {
         if (strat != mStrategy)
         {
+            invalidatePages();
             if (mStrategy)
             {
                 mStrategy->destroyData(mStrategyData);
@@ -85,8 +105,6 @@ namespace Ogre
             mStrategy = strat;
             if (mStrategy)
                 mStrategyData = mStrategy->createData();
-
-            removeAllPages();
         }
 
     }
@@ -100,8 +118,8 @@ namespace Ogre
     {
         if (sm != mSceneMgr)
         {
+            invalidatePages();
             mSceneMgr = sm;
-            removeAllPages();
         }
         
         
@@ -316,12 +334,7 @@ namespace Ogre
         if (!mParent->getManager()->getPagingOperationsEnabled())
             return;
 
-        for (auto & p : mPages)
-        {
-            OGRE_DELETE p.second;
-        }
-        mPages.clear();
-
+        destroyPages(mPages);
     }
     //---------------------------------------------------------------------
     void PagedWorldSection::frameStart(Real timeSinceLastFrame)
