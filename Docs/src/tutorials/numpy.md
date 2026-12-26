@@ -28,6 +28,8 @@ On Linux with EGL, GL3+ and SDL, run this script without a display using
 OGRE renders into an EGL pbuffer. The PNG example requires an image codec
 such as Codec_STBI.
 
+@see @ref setupHeadless
+
 ## Working with the scene
 
 - **Load your own mesh.** Add `ohi.user_resource_locations.add("assets")` before
@@ -86,6 +88,8 @@ For completeness we also create a small scene where we map the texture on a scre
 As the rectangle does not cover the full scene, we also set a background colour
 @snippet Samples/Python/numpy_sample.py py_to_primitive
 Here, the standard python sequence protocol is used. Therefore, the data is copied.
+
+## Read pixels into NumPy {#python-readback}
 
 Finally, we want read-back rendered image into an array. To avoid superficial copies of the data, we again allocate the memory with numpy:
 

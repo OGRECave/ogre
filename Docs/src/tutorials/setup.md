@@ -84,15 +84,20 @@ If `DISPLAY` is unset or points to a server that does not exist, %Ogre renders i
 xvfb-run ./your_app --args
 
 # after
-DISPLAY=:123 ./your_app --args
+env -u DISPLAY -u WAYLAND_DISPLAY SDL_VIDEODRIVER=dummy ./your_app --args
 ```
 
 @note A GLX-only build still requires a display.
 
 OgreBites::ApplicationContext uses SDL for windowing and input, so it still needs a video driver.
-For applications that only need the rendered image, derive from OgreBites::ApplicationContextBase or use Ogre::Root directly, and render into a texture created with Ogre::TU_RENDERTARGET.
+The command above selects SDL's dummy driver. To avoid SDL altogether, derive from
+OgreBites::ApplicationContextBase or use Ogre::Root directly.
+
+You can read the EGL pbuffer directly through the Ogre::RenderWindow.
 Ogre::RenderTarget::writeContentsToFile saves the result as an image, while Ogre::RenderTarget::copyContentsToMemory gives you the pixels.
 `Samples/Python/numpy_sample.ipynb` demonstrates this in Python.
+
+@see @ref python-highpy, @ref python-readback
 
 ## Configuration Files
 
