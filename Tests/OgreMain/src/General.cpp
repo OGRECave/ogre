@@ -1355,6 +1355,21 @@ TEST_F(HighLevelGpuProgramTest, resolveIncludes)
     ASSERT_EQ(res.substr(0, ref.size()), ref);
 }
 
+TEST(Math, SphereRayIntersection)
+{
+    const Sphere sphere(Vector3::ZERO, 2);
+    const Ray ray(Vector3(-4, 0, 0), Vector3(2, 0, 0));
+    EXPECT_EQ(RayTestResult(true, 1), ray.intersects(sphere));
+    EXPECT_FALSE(Ray(Vector3(4, 0, 0), Vector3::UNIT_X).intersects(sphere).first);
+    EXPECT_FALSE(Ray(Vector3(4, 2, 0), Vector3::UNIT_X).intersects(sphere).first);
+    EXPECT_FALSE(Ray(Vector3(4, 0, 0), Vector3::ZERO).intersects(sphere).first);
+
+    const Ray inside(Vector3(-1, 0, 0), Vector3::UNIT_X);
+    EXPECT_EQ(RayTestResult(true, 0), inside.intersects(sphere));
+    EXPECT_EQ(RayTestResult(true, 3), inside.intersects(sphere, false));
+    EXPECT_EQ(RayTestResult(true, 0), Ray(Vector3(2, 0, 0), Vector3::UNIT_X).intersects(sphere, false));
+}
+
 TEST(Math, TriangleRayIntersection)
 {
     Vector3 tri[3] = {{-1, 0, 0}, {1, 0, 0}, {0, 1, 0}};
