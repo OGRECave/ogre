@@ -241,6 +241,8 @@ void Sample_Compositor::cleanupContent(void)
     TextureManager::getSingleton().remove("HalftoneVolume", "General");
 
     Ogre::CompositorManager& compMgr = Ogre::CompositorManager::getSingleton();
+    compMgr.remove("Motion Blur", RGN_DEFAULT);
+    compMgr.remove("Heat Vision", RGN_DEFAULT);
     for (const auto& logic : mCompositorLogics)
     {
         compMgr.unregisterCompositorLogic(logic.first);
