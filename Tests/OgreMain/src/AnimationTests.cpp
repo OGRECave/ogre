@@ -65,7 +65,9 @@ TEST_F(EntityAnimationTests, ManualBoneUpdatesSharedEntities)
     auto scene = mRoot->createSceneManager();
     auto first = scene->createEntity("jaiqua.mesh");
     auto second = scene->createEntity("jaiqua.mesh");
+    auto third = scene->createEntity("jaiqua.mesh");
     second->shareSkeletonInstanceWith(first);
+    third->shareSkeletonInstanceWith(first);
     auto bone = first->getSkeleton()->getRootBones().front();
     bone->setManuallyControlled(true);
 
@@ -78,15 +80,25 @@ TEST_F(EntityAnimationTests, ManualBoneUpdatesSharedEntities)
         return x;
     };
 
-    // Populate both software skinning buffers before moving the shared bone.
     first->_updateAnimation();
     second->_updateAnimation();
-    float before = firstVertexX(first);
-
+    third->_updateAnimation();
+    auto dirtyFrame = first->getAllAnimationStates()->getDirtyFrameNumber();
     mRoot->_fireFrameRenderingQueued();
-    bone->translate(10, 0, 0);
-    first->_updateAnimation();
-    second->_updateAnimation();
-    EXPECT_NE(before, firstVertexX(first));
-    EXPECT_FLOAT_EQ(firstVertexX(first), firstVertexX(second));
+
+    // Move twice in one frame and reverse which entity consumes the manual change.
+    for (int i = 0; i < 2; ++i)
+    {
+        float before = firstVertexX(first);
+        bone->translate(10, 0, 0);
+        first->_updateAnimation();
+        second->_updateAnimation();
+        third->_updateAnimation();
+
+        EXPECT_NE(before, firstVertexX(first));
+        EXPECT_FLOAT_EQ(firstVertexX(first), firstVertexX(second));
+        EXPECT_FLOAT_EQ(firstVertexX(first), firstVertexX(third));
+        EXPECT_EQ(dirtyFrame, first->getAllAnimationStates()->getDirtyFrameNumber());
+        std::swap(first, third);
+    }
 }
