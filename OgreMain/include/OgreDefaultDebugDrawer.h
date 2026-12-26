@@ -35,6 +35,15 @@ public:
     /// if static, the drawer contents are preserved across frames. They are cleared otherwise.
     void setStatic(bool enable) { mStatic = enable; }
 
+    /** Draws a purple arrow from the bone to each child except TagPoint attachments.
+
+        Arrow length follows the child offset. A bone gets an axis marker only
+        when Node::getChildren() is empty, so a bone with only TagPoint children
+        gets neither arrows nor a marker.
+
+        @copydetails DebugDrawer::drawBone
+        @see setBoneAxesSize
+    */
     void drawBone(const Node* node, const Affine3 & transform = Affine3::IDENTITY) override;
     void drawSceneNode(const SceneNode* node) override;
     void drawFrustum(const Frustum* frust) override;
@@ -43,7 +52,9 @@ public:
     void drawSphere(const Sphere & sphere) override;
     /// draw coordinate axes
     void drawAxes(const Affine3& pose, float size = 1.0f);
-    /// Specifes the size of the axes drawn by drawBone()
+    /** Sets the size of the axes drawn by drawBone() for bones without children.
+        @param size Axis scale factor (default 1.0). Arrow lengths are unaffected.
+    */
     void setBoneAxesSize(float size);
 };
 
