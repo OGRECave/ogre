@@ -165,8 +165,8 @@ void TerrainSurface::updateParams()
 {
     for (size_t i = 0; i < mUVMul.size(); i++)
     {
-        Vector4 uvMul(mTerrain->getLayerUVMultiplier(i + 0), mTerrain->getLayerUVMultiplier(i + 1),
-                      mTerrain->getLayerUVMultiplier(i + 2), mTerrain->getLayerUVMultiplier(i + 3));
+        Vector4 uvMul(mTerrain->getLayerUVMultiplier(i * 4 + 0), mTerrain->getLayerUVMultiplier(i * 4 + 1),
+                      mTerrain->getLayerUVMultiplier(i * 4 + 2), mTerrain->getLayerUVMultiplier(i * 4 + 3));
         mUVMul[i]->setGpuParameter(uvMul);
     }
 }
