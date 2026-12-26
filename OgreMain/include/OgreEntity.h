@@ -583,6 +583,14 @@ namespace Ogre {
             const Quaternion &offsetOrientation = Quaternion::IDENTITY,
             const Vector3 &offsetPosition = Vector3::ZERO);
 
+        /** Attach an object by handle, including to an anonymous bone.
+            @see attachObjectToBone(const String&, MovableObject*, const Quaternion&, const Vector3&)
+        */
+        TagPoint* attachObjectToBone(unsigned short boneHandle,
+            MovableObject *pMovable,
+            const Quaternion &offsetOrientation = Quaternion::IDENTITY,
+            const Vector3 &offsetPosition = Vector3::ZERO);
+
         /** Detach a MovableObject previously attached using attachObjectToBone.
             If the movable object name is not found then an exception is raised.
         @param movableName

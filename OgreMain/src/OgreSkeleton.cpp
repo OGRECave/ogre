@@ -460,6 +460,15 @@ namespace Ogre {
         return mBoneListByName.find(name) != mBoneListByName.end();
     }
     //---------------------------------------------------------------------
+    bool Skeleton::hasBone(const Bone& bone) const
+    {
+        if (!bone.getName().empty())
+            return hasBone(bone.getName());
+
+        const auto handle = bone.getHandle();
+        return handle < mBoneList.size() && mBoneList[handle] && mBoneList[handle]->getName().empty();
+    }
+    //---------------------------------------------------------------------
     void Skeleton::deriveRootBone(void) const
     {
         // Start at the first bone and work up
@@ -908,6 +917,12 @@ namespace Ogre {
         for (ushort handle = 0; handle < numSrcBones; ++handle)
         {
             const Bone* srcBone = src->getBone(handle);
+            if (srcBone->getName().empty())
+            {
+                boneHandleMap[handle] = hasBone(*srcBone) ? handle : newBoneHandle++;
+                continue;
+            }
+
             BoneListByName::const_iterator i = this->mBoneListByName.find(srcBone->getName());
             if (i == mBoneListByName.end())
                 boneHandleMap[handle] = newBoneHandle++;

@@ -663,7 +663,8 @@ namespace Ogre {
 
                     //The child is connected to a tagpoint which is connected to a bone
                     Bone* bone = static_cast<Bone*>(child->getParentNode()->getParent());
-                    if (!displayEntity->getSkeleton()->hasBone(bone->getName()))
+                    auto skeleton = displayEntity->getSkeleton();
+                    if (!skeleton || !skeleton->hasBone(*bone))
                     {
                         //Current LOD entity does not have the bone that the
                         //child is connected to. Do not display.
@@ -1423,6 +1424,14 @@ namespace Ogre {
 
     TagPoint* Entity::attachObjectToBone(const String &boneName, MovableObject *pMovable, const Quaternion &offsetOrientation, const Vector3 &offsetPosition)
     {
+        OgreAssert(hasSkeleton(), "This entity's mesh has no skeleton to attach object to");
+        return attachObjectToBone(mSkeletonInstance->getBone(boneName)->getHandle(),
+                                  pMovable, offsetOrientation, offsetPosition);
+    }
+    //-----------------------------------------------------------------------
+    TagPoint* Entity::attachObjectToBone(unsigned short boneHandle, MovableObject* pMovable,
+                                         const Quaternion& offsetOrientation, const Vector3& offsetPosition)
+    {
         MovableObjectNameExists pred = {pMovable->getName()};
         auto it = std::find_if(mChildObjectList.begin(), mChildObjectList.end(), pred);
         if (it != mChildObjectList.end())
@@ -1433,12 +1442,9 @@ namespace Ogre {
         }
         OgreAssert(!pMovable->isAttached(), "Object already attached to a sceneNode or a Bone");
         OgreAssert(hasSkeleton(), "This entity's mesh has no skeleton to attach object to");
-        Bone* bone = mSkeletonInstance->getBone(boneName);
-        if (!bone)
-        {
-            OGRE_EXCEPT(Exception::ERR_INVALIDPARAMS, "Cannot locate bone named " + boneName,
-                "Entity::attachObjectToBone");
-        }
+        if (boneHandle >= mSkeletonInstance->getNumBones() || !mSkeletonInstance->getBone(boneHandle))
+            OGRE_EXCEPT(Exception::ERR_INVALIDPARAMS, "Unknown bone handle");
+        Bone* bone = mSkeletonInstance->getBone(boneHandle);
 
         TagPoint *tp = mSkeletonInstance->createTagPointOnBone(
             bone, offsetOrientation, offsetPosition);

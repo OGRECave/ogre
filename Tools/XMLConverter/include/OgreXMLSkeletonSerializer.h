@@ -63,16 +63,12 @@ namespace Ogre {
         void exportSkeleton(const Skeleton* pSkeleton, const String& filename);
 
     private:
-        /// Generated names for anonymous bones in the current export.
-        std::map<const Node*, String> mAnonymousBoneNames;
-        const String& getBoneName(const Node* bone) const;
-
         void writeSkeleton(const Skeleton* pSkel, pugi::xml_node& root);
         void writeBone(pugi::xml_node& bonesElement, const Bone* pBone);
-        void writeBoneParent(pugi::xml_node& boneHierarchyNode, const String& boneName , const String& parentName);
-        void writeAnimation(pugi::xml_node& animsNode, const Animation* anim);
+        void writeBoneParent(pugi::xml_node& boneHierarchyNode, const Bone* bone, const Bone* parent);
+        void writeAnimation(pugi::xml_node& animsNode, const Animation* anim, const Skeleton* skel);
         void writeAnimationTrack(pugi::xml_node& tracksNode,
-            const NodeAnimationTrack* track);
+            const NodeAnimationTrack* track, const Skeleton* skel);
         void writeKeyFrame(pugi::xml_node& keysNode, const TransformKeyFrame* key);
         void writeSkeletonAnimationLink(pugi::xml_node& linksNode,
             const LinkedSkeletonAnimationSource& link);

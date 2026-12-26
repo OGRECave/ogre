@@ -21,8 +21,10 @@
 	z		CDATA	#REQUIRED>
 <!ELEMENT bonehierarchy (boneparent*)>
 <!ELEMENT boneparent EMPTY>
-<!-- NB both the below are bone names, not ids -->
-<!ATTLIST boneparent 
+<!-- Numeric references take precedence over names for anonymous bones. -->
+<!ATTLIST boneparent
+	boneid	CDATA	#IMPLIED
+	parentid CDATA	#IMPLIED
 	bone	CDATA	#REQUIRED
 	parent	CDATA 	#REQUIRED>
 <!ELEMENT animations (animation+)>
@@ -37,6 +39,7 @@
 <!ELEMENT tracks (track+)>
 <!ELEMENT track (keyframes)>
 <!ATTLIST track
+	boneid	CDATA	#IMPLIED
 	bone	CDATA 	#REQUIRED>
 <!ELEMENT keyframes (keyframe+)>
 <!ELEMENT keyframe (translate?, rotate?, scale?)>

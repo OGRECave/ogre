@@ -208,6 +208,11 @@ namespace Ogre {
         /** Returns whether this skeleton contains the named bone. */
         bool hasBone(const String& name) const;
 
+        /** Test whether another skeleton's bone exists in this LOD.
+            Named bones match by name. Anonymous bones must share a handle
+            and be anonymous in both skeletons. */
+        bool hasBone(const Bone& bone) const;
+
         /** Sets the current position / orientation to be the 'binding pose' i.e. the layout in which 
             bones were originally bound to a mesh.
         */
@@ -425,7 +430,8 @@ namespace Ogre {
 
         /** Build the bone handle map to use with Skeleton::_mergeSkeletonAnimations.
 
-            Identically bones are determine by name.
+            Named bones match by name. Anonymous bones match only when
+            both skeletons have an anonymous bone at the same handle.
         */
         virtual void _buildMapBoneByName(const Skeleton* source,
             BoneHandleMap& boneHandleMap) const;
