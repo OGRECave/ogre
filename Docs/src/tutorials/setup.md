@@ -29,18 +29,18 @@ If available it also uses SDL2 for input - you now just have to implement the ca
 
 The main class is OgreBites::ApplicationContext which manages the lifetime of everything else.
 In the constructor we set our application name. The ogre configuration files will be stored in a system dependent location specific to our app. Then @c initApp will initialise all components and create a window for us.
-@snippet Samples/Tutorials/Bootstrap.cpp constructor
+@snippet{trimleft} Samples/Tutorials/Bootstrap.cpp constructor
 
 the interesting part however is creation of the actual scene
 @note The code is explained in detail in the Tutorial @ref tut_FirstScene
 
-@snippet Samples/Tutorials/Bootstrap.cpp setup
+@snippet{trimleft} Samples/Tutorials/Bootstrap.cpp setup
 
 to handle input events, we then override the according method
 @snippet Samples/Tutorials/Bootstrap.cpp key_handler
 
 finally we start everything as
-@snippet Samples/Tutorials/Bootstrap.cpp main
+@snippet{trimleft} Samples/Tutorials/Bootstrap.cpp main
 
 OgreBites itself is also a good starting point if you need more control over the Camera or the Window creation.
 For instance to render into an externally created Window. Fore Qt interop, there is OgreBites::ApplicationContextQt.

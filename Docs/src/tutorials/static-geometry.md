@@ -12,7 +12,7 @@ The first thing we will do is create the grass mesh we will be rendering. We wil
 
 The first step will be to define some variables. We will define the width and height of our quad, then we will initialize a vector that will be used to define the four corners of our quad. We will again be using quaternions to handle rotations. Our plan is to use the vector to represent the orientation of the base of our quad.
 
-@snippet Samples/Simple/include/Grass.h grass_base
+@snippet{trimleft} Samples/Simple/include/Grass.h grass_base
 
 This should look somewhat familiar. We have created a quaternion that rotates by multiples of 60 degree around the y-axis.
 
@@ -24,23 +24,23 @@ Remember that x and z are in the plane of the floor. So our vector keeps track o
 
 We will now begin defining our manual object. We set the render operation to be OT_TRIANGLE_LIST. This means that after we define our vertices with the `position` method, we then have to let Ogre know how to set up the index buffer by giving it a list of triangles made from the vertices.
 
-@snippet Samples/Simple/include/Grass.h mo
+@snippet{trimleft} Samples/Simple/include/Grass.h mo
 
 For each quad we are going to define four vertices representing the corners. We will also specify a texture coordinates. These are normalized coordinates that tell Ogre how to map the texture on to our mesh. In our case, these coordinates are very simple since we are creating a solid square.
 
-@snippet Samples/Simple/include/Grass.h mo_quad
+@snippet{trimleft} Samples/Simple/include/Grass.h mo_quad
 
 We've also labeled the four corners with the order they were created to help with creating the triangles. The count starts with the 0th corner.
 
 To ensure that both triangles face the same direction, we need to provide the points in counter-clockwise order. The `triangle` method does not directly take positions, instead it takes three numbers that represent the order in which the points were created. This is why we labeled the four corners in our image.
 
-@snippet Samples/Simple/include/Grass.h mo_index
+@snippet{trimleft} Samples/Simple/include/Grass.h mo_index
 
 First, ignore the offset value and look at the numbers we are adding. They match the numbers we assigned in the image. The first triangle connects the 0th, 3rd, and 1st corners. The second triangle connects the 0th, 2nd, and 3rd corners. You can look at the image to see these are in counter-clockwise order. The purpose of the offset is because we are creating three different quads, but they are all going to be a part of one manual object. So the second quad's corners will be numbered 4, 5, 6, 7. Adding the offset accounts for this.
 
 After we've created all three quads, the loop finishes and we call `end` to finalize the object.
 
-@snippet Samples/Simple/include/Grass.h finish
+@snippet{trimleft} Samples/Simple/include/Grass.h finish
 
 The last line converts our manual object into an actual mesh. Meshes require less storage compared to directly using the manual object for rendering.
 
@@ -59,13 +59,13 @@ Ogre::StaticGeometry* mField;
 
 Now we get to the creation of our static geometry. The first thing we do is create an entity from the grass mesh we constructed, then we ask the scene manager to give us a pointer to a new StaticGeometry object.
 
-@snippet Samples/Simple/include/Grass.h static_geom
+@snippet{trimleft} Samples/Simple/include/Grass.h static_geom
 
 Here, RegionDimensions refer to the physical size of one batch. All grass patches located within the region will be treated as one. Patches outside the region will be in a separate batch. This allows you to trade culling for batching effectiveness.
 
 Now we will prepare the actual build. We are going to loop through points on the floor of our region and place a grass patch with a random offset at each point.
 
-@snippet Samples/Simple/include/Grass.h grass_field
+@snippet{trimleft} Samples/Simple/include/Grass.h grass_field
 
 We've partitioned the floor of our region into enough sections to fit all of our grass patches. The first thing we do is calculate an offset that will be used to randomly nudge each grass patch. This will help it look a little more natural. We use this offset to define a position vector for our object. To do this, we use the Ogre::Math::RangeRandom. We then use the same method to create a randomized scale vector to add some more variety to our grass. Our three quads were already rotated 60 degrees from each other, but now we are randomly rotating the entire grass patch as a whole.
 Always remember to play around with numbers like these to create surprising effects in your scene. Some great game mechanics have been discovered by doing exactly this.

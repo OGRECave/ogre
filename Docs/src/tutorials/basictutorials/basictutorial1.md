@@ -37,7 +37,7 @@ It's finally time to start building something in our scene. All source addition 
 
 The first thing we want to do is turn on the lights.
 
-@snippet Samples/Tutorials/BasicTutorial1.cpp turnlights
+@snippet{trimleft} Samples/Tutorials/BasicTutorial1.cpp turnlights
 
 The setAmbientLight method takes an Ogre::ColourValue. The three values represent the red, green, and blue values of the colour, and they range between 0 and 1.
 
@@ -45,31 +45,31 @@ scnMgr is a variable that is defined in OgreBites::ApplicationContext. There are
 
 Lights will be covered in detail in the next tutorial, but we will still add a simple one to this scene as a teaser. New Light objects can also be requested from the Ogre::SceneManager. We give the Light a unique name when it is created.
 
-@snippet Samples/Tutorials/BasicTutorial1.cpp newlight
+@snippet{trimleft} Samples/Tutorials/BasicTutorial1.cpp newlight
 
 Once the Light is created and attached to its SceneNode, we set its position. The three parameters are the x, y, and z coordinates of the location we want to place the Light.
 
-@snippet Samples/Tutorials/BasicTutorial1.cpp lightpos
+@snippet{trimleft} Samples/Tutorials/BasicTutorial1.cpp lightpos
 
 Next step is to create a camera.
 
-@snippet Samples/Tutorials/BasicTutorial1.cpp camera
+@snippet{trimleft} Samples/Tutorials/BasicTutorial1.cpp camera
 
 Details about camera will be covered in the following tutorial.
 
 The next thing we do is ask the SceneManager to create an Entity.
 
-@snippet Samples/Tutorials/BasicTutorial1.cpp entity1
+@snippet{trimleft} Samples/Tutorials/BasicTutorial1.cpp entity1
 
 The parameter given to this function must be a mesh that was loaded by Ogre's resource manager. For now, resource loading is one of the many things that OgreBites::ApplicationContext is taking care of for us. It will be explained further in later tutorials.
 
 Now that we have an Entity, we need to create a SceneNode so the Entity can be displayed in our scene. Every SceneManager has a root node. That node has a method called createChildSceneNode that will return a new SceneNode attached to the root. In older versions of Ogre, you were required to provide a unique name for your Entities and SceneNodes. This is now optional. Ogre will generate names for them if you do not provide one.
 
-@snippet Samples/Tutorials/BasicTutorial1.cpp entity1node
+@snippet{trimleft} Samples/Tutorials/BasicTutorial1.cpp entity1node
 
 We save the SceneNode pointer that is returned by the method so that we can attach our Entity to it.
 
-@snippet Samples/Tutorials/BasicTutorial1.cpp entity1nodeattach
+@snippet{trimleft} Samples/Tutorials/BasicTutorial1.cpp entity1nodeattach
 
 We now have a basic scene set up. Compile and run your application. You should see an Ogre's head on your screen. This is only the beginning...
 
@@ -93,11 +93,11 @@ It's time to get back to the coding. With our first Entity, we did not specify t
 
 First, let's move the camera so we can fit more Entities on screen. Place this call right after you set the ambient light in createScene:
 
-@snippet Samples/Tutorials/BasicTutorial1.cpp cameramove
+@snippet{trimleft} Samples/Tutorials/BasicTutorial1.cpp cameramove
 
 Now, let's create another Entity and SceneNode, but this time we'll give it a new position.
 
-@snippet Samples/Tutorials/BasicTutorial1.cpp entity2
+@snippet{trimleft} Samples/Tutorials/BasicTutorial1.cpp entity2
 
 This is the same thing we did the first time, except we are now providing a Vector3 to our createChildSceneNode method. This will override the default position. Remember, the SceneNode's position is always relative to its parent. In this case, the parent SceneNode is the root SceneNode, which is positioned at (0, 0, 0) by default.
 
@@ -161,7 +161,7 @@ Lastly, you can get a SceneNode or Entity by its name (if you gave it one), by c
 
 We can set the scale of an Entity by calling setScale. This method allows us to provide a scale factor for each dimension. Let's add another Ogre head and give it a different scale for demonstration. We will also position it so it fits well on the screen.
 
-@snippet Samples/Tutorials/BasicTutorial1.cpp entity3
+@snippet{trimleft} Samples/Tutorials/BasicTutorial1.cpp entity3
 
 Compile and run your application. You should see a fat Ogre head up top.
 
@@ -179,7 +179,7 @@ There is a well-known trick for remembering which direction is a positive rotati
 
 Let's put this to use and place a rotated Entity into our scene. We will also position it nicely.
 
-@snippet Samples/Tutorials/BasicTutorial1.cpp entity4
+@snippet{trimleft} Samples/Tutorials/BasicTutorial1.cpp entity4
 
 Compile and run your application. We should now have a rotated Ogre head in our scene.
 

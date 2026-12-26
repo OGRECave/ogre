@@ -24,29 +24,29 @@ This separation is used for LOD (Level of Detail) rendering. LOD rendering reduc
 ## Setting Up the Camera
 Let's first set up our Camera. Add the following to the beginning of `setup`:
 
-@snippet Samples/Simple/include/Terrain.h camera_setup
+@snippet{trimleft} Samples/Simple/include/Terrain.h camera_setup
 
 This should look familiar from the previous tutorial.
 
-@snippet Samples/Simple/include/Terrain.h camera_inf
+@snippet{trimleft} Samples/Simple/include/Terrain.h camera_inf
 
 The last thing we do is to set the far clip distance to zero (which means ''no'' far clipping).
 ## Setting Up a Light
 The Terrain component can use a directional light to compute a lightmap. Let's add a Light for this purpose and add some ambient light to the scene while we're at it.
 
-@snippet Samples/Simple/include/Terrain.h light
+@snippet{trimleft} Samples/Simple/include/Terrain.h light
 
 This was also covered in the previous tutorial if you're confused by any of it. The `normalise` method will make the vector's length equal to one while maintaining its direction. This is something that you will see a lot of when working with vectors. It is done to avoid extra factors showing up in calculations.
 ## Loading overview {#bt3Overview}
 Now we'll get into the actual terrain setup. First, we create TerrainGlobalOptions.
 
-@snippet Samples/Simple/include/Terrain.h global_opts
+@snippet{trimleft} Samples/Simple/include/Terrain.h global_opts
 
 This is a class that holds information for all of the terrains we might create - that is why they are called ''global'' options. It also provides a few getters and setters. There are also local options for each TerrainGroup that we will see later in this tutorial.
 
 Next we construct our TerrainGroup object. This will manage a grid of Terrains.
 
-@snippet Samples/Simple/include/Terrain.h terrain_create
+@snippet{trimleft} Samples/Simple/include/Terrain.h terrain_create
 
 The TerrainGroup constructor takes the SceneManager as its first parameter. It then takes an alignment option, terrain size, and terrain world size. You can read the Ogre::TerrainGroup for more information. Finally, we set the origin to be used for our terrain.
 
@@ -56,13 +56,13 @@ configureTerrainDefaults(light);
 ```
 The next thing we do is define our terrains and ask the TerrainGroup to load them all.
 
-@snippet Samples/Simple/include/Terrain.h define_loop
+@snippet{trimleft} Samples/Simple/include/Terrain.h define_loop
 
 We are only using a single terrain, so the method will only be called once. The for loops are just for demonstration in our case. Again, we will fill in the `defineTerrain` method soon.
 
 We will now initialize the blend maps for our terrain.
 
-@snippet Samples/Simple/include/Terrain.h init_blend
+@snippet{trimleft} Samples/Simple/include/Terrain.h init_blend
 
 We get a TerrainIterator from our TerrainGroup and then loop through any Terrain elements and initialize their blend maps - `initBlendMaps` will also be written soon. The `mTerrainsImported` variable will be set during the `configureTerrainDefaults` function when we complete it.
 
@@ -72,7 +72,7 @@ That completes our `setupContent` method. Now we just have to complete all of th
 ## Appearance {#bt3Appearance}
 The %Ogre Terrain component has a large number of options that can be set to change how the terrain is rendered. To start out, we configure the level of detail (LOD). There are two LOD approaches in the Terrain component, one controlling the geometry and the other controlling the texture.
 
-@snippet Samples/Simple/include/Terrain.h configure_lod
+@snippet{trimleft} Samples/Simple/include/Terrain.h configure_lod
 
 The first call sets the largest allowed error for geometry. It controls the distance in pixels allowed between our ideal terrain and the mesh that is created to render it. A smaller number will mean a more accurate terrain, because it will require more vertices to reduce the error.
 
@@ -81,20 +81,20 @@ If you increase the distance, then %Ogre will use the high LOD setting out to a 
 
 In order to generate composite map correctly, we have to pass our lighting information to the terrain.
 
-@snippet Samples/Simple/include/Terrain.h composite_lighting
+@snippet{trimleft} Samples/Simple/include/Terrain.h composite_lighting
 
 In the first call, `getDerivedDirection` will apply all transforms by the parent SceneNodes to our Light's direction. The next two calls should be pretty self-explanatory. We simply set the ambient light and diffuse color for our terrain to match our scene lighting.
 
 The next thing we do is get a reference to the import settings of our TerrainGroup and set some basic values.
 
-@snippet Samples/Simple/include/Terrain.h import_settings
+@snippet{trimleft} Samples/Simple/include/Terrain.h import_settings
 
 We are not going to cover the exact meaning of these options in this tutorial. The `inputScale` determines how the heightmap image will be scaled up for the scene. We are using a somewhat large scale because our heightmap image is a 8bit grayscale bitmap, that is  normalised to the `[0; 1]` range on loading. You can use floating point raw heightmaps to avoid applying any input scaling and gain a higher precision, but such images require more storage and are not supported by common image viewers.
 
 The last step is adding the textures our terrain will use. First, we resize the list to hold three textures.
 After that, we set each texture's `worldSize` and add them to the list.
 
-@snippet Samples/Simple/include/Terrain.h textures
+@snippet{trimleft} Samples/Simple/include/Terrain.h textures
 
 The texture's `worldSize` determines how big each splat of texture is going to be when applied to the terrain. A smaller value will increase the resolution of the rendered texture layer because each piece will be stretched less to fill in the terrain.
 
@@ -112,37 +112,37 @@ This way you save storage space and speed up loading.
 
 However if you want more flexibility, you can also make %Ogre combine the images at loading accordingly as shown below
 
-@snippet Samples/Simple/include/Terrain.h tex_from_src
+@snippet{trimleft} Samples/Simple/include/Terrain.h tex_from_src
 
 ## Defining a terrain chunk {#bt3TerrainChunk}
 Now we will tackle our `defineTerrain` method. The first thing we do is ask the TerrainGroup to define a unique filename for this Terrain.
 If it has already been generated, then we can call `TerrainGroup::defineTerrain` method to set up this grid location with the previously generated filename automatically. If it has not been generated, then we generate an image with `getTerrainImage` and then call a different overload of `TerrainGroup::defineTerrain` that takes a reference to our generated image. Finally, we set the `mTerrainsImported` flag to true.
 
-@snippet Samples/Simple/include/Terrain.h define
+@snippet{trimleft} Samples/Simple/include/Terrain.h define
 
 You might have to look at this method for a little while to fully understand it. Make sure you notice that there are ''three'' different `defineTerrain` methods in use. One of them from TutorialApplication and two of them from TerrainGroup.
 ## Loading a heightmap {#bt3Heightmap}
 We need to write the helper function that was used by `defineTerrain` in the last step. This will load our `terrain.png` heightmap. Make sure it has been added to one of your resource loading paths. It is also included in the Ogre Samples directory.
 
-@snippet Samples/Simple/include/Terrain.h heightmap
+@snippet{trimleft} Samples/Simple/include/Terrain.h heightmap
 
 Flipping is used to create seamless terrain so that unlimited terrain can be created using a single heightmap. If your terrain's heightmap is already seamless, then you don't need to use this trick. In our case, the flipping code is also useless, because we are using a 1x1 TerrainGroup. Flipping a 1x1 tile doesn't change anything. It is just for demonstration.
 ## Height based blending {#bt3Blendmap}
 Finally, we will finish up our configuration methods by completing the `initBlendMaps` method. This method sets up [texture-splatting](https://en.wikipedia.org/wiki/Texture_splatting) for the different layers we defined in `configureTerrainDefaults`. For now, you should pretty much view this method as a magic. The details will not be covered in this tutorial. Basically, the method blends the textures based on the height of the terrain at that point. This is not the only way of doing blending. It's a complicated topic and sits right at the verge between Ogre and the things it tries to abstract away.
 
-@snippet Samples/Simple/include/Terrain.h blendmap
+@snippet{trimleft} Samples/Simple/include/Terrain.h blendmap
 
 ## Storing changes {#bt3StoringChanges}
 
 Next, we'll implement the ability to save terrain modifications. The first step is to specify the storage location for the terrain data by adding a writable path to the terrain resource group, configured as follows:
 
-@snippet Samples/Simple/include/Terrain.h terrain_save_config
+@snippet{trimleft} Samples/Simple/include/Terrain.h terrain_save_config
 
 The `setFilenameConvention` method lets us define the naming pattern for terrain files. We've opted for a straightforward format that generates filenames like `TerrainSample_00000000.bin`, where the numeric portion corresponds to the terrain's index within the TerrainGroup.
 
 To control when terrain saving occurs, we'll tie it to the Ctrl+S keyboard shortcut by adding this logic to the `keyPressed` handler:
 
-@snippet Samples/Simple/include/Terrain.h terrain_save_trigger
+@snippet{trimleft} Samples/Simple/include/Terrain.h terrain_save_trigger
 
 Saving the terrain serves two purposes: it preserves user modifications and optimizes future loading. When reloaded, the terrain will use the pre-saved data rather than regenerating it, resulting in faster load times.
 
@@ -151,13 +151,13 @@ Saving the terrain serves two purposes: it preserves user modifications and opti
 We will add a label to the overlay that allows us to see when the terrain generation has finished.
 Let's construct this label in the `createFrameListener` method.
 
-@snippet Samples/Simple/include/Terrain.h infolabel_create
+@snippet{trimleft} Samples/Simple/include/Terrain.h infolabel_create
 
 We use the TrayManager pointer that was defined in SdkSample to request the creation of a new label. This method takes a TrayLocation, a name for the label, a caption to display, and a width.
 
 Next we will add logic to `frameRenderingQueued` that tracks whether the terrain is still loading or not. Add the following to `frameRenderingQueued` right after the call to the parent method:
 
-@snippet Samples/Simple/include/Terrain.h loading_label
+@snippet{trimleft} Samples/Simple/include/Terrain.h loading_label
 
 The first thing we do is determine if our terrain is still being built. If it is, then we add our Label to the tray and ask for it to be shown. Then we check to see if any new terrains have been imported. If they have, then we display text saying that the terrain is still being built. Otherwise we assume the textures are being updated.
 If the terrain is no longer being updated, then we ask the OgreBites::TrayManager to remove the our Label widget and hide the Label.
@@ -172,7 +172,7 @@ A SkyBox is basically a huge textured cube that surrounds all of the objects in 
 
 It is very easy to include a SkyBox in your scene. Add the following to the end of `setupContent`:
 
-@snippet Samples/Simple/include/Terrain.h skybox
+@snippet{trimleft} Samples/Simple/include/Terrain.h skybox
 
 Compile and run your application. That's all there is to it. The SkyBox will look really grainy because we are using a rather low resolution collection of textures.
 
@@ -240,7 +240,7 @@ Make sure you add this before the terrain code otherwise it won't work. If you w
 
 Now we can create the fog.
 
-@snippet Samples/Simple/include/Terrain.h linear_fog
+@snippet{trimleft} Samples/Simple/include/Terrain.h linear_fog
 
 The first parameter is the fog type. The second parameter is the color we used to set our Viewport's background color. The third parameter is not used for linear fog. The fourth and fifth parameters specify the beginning and the end of the range for the fog. In our example, the fog will begin at 600 units out from the Camera, and it will end at 900 units. The reason this is called linear fog is because the thickness increases between these two values in a linear fashion. Compile and run your application.
 
