@@ -139,6 +139,7 @@ namespace Ogre
         DataStreamPtr _getTTFData();
 
         void* _prepareFont(void* context, uint32& glyphCount, int32& max_height, int32& max_width);
+        void* _prepareFont(void* context, uint32& glyphCount, int32& max_height, int32& max_width, MemoryDataStream& ttfChunk);
         void _loadGlyphs(void* font, int32 max_height, Image& img, uint32& l, uint32& m);
 
     public:
