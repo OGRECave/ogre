@@ -7,6 +7,7 @@
 
 #include "RootWithoutRenderSystemFixture.h"
 
+#include "OgreBone.h"
 #include "OgreEntity.h"
 #include "OgreMesh.h"
 #include "OgreMeshManager.h"
@@ -55,4 +56,25 @@ TEST_F(SkeletonTests, CloneKeepsBlendMask)
     auto cloneState = clone->getAnimationState(state->getAnimationName());
     ASSERT_TRUE(cloneState->hasBlendMask());
     EXPECT_EQ(cloneState->getBlendMaskEntry(0), 0.0f);
+}
+
+TEST_F(SkeletonTests, AnonymousBones)
+{
+    auto skeleton = SkeletonManager::getSingleton().create("Skeleton", RGN_DEFAULT, true);
+    skeleton->load();
+    auto root = skeleton->createBone("", 0);
+    auto child = skeleton->createBone("");
+    root->addChild(child);
+    child->addChild(skeleton->createBone("Bone0"));
+
+    EXPECT_FALSE(skeleton->hasBone(""));
+    EXPECT_THROW(skeleton->createBone("Bone0"), ItemIdentityException);
+    EXPECT_THROW(skeleton->createBone("", 0), ItemIdentityException);
+
+    SkeletonInstance instance(skeleton);
+    instance.load();
+    EXPECT_TRUE(instance.getBone(0)->getName().empty());
+    EXPECT_TRUE(instance.getBone(1)->getName().empty());
+    EXPECT_EQ(instance.getBone(0), instance.getBone(1)->getParent());
+    EXPECT_EQ(instance.getBone(1), instance.getBone("Bone0")->getParent());
 }

@@ -145,7 +145,7 @@ namespace Ogre {
             these), you must attach it to another Bone in the skeleton using addChild for it to be any use.
             For this reason you will likely be better off creating child bones using the
             Bone::createChild method instead, once you have created the root bone. 
-        @param name The name to give to this new bone - must be unique within this skeleton. 
+        @param name A unique name within this skeleton, or an empty string for an anonymous bone.
             Note that the way OGRE looks up bones is via a numeric handle, so if you name a
             Bone this way it will be given an automatic sequential handle. The name is just
             for your convenience, although it is recommended that you only use the handle to 
@@ -160,7 +160,7 @@ namespace Ogre {
             these), you must attach it to another Bone in the skeleton using addChild for it to be any use.
             For this reason you will likely be better off creating child bones using the
             Bone::createChild method instead, once you have created the root bone. 
-        @param name The name to give to this new bone - must be unique within this skeleton. 
+        @param name A unique name within this skeleton, or an empty string for an anonymous bone.
         @param handle The handle to give to this new bone - must be unique within this skeleton. 
         */
         virtual Bone* createBone(const String& name, unsigned short handle);

@@ -133,7 +133,7 @@ namespace Ogre {
                 "Skeleton::createBone" );
         }
         // Check name not used
-        if (mBoneListByName.find(name) != mBoneListByName.end())
+        if (!name.empty() && hasBone(name))
         {
             OGRE_EXCEPT(
                 Exception::ERR_DUPLICATE_ITEM,
@@ -146,7 +146,8 @@ namespace Ogre {
             mBoneList.resize(handle+1);
         }
         mBoneList[handle] = ret;
-        mBoneListByName[name] = ret;
+        if (!name.empty())
+            mBoneListByName[name] = ret;
         return ret;
     }
 
