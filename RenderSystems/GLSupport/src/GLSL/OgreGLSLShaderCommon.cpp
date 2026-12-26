@@ -31,8 +31,9 @@ THE SOFTWARE.
 #include "OgreStringConverter.h"
 #include "OgreGpuProgramManager.h"
 
-#include "OgreGLSLShaderCommon.h"
+#include "OgreGLRenderSystemCommon.h"
 #include "OgreGLSLPreprocessor.h"
+#include "OgreGLSLShaderCommon.h"
 
 namespace Ogre {
     //-----------------------------------------------------------------------
@@ -94,6 +95,10 @@ namespace Ogre {
         cpp.Define("__VERSION__", 11, verStr.c_str(), verStr.size());
 
         String defines = appendBuiltinDefines(mPreprocessorDefines);
+        // The driver sees the source only after OGRE has resolved #if directives.
+        if ((mType == GPT_MESH_PROGRAM || mType == GPT_TASK_PROGRAM) && renderSystem &&
+            static_cast<GLRenderSystemCommon*>(renderSystem)->checkExtension("GL_EXT_mesh_shader"))
+            defines += ",OGRE_EXT_MESH_SHADER";
 
         for(const auto& def : parseDefines(defines))
         {
