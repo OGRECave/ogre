@@ -223,34 +223,9 @@ namespace Ogre
         /// Angle units used by the api
         static AngleUnit msAngleUnit;
 
-        /// Size of the trig tables as determined by constructor.
-        static int mTrigTableSize;
-
-        /// Radian -> index factor value ( mTrigTableSize / 2 * PI )
-        static float mTrigTableFactor;
-        static float* mSinTable;
-        static float* mTanTable;
-
         /// A random value provider. overriding the default random number generator.
         static RandomValueProvider* mRandProvider;
-
-        /** Private function to build trig tables.
-        */
-        void buildTrigTables();
-
-        static float SinTable (float fValue);
-        static float TanTable (float fValue);
     public:
-        /** Default constructor.
-            @param
-                trigTableSize Optional parameter to set the size of the
-                tables used to implement Sin, Cos, Tan
-        */
-        Math(unsigned int trigTableSize = 4096);
-
-        /** Default destructor.
-        */
-        ~Math();
 
         static inline int IAbs (int iValue) { return ( iValue >= 0 ? iValue : -iValue ); }
         static inline int ICeil (float fValue) { return int(std::ceil(fValue)); }
@@ -321,22 +296,16 @@ namespace Ogre
         /** Cosine function.
             @param fValue
                 Angle in radians
-            @param useTables
-                If true, uses lookup tables rather than
-                calculation - faster but less accurate.
         */
-        static inline float Cos (const Radian& fValue, bool useTables = false) {
-            return (!useTables) ? std::cos(fValue.valueRadians()) : SinTable(fValue.valueRadians() + HALF_PI);
+        static inline float Cos (const Radian& fValue, bool = false) {
+            return std::cos(fValue.valueRadians());
         }
         /** Cosine function.
             @param fValue
                 Angle in radians
-            @param useTables
-                If true, uses lookup tables rather than
-                calculation - faster but less accurate.
         */
-        static inline float Cos (float fValue, bool useTables = false) {
-            return (!useTables) ? std::cos(fValue) : SinTable(fValue + HALF_PI);
+        static inline float Cos (float fValue, bool = false) {
+            return std::cos(fValue);
         }
 
         static inline Real Exp (Real fValue) { return std::exp(fValue); }
@@ -403,22 +372,16 @@ namespace Ogre
         /** Sine function.
             @param fValue
                 Angle in radians
-            @param useTables
-                If true, uses lookup tables rather than
-                calculation - faster but less accurate.
         */
-        static inline float Sin (const Radian& fValue, bool useTables = false) {
-            return (!useTables) ? std::sin(fValue.valueRadians()) : SinTable(fValue.valueRadians());
+        static inline float Sin (const Radian& fValue, bool = false) {
+            return std::sin(fValue.valueRadians());
         }
         /** Sine function.
             @param fValue
                 Angle in radians
-            @param useTables
-                If true, uses lookup tables rather than
-                calculation - faster but less accurate.
         */
-        static inline float Sin (Real fValue, bool useTables = false) {
-            return (!useTables) ? std::sin(fValue) : SinTable(fValue);
+        static inline float Sin (Real fValue, bool = false) {
+            return std::sin(fValue);
         }
 
         /** Squared function.
@@ -485,22 +448,16 @@ namespace Ogre
         /** Tangent function.
             @param fValue
                 Angle in radians
-            @param useTables
-                If true, uses lookup tables rather than
-                calculation - faster but less accurate.
         */
-        static inline float Tan (const Radian& fValue, bool useTables = false) {
-            return (!useTables) ? std::tan(fValue.valueRadians()) : TanTable(fValue.valueRadians());
+        static inline float Tan (const Radian& fValue, bool = false) {
+            return std::tan(fValue.valueRadians());
         }
         /** Tangent function.
             @param fValue
                 Angle in radians
-            @param useTables
-                If true, uses lookup tables rather than
-                calculation - faster but less accurate.
         */
-        static inline float Tan (Real fValue, bool useTables = false) {
-            return (!useTables) ? std::tan(fValue) : TanTable(fValue);
+        static inline float Tan (Real fValue, bool = false) {
+            return std::tan(fValue);
         }
 
         static inline float DegreesToRadians(float degrees) { return degrees * fDeg2Rad; }

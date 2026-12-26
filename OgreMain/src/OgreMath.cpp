@@ -39,73 +39,10 @@ namespace Ogre
     constexpr float Math::fRad2Deg;
     constexpr Real Math::LOG2;
 
-    int Math::mTrigTableSize;
-   Math::AngleUnit Math::msAngleUnit;
-
-    float  Math::mTrigTableFactor;
-    float *Math::mSinTable = NULL;
-    float *Math::mTanTable = NULL;
+    Math::AngleUnit Math::msAngleUnit;
 
     Math::RandomValueProvider* Math::mRandProvider = NULL;
 
-    //-----------------------------------------------------------------------
-    Math::Math( unsigned int trigTableSize )
-    {
-        msAngleUnit = AU_DEGREE;
-        mTrigTableSize = trigTableSize;
-        mTrigTableFactor = mTrigTableSize / Math::TWO_PI;
-
-        mSinTable = OGRE_ALLOC_T(float, mTrigTableSize, MEMCATEGORY_GENERAL);
-        mTanTable = OGRE_ALLOC_T(float, mTrigTableSize, MEMCATEGORY_GENERAL);
-
-        buildTrigTables();
-    }
-
-    //-----------------------------------------------------------------------
-    Math::~Math()
-    {
-        OGRE_FREE(mSinTable, MEMCATEGORY_GENERAL);
-        OGRE_FREE(mTanTable, MEMCATEGORY_GENERAL);
-    }
-
-    //-----------------------------------------------------------------------
-    void Math::buildTrigTables(void)
-    {
-        // Build trig lookup tables
-        // Could get away with building only PI sized Sin table but simpler this 
-        // way. Who cares, it'll ony use an extra 8k of memory anyway and I like 
-        // simplicity.
-        float angle;
-        for (int i = 0; i < mTrigTableSize; ++i)
-        {
-            angle = Math::TWO_PI * i / Real(mTrigTableSize);
-            mSinTable[i] = std::sin(angle);
-            mTanTable[i] = std::tan(angle);
-        }
-    }
-    //-----------------------------------------------------------------------   
-    float Math::SinTable (float fValue)
-    {
-        // Convert range to index values, wrap if required
-        int idx;
-        if (fValue >= 0)
-        {
-            idx = int(fValue * mTrigTableFactor) % mTrigTableSize;
-        }
-        else
-        {
-            idx = mTrigTableSize - (int(-fValue * mTrigTableFactor) % mTrigTableSize) - 1;
-        }
-
-        return mSinTable[idx];
-    }
-    //-----------------------------------------------------------------------
-    float Math::TanTable (float fValue)
-    {
-        // Convert range to index values, wrap if required
-        int idx = int(fValue * mTrigTableFactor) % mTrigTableSize;
-        return mTanTable[idx];
-    }
     //-----------------------------------------------------------------------
     Radian Math::ACos (Real fValue)
     {

@@ -90,10 +90,10 @@ namespace Ogre {
         stbi_convert_iphone_png_to_rgb(1);
         stbi_set_unpremultiply_on_load(1);
 
-        LogManager::getSingleton().logMessage("stb_image - v2.30 - public domain image loader");
+        LogManager::getSingleton().logMessage("stb_image - v2.34 - public domain image loader");
         
         // Register codecs
-        String exts = "jpeg,jpg,png,bmp,psd,tga,gif,pic,ppm,pgm,hdr";
+        String exts = "jpeg,jpg,png,bmp,psd,tga,gif,ppm,pgm,hdr";
         StringVector extsVector = StringUtil::split(exts, ",");
         for (auto & v : extsVector)
         {
