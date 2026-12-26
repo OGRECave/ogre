@@ -106,30 +106,20 @@ namespace Ogre {
                 return RayTestResult(true, (Real)0);
             }
 
-            // Mmm, quadratics
-            // Build coeffs which can be used with std quadratic solver
-            // ie t = (-b +/- sqrt(b*b + 4ac)) / 2a
             Real a = mDirection.dotProduct(mDirection);
             Real b = 2 * rayorig.dotProduct(mDirection);
             Real c = rayorig.dotProduct(rayorig) - radius*radius;
 
-            // Calc determinant
-            Real d = (b*b) - (4 * a * c);
-            if (d < 0)
-            {
-                // No intersection
+            Real d = b*b - 4*a*c;
+            if (d < 0 || a == 0)
                 return RayTestResult(false, (Real)0);
-            }
-            else
-            {
-                // BTW, if d=0 there is one intersection, if d > 0 there are 2
-                // But we only want the closest one, so that's ok, just use the
-                // '-' version of the solver
-                Real t = ( -b - Math::Sqrt(d) ) / (2 * a);
-                if (t < 0)
-                    t = ( -b + Math::Sqrt(d) ) / (2 * a);
-                return RayTestResult(true, t);
-            }
+
+            // Use the nearest intersection along the ray. Both roots can be behind it.
+            Real root = Math::Sqrt(d);
+            Real t = (-b - root) / (2 * a);
+            if (t < 0)
+                t = (-b + root) / (2 * a);
+            return RayTestResult(t >= 0, t);
         }
         /** Tests whether this ray intersects the given box. */
         RayTestResult intersects(const AxisAlignedBox& box) const
