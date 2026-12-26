@@ -22,6 +22,7 @@
 %ignore ImGui::SetItemTooltipV;
 %ignore ImGui::DebugLogV;
 %ignore ImGuiSelectionBasicStorage;
+%ignore ImGuiTextFilter::_Items;
 
 // varargs are not passed, so print the string as is instead of using it as format
 %typemap(check) (const char* fmt, ...) {
