@@ -133,7 +133,7 @@ namespace Ogre {
                 "Skeleton::createBone" );
         }
         // Check name not used
-        if (mBoneListByName.find(name) != mBoneListByName.end())
+        if (!name.empty() && hasBone(name))
         {
             OGRE_EXCEPT(
                 Exception::ERR_DUPLICATE_ITEM,
@@ -146,7 +146,8 @@ namespace Ogre {
             mBoneList.resize(handle+1);
         }
         mBoneList[handle] = ret;
-        mBoneListByName[name] = ret;
+        if (!name.empty())
+            mBoneListByName[name] = ret;
         return ret;
     }
 
@@ -457,6 +458,15 @@ namespace Ogre {
     bool Skeleton::hasBone(const String& name) const 
     {   
         return mBoneListByName.find(name) != mBoneListByName.end();
+    }
+    //---------------------------------------------------------------------
+    bool Skeleton::hasBone(const Bone& bone) const
+    {
+        if (!bone.getName().empty())
+            return hasBone(bone.getName());
+
+        const auto handle = bone.getHandle();
+        return handle < mBoneList.size() && mBoneList[handle] && mBoneList[handle]->getName().empty();
     }
     //---------------------------------------------------------------------
     void Skeleton::deriveRootBone(void) const
@@ -907,6 +917,12 @@ namespace Ogre {
         for (ushort handle = 0; handle < numSrcBones; ++handle)
         {
             const Bone* srcBone = src->getBone(handle);
+            if (srcBone->getName().empty())
+            {
+                boneHandleMap[handle] = hasBone(*srcBone) ? handle : newBoneHandle++;
+                continue;
+            }
+
             BoneListByName::const_iterator i = this->mBoneListByName.find(srcBone->getName());
             if (i == mBoneListByName.end())
                 boneHandleMap[handle] = newBoneHandle++;

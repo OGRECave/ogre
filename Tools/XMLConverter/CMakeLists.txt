@@ -29,3 +29,11 @@ if (OGRE_PROJECT_FOLDERS)
 	set_property(TARGET OgreXMLConverter PROPERTY FOLDER Tools)
 endif ()
 ogre_config_tool(OgreXMLConverter)
+
+if(TARGET Test_Ogre)
+  target_sources(Test_Ogre PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/OgreXMLSkeletonSerializer.cpp
+    ${PROJECT_SOURCE_DIR}/Tests/Tools/XMLSkeletonTests.cpp)
+  target_include_directories(Test_Ogre PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
+  target_link_libraries(Test_Ogre pugixml)
+endif()
