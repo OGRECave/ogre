@@ -19,6 +19,17 @@
 
 using namespace Ogre;
 
+#if !defined(OGRE_STATIC_LIB) && OGRE_PLATFORM == OGRE_PLATFORM_LINUX
+TEST(PluginTests, rejectNonPluginLibrary)
+{
+    Root root("", "", "");
+    // OgreMain is loadable but has no plugin entry points. A failed load
+    // must not be remembered on retry or at shutdown.
+    EXPECT_THROW(root.loadPlugin("libOgreMain"), ItemIdentityException);
+    EXPECT_THROW(root.loadPlugin("libOgreMain"), ItemIdentityException);
+}
+#endif
+
 typedef RootWithoutRenderSystemFixture DotSceneTests;
 
 TEST_F(DotSceneTests, exportImport)

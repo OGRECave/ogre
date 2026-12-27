@@ -1041,27 +1041,22 @@ namespace Ogre {
     void Root::loadPlugin(const String& pluginName)
     {
 #if OGRE_PLATFORM != OGRE_PLATFORM_EMSCRIPTEN
-        // Load plugin library
-        DynLib* lib = DynLibManager::getSingleton().load( pluginName );
-        // Store for later unload
-        // Check for existence, because if called 2+ times DynLibManager returns existing entry
-        if (std::find(mPluginLibs.begin(), mPluginLibs.end(), lib) == mPluginLibs.end())
+        auto& libs = DynLibManager::getSingleton();
+        DynLib* lib = libs.load(pluginName);
+        if (std::find(mPluginLibs.begin(), mPluginLibs.end(), lib) != mPluginLibs.end())
+            return;
+
+        // Both unload paths require dllStopPlugin for every library in mPluginLibs.
+        auto start = reinterpret_cast<DLL_START_PLUGIN>(lib->getSymbol("dllStartPlugin"));
+        if (!start || !lib->getSymbol("dllStopPlugin"))
         {
-            mPluginLibs.push_back(lib);
-
-            // Call startup function
-                        #ifdef __GNUC__
-                        __extension__
-                        #endif
-            DLL_START_PLUGIN pFunc = (DLL_START_PLUGIN)lib->getSymbol("dllStartPlugin");
-
-            if (!pFunc)
-                OGRE_EXCEPT(Exception::ERR_ITEM_NOT_FOUND, "Cannot find symbol dllStartPlugin in library " + pluginName,
-                    "Root::loadPlugin");
-
-            // This must call installPlugin
-            pFunc();
+            const String symbol = start ? "dllStopPlugin" : "dllStartPlugin";
+            libs.unload(lib);
+            OGRE_EXCEPT(Exception::ERR_ITEM_NOT_FOUND, "Cannot find symbol " + symbol + " in library " + pluginName);
         }
+
+        mPluginLibs.push_back(lib);
+        start();
 #endif
     }
     //-----------------------------------------------------------------------
