@@ -33,6 +33,7 @@ THE SOFTWARE.
 #include "OgreParticleAffector.h"
 #include "OgreParticle.h"
 #include "OgreParticleAffectorFactory.h"
+#include "OgreParticleSystemManager.h"
 #include "OgreParticleSystemRenderer.h"
 #include "OgreControllerManager.h"
 
@@ -1549,6 +1550,9 @@ namespace Ogre {
     //-----------------------------------------------------------------------
     ParticleAffectorFactory::~ParticleAffectorFactory() 
     {
+        if (auto* manager = ParticleSystemManager::getSingletonPtr())
+            manager->unregisterFactory(manager->mAffectorFactories, this);
+
         OGRE_IGNORE_DEPRECATED_BEGIN
         // Destroy all affectors
         for (auto *a : mAffectors)

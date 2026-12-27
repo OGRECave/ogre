@@ -71,6 +71,8 @@ namespace Ogre {
     class _OgreExport ParticleSystemManager : public Singleton<ParticleSystemManager>
     {
         friend class ParticleSystemFactory;
+        friend class ParticleEmitterFactory;
+        friend class ParticleAffectorFactory;
     public:
         typedef std::map<String, ParticleSystem*> ParticleTemplateMap;
         typedef std::map<String, ParticleAffectorFactory*> ParticleAffectorFactoryMap;
@@ -90,6 +92,22 @@ namespace Ogre {
 
         /// Map of renderer types to factories
         ParticleSystemRendererFactoryMap mRendererFactories;
+
+        // Called from base destructors during plugin unload. The derived name
+        // is no longer available and a replacement may already own the name.
+        template <typename Factory>
+        void unregisterFactory(std::map<String, Factory*>& factories, Factory* factory)
+        {
+            OGRE_LOCK_AUTO_MUTEX;
+            for (auto it = factories.begin(); it != factories.end(); ++it)
+            {
+                if (it->second == factory)
+                {
+                    factories.erase(it);
+                    return;
+                }
+            }
+        }
 
         StringVector mScriptPatterns;
 
