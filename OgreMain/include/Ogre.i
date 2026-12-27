@@ -1116,6 +1116,10 @@ PTR_TRAITS(Ogre::Texture)
   {
     return dynamic_cast<Ogre::Entity*>($self);
   }
+  StringInterface* castStringInterface()
+  {
+    return dynamic_cast<Ogre::StringInterface*>($self);
+  }
 }
 %extend Ogre::Node {
   SceneNode* castSceneNode()
