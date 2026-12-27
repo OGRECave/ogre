@@ -156,7 +156,7 @@ bool FFPFog::addFunctionInvocations(ProgramSet* programSet)
         //! [func_invoc]
         // fog only changes the colour, as the fixed-function pipeline does: mixing the alpha
         // too would make transparent texels visible
-        psMain->getStage(FFP_VS_FOG).callBuiltin("mix", In(mFogColour).xyz(), In(mPSOutDiffuse).xyz(),
+        psMain->getStage(FFP_PS_FOG).callBuiltin("mix", In(mFogColour).xyz(), In(mPSOutDiffuse).xyz(),
                                                  mPSInFogFactor, Out(mPSOutDiffuse).xyz());
     }
 
