@@ -81,6 +81,8 @@ TEST(StreamSerialiserTests,WriteBasic)
         serialiser.read(&inString);
         serialiser.read(&inValue);
         serialiser.readChunkEnd(chunkID);
+        EXPECT_EQ(0u, serialiser.peekNextChunkID());
+        EXPECT_EQ(stream->size(), stream->tell());
 
         EXPECT_EQ(aTestVector, inVector);
         EXPECT_EQ(aTestString, inString);
@@ -94,6 +96,18 @@ TEST(StreamSerialiserTests,WriteBasic)
     factory.destroyInstance(arch);
 }
 //--------------------------------------------------------------------------
+
+TEST(StreamSerialiserTests, PeekRequiresCompleteID)
+{
+    uint8 bytes[] = {1, 2, 3, 4};
+    DataStreamPtr stream(new MemoryDataStream(bytes, sizeof(bytes)));
+    StreamSerialiser serialiser(stream, StreamSerialiser::ENDIAN_BIG, false);
+    EXPECT_EQ(0x01020304u, serialiser.peekNextChunkID());
+    EXPECT_EQ(0u, stream->tell());
+    stream->seek(1);
+    EXPECT_EQ(0u, serialiser.peekNextChunkID());
+    EXPECT_EQ(1u, stream->tell());
+}
 
 TEST(MemoryDataStreamTests, SkipAndSeekClampToExtents)
 {
