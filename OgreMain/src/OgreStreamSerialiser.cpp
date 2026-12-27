@@ -228,11 +228,16 @@ namespace Ogre
                    "Endian mode has not been determined, did you disable header without setting?");
 
         size_t homePos = mStream->tell();
+        // A file stream may only signal EOF after trying to read past
+        // the last chunk. A partial ID must not match another chunk.
+        checkStream(false, true, false);
         uint32 ret;
-        read(&ret);
+        size_t bytes = mStream->read(&ret, sizeof(ret));
         mStream->seek(homePos);
+        if (bytes != sizeof(ret))
+            return 0;
 
-        return ret;
+        return mFlipEndian ? Bitwise::bswap32(ret) : ret;
     }
     //---------------------------------------------------------------------
     void StreamSerialiser::readChunkEnd(uint32 id)
