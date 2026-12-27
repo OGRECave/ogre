@@ -136,6 +136,21 @@ computes the box and the radius about the mesh origin without adding padding.
 
 @include Samples/Python/offline_mesh.py
 
+# Using C++ plugins from Python {#python-plugins}
+
+An Ogre::Plugin can register custom particle effects and scene objects
+that Python can use by name without new bindings. For example, with ParticleFX:
+
+```py
+root.loadPlugin(str(plugin_path))  # omit if loaded through plugins.cfg
+particles = scene.createParticleSystem("sparks", 100)
+particles.addEmitter("Point")
+particles.addAffector("Scaler").setParameter("rate", "0.5")
+```
+
+For your own plugin, see `PlugIns/ParticleFX/src/` and @ref building-ogre.
+Link against the same shared OgreMain as the Python bindings.
+
 # Running Background Threads {#python-background-threads}
 
 By default, the Python bindings do not release the GIL (Global Interpreter Lock) during rendering.
