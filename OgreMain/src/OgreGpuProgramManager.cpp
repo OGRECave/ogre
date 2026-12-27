@@ -107,6 +107,24 @@ namespace {
         return getFactory(langIt->second)->create(this, name, handle, group, isManual, loader);
     }
 
+    struct GpuProgramDeleter
+    {
+        String language;
+
+        void operator()(GpuProgram* p) const
+        {
+            auto* mgr = GpuProgramManager::getSingletonPtr();
+            if (!mgr || !mgr->isLanguageSupported(language)) // LogManager might be also gone already
+            {
+                printf("ERROR: '%s' is being destroyed after its '%s' GpuProgramFactory was unloaded. "
+                       "This is a bug in user code.\n",
+                       p->getName().c_str(), language.c_str());
+                return; // leak instead of calling into an unloaded plugin
+            }
+            OGRE_DELETE p;
+        }
+    };
+
     //-----------------------------------------------------------------------
     template<> GpuProgramManager* Singleton<GpuProgramManager>::msSingleton = 0;
     GpuProgramManager* GpuProgramManager::getSingletonPtr(void)
@@ -204,7 +222,10 @@ namespace {
         prg->setType(gptype);
         prg->setSyntaxCode(syntaxCode);
 
-        ResourcePtr ret(prg);
+        // A material or application can outlive Root. Unloading the program
+        // releases GPU state, but its virtual destructor still needs the plugin.
+        // Capture the language now, as getLanguage() is implemented by the plugin.
+        ResourcePtr ret(prg, GpuProgramDeleter{prg->getLanguage()});
         addImpl(ret);
         // Tell resource group manager
         if(ret)
