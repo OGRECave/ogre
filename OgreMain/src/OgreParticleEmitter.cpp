@@ -29,6 +29,7 @@ THE SOFTWARE.
 
 #include "OgreParticleEmitter.h"
 #include "OgreParticleEmitterFactory.h"
+#include "OgreParticleSystemManager.h"
 #include "OgreParticleEmitterCommands.h"
 
 namespace Ogre
@@ -691,6 +692,9 @@ namespace Ogre
     //-----------------------------------------------------------------------
     ParticleEmitterFactory::~ParticleEmitterFactory()
     {
+        if (auto* manager = ParticleSystemManager::getSingletonPtr())
+            manager->unregisterFactory(manager->mEmitterFactories, this);
+
         OGRE_IGNORE_DEPRECATED_BEGIN
         // Destroy all emitters
         for (auto& e : mEmitters)
