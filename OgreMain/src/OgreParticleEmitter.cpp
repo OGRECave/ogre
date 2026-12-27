@@ -556,8 +556,12 @@ namespace Ogre
     //-----------------------------------------------------------------------
     void ParticleEmitter::setEnabled(bool enabled)
     {
+        if (mEnabled == enabled)
+            return;
+
         mEnabled = enabled;
-        mRemainder = 1.0f; // make sure we emit a particle on next update. Turns emission rate to (t0;r] interval
+        if (enabled)
+            mRemainder = 1.0f; // make sure we emit a particle on next update. Turns emission rate to (t0;r] interval
         // Reset duration & repeat
         initDurationRepeat();
     }
