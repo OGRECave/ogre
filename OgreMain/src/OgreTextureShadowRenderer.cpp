@@ -694,6 +694,12 @@ void SceneManager::TextureShadowRenderer::setShadowTechnique(ShadowTechnique tec
     if (!mShadowCasterPlainBlackPass)
     {
         MaterialPtr matPlainBlack = MaterialManager::getSingleton().getByName("Ogre/TextureShadowCaster");
+        if (!matPlainBlack)
+        {
+            mSceneManager->mShadowTechnique = SHADOWTYPE_NONE;
+            OGRE_EXCEPT(Exception::ERR_ITEM_NOT_FOUND,
+                        "Missing Ogre/TextureShadowCaster material");
+        }
         matPlainBlack->load();
         mShadowCasterPlainBlackPass = matPlainBlack->getTechnique(0)->getPass(0);
     }
