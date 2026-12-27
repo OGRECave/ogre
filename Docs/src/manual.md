@@ -328,7 +328,7 @@ The OGRE release notes will notify you when meshes should be upgraded with a new
 
 # AssimpConverter {#AssimpConverter}
 
-This tool converts 3D-formats supported by [assimp](https://assimp-docs.readthedocs.io/en/stable/about/introduction.html) to native OGRE .mesh .skeleton and .material files.
+This tool converts 3D-formats supported by [assimp](https://the-asset-importer-lib-documentation.readthedocs.io/en/latest/about/introduction.html) to native OGRE .mesh .skeleton and .material files.
 
 @par Usage
 ```
