@@ -796,6 +796,7 @@ SHARED_PTR(FileHandleDataStream);
 %include "OgreRenderTargetListener.h"
 %feature("director") Ogre::MeshSerializerListener;
 %feature("director") Ogre::ResourceLoadingListener;
+%feature("director") Ogre::ShadowTextureListener;
 // More Data Types
 %ignore Ogre::ColourValue::getHSB; // deprecated
 %include "OgreColourValue.h"
