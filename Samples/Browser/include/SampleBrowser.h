@@ -290,22 +290,22 @@ namespace OgreBites
                 {
                     ImGui::GetStyle().FrameRounding = 8;
                     ImVec4* colors = ImGui::GetStyle().Colors;
-                    colors[ImGuiCol_FrameBg]                = ImVec4(0.16f, 0.48f, 0.2f, 0.54f);
-                    colors[ImGuiCol_FrameBgHovered]         = ImVec4(0.26f, 0.98f, 0.2f, 0.40f);
-                    colors[ImGuiCol_FrameBgActive]          = ImVec4(0.26f, 0.98f, 0.2f, 0.67f);
-                    colors[ImGuiCol_TitleBgActive]          = ImVec4(0.16f, 0.48f, 0.2f, 1.00f);
-                    colors[ImGuiCol_CheckMark]              = ImVec4(0.26f, 0.98f, 0.2f, 1.00f);
-                    colors[ImGuiCol_SliderGrab]             = ImVec4(0.24f, 0.88f, 0.2f, 1.00f);
-                    colors[ImGuiCol_SliderGrabActive]       = ImVec4(0.26f, 0.98f, 0.2f, 1.00f);
-                    colors[ImGuiCol_Button]                 = ImVec4(0.26f, 0.98f, 0.2f, 0.40f);
-                    colors[ImGuiCol_ButtonHovered]          = ImVec4(0.26f, 0.98f, 0.2f, 1.00f);
-                    colors[ImGuiCol_ButtonActive]           = ImVec4(0.06f, 0.98f, 0.2f, 1.00f);
-                    colors[ImGuiCol_Header]                 = ImVec4(0.26f, 0.98f, 0.2f, 0.31f);
-                    colors[ImGuiCol_HeaderHovered]          = ImVec4(0.26f, 0.98f, 0.2f, 0.80f);
-                    colors[ImGuiCol_HeaderActive]           = ImVec4(0.26f, 0.98f, 0.2f, 1.00f);
-                    colors[ImGuiCol_ResizeGrip]             = ImVec4(0.26f, 0.98f, 0.2f, 0.20f);
-                    colors[ImGuiCol_ResizeGripHovered]      = ImVec4(0.26f, 0.98f, 0.2f, 0.67f);
-                    colors[ImGuiCol_ResizeGripActive]       = ImVec4(0.26f, 0.98f, 0.2f, 0.95f);
+                    colors[ImGuiCol_FrameBg]                = ImColor(67, 83, 48);
+                    colors[ImGuiCol_FrameBgHovered]         = ImColor(135, 87, 20);
+                    colors[ImGuiCol_FrameBgActive]          = ImColor(103, 60, 8);
+                    colors[ImGuiCol_TitleBgActive]          = ImColor(87, 109, 60);
+                    colors[ImGuiCol_CheckMark]              = ImColor(224, 245, 173);
+                    colors[ImGuiCol_SliderGrab]             = ImColor(165, 190, 124);
+                    colors[ImGuiCol_SliderGrabActive]       = ImColor(255, 218, 123);
+                    colors[ImGuiCol_Button]                 = ImColor(91, 112, 65);
+                    colors[ImGuiCol_ButtonHovered]          = ImColor(153, 96, 16);
+                    colors[ImGuiCol_ButtonActive]           = ImColor(103, 60, 8);
+                    colors[ImGuiCol_Header]                 = ImColor(87, 109, 60);
+                    colors[ImGuiCol_HeaderHovered]          = ImColor(135, 87, 20);
+                    colors[ImGuiCol_HeaderActive]           = ImColor(103, 60, 8);
+                    colors[ImGuiCol_ResizeGrip]             = ImColor(165, 190, 124);
+                    colors[ImGuiCol_ResizeGripHovered]      = ImColor(255, 218, 123);
+                    colors[ImGuiCol_ResizeGripActive]       = ImColor(255, 185, 68);
                 }
 
                 mWindow->addListener(this);
