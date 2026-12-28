@@ -328,7 +328,7 @@ The OGRE release notes will notify you when meshes should be upgraded with a new
 
 # AssimpConverter {#AssimpConverter}
 
-This tool converts 3D-formats supported by [assimp](https://assimp-docs.readthedocs.io/en/stable/about/introduction.html) to native OGRE .mesh .skeleton and .material files.
+This tool converts 3D-formats supported by [assimp](https://the-asset-importer-lib-documentation.readthedocs.io/en/latest/about/introduction.html) to native OGRE .mesh .skeleton and .material files.
 
 @par Usage
 ```
@@ -823,6 +823,20 @@ There are many grades of skeletal animation, and not all engines (or modellers f
 Skeletons and the animations which go with them are held in `.skeleton` files, which are produced by the OGRE exporters. These files are loaded automatically when you create an Entity based on a Mesh which is linked to the skeleton in question. You then use @ref Animation-State to set the use of animation on the entity in question.
 
 Skeletal animation can be performed in software, or implemented in shaders (hardware skinning). Clearly the latter is preferable, since it takes some of the work away from the CPU and gives it to the graphics card, and also means that the vertex data does not need to be re-uploaded every frame. This is especially important for large, detailed models. You should try to use hardware skinning wherever possible; this basically means assigning a material which has a vertex program powered technique. See @ref Skeletal-Animation-in-Vertex-Programs for more details. Skeletal animation can be combined with vertex animation, See @ref Combining-Skeletal-and-Vertex-Animation.
+
+## Debugging skeletal animation {#Debugging-Skeletal-Animation}
+
+To inspect the pose of an animated mesh, enable skeleton display on its Ogre::Entity.
+
+```cpp
+entity->setDisplaySkeleton(true);
+```
+
+The skeleton is hidden by default. Pass `false` to hide it again.
+In the [Skeletal Animation sample](https://github.com/OGRECave/ogre/blob/master/Samples/Simple/include/SkeletalAnimation.h),
+the **Show skeleton** checkbox toggles the bones for all models.
+
+@see Ogre::Entity::setDisplaySkeleton, Ogre::DefaultDebugDrawer::drawBone, Ogre::DefaultDebugDrawer::setBoneAxesSize
 
 # SceneNode Animation {#SceneNode-Animation}
 

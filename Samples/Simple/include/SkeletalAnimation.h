@@ -602,6 +602,7 @@ public:
             "V toggle visualise bounding boxes.\n"
             "B toggle bone-based bounding boxes on/off.";
         mStatusPanel = NULL;
+        mShowSkeleton = NULL;
         mVisualiseBoundingBoxMode = kVisualiseNone;
         mBoundingBoxModelIndex = 0;
         mBoneBoundingBoxes = false;
@@ -653,6 +654,21 @@ public:
         if ( mStatusPanel )
         {
             mStatusPanel->setParamValue(mBoneBoundingBoxesItemName, mBoneBoundingBoxes ? "On" : "Off");
+        }
+    }
+    void setDisplaySkeleton( bool enable )
+    {
+        // update skeleton display for all models
+        for (Entity* ent : mEntities)
+        {
+            ent->setDisplaySkeleton( enable );
+        }
+    }
+    void checkBoxToggled( CheckBox* box ) override
+    {
+        if ( box == mShowSkeleton )
+        {
+            setDisplaySkeleton( box->isChecked() );
         }
     }
     bool keyPressed(const KeyboardEvent& evt) override
@@ -858,6 +874,8 @@ protected:
         // create a params panel to display the help and skinning mode
         mStatusPanel = mTrayMgr->createParamsPanel(TL_TOPLEFT, "HelpMessage", 200, names);
         mStatusPanel->setParamValue("Help", "H / F1");
+        mShowSkeleton = mTrayMgr->createCheckBox(TL_TOPLEFT, "ShowSkeleton", "Show skeleton", 200);
+        mShowSkeleton->setChecked(false, false);
         String value = "Software";
         enableBoneBoundingBoxMode( false );  // update status panel entry
 
@@ -897,6 +915,7 @@ protected:
     int mBoundingBoxModelIndex;  // which model to show the bounding box for
     bool mBoneBoundingBoxes;
     ParamsPanel* mStatusPanel;
+    CheckBox* mShowSkeleton;
     String mBoneBoundingBoxesItemName;
 
     std::vector<SceneNode*> mModelNodes;

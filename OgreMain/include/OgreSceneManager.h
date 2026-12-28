@@ -1380,6 +1380,10 @@ namespace Ogre {
         /** Returns if all bounding boxes of scene nodes are to be displayed */
         bool getShowBoundingBoxes() const;
 
+        /** Provides access to the scene's debug drawer.
+            @return The drawer owned by this SceneManager (normally a DefaultDebugDrawer).
+            @see Entity::setDisplaySkeleton, DefaultDebugDrawer::setBoneAxesSize
+        */
         DebugDrawer* getDebugDrawer() const { return mDebugDrawer.get(); }
         /// @}
 
@@ -3378,6 +3382,11 @@ namespace Ogre {
     public:
         virtual ~DebugDrawer() {}
         virtual void drawSceneNode(const SceneNode* node) = 0;
+        /** Draws a bone for debugging.
+            @param node The bone to draw.
+            @param transform Maps skeleton space to world space. Entity passes its parent node's full transform.
+            @see Entity::setDisplaySkeleton
+        */
         virtual void drawBone(const Node* node, const Affine3 & transform = Affine3::IDENTITY) = 0;
         virtual void drawFrustum(const Frustum* frust) = 0;
         virtual void drawSphere(const Sphere & sphere) = 0;

@@ -43,6 +43,41 @@ class HighPyTest(unittest.TestCase):
         self.assertFalse(prepared.isPrepared())
         del loaded, prepared
 
+    def test_render_to_texture(self):
+        ohi.window_create("view", (160, 120))
+        self.addCleanup(close_app)
+        ohi.mesh_show("view", "Prefab_Cube", position=(0, 0, -250))
+        ohi.point_light("view", position=(100, 150, 0))
+
+        ## [highpy_rtt]
+        import Ogre
+
+        window = Ogre.Root.getSingleton().getRenderTarget("view")
+        camera = window.getViewport(0).getCamera()
+        texture = Ogre.TextureManager.getSingleton().createManual(
+            "Preview", Ogre.RGN_DEFAULT, Ogre.TEX_TYPE_2D, 320, 240, 0,
+            Ogre.PF_BYTE_RGBA, Ogre.TU_RENDERTARGET)
+        target = texture.getBuffer().getRenderTarget()
+        target.setAutoUpdated(False)
+        target.addViewport(camera)
+        target.update()
+        ## [highpy_rtt]
+
+        def read_texture():
+            pixels = memoryview(bytearray(320 * 240 * 4)).cast("B", (240, 320, 4))
+            box = Ogre.PixelBox(pixels)
+            target.copyContentsToMemory(box, box)
+            return bytes(pixels)
+
+        first = read_texture()
+        target.setAutoUpdated(True)  # window_draw still updates only the named window
+        ohi.mesh_hide("view", "Prefab_Cube")
+        ohi.window_draw("view")
+        self.assertEqual(ohi.window_pixel_data("view").shape, (120, 160, 3))
+        self.assertEqual(read_texture(), first)
+        target.update()
+        self.assertNotEqual(read_texture(), first)
+
     def test_animation_in_one_window(self):
         ohi.user_resource_locations.add(source / "Samples/Media/models")
         ohi.window_create("view", (160, 120))

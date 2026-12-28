@@ -28,6 +28,8 @@ On Linux with EGL, GL3+ and SDL, run this script without a display using
 OGRE renders into an EGL pbuffer. The PNG example requires an image codec
 such as Codec_STBI.
 
+@see @ref setupHeadless
+
 ## Working with the scene
 
 - **Load your own mesh.** Add `ohi.user_resource_locations.add("assets")` before
@@ -57,6 +59,26 @@ while ohi.window_draw("view") != 27:
 
 See Python.HighPy for the complete API and @ref python-numpy for buffer access.
 
+## Render to a texture {#python-rtt}
+
+To render at a different resolution or sample the result in a material, create
+a texture with Ogre::TU_RENDERTARGET. The code below reuses the camera from
+the cube example and keeps the window's aspect ratio.
+
+@snippet{trimleft} Tests/Python/highpy_test.py highpy_rtt
+
+`ohi.window_draw("view")` updates only the window and its compositor chain.
+Call `target.update()` for each new frame. If you use Ogre::Root::renderOneFrame,
+omit `setAutoUpdated(False)` for automatic updates.
+
+To use the texture in a material, bind `texture.getName()` to a texture unit.
+Keep objects that sample the texture out of its viewport.
+
+@note If you manage OgreBites::ApplicationContext yourself, release %Python
+references to textures and GPU programs before `closeApp()`.
+
+@see @ref python-readback
+
 # NumPy Interoperability {#python-numpy}
 
 The %Python bindings support the standard python protocols.
@@ -66,7 +88,7 @@ In this tutorial, we will look how we can advantage of this to achieve numpy Int
 
 We start with a simple 3 channel python array representing a green gradient:
 
-@snippet Samples/Python/numpy_sample.py numpy_image
+@snippet{trimleft} Samples/Python/numpy_sample.py numpy_image
 
 ![](numpy_arr.png)
 
@@ -74,26 +96,28 @@ To be able to load it into %Ogre we now have to convert it to `Ogre.Image`.
 The underlying C++ API takes a raw `uchar*`. However, the python bindings accept any object
 implementing the Buffer Protocol. This means we can pass the numpy array as is.
 
-@snippet Samples/Python/numpy_sample.py np_to_ogre
+@snippet{trimleft} Samples/Python/numpy_sample.py np_to_ogre
 
 Note that `Ogre.Image` is merely a view on the underlying array and no data is copied.
 While this is efficient, it also means that you have to ensure that the array does not get out of scope manually.
 Otherwise the application will crash due to accessing an invalid pointer.
 
 For completeness we also create a small scene where we map the texture on a screen-centred rectangle.
-@snippet Samples/Python/numpy_sample.py apply_to_rect
+@snippet{trimleft} Samples/Python/numpy_sample.py apply_to_rect
 
 As the rectangle does not cover the full scene, we also set a background colour
-@snippet Samples/Python/numpy_sample.py py_to_primitive
+@snippet{trimleft} Samples/Python/numpy_sample.py py_to_primitive
 Here, the standard python sequence protocol is used. Therefore, the data is copied.
+
+## Read pixels into NumPy {#python-readback}
 
 Finally, we want read-back rendered image into an array. To avoid superficial copies of the data, we again allocate the memory with numpy:
 
-@snippet Samples/Python/numpy_sample.py ogre_to_np
+@snippet{trimleft} Samples/Python/numpy_sample.py ogre_to_np
 
 Now we can store the image to disk using pyplot.
 
-@snippet Samples/Python/numpy_sample.py zero_copy_view
+@snippet{trimleft} Samples/Python/numpy_sample.py zero_copy_view
 
 @note There is also Ogre::RenderTarget::writeContentsToFile if you do not need the pixel data in Python.
 
@@ -111,6 +135,21 @@ Once the positions are in the buffer, `_updateBoundsFromVertexBuffers(False)`
 computes the box and the radius about the mesh origin without adding padding.
 
 @include Samples/Python/offline_mesh.py
+
+# Using C++ plugins from Python {#python-plugins}
+
+An Ogre::Plugin can register custom particle effects and scene objects
+that Python can use by name without new bindings. For example, with ParticleFX:
+
+```py
+root.loadPlugin(str(plugin_path))  # omit if loaded through plugins.cfg
+particles = scene.createParticleSystem("sparks", 100)
+particles.addEmitter("Point")
+particles.addAffector("Scaler").setParameter("rate", "0.5")
+```
+
+For your own plugin, see `PlugIns/ParticleFX/src/` and @ref building-ogre.
+Link against the same shared OgreMain as the Python bindings.
 
 # Running Background Threads {#python-background-threads}
 

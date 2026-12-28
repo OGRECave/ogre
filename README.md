@@ -34,6 +34,8 @@ while ohi.window_draw("Ogre") != 27:  # Press Escape to exit
     pass
 ```
 
+For custom particle effects and scene objects, [use a C++ plugin from Python](Docs/src/tutorials/numpy.md#using-c-plugins-from-python-python-plugins) and use its registered types through the existing bindings.
+
 ## Features
 
 OGRE provides the tools you need to build immersive experiences, from advanced lighting and shadow effects to complex character animations and rich particle systems.

@@ -245,7 +245,12 @@ void DefaultDebugDrawer::drawSceneNode(const SceneNode* node)
     if (aabb.isInfinite()) {
         return;
     }
-    if (node->getDisplaySceneNode() || (mDrawType & DT_AXES))
+
+    // A camera's frustum can make the node axes large enough to obscure the view.
+    const auto& objects = node->getAttachedObjects();
+    auto isCamera = [](const MovableObject* obj) { return obj->getMovableType() == MOT_CAMERA; };
+    if ((node->getDisplaySceneNode() || (mDrawType & DT_AXES)) &&
+        std::none_of(objects.begin(), objects.end(), isCamera))
     {
         // remove scale here as it will be in full transform below too
         Vector3f hs(aabb.getHalfSize() / node->_getDerivedScale());

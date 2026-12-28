@@ -24,7 +24,7 @@ Example: `rtshader_system HDR`
 
 For instance, the FFP only allows Phong lighting. To request PBR lighting, you would add the following block to a pass:
 
-@snippet Samples/Media/materials/scripts/Examples.material rtss_pbr
+@snippet{trimleft} Samples/Media/materials/scripts/Examples.material rtss_pbr
 
 To modify the default lighting stage [see below](@ref rtss_custom_api).
 
@@ -472,7 +472,7 @@ if (Ogre::RTShader::ShaderGenerator::initialize())
 Let's say, you wanted to globally change the default per-pixel lighting mode of the RTSS back to the FFP style per-vertex lighting.
 For this you have to grab the global RenderState associated with the active material scheme,  as
 
-@snippet Components/Bites/src/OgreAdvancedRenderControls.cpp rtss_per_pixel
+@snippet{trimleft} Components/Bites/src/OgreAdvancedRenderControls.cpp rtss_per_pixel
 
 Next, you have to create the FFPLighting SRS that should be used for shader generation and *add* to the set.
 
@@ -565,19 +565,19 @@ You can think of the latter as an extension of the Cg/ HLSL Semantics to the act
 @par
 In case of the Ogre::RTShader::FFPTransform we need the world view projection matrix and vertex shader input and output position parameters.
 @par
-@snippet Components/RTShaderSystem/src/OgreShaderFFPTransform.cpp param_resolve
+@snippet{trimleft} Components/RTShaderSystem/src/OgreShaderFFPTransform.cpp param_resolve
 
 @par Resolving dependencies
 this stage should provide the name of the external shader library files that contains the actual shader code needed by this SubRenderState.
 In case of the Ogre::RTShader::SRS_TEXTURING it will add the common and texturing library for both vertex and pixel shader program.
 @par
-@snippet Components/RTShaderSystem/src/OgreShaderFFPTexturing.cpp deps_resolve
+@snippet{trimleft} Components/RTShaderSystem/src/OgreShaderFFPTexturing.cpp deps_resolve
 
 @par Adding function invocations
 this stage creates the function calls within this SubRenderState requires. To add function invocations, you first need to obtain a Ogre::RTShader::FunctionStageRef for the respective stage.
 In case of the Ogre::RTShader::SRS_FOG it will add vertex depth calculation to the vertex shader program.
 @par
-@snippet Components/RTShaderSystem/src/OgreShaderFFPFog.cpp func_invoc
+@snippet{trimleft} Components/RTShaderSystem/src/OgreShaderFFPFog.cpp func_invoc
 @par
 The arguments to the function are the ones you resolved in the first step and the function name must be available in one of the libraries you provided in the second step.
 You can add call as many functions as you need. The calls will appear in the same order in the generates shader source code.
@@ -586,7 +586,7 @@ You can add call as many functions as you need. The calls will appear in the sam
 * Make sure the parameter semantic (in/out) in the SubRenderState code matches to your shader code implementation you supplied in the library file. GLSL will fail to link to library functions if it won't be able to find a perfect function declaration match.
 * Ogre::RTShader::SubRenderState::updateGpuProgramsParams - As the name suggest this method should be overridden only in case your SubRenderState should update some parameter it created before.
 * Ogre::RTShader::SubRenderState::preAddToRenderState(): this method called before adding this SubRenderState to a parent RenderState instances. It allows this SubRenderState to exclude itself from the list in case the source pass is not matching. I.E in case of SubRenderState that perform lighting calculations it can return false when the given source pass specifies that lighting calculations disabled for it.
-@snippet Components/RTShaderSystem/src/OgreShaderFFPLighting.cpp disable
+@snippet{trimleft} Components/RTShaderSystem/src/OgreShaderFFPLighting.cpp disable
 This method also let the SubRenderState to opportunity to modify the destination pass. I.E the Ogre::RTShader::NormalMapLighting instance adds the normal map texture unit in this context.
 
 Implementing the Ogre::RTShader::SubRenderStateFactory is much simpler and involves implementing the following methods

@@ -37,7 +37,6 @@ THE SOFTWARE.
 #include "OgreStringConverter.h"
 #include "Ogre.h"
 
-#include <map>
 
 namespace Ogre {
 
@@ -102,6 +101,24 @@ namespace Ogre {
     
 
     //---------------------------------------------------------------------
+    // Check before narrowing the handle, including on builds without assertions.
+    static ushort readBoneId(pugi::xml_attribute attribute)
+    {
+        const char* text = attribute.value();
+        if (!*text)
+            OGRE_EXCEPT(Exception::ERR_INVALIDPARAMS, "Empty bone id in skeleton XML");
+        unsigned int id = 0;
+        for (; *text; ++text)
+        {
+            if (*text < '0' || *text > '9')
+                OGRE_EXCEPT(Exception::ERR_INVALIDPARAMS, "Invalid bone id in skeleton XML");
+            id = id * 10 + (*text - '0');
+            if (id >= OGRE_MAX_NUM_BONES)
+                OGRE_EXCEPT(Exception::ERR_INVALIDPARAMS, "Bone id out of range in skeleton XML");
+        }
+        return static_cast<ushort>(id);
+    }
+    //---------------------------------------------------------------------
     // sets names, positions and orientations.
     void XMLSkeletonSerializer::readBones(Skeleton* skel, pugi::xml_node& mBonesNode)
     {
@@ -110,27 +127,15 @@ namespace Ogre {
         Bone* bone;
         Quaternion quat;
 
-        int max_id = -1;
-
-        for (pugi::xml_node& bonElem : mBonesNode.children())
+        size_t count = 0;
+        for (pugi::xml_node& bonElem : mBonesNode.children("bone"))
         {
-            String name = bonElem.attribute("name").value();
-
-            int id = -1;
-            if(auto idattr = bonElem.attribute("id"))
-            {
-                id = StringConverter::parseInt(idattr.value());
-                bone = skel->createBone(name,id) ;
-            }
+            const String name = bonElem.attribute("name").value();
+            if (auto id = bonElem.attribute("id"))
+                bone = skel->createBone(name, readBoneId(id));
             else
-            {
                 bone = skel->createBone(name);
-                id = bone->getHandle();
-            }
-
-
-            max_id = std::max(id, max_id);
-
+            ++count;
 
             pugi::xml_node posElem = bonElem.child("position");
             pugi::xml_node rotElem = bonElem.child("rotation");
@@ -201,27 +206,50 @@ namespace Ogre {
             bone -> setScale(scale);
 
         } // bones
-        OgreAssert(size_t(max_id + 1) == skel->getBones().size(), "Bone ids must be consecutive in range [0; N)");
+        OgreAssert(count == skel->getBones().size(), "Bone ids must be consecutive in range [0; N)");
+    }
+    //-------------------------------------------------------------------
+    static Bone* readBoneRef(Skeleton* skel, pugi::xml_attribute id, pugi::xml_attribute nameAttr)
+    {
+        if (id)
+        {
+            const auto handle = readBoneId(id);
+            if (handle >= skel->getNumBones() || !skel->getBone(handle))
+                OGRE_EXCEPT(Exception::ERR_ITEM_NOT_FOUND, "Unknown bone id in skeleton XML");
+            return skel->getBone(handle);
+        }
+
+        // Legacy files identify bones by name, including a single empty name.
+        if (!nameAttr)
+            OGRE_EXCEPT(Exception::ERR_INVALIDPARAMS, "Missing bone reference in skeleton XML");
+        const String name = nameAttr.value();
+        if (!name.empty())
+            return skel->getBone(name);
+
+        Bone* result = nullptr;
+        for (auto bone : skel->getBones())
+        {
+            if (bone && bone->getName().empty())
+            {
+                if (result)
+                    OGRE_EXCEPT(Exception::ERR_INVALIDPARAMS, "Ambiguous empty bone name in skeleton XML");
+                result = bone;
+            }
+        }
+        if (!result)
+            OGRE_EXCEPT(Exception::ERR_ITEM_NOT_FOUND, "No anonymous bone in skeleton XML");
+        return result;
     }
     //-------------------------------------------------------------------
     void XMLSkeletonSerializer::createHierarchy(Skeleton* skel, pugi::xml_node& mHierNode) {
         
         LogManager::getSingleton().logMessage("XMLSkeletonSerializer: Reading Hierarchy data...");
         
-        Bone* bone ;
-        Bone* parent ;
-        String boneName ;
-        String parentName ;
-
-        for (pugi::xml_node& hierElem : mHierNode.children())
+        for (auto elem : mHierNode.children("boneparent"))
         {
-            boneName = hierElem.attribute("bone").value();
-            parentName = hierElem.attribute("parent").value();
-            bone = skel->getBone(boneName);
-            parent = skel->getBone(parentName);
-            parent ->addChild(bone) ;
-            //LogManager::getSingleton().logMessage("XMLSkeletonSerialiser: lien: " + parent->getName() + "->" + bone->getName().c_str();
-            
+            auto bone = readBoneRef(skel, elem.attribute("boneid"), elem.attribute("bone"));
+            auto parent = readBoneRef(skel, elem.attribute("parentid"), elem.attribute("parent"));
+            parent->addChild(bone);
         }
     }
     //---------------------------------------------------------------------
@@ -256,13 +284,8 @@ namespace Ogre {
             
             for (pugi::xml_node& trackElem : tracksNode.children("track"))
             {
-                String boneName = trackElem.attribute("bone").value();
-                Bone * bone = skel->getBone(boneName);
-                unsigned short handle = bone->getHandle();
-
-                //LogManager::getSingleton().logMessage("Track sur le bone: " + boneName );
-
-                track = anim->createNodeTrack(handle, bone);
+                auto bone = readBoneRef(skel, trackElem.attribute("boneid"), trackElem.attribute("bone"));
+                track = anim->createNodeTrack(bone->getHandle(), bone);
                 readKeyFrames(track, trackElem.child("keyframes"));
             }
             
@@ -394,7 +417,7 @@ namespace Ogre {
             Animation* pAnim = pSkeleton->getAnimation(i);
             msg = "Exporting animation: " + pAnim->getName();
             LogManager::getSingleton().logMessage(msg);
-            writeAnimation(animsNode, pAnim);
+            writeAnimation(animsNode, pAnim, pSkeleton);
             LogManager::getSingleton().logMessage("Animation exported.");
 
         }
@@ -443,15 +466,13 @@ namespace Ogre {
         pugi::xml_node hierElem;
         for (Bone* pBone : pSkel->getBones())
         {
-            String name = pBone->getName() ;
-
             if (auto pParent = pBone->getParent())
             {
                 if (!hierElem)
                 {
                     hierElem = rootNode.append_child("bonehierarchy");
                 }
-                writeBoneParent(hierElem, name, pParent->getName());
+                writeBoneParent(hierElem, pBone, static_cast<const Bone*>(pParent));
             }
         }
 
@@ -462,7 +483,7 @@ namespace Ogre {
     {
         pugi::xml_node boneElem = bonesElement.append_child("bone");
 
-        // Bone name. Handle is implied by the order
+        boneElem.append_attribute("id") = pBone->getHandle();
         boneElem.append_attribute("name") = pBone->getName().c_str();
 
         // Position
@@ -498,28 +519,23 @@ namespace Ogre {
 
     }
     //---------------------------------------------------------------------
-    // 
-    // Modifications effectu�es:
-    //
-    // on stoque les noms et pas les Id. c'est plus lisibles.
-
-
-    void XMLSkeletonSerializer::writeBoneParent(pugi::xml_node& boneHierarchyNode,
-        const String& boneName, const String& parentName)
+    static void writeBoneRef(pugi::xml_node node, const Bone* bone, const char* name, const char* id)
     {
-        pugi::xml_node boneParentNode = boneHierarchyNode.append_child("boneparent");
-        /*
-        boneParentNode.append_attribute("boneid") = StringConverter::toString(boneId).c_str();
-        boneParentNode.append_attribute("parentid") = StringConverter::toString(parentId).c_str();
-        */
-        // Modifications: on stoque les noms./ 
-        boneParentNode.append_attribute("bone") = boneName.c_str();
-        boneParentNode.append_attribute("parent") = parentName.c_str();
-
+        node.append_attribute(name) = bone->getName().c_str();
+        if (bone->getName().empty())
+            node.append_attribute(id) = bone->getHandle();
+    }
+    //---------------------------------------------------------------------
+    void XMLSkeletonSerializer::writeBoneParent(pugi::xml_node& boneHierarchyNode,
+        const Bone* bone, const Bone* parent)
+    {
+        auto node = boneHierarchyNode.append_child("boneparent");
+        writeBoneRef(node, bone, "bone", "boneid");
+        writeBoneRef(node, parent, "parent", "parentid");
     }
     //---------------------------------------------------------------------
     void XMLSkeletonSerializer::writeAnimation(pugi::xml_node& animsNode,
-        const Animation* anim)
+        const Animation* anim, const Skeleton* skel)
     {
         pugi::xml_node animNode = animsNode.append_child("animation");
 
@@ -539,21 +555,20 @@ namespace Ogre {
 
         for (const auto& it : anim->_getNodeTrackList())
         {
-            writeAnimationTrack(tracksNode, it.second);
+            writeAnimationTrack(tracksNode, it.second, skel);
         }
 
     }
     //---------------------------------------------------------------------
     void XMLSkeletonSerializer::writeAnimationTrack(pugi::xml_node& tracksNode,
-        const NodeAnimationTrack* track)
+        const NodeAnimationTrack* track, const Skeleton* skel)
     {
         pugi::xml_node trackNode = tracksNode.append_child("track");
 
-        // unsigned short boneIndex     : Index of bone to apply to
-        Bone* bone = (Bone*)track->getAssociatedNode();
-        //unsigned short boneid = bone->getHandle();
-        String boneName = bone->getName();
-        trackNode.append_attribute("bone") = boneName.c_str();
+        const auto handle = track->getHandle();
+        if (handle >= skel->getNumBones() || !skel->getBone(handle))
+            OGRE_EXCEPT(Exception::ERR_ITEM_NOT_FOUND, "Unknown animation track bone");
+        writeBoneRef(trackNode, skel->getBone(handle), "bone", "boneid");
 
         // Write all keyframes
         pugi::xml_node keysNode =

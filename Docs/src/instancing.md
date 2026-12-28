@@ -99,7 +99,7 @@ Vertex Shader input example:
 
 Vertex position calculation example:
 
-@snippet Samples/Media/materials/programs/HLSL_Cg/VTFInstancing.cg world_pos
+@snippet{trimleft} Samples/Media/materials/programs/HLSL_Cg/VTFInstancing.cg world_pos
 
 See `material Examples/Instancing/VTF` for an example on how to write the vertex shader and setup the material.
 Files:
@@ -131,7 +131,7 @@ Vertex Shader input example:
 
 Vertex position calculation example:
 
-@snippet Samples/Media/materials/programs/HLSL_Cg/HW_VTFInstancing.cg world_pos
+@snippet{trimleft} Samples/Media/materials/programs/HLSL_Cg/HW_VTFInstancing.cg world_pos
 
 See `material Examples/Instancing/HW_VTF` for an example on how to write the vertex shader and setup the material.
 Files:

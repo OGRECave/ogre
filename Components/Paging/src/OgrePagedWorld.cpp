@@ -69,7 +69,7 @@ namespace Ogre
         // Name
         ser.read(&mName);
         // Sections
-        while(ser.peekNextChunkID() == CHUNK_SECTIONDECLARATION_ID)
+        while (!ser.isEndOfChunk(CHUNK_ID) && ser.peekNextChunkID() == CHUNK_SECTIONDECLARATION_ID)
         {
             ser.readChunkBegin();
             String sectionType, sectionName;

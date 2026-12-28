@@ -115,15 +115,7 @@ namespace Ogre {
     //-------------------------------------------------------------------------
     void SkeletonInstance::cloneBoneAndChildren(Bone* source, Bone* parent)
     {
-        Bone* newBone;
-        if (source->getName().empty())
-        {
-            newBone = createBone(source->getHandle());
-        }
-        else
-        {
-            newBone = createBone(source->getName(), source->getHandle());
-        }
+        Bone* newBone = createBone(source->getName(), source->getHandle());
         if (parent == NULL)
         {
             mRootBones.push_back(newBone);

@@ -192,21 +192,9 @@ if (APPLE)
     set_target_properties(OgreMain PROPERTIES INSTALL_NAME_DIR "OGRE")
   else()
     if(OGRE_BUILD_LIBS_AS_FRAMEWORKS)
-      set(OGRE_OSX_BUILD_CONFIGURATION "${CMAKE_OSX_SYSROOT}/$(CONFIGURATION)")
-      add_custom_command(TARGET OgreMain POST_BUILD
-          COMMAND mkdir ARGS -p ${PROJECT_BINARY_DIR}/lib/${OGRE_OSX_BUILD_CONFIGURATION}/Ogre.framework/Headers/Threading
-          COMMAND ditto
-          ${PROJECT_SOURCE_DIR}/OgreMain/include/Threading/*.h ${PROJECT_BINARY_DIR}/lib/${OGRE_OSX_BUILD_CONFIGURATION}/Ogre.framework/Headers/Threading
-          COMMAND cd ${PROJECT_BINARY_DIR}/lib/${OGRE_OSX_BUILD_CONFIGURATION}/Ogre.framework/Headers
-          )
-
-      foreach(HEADER_PATH ${THREAD_HEADER_FILES})
-          get_filename_component(HEADER_FILE ${HEADER_PATH} NAME)
-          set(FWK_HEADER_PATH ${PROJECT_BINARY_DIR}/lib/${OGRE_OSX_BUILD_CONFIGURATION}/Ogre.framework/Headers/${HEADER_FILE})
-          add_custom_command(TARGET OgreMain POST_BUILD
-              COMMAND rm -f ${FWK_HEADER_PATH}
-              )
-      endforeach()
+      # PUBLIC_HEADER flattens paths, but Ogre headers include Threading/*.h.
+      list(REMOVE_ITEM HEADER_FILES ${THREAD_HEADER_FILES})
+      set_source_files_properties(${THREAD_HEADER_FILES} PROPERTIES MACOSX_PACKAGE_LOCATION Headers/Threading)
     endif()
 
     ogre_config_framework(OgreMain)

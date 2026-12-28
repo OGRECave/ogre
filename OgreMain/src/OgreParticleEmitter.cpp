@@ -29,6 +29,7 @@ THE SOFTWARE.
 
 #include "OgreParticleEmitter.h"
 #include "OgreParticleEmitterFactory.h"
+#include "OgreParticleSystemManager.h"
 #include "OgreParticleEmitterCommands.h"
 
 namespace Ogre
@@ -556,8 +557,12 @@ namespace Ogre
     //-----------------------------------------------------------------------
     void ParticleEmitter::setEnabled(bool enabled)
     {
+        if (mEnabled == enabled)
+            return;
+
         mEnabled = enabled;
-        mRemainder = 1.0f; // make sure we emit a particle on next update. Turns emission rate to (t0;r] interval
+        if (enabled)
+            mRemainder = 1.0f; // make sure we emit a particle on next update. Turns emission rate to (t0;r] interval
         // Reset duration & repeat
         initDurationRepeat();
     }
@@ -687,6 +692,9 @@ namespace Ogre
     //-----------------------------------------------------------------------
     ParticleEmitterFactory::~ParticleEmitterFactory()
     {
+        if (auto* manager = ParticleSystemManager::getSingletonPtr())
+            manager->unregisterFactory(manager->mEmitterFactories, this);
+
         OGRE_IGNORE_DEPRECATED_BEGIN
         // Destroy all emitters
         for (auto& e : mEmitters)

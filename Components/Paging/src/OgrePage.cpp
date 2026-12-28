@@ -128,9 +128,10 @@ namespace Ogre
 
         PageManager* mgr = getManager();
         
-        while(stream.peekNextChunkID() == CHUNK_CONTENTCOLLECTION_DECLARATION_ID)
+        while (!stream.isEndOfChunk(CHUNK_ID) &&
+               stream.peekNextChunkID() == CHUNK_CONTENTCOLLECTION_DECLARATION_ID)
         {
-            const StreamSerialiser::Chunk* collChunk = stream.readChunkBegin();
+            stream.readChunkBegin();
             String factoryName;
             stream.read(&factoryName);
             stream.readChunkEnd(CHUNK_CONTENTCOLLECTION_DECLARATION_ID);
@@ -154,13 +155,13 @@ namespace Ogre
             {
                 LogManager::getSingleton().stream() << "Unsupported PageContentCollection type: " 
                     << factoryName << " in " << *this;
-                // skip
-                stream.readChunkEnd(collChunk->id);
+                // The declaration is closed. Skip its type-specific data.
+                if (!stream.isEndOfChunk(CHUNK_ID))
+                    stream.readChunkEnd(stream.readChunkBegin()->id);
             }
-
         }
 
-
+        stream.readChunkEnd(CHUNK_ID);
         mModified = false;
 
         return true;

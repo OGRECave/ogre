@@ -459,10 +459,18 @@ namespace Ogre {
         AnimationStateSet* getAllAnimationStates(void) const;
 
         /** Tells the Entity whether or not it should display its skeleton, if it has one.
+
+            The scene manager draws the bones of visible entities independently
+            of MovableObject::setDebugDisplayEnabled() and bounding box display.
+
+            @param display True to show the skeleton, false to hide it (default).
+            @see getDisplaySkeleton, SceneManager::getDebugDrawer, DefaultDebugDrawer::drawBone
         */
         void setDisplaySkeleton(bool display);
 
         /** Returns whether or not the entity is currently displaying its skeleton.
+            @return The value set by setDisplaySkeleton(), even when the entity is hidden.
+            @see setDisplaySkeleton
         */
         bool getDisplaySkeleton(void) const;
 
@@ -579,6 +587,14 @@ namespace Ogre {
             The TagPoint to which the object has been attached
         */
         TagPoint* attachObjectToBone(const String &boneName,
+            MovableObject *pMovable,
+            const Quaternion &offsetOrientation = Quaternion::IDENTITY,
+            const Vector3 &offsetPosition = Vector3::ZERO);
+
+        /** Attach an object by handle, including to an anonymous bone.
+            @see attachObjectToBone(const String&, MovableObject*, const Quaternion&, const Vector3&)
+        */
+        TagPoint* attachObjectToBone(unsigned short boneHandle,
             MovableObject *pMovable,
             const Quaternion &offsetOrientation = Quaternion::IDENTITY,
             const Vector3 &offsetPosition = Vector3::ZERO);

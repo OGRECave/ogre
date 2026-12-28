@@ -14,7 +14,11 @@ target_include_directories(OgreBullet SYSTEM PUBLIC "$<BUILD_INTERFACE:${BULLET_
 
 if(OGRE_BUILD_DEPENDENCIES)
   target_include_directories(OgreBullet PUBLIC "$<INSTALL_INTERFACE:include/bullet>")
-  target_link_libraries(OgreBullet PUBLIC "$<BUILD_INTERFACE:${BULLET_LIBRARIES}>")
+  # Let target_link_libraries parse FindBullet's debug and optimized keywords
+  # before restricting the libraries to the build tree.
+  add_library(OgreBulletDeps INTERFACE)
+  target_link_libraries(OgreBulletDeps INTERFACE ${BULLET_LIBRARIES})
+  target_link_libraries(OgreBullet PUBLIC $<BUILD_INTERFACE:OgreBulletDeps>)
 else()
   target_link_libraries(OgreBullet PUBLIC ${BULLET_LIBRARIES})
 endif()

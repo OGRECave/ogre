@@ -199,8 +199,8 @@ elseif (UNIX)
   set(OGRE_SAMPLES_DIR_REL "${PROJECT_BINARY_DIR}/lib")
 endif ()
 
-if(OGRE_BUILD_SAMPLES)
-  # deal with sample resources
+if(OGRE_BUILD_SAMPLES OR OGRE_BUILD_TESTS)
+  # Test_Ogre also uses the General and Tests sections from sample_resources.cfg.
   configure_file(${OGRE_TEMPLATES_DIR}/sample_resources.cfg.in ${PROJECT_BINARY_DIR}/sample_resources.cfg)
   file(READ ${PROJECT_BINARY_DIR}/sample_resources.cfg OGRE_SAMPLE_RESOURCES)
 endif()

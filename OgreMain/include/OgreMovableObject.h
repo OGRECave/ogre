@@ -545,9 +545,18 @@ namespace Ogre {
             debug display on top of their regular display. This option enables / 
             disables that debug display. Objects that are not visible never display
             debug geometry regardless of this setting.
+
+            For example, Frustum uses DebugDrawer::drawFrustum() to show its outline.
+            Use Entity::setDisplaySkeleton() to control skeleton display separately.
+
+            @param enabled True to enable debug display, false to disable it.
+            @see isDebugDisplayEnabled, SceneNode::setDebugDisplayEnabled, SceneManager::getDebugDrawer
         */
         void setDebugDisplayEnabled(bool enabled) { mDebugDisplay = enabled; }
-        /// Gets whether debug display of this object is enabled. 
+        /** Gets whether debug display of this object is enabled.
+            @return The debug display flag, independent of object visibility.
+            @see setDebugDisplayEnabled
+        */
         bool isDebugDisplayEnabled(void) const { return mDebugDisplay; }
 
 

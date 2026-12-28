@@ -29,18 +29,18 @@ If available it also uses SDL2 for input - you now just have to implement the ca
 
 The main class is OgreBites::ApplicationContext which manages the lifetime of everything else.
 In the constructor we set our application name. The ogre configuration files will be stored in a system dependent location specific to our app. Then @c initApp will initialise all components and create a window for us.
-@snippet Samples/Tutorials/Bootstrap.cpp constructor
+@snippet{trimleft} Samples/Tutorials/Bootstrap.cpp constructor
 
 the interesting part however is creation of the actual scene
 @note The code is explained in detail in the Tutorial @ref tut_FirstScene
 
-@snippet Samples/Tutorials/Bootstrap.cpp setup
+@snippet{trimleft} Samples/Tutorials/Bootstrap.cpp setup
 
 to handle input events, we then override the according method
 @snippet Samples/Tutorials/Bootstrap.cpp key_handler
 
 finally we start everything as
-@snippet Samples/Tutorials/Bootstrap.cpp main
+@snippet{trimleft} Samples/Tutorials/Bootstrap.cpp main
 
 OgreBites itself is also a good starting point if you need more control over the Camera or the Window creation.
 For instance to render into an externally created Window. Fore Qt interop, there is OgreBites::ApplicationContextQt.
@@ -84,15 +84,20 @@ If `DISPLAY` is unset or points to a server that does not exist, %Ogre renders i
 xvfb-run ./your_app --args
 
 # after
-DISPLAY=:123 ./your_app --args
+env -u DISPLAY -u WAYLAND_DISPLAY SDL_VIDEODRIVER=dummy ./your_app --args
 ```
 
 @note A GLX-only build still requires a display.
 
 OgreBites::ApplicationContext uses SDL for windowing and input, so it still needs a video driver.
-For applications that only need the rendered image, derive from OgreBites::ApplicationContextBase or use Ogre::Root directly, and render into a texture created with Ogre::TU_RENDERTARGET.
+The command above selects SDL's dummy driver. To avoid SDL altogether, derive from
+OgreBites::ApplicationContextBase or use Ogre::Root directly.
+
+You can read the EGL pbuffer directly through the Ogre::RenderWindow.
 Ogre::RenderTarget::writeContentsToFile saves the result as an image, while Ogre::RenderTarget::copyContentsToMemory gives you the pixels.
 `Samples/Python/numpy_sample.ipynb` demonstrates this in Python.
+
+@see @ref python-highpy, @ref python-readback
 
 ## Configuration Files
 

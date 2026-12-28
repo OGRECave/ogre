@@ -118,6 +118,31 @@ TEST_F(PageCoreTests, LoadSectionWithUnknownStrategy)
 }
 //--------------------------------------------------------------------------
 
+TEST_F(PageCoreTests, LoadCollectionAfterUnknownType)
+{
+    PagedWorld* world = mPageManager->createWorld("Collections");
+    auto section = world->createSection("Grid2D", mSceneMgr, "Section");
+    Page page(0, section);
+    {
+        StreamSerialiser stream(Root::createFileStream("Collections_Section00000000.page", "General", true));
+        stream.writeChunkBegin(Page::CHUNK_ID, Page::CHUNK_VERSION);
+        uint32 id = page.getID();
+        stream.write(&id);
+        for (String type : {"Unknown", "Simple"})
+        {
+            stream.writeChunkBegin(Page::CHUNK_CONTENTCOLLECTION_DECLARATION_ID);
+            stream.write(&type);
+            stream.writeChunkEnd(Page::CHUNK_CONTENTCOLLECTION_DECLARATION_ID);
+            stream.writeChunkBegin(SimplePageContentCollection::SUBCLASS_CHUNK_ID);
+            stream.writeChunkEnd(SimplePageContentCollection::SUBCLASS_CHUNK_ID);
+        }
+        stream.writeChunkEnd(Page::CHUNK_ID);
+    }
+    page.load(true);
+    ASSERT_EQ(1u, page.getContentCollectionCount());
+    EXPECT_EQ("Simple", page.getContentCollection(0)->getType());
+}
+//--------------------------------------------------------------------------
 struct RecordingPageProvider : PageProvider
 {
     String events;

@@ -3,6 +3,7 @@
 #include "OgreComponents.h"
 #include "OgreRoot.h"
 #include "OgrePlugin.h"
+#include "OgreLogManager.h"
 
 #ifdef OGRE_BUILD_RENDERSYSTEM_GL
 #define OGRE_STATIC_GL
@@ -107,6 +108,9 @@ void OgreBites::StaticPluginLoader::load()
 {
     using namespace Ogre;
 #ifdef OGRE_BITES_STATIC_PLUGINS
+    LogManager::getSingleton().logMessage(
+        "*-*-* OgreBites::StaticPluginLoader active (OGRE_BITES_STATIC_PLUGINS): "
+        "loading statically linked plugins instead of plugins.cfg");
     Plugin* plugin = NULL;
 #ifdef OGRE_STATIC_GL
     plugin = OGRE_NEW GLPlugin();

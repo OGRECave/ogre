@@ -232,7 +232,7 @@ The translate function here expects all children to be atomic properties. Sub-ob
 
 From here you need to register the translator to be invoked when the proper object is found in the scripts. To do this we need to create a Ogre::ScriptTranslatorManager object to create your custom translator. The relevant parts look like this:
 
-@snippet Components/Overlay/src/OgreOverlayTranslator.cpp font_register
+@snippet{trimleft} Components/Overlay/src/OgreOverlayTranslator.cpp font_register
 
 Note how we use Ogre::ScriptCompilerManager::registerCustomWordId to avoid string comparisons in our code.
 

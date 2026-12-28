@@ -551,13 +551,13 @@ void CompositorInstance::setTechnique(CompositionTechnique* tech, bool reuseText
                 }
             }
         }
-        // replace technique
-        mTechnique = tech;
+        // Release targets using the names, attachment counts and scope of the old technique.
+        if (mAlive)
+            freeResources(false, !reuseTextures);
 
+        mTechnique = tech;
         if (mAlive)
         {
-            // free up resources, but keep reserves if reusing
-            freeResources(false, !reuseTextures);
             createResources(false);
             /// Notify chain state needs recompile.
             mChain->_markDirty();
@@ -610,6 +610,9 @@ const TexturePtr& CompositorInstance::getTextureInstance(const String& name, siz
 //---------------------------------------------------------------------
 void CompositorInstance::notifyResized()
 {
+    if (!mAlive)
+        return;
+
     freeResources(true, true);
     createResources(true);
     /// Notify chain state needs recompile.
@@ -933,12 +936,12 @@ void CompositorInstance::freeResources(bool forResizeOnly, bool clearReserveText
         if (forResizeOnly)
         {
             // just remove the ones which would be affected by a resize
-            for (auto& t : mReserveTextures)
+            for (auto it = mReserveTextures.begin(); it != mReserveTextures.end();)
             {
-                if (t.first->width == 0 || t.first->height == 0)
-                {
-                    mReserveTextures.erase(t.first);
-                }
+                if (it->first->width == 0 || it->first->height == 0)
+                    it = mReserveTextures.erase(it);
+                else
+                    ++it;
             }
         }
         else
