@@ -154,12 +154,87 @@ namespace {
         return path[0] == '/' || path[0] == '\\';
     }
     //-----------------------------------------------------------------------
+    static StringVector split_path(const String& path)
+    {
+        StringVector parts;
+        String part;
+        for (size_t i = 0; i <= path.size(); ++i)
+        {
+            if (i == path.size() || path[i] == '/' || path[i] == '\\')
+            {
+                if (!part.empty())
+                    parts.push_back(part);
+                part.clear();
+            }
+            else
+                part += path[i];
+        }
+        return parts;
+    }
+    //-----------------------------------------------------------------------
+    static bool path_part_equal(const String& lhs, const String& rhs)
+    {
+#if OGRE_PLATFORM == OGRE_PLATFORM_WIN32 || OGRE_PLATFORM == OGRE_PLATFORM_WINRT
+        String lhsLower = lhs;
+        StringUtil::toLowerCase(lhsLower);
+        String rhsLower = rhs;
+        StringUtil::toLowerCase(rhsLower);
+        return lhsLower == rhsLower;
+#else
+        return lhs == rhs;
+#endif
+    }
+    //-----------------------------------------------------------------------
+    static StringVector normalise_path(const StringVector& parts)
+    {
+        StringVector normalised;
+        for (const String& part : parts)
+        {
+            if (part == ".")
+                continue;
+            if (part == ".." && !normalised.empty() && normalised.back() != "..")
+                normalised.pop_back();
+            else
+                normalised.push_back(part);
+        }
+        return normalised;
+    }
+    //-----------------------------------------------------------------------
     static String concatenate_path(const String& base, const String& name)
     {
-        if (base.empty() || is_absolute_path(name.c_str()))
-            return name;
-        else
-            return base + '/' + name;
+        const bool baseAbsolute = is_absolute_path(base.c_str());
+        const bool nameAbsolute = is_absolute_path(name.c_str());
+        if (nameAbsolute && !baseAbsolute)
+            return String();
+        StringVector candidateParts = split_path(name);
+        if (!nameAbsolute)
+        {
+            StringVector baseParts = split_path(base);
+            candidateParts.insert(candidateParts.begin(), baseParts.begin(), baseParts.end());
+        }
+        const StringVector baseParts = normalise_path(split_path(base));
+        const StringVector normalised = normalise_path(candidateParts);
+        if (normalised.size() < baseParts.size())
+            return String();
+        for (size_t i = 0; i < baseParts.size(); ++i)
+        {
+            if (!path_part_equal(normalised[i], baseParts[i]))
+                return String();
+        }
+        if (baseParts.empty() && !normalised.empty() && normalised.front() == "..")
+            return String();
+        String result = baseAbsolute ? "/" : String();
+        for (size_t i = 0; i < normalised.size(); ++i)
+        {
+            if (i > 0)
+                result += '/';
+            result += normalised[i];
+        }
+        if (result.empty())
+            result = ".";
+        if (!name.empty() && (name.back() == '/' || name.back() == '\\') && result.back() != '/')
+            result += '/';
+        return result;
     }
     //-----------------------------------------------------------------------
     void FileSystemArchive::findFiles(const String& pattern, bool recursive, 
@@ -182,6 +257,8 @@ namespace {
             directory = pattern.substr (0, pos1 + 1);
 
         String full_pattern = concatenate_path(mName, pattern);
+        if (full_pattern.empty())
+            return;
 
 #if OGRE_FILESYSTEM_USE_WIDECHAR
         lHandle = _wfindfirst(FileSystemUtil::toWide(full_pattern).c_str(), &tagData);
@@ -446,25 +523,7 @@ namespace {
 
         String full_path = concatenate_path(mName, filename);
 
-        bool ret = FileSystemLayer::fileExists(full_path);
-
-        // the lookup will return true if the filename is absolute, but we need to
-        // check the file is actually in this archive
-        if (ret && is_absolute_path(filename.c_str()))
-        {
-            // only valid if full path starts with our base
-#if OGRE_PLATFORM == OGRE_PLATFORM_WIN32 || OGRE_PLATFORM == OGRE_PLATFORM_WINRT
-            // case insensitive on windows
-            String lowerCaseName = mName;
-            StringUtil::toLowerCase(lowerCaseName);
-            ret = Ogre::StringUtil::startsWith(full_path, lowerCaseName, true);
-#else
-            // case sensitive
-            ret = Ogre::StringUtil::startsWith(full_path, mName, false);
-#endif
-        }
-
-        return ret;
+        return !full_path.empty() && FileSystemLayer::fileExists(full_path);
     }
     //---------------------------------------------------------------------
     time_t FileSystemArchive::getModifiedTime(const String& filename) const
