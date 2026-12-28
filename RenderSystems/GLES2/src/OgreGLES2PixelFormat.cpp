@@ -137,7 +137,7 @@ namespace Ogre {
             {GL_RG, GL_UNSIGNED_SHORT, GL_RG16_SNORM_EXT},       // PF_RG16_SNORM
             {GL_RGB, GL_UNSIGNED_SHORT, GL_RGB16_SNORM_EXT},     // PF_RGB16_SNORM
             {GL_RGBA, GL_UNSIGNED_SHORT, GL_RGBA16_SNORM_EXT},   // PF_RGBA16_SNORM
-            // the rest are compressed formats that are same
+            // Compressed formats are shared. Depth32F is set separately below.
     };
 
     static GLPixelFormatDescription _pixelFormats[] = {
@@ -270,6 +270,7 @@ namespace Ogre {
     void GLES2PixelUtil::useSizedFormats(bool hasTextureNorm16)
     {
         memcpy(_pixelFormats, _pixelFormatsSized, sizeof(_pixelFormatsSized));
+        _pixelFormats[PF_DEPTH32F] = {GL_DEPTH_COMPONENT, GL_FLOAT, GL_DEPTH_COMPONENT32F};
 #if OGRE_PLATFORM == OGRE_PLATFORM_EMSCRIPTEN
         // disable formats that require swizzling
         _pixelFormats[PF_L8].internalFormat = GL_NONE;
