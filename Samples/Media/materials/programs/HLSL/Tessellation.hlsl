@@ -14,7 +14,7 @@
 #define OUTPUT_PATCH_SIZE 3
 
 // Constant Buffers
-cbuffer cbPerFrame : register( b0 )
+cbuffer OgreUniforms : register( b0 )
 {
     matrix g_mViewProjection;
     float  g_fTessellationFactor;
@@ -28,7 +28,7 @@ struct VS_CONTROL_POINT_INPUT
 
 struct VS_CONTROL_POINT_OUTPUT
 {
-    float3 vPosition        : POSITION;
+    float3 vPosition        : TEXCOORD0;
 };
 
 //Just a pass-through shader
@@ -50,7 +50,7 @@ struct HS_CONSTANT_DATA_OUTPUT
 
 struct HS_OUTPUT
 {
-    float3 vPosition           : POSITION;
+    float3 vPosition           : TEXCOORD0;
 };
 
 HS_CONSTANT_DATA_OUTPUT ConstantHS( InputPatch<VS_CONTROL_POINT_OUTPUT, 3> ip,
@@ -101,7 +101,7 @@ DS_OUTPUT DS( HS_CONSTANT_DATA_OUTPUT input,
 	//baricentric interpolation
 	float3 finalPos = UVW.x * quad[0].vPosition + UVW.y * quad[1].vPosition + UVW.z * quad[2].vPosition;
     
-    Output.vPosition = mul( float4(finalPos,1), g_mViewProjection );
+    Output.vPosition = mul( g_mViewProjection, float4(finalPos,1) );
 
     return Output;    
 }
