@@ -262,17 +262,18 @@ namespace Ogre {
         GLES2RenderSystem* rs = getGLES2RenderSystem();
         bool hasGLES3 = rs->hasMinGLVersion(3, 0);
 #if OGRE_PLATFORM == OGRE_PLATFORM_EMSCRIPTEN
-        memset(mProps, 0, sizeof(mProps));
+        // Avoid probing every format at startup. Reset the mode vectors on context restoration.
+        for(auto& props : mProps)
+            props = {};
 
-        // TODO: Fix that probing all formats slows down startup not just on the web also on Android / iOS
-        mProps[PF_A8B8G8R8].valid = true;
-        FormatProperties::Mode mode = {1, 0};
-        mProps[PF_A8B8G8R8].modes.push_back(mode);
-
+        const FormatProperties::Mode mode = {1, 0}; // depth16, no stencil
+        mProps[PF_BYTE_RGBA] = {true, {mode}};
         if(hasGLES3)
         {
-            mProps[PF_DEPTH16].valid = true;
-            mProps[PF_DEPTH16].modes.push_back(mode);
+            // Core WebGL 2 render targets, including sampleable depth attachments.
+            mProps[PF_R8] = {true, {mode}};
+            mProps[PF_DEPTH16] = {true, {mode}};
+            mProps[PF_DEPTH32F] = {true, {mode}};
         }
         LogManager::getSingleton().logMessage("[GLES2] : detectFBOFormats is disabled on this platform (due performance reasons)");
 #else
