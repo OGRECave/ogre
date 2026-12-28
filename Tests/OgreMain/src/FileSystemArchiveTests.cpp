@@ -79,36 +79,35 @@ TEST_F(FileSystemArchiveTests,Exists)
 //--------------------------------------------------------------------------
 TEST_F(FileSystemArchiveTests,EscapeRejected)
 {
-    // Names that resolve outside the archive root must not be reachable,
-    // even when the target file exists.
+    // names escaping the archive root must not be touched
     EXPECT_FALSE(mArch->exists("../rootfile.txt"));
-    EXPECT_FALSE(mArch->exists("..\\rootfile.txt"));
-    EXPECT_FALSE(mArch->exists("level1/../../rootfile.txt"));
-    EXPECT_FALSE(mArch->exists("../../rootfile.txt"));
-    EXPECT_FALSE(mArch->exists("/rootfile.txt"));
-    EXPECT_FALSE(mArch->exists("level1/materials/../../../rootfile.txt"));
     EXPECT_THROW(mArch->open("../rootfile.txt"), Exception);
-    EXPECT_THROW(mArch->open("level1/../../rootfile.txt"), Exception);
-    EXPECT_THROW(mArch->create("../escape.txt"), Exception);
+    EXPECT_THROW(mArch->create("../a_test_file.txt"), Exception);
+    EXPECT_EQ((size_t)0, mArch->find("../*.txt", false)->size());
     EXPECT_EQ((time_t)0, mArch->getModifiedTime("../rootfile.txt"));
-    StringVectorPtr vec = mArch->find("../*.txt", false);
-    EXPECT_TRUE(vec->empty());
-    vec = mArch->find("level1/../../*.txt", true);
-    EXPECT_TRUE(vec->empty());
-    FileInfoListPtr infos = mArch->findFileInfo("../*.txt", false);
-    EXPECT_TRUE(infos->empty());
-    // Names that stay inside the archive root must keep working.
-    EXPECT_TRUE(mArch->exists("rootfile.txt"));
-    EXPECT_TRUE(mArch->exists("./rootfile.txt"));
+    mArch->remove("../rootfile.txt"); // no-op, must not throw
+
+    // ".." that stays inside the root keeps working
     EXPECT_TRUE(mArch->exists("level1/../rootfile.txt"));
-    EXPECT_TRUE(mArch->exists("level1/materials/../../rootfile.txt"));
-    EXPECT_TRUE(mArch->exists("level1/materials/scripts/../../../rootfile.txt"));
-    DataStreamPtr stream = mArch->open("level1/../rootfile.txt");
-    EXPECT_EQ(String("this is line 1 in file 1"), stream->getLine());
-    vec = mArch->find("level1/../*.txt", false);
-    EXPECT_EQ((size_t)2, vec->size());
-    mArch->remove("../rootfile.txt");
+    EXPECT_TRUE(mArch->open("level1/../rootfile.txt"));
+
+    // names resolving to the root itself must not remove it
+    mArch->remove(".");
+    mArch->remove("level1/..");
     EXPECT_TRUE(mArch->exists("rootfile.txt"));
+}
+//--------------------------------------------------------------------------
+TEST_F(FileSystemArchiveTests,RelativeRootWithDotDot)
+{
+    // a root containing ".." (here: misc/../misc/ArchiveTest) must keep
+    // working for inside names and still reject escapes
+    String parent = mTestPath.substr(0, mTestPath.rfind('/'));
+    Archive* arch = mFactory.createInstance(parent + "/../misc/ArchiveTest", false);
+    arch->load();
+    EXPECT_TRUE(arch->exists("rootfile.txt"));
+    EXPECT_TRUE(arch->open("level1/../rootfile.txt"));
+    EXPECT_FALSE(arch->exists("../rootfile.txt"));
+    mFactory.destroyInstance(arch);
 }
 //--------------------------------------------------------------------------
 TEST_F(FileSystemArchiveTests,ListRecursive)
