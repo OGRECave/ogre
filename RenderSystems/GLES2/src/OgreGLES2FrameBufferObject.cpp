@@ -153,10 +153,10 @@ GLES2FrameBufferObject::GLES2FrameBufferObject()
         // Depth buffer is not handled here anymore.
         // See GLES2FrameBufferObject::attachDepthBuffer() & RenderSystem::setDepthBufferFor()
 
-        if(rs->hasMinGLVersion(3, 0) && OGRE_PLATFORM != OGRE_PLATFORM_EMSCRIPTEN) // ED on Emscripten
+        if(rs->hasMinGLVersion(3, 0))
         {
             GLenum bufs[OGRE_MAX_MULTIPLE_RENDER_TARGETS];
-            GLsizei n=0;
+            GLsizei n = 1; // explicit GL_NONE for depth-only targets
             for(unsigned int x=0; x<maxSupportedMRTs; ++x)
             {
                 // Fill attached colour buffers
