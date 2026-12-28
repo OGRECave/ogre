@@ -315,7 +315,7 @@ bool ImGuiOverlay::ImGUIRenderable::preRender(SceneManager* sm, RenderSystem* rs
 
     TextureUnitState* tu = mMaterial->getBestTechnique()->getPass(0)->getTextureUnitState(0);
 
-    mRenderOp.indexData->indexStart = 0;
+    size_t idxOffset = 0;
     size_t vtxOffset = 0;
 
     ImDrawData* draw_data = ImGui::GetDrawData();
@@ -329,6 +329,8 @@ bool ImGuiOverlay::ImGUIRenderable::preRender(SceneManager* sm, RenderSystem* rs
             const ImDrawCmd* drawCmd = &draw_list->CmdBuffer[j];
 
             mRenderOp.vertexData->vertexStart = vtxOffset + drawCmd->VtxOffset;
+            // ImGui can reorder commands without moving their indices (e.g. modal dimming).
+            mRenderOp.indexData->indexStart = idxOffset + drawCmd->IdxOffset;
 
             // Set scissoring
             Rect scissor(drawCmd->ClipRect.x, drawCmd->ClipRect.y, drawCmd->ClipRect.z,
@@ -353,10 +355,8 @@ bool ImGuiOverlay::ImGUIRenderable::preRender(SceneManager* sm, RenderSystem* rs
             mRenderOp.indexData->indexCount = drawCmd->ElemCount;
 
             rsys->_render(mRenderOp);
-
-            // Update counts
-            mRenderOp.indexData->indexStart += drawCmd->ElemCount;
         }
+        idxOffset += draw_list->IdxBuffer.size();
         vtxOffset += draw_list->VtxBuffer.size();
     }
     rsys->setScissorTest(false);
