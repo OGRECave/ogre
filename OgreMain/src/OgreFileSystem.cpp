@@ -232,7 +232,7 @@ namespace {
         }
         if (result.empty())
             result = ".";
-        if (!name.empty() && (name.back() == '/' || name.back() == '\\') && result.back() != '/')
+        if ((name.empty() || name.back() == '/' || name.back() == '\\') && result.back() != '/')
             result += '/';
         return result;
     }
