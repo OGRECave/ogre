@@ -77,6 +77,40 @@ TEST_F(FileSystemArchiveTests,Exists)
     EXPECT_FALSE(mArch->exists(""));
 }
 //--------------------------------------------------------------------------
+TEST_F(FileSystemArchiveTests,EscapeRejected)
+{
+    // Names that resolve outside the archive root must not be reachable,
+    // even when the target file exists.
+    EXPECT_FALSE(mArch->exists("../rootfile.txt"));
+    EXPECT_FALSE(mArch->exists("..\\rootfile.txt"));
+    EXPECT_FALSE(mArch->exists("level1/../../rootfile.txt"));
+    EXPECT_FALSE(mArch->exists("../../rootfile.txt"));
+    EXPECT_FALSE(mArch->exists("/rootfile.txt"));
+    EXPECT_FALSE(mArch->exists("level1/materials/../../../rootfile.txt"));
+    EXPECT_THROW(mArch->open("../rootfile.txt"), Exception);
+    EXPECT_THROW(mArch->open("level1/../../rootfile.txt"), Exception);
+    EXPECT_THROW(mArch->create("../escape.txt"), Exception);
+    EXPECT_EQ((time_t)0, mArch->getModifiedTime("../rootfile.txt"));
+    StringVectorPtr vec = mArch->find("../*.txt", false);
+    EXPECT_TRUE(vec->empty());
+    vec = mArch->find("level1/../../*.txt", true);
+    EXPECT_TRUE(vec->empty());
+    FileInfoListPtr infos = mArch->findFileInfo("../*.txt", false);
+    EXPECT_TRUE(infos->empty());
+    // Names that stay inside the archive root must keep working.
+    EXPECT_TRUE(mArch->exists("rootfile.txt"));
+    EXPECT_TRUE(mArch->exists("./rootfile.txt"));
+    EXPECT_TRUE(mArch->exists("level1/../rootfile.txt"));
+    EXPECT_TRUE(mArch->exists("level1/materials/../../rootfile.txt"));
+    EXPECT_TRUE(mArch->exists("level1/materials/scripts/../../../rootfile.txt"));
+    DataStreamPtr stream = mArch->open("level1/../rootfile.txt");
+    EXPECT_EQ(String("this is line 1 in file 1"), stream->getLine());
+    vec = mArch->find("level1/../*.txt", false);
+    EXPECT_EQ((size_t)2, vec->size());
+    mArch->remove("../rootfile.txt");
+    EXPECT_TRUE(mArch->exists("rootfile.txt"));
+}
+//--------------------------------------------------------------------------
 TEST_F(FileSystemArchiveTests,ListRecursive)
 {
     StringVectorPtr vec = mArch->list(true);
