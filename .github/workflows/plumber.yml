@@ -1,0 +1,24 @@
+name: Plumber
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+permissions:
+  contents: read
+jobs:
+  plumber:
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: read
+      actions: read  # lets Plumber read workflow states and one run log to prove the token scope
+      security-events: write  # uploads the SARIF report to code scanning
+    steps:
+    - uses: actions/checkout@v7.0.1
+      with:
+        persist-credentials: false
+    - uses: getplumber/plumber@v0.7.40
+      with:
+        min-points: 85
+        # no SARIF upload on pull requests from forks
+        upload-sarif: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}

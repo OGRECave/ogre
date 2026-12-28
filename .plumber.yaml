@@ -1,0 +1,12 @@
+# Plumber reads its built-in defaults and applies only the changes below.
+extends: plumber:default
+
+github:
+  controls:
+    githubActionMustComeFromAuthorizedSources:
+      includePlumberDefaults: true
+      trustedGithubActions:
+        - ilammy/msvc-dev-cmd  # MSVC environment of the windows jobs
+    tagMustBeProtected:
+      # Off until a tag ruleset covers all tags (Settings > Rules), then delete these two lines.
+      enabled: false
