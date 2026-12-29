@@ -530,12 +530,14 @@ namespace Ogre {
         }
 
         Archive* pArch = resourceExists(grp, resourceName);
+        bool searched = false;
 
         if (pArch == NULL && (searchGroupsIfNotFound ||
             groupName == AUTODETECT_RESOURCE_GROUP_NAME || grp->inGlobalPool ||
             (!OGRE_RESOURCEMANAGER_STRICT && (groupName == DEFAULT_RESOURCE_GROUP_NAME))))
         {
             std::pair<Archive*, ResourceGroup*> ret = resourceExistsInAnyGroupImpl(resourceName);
+            searched = true;
 
             if(ret.second && resourceBeingLoaded && !ret.second->inGlobalPool) {
                 resourceBeingLoaded->changeGroupOwnership(ret.second->name);
@@ -555,9 +557,18 @@ namespace Ogre {
         if(!throwOnFailure)
             return DataStreamPtr();
 
-        OGRE_EXCEPT(Exception::ERR_FILE_NOT_FOUND, "Cannot locate resource " + 
-            resourceName + " in resource group " + groupName + ".", 
-            "ResourceGroupManager::openResource");
+        String msg = "Cannot locate resource " + resourceName + " in resource group " + groupName + ".";
+        if (!searched)
+        {
+            ResourceGroup* other = resourceExistsInAnyGroupImpl(resourceName).second;
+            if (other && other != grp)
+            {
+                msg += " Resource exists in resource group '" + other->name + "'.";
+                msg += " Use RGN_AUTODETECT (resourceBeingLoaded for Resources) or inGlobalPool=true at creation.";
+            }
+        }
+
+        OGRE_EXCEPT(Exception::ERR_FILE_NOT_FOUND, msg);
 
     }
     //-----------------------------------------------------------------------
