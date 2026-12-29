@@ -89,6 +89,13 @@ void ImGuiOverlay::initialise()
 //-----------------------------------------------------------------------------------
 void ImGuiOverlay::_findVisibleObjects(Camera* cam, RenderQueue* queue, Viewport* vp)
 {
+    if (!mVisible)
+    {
+        if (ImGui::GetFrameCount() > 0)
+            ImGui::EndFrame();
+        return;
+    }
+
     if (!mInitialised)
         return;
 
