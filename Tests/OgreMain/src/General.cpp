@@ -75,6 +75,25 @@ using std::minstd_rand;
 using namespace Ogre;
 
 typedef RootWithoutRenderSystemFixture CameraTests;
+TEST_F(CameraTests, OrthographicExtentsKeepSizeOnNearClipChange)
+{
+    Camera* cam = mRoot->createSceneManager()->createCamera("Camera");
+    cam->setProjectionType(PT_ORTHOGRAPHIC);
+    cam->setFrustumExtents(-10, 10, 10, -10);
+    cam->setNearClipDistance(1);
+
+    RealRect extents = cam->getFrustumExtents();
+    EXPECT_FLOAT_EQ(extents.left, -10);
+    EXPECT_FLOAT_EQ(extents.right, 10);
+    EXPECT_FLOAT_EQ(extents.top, 10);
+    EXPECT_FLOAT_EQ(extents.bottom, -10);
+
+    // the sides of a perspective frustum follow the near plane
+    cam->setProjectionType(PT_PERSPECTIVE);
+    cam->setNearClipDistance(2);
+    EXPECT_FLOAT_EQ(cam->getFrustumExtents().right, 20);
+}
+
 TEST_F(CameraTests,customProjectionMatrix)
 {
     Camera cam("", NULL);
