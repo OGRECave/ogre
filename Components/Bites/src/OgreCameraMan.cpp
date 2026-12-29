@@ -62,8 +62,9 @@ void CameraMan::setStyle(CameraStyle style)
 
         // try to replicate the camera configuration
         Ogre::Real dist = getDistToTarget();
-        const Ogre::Quaternion& q = mCamera->getOrientation();
-        setYawPitchDist(q.getYaw(), q.getPitch(), dist == 0 ? 150 : dist); // enforce some distance
+        const Ogre::Vector3 dir = mCamera->getOrientation().zAxis();
+        setYawPitchDist(Ogre::Math::ATan2(dir.x, dir.z), Ogre::Math::ASin(dir.y),
+                        dist == 0 ? 150 : dist); // enforce some distance
     }
     else if (mStyle != CS_FREELOOK && style == CS_FREELOOK)
     {
