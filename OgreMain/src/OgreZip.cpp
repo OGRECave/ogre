@@ -225,14 +225,15 @@ namespace {
 
         if (!open)
         {
-            OGRE_EXCEPT(Exception::ERR_FILE_NOT_FOUND, "could not open "+lookUpFileName);
+            OGRE_EXCEPT(Exception::ERR_FILE_NOT_FOUND,
+                        "could not open '" + lookUpFileName + "' in archive '" + mName + "'");
         }
 
         mz_zip_archive_file_stat stat;
         if (!mz_zip_reader_file_stat(&mZipArchive, entryIndex, &stat))
         {
             OGRE_EXCEPT(Exception::ERR_FILE_NOT_FOUND,
-                        "could not read " + lookUpFileName + ": " +
+                        "could not read '" + lookUpFileName + "' in archive '" + mName + "': " +
                             mz_zip_get_error_string(mz_zip_get_last_error(&mZipArchive)));
         }
 
@@ -241,7 +242,8 @@ namespace {
         {
             OGRE_EXCEPT(Exception::ERR_INVALIDPARAMS,
                         "zip entry exceeds maximum uncompressed size of " +
-                            StringConverter::toString(maxEntrySize) + " bytes: " + lookUpFileName);
+                            StringConverter::toString(maxEntrySize) + " bytes: '" + lookUpFileName +
+                            "' in archive '" + mName + "'");
         }
 
         // Construct & return stream
@@ -250,14 +252,16 @@ namespace {
         if ((entrySize > 0 && compSize == 0) || compSize > mStream->size())
         {
             OGRE_EXCEPT(Exception::ERR_INVALIDPARAMS,
-                        "zip entry has invalid compressed size: " + lookUpFileName);
+                        "zip entry has invalid compressed size: '" + lookUpFileName +
+                            "' in archive '" + mName + "'");
         }
         auto ret = std::make_shared<MemoryDataStream>(lookUpFileName, entrySize, true, true);
 
         if (!mz_zip_reader_extract_to_mem_no_alloc(&mZipArchive, entryIndex, ret->getPtr(), ret->size(), 0,
                                                    NULL, 0))
         {
-            OGRE_EXCEPT(Exception::ERR_FILE_NOT_FOUND, "could not read "+lookUpFileName);
+            OGRE_EXCEPT(Exception::ERR_FILE_NOT_FOUND,
+                        "could not read '" + lookUpFileName + "' in archive '" + mName + "'");
         }
 
         return ret;
