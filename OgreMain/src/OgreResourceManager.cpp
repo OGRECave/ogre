@@ -149,8 +149,8 @@ namespace Ogre {
 
         if (!result.second)
         {
-            OGRE_EXCEPT(Exception::ERR_DUPLICATE_ITEM, getResourceType()+" with the name " + res->getName() +
-                " already exists.", "ResourceManager::add");
+            OGRE_EXCEPT(Exception::ERR_DUPLICATE_ITEM, getResourceType() + " with the name '" + res->getName() +
+                "' in resource group '" + res->getGroup() + "' already exists.");
         }
 
         // Insert the handle
