@@ -101,7 +101,7 @@ namespace Ogre {
     {
         OgreAssert(nearPlane > 0, "Invalid clip distance");
 
-        if(mFrustumExtentsManuallySet && mNearDist != nearPlane)
+        if (mFrustumExtentsManuallySet && mProjType == PT_PERSPECTIVE && mNearDist != nearPlane)
         {
             auto ratio = nearPlane / mNearDist;
             mExtents.left *= ratio;
