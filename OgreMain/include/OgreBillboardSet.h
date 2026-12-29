@@ -427,10 +427,12 @@ namespace Ogre {
         virtual Billboard* getBillboard(unsigned int index) const;
 
         /** Removes the billboard at the supplied index.
+            @remarks Does nothing if index is not in the active list.
         */
         virtual void removeBillboard(unsigned int index);
 
         /** Removes a billboard from the set.
+            @remarks Does nothing if pBill is not in the active list.
         */
         virtual void removeBillboard(Billboard* pBill);
 

@@ -177,14 +177,20 @@ namespace Ogre {
     //-----------------------------------------------------------------------
     void BillboardSet::removeBillboard(unsigned int index)
     {
-        assert(index < mActiveBillboards && "Billboard isn't in the active list.");
+        if (index >= mActiveBillboards)
+            return;
+
         std::swap(mBillboardPool[index], mBillboardPool[--mActiveBillboards]);
     }
 
     //-----------------------------------------------------------------------
     void BillboardSet::removeBillboard( Billboard* pBill )
     {
-        auto it = std::find(mBillboardPool.begin(), mBillboardPool.begin() + mActiveBillboards, pBill);
+        auto end = mBillboardPool.begin() + mActiveBillboards;
+        auto it = std::find(mBillboardPool.begin(), end, pBill);
+        if (it == end)
+            return;
+
         removeBillboard(std::distance(mBillboardPool.begin(), it));
     }
     //-----------------------------------------------------------------------
