@@ -168,8 +168,10 @@ namespace Ogre {
             }
         }           
         if (!impl)
-            OGRE_EXCEPT(Exception::ERR_INTERNAL_ERROR, "Cannot find serializer implementation for "
-                        "mesh version " + ver, "MeshSerializer::importMesh");
+            OGRE_EXCEPT(Exception::ERR_INTERNAL_ERROR,
+                        "Cannot find serializer implementation for mesh version " + ver +
+                            ". For legacy meshes, call MeshSerializer::enablePre1_8Formats(true) or use "
+                            "OgreMeshUpgrader");
         
         // Call implementation
         impl->importMesh(stream, pDest, mListener);
