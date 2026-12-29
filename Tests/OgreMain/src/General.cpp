@@ -1610,6 +1610,31 @@ TEST_F(BillboardSetTests, BoundsIncludeOwnDimensions)
     EXPECT_EQ(bbs->getBoundingBox().getMaximum().x, 5001);
 }
 
+TEST_F(BillboardSetTests, RemoveInactiveBillboard)
+{
+    SceneManager* sceneMgr = mRoot->createSceneManager();
+    BillboardSet* bbs = sceneMgr->createBillboardSet();
+    auto* bb = bbs->createBillboard(Vector3::ZERO);
+    auto* other = bbs->createBillboard(Vector3::UNIT_X);
+
+    bbs->removeBillboard(bb);
+    EXPECT_EQ(bbs->getNumBillboards(), 1);
+
+    // removing an already removed or unknown billboard must be a no-op
+    bbs->removeBillboard(bb);
+    bbs->removeBillboard(nullptr);
+    EXPECT_EQ(bbs->getNumBillboards(), 1);
+
+    bbs->removeBillboard(other);
+    EXPECT_EQ(bbs->getNumBillboards(), 0);
+
+    // out of range index must also be ignored
+    bbs->removeBillboard(0u);
+    EXPECT_EQ(bbs->getNumBillboards(), 0);
+    EXPECT_NE(bbs->createBillboard(Vector3::ZERO), nullptr);
+    EXPECT_EQ(bbs->getNumBillboards(), 1);
+}
+
 struct ConstantRandom : public Math::RandomValueProvider
 {
     Real value;
