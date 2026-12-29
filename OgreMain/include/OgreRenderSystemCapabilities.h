@@ -195,7 +195,7 @@ namespace Ogre
         RSC_MRT_SAME_BIT_DEPTHS = OGRE_CAPS_VALUE(CAPS_CATEGORY_D3D9, 5),
 
         // ***** GL Specific Caps *****
-        /// Support for PBuffer
+        /// Support for rendering to textures using PBuffers
         RSC_PBUFFER          = OGRE_CAPS_VALUE(CAPS_CATEGORY_GL, 0),
         /// Support for Separate Shader Objects
         RSC_SEPARATE_SHADER_OBJECTS = OGRE_CAPS_VALUE(CAPS_CATEGORY_GL, 1),

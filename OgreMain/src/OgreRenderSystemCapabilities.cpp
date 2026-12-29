@@ -230,7 +230,7 @@ namespace Ogre {
         if (mCategoryRelevant[CAPS_CATEGORY_GL])
         {
             pLog->logMessage(
-                " * PBuffer support: "
+                " * PBuffer render-to-texture: "
                 + StringConverter::toString(hasCapability(RSC_PBUFFER), true));
             pLog->logMessage(
                 " * Vertex Array Objects: "
