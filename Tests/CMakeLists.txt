@@ -43,6 +43,11 @@ if (OGRE_BUILD_TESTS)
       list(APPEND SOURCE_FILES OgreMain/src/ZipArchiveTests.cpp)
     endif ()
 
+    if (SDL2_FOUND)
+      list(APPEND OGRE_LIBRARIES SDL2::SDL2)
+      list(APPEND SOURCE_FILES Components/ApplicationContextSDLTests.cpp)
+    endif ()
+
     if (OGRE_BUILD_COMPONENT_PAGING)
       set(OGRE_LIBRARIES ${OGRE_LIBRARIES} OgrePaging)
       list(APPEND SOURCE_FILES Components/PageCoreTests.cpp)
