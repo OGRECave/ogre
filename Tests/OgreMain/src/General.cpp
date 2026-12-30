@@ -36,6 +36,7 @@ THE SOFTWARE.
 #include "OgreManualObject.h"
 #include "OgreRibbonTrail.h"
 #include "OgreStaticPluginLoader.h"
+#include "OgreCameraMan.h"
 
 #include "OgreTechnique.h"
 #include "OgrePass.h"
@@ -92,6 +93,20 @@ TEST_F(CameraTests, OrthographicExtentsKeepSizeOnNearClipChange)
     cam->setProjectionType(PT_PERSPECTIVE);
     cam->setNearClipDistance(2);
     EXPECT_FLOAT_EQ(cam->getFrustumExtents().right, 20);
+}
+
+TEST_F(CameraTests, CameraManOrbitKeepsPosition)
+{
+    SceneManager* sm = mRoot->createSceneManager();
+    for (const Vector3& pos : {Vector3(0, 0, 200), Vector3(0, 100, 200), Vector3(200, 100, 0), Vector3(150, -100, 150)})
+    {
+        SceneNode* node = sm->getRootSceneNode()->createChildSceneNode(pos);
+        OgreBites::CameraMan camMan(node);
+        node->lookAt(Vector3::ZERO, Node::TS_WORLD);
+        camMan.setStyle(OgreBites::CS_ORBIT);
+
+        EXPECT_TRUE(node->getPosition().positionEquals(pos, 0.01f)) << pos << " became " << node->getPosition();
+    }
 }
 
 TEST_F(CameraTests,customProjectionMatrix)
