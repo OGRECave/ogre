@@ -102,3 +102,15 @@ TEST_F(EntityAnimationTests, ManualBoneUpdatesSharedEntities)
         std::swap(first, third);
     }
 }
+
+TEST(AnimationTests, PoseTrackRejectsOutOfRangePoseIndex)
+{
+    Animation anim("pose", 1);
+    VertexData vertexData;
+    VertexAnimationTrack* track = anim.createVertexTrack(0, &vertexData, VAT_POSE);
+    track->createVertexPoseKeyFrame(0)->addPoseReference(1, 1.0f);
+
+    PoseList poses;
+    EXPECT_THROW(track->applyToVertexData(&vertexData, anim._getTimeIndex(0), 1.0f, &poses),
+                 Exception);
+}
