@@ -27,6 +27,7 @@ reference to various important parts of the OGRE system, especially the
 script syntax for materials, particle systems, and overlays.
 
 * [The OGRE Tutorials](@ref tutorials): This is a gold mine for new and experienced users alike.
+* [Upgrade Notes](@ref Upgrade-Notes): Changed defaults and behaviour when upgrading from Ogre 1.9 or later.
 
 We make an effort to document our classes fully so we hope you can find what
 you need here. However, if you can't find it, or you're not sure where to 
