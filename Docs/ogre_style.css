@@ -10,3 +10,7 @@ html {
       background-color: #d2dbde;
     }
 }
+
+table.markdownTable tr.markdownTableRowEven {
+    background-color: var(--odd-color);
+}
