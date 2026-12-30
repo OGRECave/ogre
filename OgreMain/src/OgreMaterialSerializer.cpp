@@ -1320,16 +1320,23 @@ namespace Ogre
         }
     }
     //-----------------------------------------------------------------------
-    void MaterialSerializer::writeSceneBlendFactor(const SceneBlendFactor sbf_src, const SceneBlendFactor sbf_dst)
+    static const char* getSceneBlendType(const SceneBlendFactor sbf_src, const SceneBlendFactor sbf_dst)
     {
         if (sbf_src == SBF_ONE && sbf_dst == SBF_ONE )
-            writeValue("add");
-        else if (sbf_src == SBF_DEST_COLOUR && sbf_dst == SBF_ZERO)
-            writeValue("modulate");
-        else if (sbf_src == SBF_SOURCE_COLOUR && sbf_dst == SBF_ONE_MINUS_SOURCE_COLOUR)
-            writeValue("colour_blend");
-        else if (sbf_src == SBF_SOURCE_ALPHA && sbf_dst == SBF_ONE_MINUS_SOURCE_ALPHA)
-            writeValue("alpha_blend");
+            return "add";
+        if (sbf_src == SBF_DEST_COLOUR && sbf_dst == SBF_ZERO)
+            return "modulate";
+        if (sbf_src == SBF_SOURCE_COLOUR && sbf_dst == SBF_ONE_MINUS_SOURCE_COLOUR)
+            return "colour_blend";
+        if (sbf_src == SBF_SOURCE_ALPHA && sbf_dst == SBF_ONE_MINUS_SOURCE_ALPHA)
+            return "alpha_blend";
+        return nullptr;
+    }
+    //-----------------------------------------------------------------------
+    void MaterialSerializer::writeSceneBlendFactor(const SceneBlendFactor sbf_src, const SceneBlendFactor sbf_dst)
+    {
+        if (auto type = getSceneBlendType(sbf_src, sbf_dst))
+            writeValue(type);
         else
         {
             writeSceneBlendFactor(sbf_src);
@@ -1341,8 +1348,18 @@ namespace Ogre
         const SceneBlendFactor c_src, const SceneBlendFactor c_dest,
         const SceneBlendFactor a_src, const SceneBlendFactor a_dest)
     {
-        writeSceneBlendFactor(c_src, c_dest);
-        writeSceneBlendFactor(a_src, a_dest);
+        if (getSceneBlendType(c_src, c_dest) && getSceneBlendType(a_src, a_dest))
+        {
+            writeSceneBlendFactor(c_src, c_dest);
+            writeSceneBlendFactor(a_src, a_dest);
+        }
+        else
+        {
+            writeSceneBlendFactor(c_src);
+            writeSceneBlendFactor(c_dest);
+            writeSceneBlendFactor(a_src);
+            writeSceneBlendFactor(a_dest);
+        }
     }
     //-----------------------------------------------------------------------
     void MaterialSerializer::writeCompareFunction(const CompareFunction cf)
