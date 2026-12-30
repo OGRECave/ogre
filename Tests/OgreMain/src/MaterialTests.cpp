@@ -172,6 +172,27 @@ TEST(MaterialTests, PassBlendOpColourWriteLineWidthSerializer)
     EXPECT_EQ(pass2->getLineWidth(), 3);
 }
 
+TEST(MaterialTests, SeparateSceneBlendSerializer)
+{
+    Root root("");
+    auto mat = std::make_shared<Material>(nullptr, "Mat", 0, RGN_DEFAULT);
+    auto pass = mat->createTechnique()->createPass();
+    pass->setSeparateSceneBlending(SBF_SOURCE_ALPHA, SBF_ONE_MINUS_SOURCE_ALPHA, SBF_ONE, SBF_ONE_MINUS_SOURCE_ALPHA);
+
+    MaterialSerializer ser;
+    ser.queueForExport(mat);
+    auto str = ser.getQueuedAsString();
+
+    DataStreamPtr stream = std::make_shared<MemoryDataStream>("memory.material", &str[0], str.size());
+    MaterialManager::getSingleton().parseScript(stream, RGN_DEFAULT);
+
+    auto pass2 = MaterialManager::getSingleton().getByName("Mat")->getTechnique(0)->getPass(0);
+    EXPECT_EQ(pass2->getSourceBlendFactor(), SBF_SOURCE_ALPHA);
+    EXPECT_EQ(pass2->getDestBlendFactor(), SBF_ONE_MINUS_SOURCE_ALPHA);
+    EXPECT_EQ(pass2->getSourceBlendFactorAlpha(), SBF_ONE);
+    EXPECT_EQ(pass2->getDestBlendFactorAlpha(), SBF_ONE_MINUS_SOURCE_ALPHA);
+}
+
 TEST(MaterialTests, TextureUnitGammaCompareUnorderedAccessSerializer)
 {
     Root root("");
