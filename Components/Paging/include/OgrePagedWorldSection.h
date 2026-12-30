@@ -80,6 +80,7 @@ namespace Ogre
         PageProvider* mPageProvider;
         SceneManager* mSceneMgr;
     private:
+        void invalidatePages();
         /// Load data specific to a subtype of this class (if any)
         virtual void loadSubtypeData(StreamSerialiser& ser) {}
         virtual void saveSubtypeData(StreamSerialiser& ser) {}
