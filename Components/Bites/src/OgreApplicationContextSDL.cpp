@@ -240,6 +240,16 @@ void ApplicationContextSDL::pollEvents()
                 Ogre::LogManager::getSingleton().stream() << "Opened Gamepad: " << (name ? name : "unnamed");
             }
             break;
+        case SDL_FINGERDOWN:
+        case SDL_FINGERMOTION:
+        case SDL_FINGERUP:
+            // In a finger event, the usual windowID offset holds the touch device ID.
+#if SDL_VERSION_ATLEAST(2, 0, 12)
+            _fireInputEvent(convert(event), event.tfinger.windowID);
+#else
+            _fireInputEvent(convert(event), SDL_GetWindowID(mWindows.front().native));
+#endif
+            break;
         // touches arrive as finger events, so skip the mouse events SDL emulates from them
         case SDL_MOUSEMOTION:
             if(event.motion.which != SDL_TOUCH_MOUSEID)
