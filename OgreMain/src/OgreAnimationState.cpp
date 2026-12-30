@@ -187,40 +187,41 @@ namespace Ogre
             destroyBlendMask();
             return;
         }
-        // dangerous memcpy
-        memcpy(mBlendMask.data(), blendMaskData, sizeof(float) * mBlendMask.size());
+        if (blendMaskData != mBlendMask.data())
+            memcpy(mBlendMask.data(), blendMaskData, sizeof(float) * mBlendMask.size());
         if (mEnabled)
             mParent->_notifyDirty();
     }
     //---------------------------------------------------------------------
     void AnimationState::_setBlendMask(const BoneBlendMask* blendMask) 
     {
-        if(mBlendMask.empty())
-        {
-            createBlendMask(blendMask->size(), false);
-        }
+        if (!blendMask || blendMask->empty() || (hasBlendMask() && blendMask->size() != mBlendMask.size()))
+            OGRE_EXCEPT(Exception::ERR_INVALIDPARAMS, "Invalid bone blend mask size");
+
+        // _setBlendMaskData notifies the parent after the copy, including on first use.
+        if (!hasBlendMask())
+            mBlendMask.resize(blendMask->size());
         _setBlendMaskData(blendMask->data());
     }
     //---------------------------------------------------------------------
     void AnimationState::createBlendMask(size_t blendMaskSizeHint, float initialWeight)
     {
-        if(mBlendMask.empty())
-        {
-            if(initialWeight >= 0)
-            {
-                mBlendMask.resize(blendMaskSizeHint, initialWeight);
-            }
-            else
-            {
-                mBlendMask.resize(blendMaskSizeHint);
-            }
-        }
+        if (hasBlendMask() || !blendMaskSizeHint)
+            return;
+
+        mBlendMask.resize(blendMaskSizeHint, initialWeight >= 0 ? initialWeight : 0.0f);
+        if (mEnabled)
+            mParent->_notifyDirty();
     }
     //---------------------------------------------------------------------
     void AnimationState::destroyBlendMask()
     {
+        if (!hasBlendMask())
+            return;
+
         mBlendMask.clear();
-        mBlendMask.shrink_to_fit();
+        if (mEnabled)
+            mParent->_notifyDirty();
     }
     //---------------------------------------------------------------------
 

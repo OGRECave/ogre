@@ -344,6 +344,10 @@ namespace Ogre {
     void Animation::apply(Skeleton* skel, Real timePos, float weight,
       const AnimationState::BoneBlendMask* blendMask, Real scale)
     {
+        // A state does not know the skeleton size when its mask is first assigned.
+        if (!blendMask || blendMask->size() != skel->getNumBones())
+            OGRE_EXCEPT(Exception::ERR_INVALIDPARAMS, "Expected one blend weight per bone");
+
         _applyBaseKeyFrame();
 
         // Calculate time index for fast keyframe search

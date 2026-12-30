@@ -44,6 +44,46 @@ TEST_F(SkeletonTests, MeshWithSkeletonDestroyedAfterRoot)
     mRoot.reset();
 }
 
+TEST(AnimationStateTests, BlendMaskUpdates)
+{
+    AnimationStateSet states;
+    auto state = states.createAnimationState("walk", 0, 1);
+    auto dirty = states.getDirtyFrameNumber();
+    state->createBlendMask(2);
+    state->destroyBlendMask();
+    EXPECT_EQ(dirty, states.getDirtyFrameNumber());
+
+    state->setEnabled(true);
+    dirty = states.getDirtyFrameNumber();
+    state->createBlendMask(2, 0.5f);
+    EXPECT_EQ(dirty + 1, states.getDirtyFrameNumber());
+    state->destroyBlendMask();
+    EXPECT_EQ(dirty + 2, states.getDirtyFrameNumber());
+    EXPECT_FALSE(state->hasBlendMask());
+
+    AnimationState::BoneBlendMask mask{0.25f, 0.75f};
+    state->_setBlendMask(&mask);
+    EXPECT_EQ(dirty + 3, states.getDirtyFrameNumber());
+    EXPECT_EQ(mask, *state->getBlendMask());
+
+    AnimationState::BoneBlendMask shorter(1), longer(3);
+    EXPECT_THROW(state->_setBlendMask(&shorter), InvalidParametersException);
+    EXPECT_THROW(state->_setBlendMask(&longer), InvalidParametersException);
+    EXPECT_THROW(state->_setBlendMask(nullptr), InvalidParametersException);
+    EXPECT_EQ(dirty + 3, states.getDirtyFrameNumber());
+    EXPECT_EQ(mask, *state->getBlendMask());
+}
+
+TEST_F(SkeletonTests, BlendMaskMustMatchSkeleton)
+{
+    auto entity = mRoot->createSceneManager()->createEntity("jaiqua.mesh");
+    auto states = entity->getAllAnimationStates();
+    auto state = states->getAnimationStates().begin()->second;
+    state->setEnabled(true);
+    state->createBlendMask(1);
+    EXPECT_THROW(entity->getSkeleton()->setAnimationState(*states), InvalidParametersException);
+}
+
 TEST_F(SkeletonTests, CloneKeepsBlendMask)
 {
     auto sceneMgr = mRoot->createSceneManager();
