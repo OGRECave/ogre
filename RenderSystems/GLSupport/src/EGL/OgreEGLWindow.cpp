@@ -121,8 +121,11 @@ namespace Ogre {
         mContext->setCurrent();
         if (eglSwapBuffers(mEglDisplay, mEglSurface) == EGL_FALSE)
         {
-            EGL_CHECK_ERROR
-            OGRE_EXCEPT(Exception::ERR_RENDERINGAPI_ERROR, "Fail to SwapBuffers");
+            EGLint error = eglGetError();
+            const char* name = error == EGL_BAD_ALLOC ? "EGL_BAD_ALLOC" : "EGL error";
+            const char* note = error == EGL_BAD_ALLOC ? ", possibly out of video memory" : "";
+            OGRE_EXCEPT(Exception::ERR_RENDERINGAPI_ERROR,
+                        StringUtil::format("%s (0x%04X%s)", name, error, note));
         }
     }
 
