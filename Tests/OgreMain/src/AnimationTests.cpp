@@ -103,7 +103,7 @@ TEST_F(EntityAnimationTests, ManualBoneUpdatesSharedEntities)
     }
 }
 
-TEST(AnimationTests, PoseTrackRejectsOutOfRangePoseIndex)
+TEST_F(EntityAnimationTests, PoseTrackRejectsOutOfRangePoseIndex)
 {
     Animation anim("pose", 1);
     VertexData vertexData;
