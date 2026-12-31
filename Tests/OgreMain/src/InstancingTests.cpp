@@ -171,6 +171,33 @@ TEST_F(Instancing, ReusedEntityStartsFresh) {
     EXPECT_TRUE(reused->getVisible());
 }
 
+TEST_F(Instancing, MaterialLod) {
+    SceneManager* sceneMgr = mRoot->createSceneManager();
+
+    MaterialPtr mat = MaterialManager::getSingleton().create("InstancedLodMat", RGN_DEFAULT);
+    mat->setLodLevels({100});
+
+    MeshPtr mesh = MeshManager::getSingleton().createPlane("InstancedLodPlane", RGN_DEFAULT,
+                                                           Plane(Vector3::UNIT_Z, 0), 1, 1);
+    InstanceBatchShader batch(NULL, mesh, mat, 1, NULL, "");
+    batch.buildFrom(mesh->getSubMesh(0), RenderOperation());
+    sceneMgr->getRootSceneNode()->createChildSceneNode()->attachObject(batch.createInstancedEntity());
+    batch._updateBounds();
+
+    auto lodIndexAt = [&](Real distance, Real lodBias) {
+        Camera* cam = sceneMgr->createCamera(StringUtil::format("%g %g", distance, lodBias));
+        cam->setLodBias(lodBias);
+        sceneMgr->getRootSceneNode()->createChildSceneNode(Vector3(0, 0, distance))->attachObject(cam);
+        batch._notifyCurrentCamera(cam);
+        return batch._getMaterialLodIndex();
+    };
+
+    EXPECT_EQ(lodIndexAt(90, 1), 0);
+    EXPECT_EQ(lodIndexAt(110, 1), 1);
+    EXPECT_EQ(lodIndexAt(130, 2), 0);
+    EXPECT_EQ(lodIndexAt(150, 2), 1);
+}
+
 #if !OGRE_NO_MESHLOD
 TEST_F(Instancing, GroupByMeshLod)
 {
