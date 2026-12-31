@@ -102,17 +102,7 @@ void MeshSerializerTests::SetUp()
     mMesh = MeshManager::getSingleton().load("facial.mesh", "General");
 
     getResourceFullPath(mMesh, mMeshFullPath);
-    if (!copyFile(mMeshFullPath + ".bak", mMeshFullPath)) {
-        // If there is no backup, create one.
-        copyFile(mMeshFullPath, mMeshFullPath + ".bak");
-    }
-    mSkeletonFullPath = "";
     mSkeleton = static_pointer_cast<Skeleton>(SkeletonManager::getSingleton().load("jaiqua.skeleton", "General"));
-    getResourceFullPath(mSkeleton, mSkeletonFullPath);
-    if (!copyFile(mSkeletonFullPath + ".bak", mSkeletonFullPath)) {
-        // If there is no backup, create one.
-        copyFile(mSkeletonFullPath, mSkeletonFullPath + ".bak");
-    }
 
     mMesh->reload();
 
@@ -127,13 +117,6 @@ void MeshSerializerTests::SetUp()
 //--------------------------------------------------------------------------
 void MeshSerializerTests::TearDown()
 {
-    // Copy back original file.
-    if (!mMeshFullPath.empty()) {
-        copyFile(mMeshFullPath + ".bak", mMeshFullPath);
-    }
-    if (!mSkeletonFullPath.empty()) {
-        copyFile(mSkeletonFullPath + ".bak", mSkeletonFullPath);
-    }
     if (mMesh) {
         mMesh->unload();
         mMesh.reset();
@@ -161,27 +144,39 @@ TEST_F(MeshSerializerTests,Mesh_clone)
 void MeshSerializerTests::testMesh(MeshVersion version)
 {
     MeshSerializer serializer;
-    serializer.exportMesh(mOrigMesh.get(), mMeshFullPath, version);
-    mMesh->reload();
-    assertMeshClone(mOrigMesh.get(), mMesh.get(), version);
+    auto stream = std::make_shared<MemoryDataStream>("facial.mesh", 4 * 1024 * 1024, true);
+    serializer.exportMesh(mOrigMesh.get(), stream, version);
+    auto readStream = std::make_shared<MemoryDataStream>(
+        "facial.mesh", stream->getPtr(), stream->tell(), false, true);
+    MeshPtr mesh = MeshManager::getSingleton().createManual(
+        mOrigMesh->getName() + ".test.mesh", mOrigMesh->getGroup());
+    serializer.importMesh(readStream, mesh.get());
+    assertMeshClone(mOrigMesh.get(), mesh.get(), version);
+}
+//--------------------------------------------------------------------------
+void MeshSerializerTests::testSkeleton(SkeletonVersion version)
+{
+    if (!mSkeleton) {
+        return;
+    }
+    SkeletonSerializer skeletonSerializer;
+    auto stream = std::make_shared<MemoryDataStream>(mSkeleton->getName(), 1024 * 1024, true);
+    skeletonSerializer.exportSkeleton(mSkeleton.get(), stream, version);
+    DataStreamPtr readStream = std::make_shared<MemoryDataStream>(
+        mSkeleton->getName(), stream->getPtr(), stream->tell(), false, true);
+    SkeletonPtr imported = SkeletonManager::getSingleton().create(
+        mSkeleton->getName() + ".test", mSkeleton->getGroup());
+    skeletonSerializer.importSkeleton(readStream, imported.get());
 }
 //--------------------------------------------------------------------------
 TEST_F(MeshSerializerTests,Skeleton_Version_1_8)
 {
-    if (mSkeleton) {
-        SkeletonSerializer skeletonSerializer;
-        skeletonSerializer.exportSkeleton(mSkeleton.get(), mSkeletonFullPath, SKELETON_VERSION_1_8);
-        mSkeleton->reload();
-    }
+    testSkeleton(SKELETON_VERSION_1_8);
 }
 //--------------------------------------------------------------------------
 TEST_F(MeshSerializerTests,Skeleton_Version_1_0)
 {
-    if (mSkeleton) {
-        SkeletonSerializer skeletonSerializer;
-        skeletonSerializer.exportSkeleton(mSkeleton.get(), mSkeletonFullPath, SKELETON_VERSION_1_0);
-        mSkeleton->reload();
-    }
+    testSkeleton(SKELETON_VERSION_1_0);
 }
 //--------------------------------------------------------------------------
 TEST_F(MeshSerializerTests,Mesh_Version_1_10)
@@ -679,13 +674,14 @@ TEST_F(MeshSerializerTests, VertexColour)
 
     MeshPtr mesh = man.convertToMesh("colourtest.mesh");
     MeshSerializer ms;
-    ms.exportMesh(mesh.get(), "colourtest.mesh");
-    MeshManager::getSingleton().remove("colourtest.mesh");
+    auto stream = std::make_shared<MemoryDataStream>("colourtest.mesh", 64 * 1024, true);
+    ms.exportMesh(mesh.get(), stream);
+    auto readStream = std::make_shared<MemoryDataStream>(
+        "colourtest.mesh", stream->getPtr(), stream->tell(), false, true);
+    MeshPtr loaded = MeshManager::getSingleton().createManual("colourtest.loaded.mesh", RGN_DEFAULT);
+    ms.importMesh(readStream, loaded.get());
 
-    ResourceGroupManager::getSingleton().addResourceLocation(".", "FileSystem", RGN_DEFAULT);
-    mesh = MeshManager::getSingleton().load("colourtest.mesh", RGN_DEFAULT);
-
-    SubMesh* sub = mesh->getSubMesh(0);
+    SubMesh* sub = loaded->getSubMesh(0);
     VertexData* vdata = sub->vertexData;
 
     auto elem = vdata->vertexDeclaration->findElementBySemantic(Ogre::VES_COLOUR);

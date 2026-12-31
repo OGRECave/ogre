@@ -25,7 +25,6 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 -----------------------------------------------------------------------------
 */
-#include <stdio.h>
 #include "Ogre.h"
 #include "OgreDistanceLodStrategy.h"
 #include "OgreDefaultHardwareBufferManager.h"
@@ -41,6 +40,25 @@ THE SOFTWARE.
 #endif
 
 // Register the test suite
+
+static MeshPtr exportAndImportMesh(const MeshPtr& mesh)
+{
+    MeshSerializer serializer;
+    auto stream = std::make_shared<MemoryDataStream>(mesh->getName(), 64 * 1024, true);
+    serializer.exportMesh(mesh.get(), stream);
+    auto readStream = std::make_shared<MemoryDataStream>(
+        mesh->getName(), stream->getPtr(), stream->tell(), false, true);
+    MeshPtr loaded = MeshManager::getSingleton().createManual(mesh->getName() + ".loaded", "General");
+    serializer.importMesh(readStream, loaded.get());
+    return loaded;
+}
+
+static void exportMeshToMemory(const MeshPtr& mesh)
+{
+    MeshSerializer serializer;
+    auto stream = std::make_shared<MemoryDataStream>(mesh->getName(), 64 * 1024, true);
+    serializer.exportMesh(mesh.get(), stream);
+}
 
 //--------------------------------------------------------------------------
 void MeshWithoutIndexDataTests::SetUp()
@@ -84,23 +102,13 @@ TEST_F(MeshWithoutIndexDataTests,CreateSimpleLine)
     EXPECT_TRUE(rop.useIndexes == false);
     EXPECT_TRUE(lineMesh->getSubMesh(0)->vertexData->vertexCount == 2);
 
-    MeshSerializer meshWriter;
-    meshWriter.exportMesh(lineMesh.get(), fileName);
-
-    mMeshMgr->remove(fileName, "General");
-
-    ResourceGroupManager::getSingleton().addResourceLocation(".", "FileSystem");
-    MeshPtr loadedLine = mMeshMgr->load(fileName, "General");
-
-    remove(fileName.c_str());
+    MeshPtr loadedLine = exportAndImportMesh(lineMesh);
 
     EXPECT_TRUE(loadedLine->getNumSubMeshes() == 1);
     EXPECT_TRUE(loadedLine->getSubMesh(0)->indexData->indexCount == 0);
     loadedLine->getSubMesh(0)->_getRenderOperation(rop);
     EXPECT_TRUE(rop.useIndexes == false);
     EXPECT_TRUE(lineMesh->getSubMesh(0)->vertexData->vertexCount == 2);
-
-    mMeshMgr->remove(fileName, "General");
 }
 //--------------------------------------------------------------------------
 TEST_F(MeshWithoutIndexDataTests,CreateLineList)
@@ -125,23 +133,13 @@ TEST_F(MeshWithoutIndexDataTests,CreateLineList)
     EXPECT_TRUE(rop.useIndexes == false);
     EXPECT_TRUE(lineListMesh->getSubMesh(0)->vertexData->vertexCount == 6);
 
-    MeshSerializer meshWriter;
-    meshWriter.exportMesh(lineListMesh.get(), fileName);
-
-    mMeshMgr->remove(fileName, "General");
-
-    ResourceGroupManager::getSingleton().addResourceLocation(".", "FileSystem");
-    MeshPtr loadedLineList = mMeshMgr->load(fileName, "General");
-
-    remove(fileName.c_str());
+    MeshPtr loadedLineList = exportAndImportMesh(lineListMesh);
 
     EXPECT_TRUE(loadedLineList->getNumSubMeshes() == 1);
     EXPECT_TRUE(loadedLineList->getSubMesh(0)->indexData->indexCount == 0);
     loadedLineList->getSubMesh(0)->_getRenderOperation(rop);
     EXPECT_TRUE(rop.useIndexes == false);
     EXPECT_TRUE(loadedLineList->getSubMesh(0)->vertexData->vertexCount == 6);
-
-    mMeshMgr->remove(fileName, "General");
 }
 //--------------------------------------------------------------------------
 TEST_F(MeshWithoutIndexDataTests,CreateLineStrip)
@@ -164,23 +162,13 @@ TEST_F(MeshWithoutIndexDataTests,CreateLineStrip)
     EXPECT_TRUE(rop.useIndexes == false);
     EXPECT_TRUE(lineStripMesh->getSubMesh(0)->vertexData->vertexCount == 4);
 
-    MeshSerializer meshWriter;
-    meshWriter.exportMesh(lineStripMesh.get(), fileName);
-
-    mMeshMgr->remove(fileName, "General");
-
-    ResourceGroupManager::getSingleton().addResourceLocation(".", "FileSystem");
-    MeshPtr loadedLineStrip = mMeshMgr->load(fileName, "General");
-
-    remove(fileName.c_str());
+    MeshPtr loadedLineStrip = exportAndImportMesh(lineStripMesh);
 
     EXPECT_TRUE(loadedLineStrip->getNumSubMeshes() == 1);
     EXPECT_TRUE(loadedLineStrip->getSubMesh(0)->indexData->indexCount == 0);
     loadedLineStrip->getSubMesh(0)->_getRenderOperation(rop);
     EXPECT_TRUE(rop.useIndexes == false);
     EXPECT_TRUE(loadedLineStrip->getSubMesh(0)->vertexData->vertexCount == 4);
-
-    mMeshMgr->remove(fileName, "General");
 }
 //--------------------------------------------------------------------------
 TEST_F(MeshWithoutIndexDataTests,CreatePointList)
@@ -203,23 +191,13 @@ TEST_F(MeshWithoutIndexDataTests,CreatePointList)
     EXPECT_TRUE(rop.useIndexes == false);
     EXPECT_TRUE(pointListMesh->getSubMesh(0)->vertexData->vertexCount == 4);
 
-    MeshSerializer meshWriter;
-    meshWriter.exportMesh(pointListMesh.get(), fileName);
-
-    mMeshMgr->remove(fileName, "General");
-
-    ResourceGroupManager::getSingleton().addResourceLocation(".", "FileSystem");
-    MeshPtr loadedPointList = mMeshMgr->load(fileName, "General");
-
-    remove(fileName.c_str());
+    MeshPtr loadedPointList = exportAndImportMesh(pointListMesh);
 
     EXPECT_TRUE(loadedPointList->getNumSubMeshes() == 1);
     EXPECT_TRUE(loadedPointList->getSubMesh(0)->indexData->indexCount == 0);
     loadedPointList->getSubMesh(0)->_getRenderOperation(rop);
     EXPECT_TRUE(rop.useIndexes == false);
     EXPECT_TRUE(loadedPointList->getSubMesh(0)->vertexData->vertexCount == 4);
-
-    mMeshMgr->remove(fileName, "General");
 }
 //--------------------------------------------------------------------------
 TEST_F(MeshWithoutIndexDataTests,CreateLineWithMaterial)
@@ -245,28 +223,17 @@ TEST_F(MeshWithoutIndexDataTests,CreateLineWithMaterial)
     EXPECT_TRUE(rop.useIndexes == false);
     EXPECT_TRUE(lineMesh->getSubMesh(0)->vertexData->vertexCount == 2);
 
-    MeshSerializer meshWriter;
-    meshWriter.exportMesh(lineMesh.get(), fileName);
     MaterialSerializer matWriter;
-    matWriter.exportMaterial(
-        MaterialManager::getSingleton().getByName(matName),
-        matName + ".material");
+    matWriter.queueForExport(MaterialManager::getSingleton().getByName(matName));
+    EXPECT_FALSE(matWriter.getQueuedAsString().empty());
 
-    mMeshMgr->remove(fileName, "General");
-
-    ResourceGroupManager::getSingleton().addResourceLocation(".", "FileSystem");
-    MeshPtr loadedLine = mMeshMgr->load(fileName, "General");
-
-    remove(fileName.c_str());
-    remove((matName + ".material").c_str());
+    MeshPtr loadedLine = exportAndImportMesh(lineMesh);
 
     EXPECT_TRUE(loadedLine->getNumSubMeshes() == 1);
     EXPECT_TRUE(loadedLine->getSubMesh(0)->indexData->indexCount == 0);
     loadedLine->getSubMesh(0)->_getRenderOperation(rop);
     EXPECT_TRUE(rop.useIndexes == false);
     EXPECT_TRUE(lineMesh->getSubMesh(0)->vertexData->vertexCount == 2);
-
-    mMeshMgr->remove(fileName, "General");
 }
 //--------------------------------------------------------------------------
 static void createMeshWithMaterial(const String& fileName)
@@ -344,19 +311,9 @@ TEST_F(MeshWithoutIndexDataTests,CreateMesh)
         EXPECT_TRUE( rop.useIndexes == (i == 0) );
     }
 
-    MeshSerializer meshWriter;
-    meshWriter.exportMesh(mesh.get(), fileName);
-
-    mMeshMgr->remove(fileName, "General");
-
-    ResourceGroupManager::getSingleton().addResourceLocation(".", "FileSystem");
-    MeshPtr loadedMesh = mMeshMgr->load(fileName, "General");
-
-    remove(fileName.c_str());
+    MeshPtr loadedMesh = exportAndImportMesh(mesh);
 
     EXPECT_TRUE(loadedMesh->getNumSubMeshes() == 4);
-
-    mMeshMgr->remove(fileName, "General");
 }
 //--------------------------------------------------------------------------
 TEST_F(MeshWithoutIndexDataTests,CloneMesh)
@@ -369,19 +326,9 @@ TEST_F(MeshWithoutIndexDataTests,CloneMesh)
     MeshPtr clone = mesh->clone(fileName);
     EXPECT_TRUE(mesh->getNumSubMeshes() == 4);
 
-    MeshSerializer meshWriter;
-    meshWriter.exportMesh(mesh.get(), fileName);
-
-    mMeshMgr->remove(fileName, "General");
-
-    ResourceGroupManager::getSingleton().addResourceLocation(".", "FileSystem");
-    MeshPtr loadedMesh = mMeshMgr->load(fileName, "General");
-
-    remove(fileName.c_str());
+    MeshPtr loadedMesh = exportAndImportMesh(mesh);
 
     EXPECT_TRUE(loadedMesh->getNumSubMeshes() == 4);
-
-    mMeshMgr->remove(fileName, "General");
 }
 //--------------------------------------------------------------------------
 TEST_F(MeshWithoutIndexDataTests,EdgeList)
@@ -400,11 +347,8 @@ TEST_F(MeshWithoutIndexDataTests,EdgeList)
     EXPECT_TRUE(mesh->getSubMesh(0)->indexData->indexCount == 0);
 
     mesh->buildEdgeList();
-    MeshSerializer meshWriter;
     // if it does not crash here, test is passed
-    meshWriter.exportMesh(mesh.get(), fileName);
-
-    remove(fileName.c_str());
+    exportMeshToMemory(mesh);
 
     mMeshMgr->remove(fileName, "General");
 }
@@ -476,10 +420,7 @@ TEST_F(MeshWithoutIndexDataTests,GenerateLodLevels)
         }
     }
 
-    MeshSerializer meshWriter;
-    meshWriter.exportMesh(mesh.get(), fileName);
-
-    remove(fileName.c_str());
+    exportMeshToMemory(mesh);
 
     mMeshMgr->remove(fileName, "General");
 #else
