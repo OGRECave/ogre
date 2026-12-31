@@ -250,7 +250,7 @@ namespace Ogre {
             to be exported and includeProgDef is false 
             when calling queueForExport.
         */
-        void exportQueued(const String& filename, const bool includeProgDef = false, const String& programFilename = "");
+        void exportQueued(const PathString& filename, const bool includeProgDef = false, const PathString& programFilename = "");
         /** Exports a single in-memory Material to the named material script file.
         @param pMat Material pointer
         @param filename the file name of the material script to be exported
@@ -264,8 +264,8 @@ namespace Ogre {
         @param materialName Allow exporting the given material under a different name.
             In case of empty string the original material name will be used.
         */
-        void exportMaterial(const MaterialPtr& pMat, const String& filename, bool exportDefaults = false,
-            const bool includeProgDef = false, const String& programFilename = "", 
+        void exportMaterial(const MaterialPtr& pMat, const PathString& filename, bool exportDefaults = false,
+            const bool includeProgDef = false, const PathString& programFilename = "",
             const String& materialName = "");
         /** Returns a string representing the parsed material(s) */
         const String &getQueuedAsString() const;

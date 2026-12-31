@@ -78,7 +78,7 @@ namespace Ogre {
             @par
                 If the function fails, an exception is thrown.
         */
-        Archive* load( const String& filename, const String& archiveType, bool readOnly);
+        Archive* load( const PathString& filename, const String& archiveType, bool readOnly);
 
         /** Unloads an archive.
 
@@ -89,7 +89,7 @@ namespace Ogre {
 
             You must ensure that this archive is not being used before removing it.
         */
-        void unload(const String& filename);
+        void unload(const PathString& filename);
         typedef MapIterator<ArchiveMap> ArchiveMapIterator;
         /** Get an iterator over the Archives in this Manager. */
         ArchiveMapIterator getArchiveIterator(void);

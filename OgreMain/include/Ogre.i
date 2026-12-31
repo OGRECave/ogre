@@ -390,6 +390,25 @@ typedef uint8_t uint8;
 #endif
 
 %include "OgrePrerequisites.h"
+#ifdef SWIGPYTHON
+%typemap(in, fragment=SWIG_AsPtr_frag(std::string)) const Ogre::PathString& (Ogre::PathString temp, int res = SWIG_OLDOBJ) {
+  PyObject *path = PyOS_FSPath($input);
+  if (!path) { PyErr_Clear(); SWIG_exception_fail(SWIG_TypeError, "expected a string or path-like object"); }
+  std::string *str = 0;
+  int status = SWIG_AsPtr_std_string(path, &str);
+  Py_DECREF(path);
+  if (!SWIG_IsOK(status) || !str) SWIG_exception_fail(SWIG_TypeError, "expected a string or path-like object");
+  temp = *str;
+  if (SWIG_IsNewObj(status)) delete str;
+  $1 = &temp;
+}
+%typemap(typecheck, precedence=SWIG_TYPECHECK_STRING) const Ogre::PathString& {
+  PyObject *path = PyOS_FSPath($input);
+  $1 = path != 0;
+  Py_XDECREF(path);
+  if (!path) PyErr_Clear();
+}
+#endif
 %include "OgrePlatform.h"
 %include "OgreConfig.h"
 %ignore Ogre::AllocPolicy;
