@@ -4,7 +4,6 @@ import gc
 import os
 import struct
 import sys
-import tempfile
 import unittest
 import weakref
 from pathlib import Path
@@ -290,17 +289,15 @@ def _plugins_cfg():
 class CameraManTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.tmp = tempfile.TemporaryDirectory()
-        root = Path(cls.tmp.name)
-        cls.root = Ogre.Root(str(_plugins_cfg()), str(root / "ogre.cfg"),
-                             str(root / "ogre.log"))
+        cls.log = Ogre.LogManager()
+        cls.log.createLog("ogre_test.log", True, False, True)
+        cls.root = Ogre.Root(str(_plugins_cfg()), "", "")
         cls.scene = cls.root.createSceneManager("DefaultSceneManager")
 
     @classmethod
     def tearDownClass(cls):
         cls.root.shutdown()
-        del cls.root
-        cls.tmp.cleanup()
+        del cls.root, cls.log
 
     def test_python_mouse_handlers_are_called_through_the_listener(self):
         class Cam(Bites.CameraMan):
