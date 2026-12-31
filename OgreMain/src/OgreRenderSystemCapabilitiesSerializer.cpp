@@ -381,6 +381,7 @@ namespace Ogre
         addCapabilitiesMapping("glsl_sso_redeclare", RSC_GLSL_SSO_REDECLARE);
         addCapabilitiesMapping("debug", RSC_DEBUG);
         addCapabilitiesMapping("mapbuffer", RSC_MAPBUFFER);
+        addCapabilitiesMapping("gl_ext_mesh_shader", RSC_GL_EXT_MESH_SHADER);
         addCapabilitiesMapping("automipmap_compressed", RSC_AUTOMIPMAP_COMPRESSED);
     }
 

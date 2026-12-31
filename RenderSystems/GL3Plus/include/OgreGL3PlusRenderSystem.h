@@ -92,6 +92,10 @@ namespace Ogre {
 
         bool mSeparateShaderObjectsEnabled;
 
+        // EXT takes three workgroup counts. NV takes the first task and a count.
+        void(APIENTRYP mDrawMeshTasksEXT)(GLuint, GLuint, GLuint) = nullptr;
+        void(APIENTRYP mDrawMeshTasksNV)(GLuint, GLuint) = nullptr;
+
 #if OGRE_NO_QUAD_BUFFER_STEREO == 0
 		/// @copydoc RenderSystem::setDrawBuffer
 		virtual bool setDrawBuffer(ColourBufferType colourBuffer);
