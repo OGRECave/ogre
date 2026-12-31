@@ -879,7 +879,9 @@ namespace Ogre {
                 // Scale by animation weight
                 influence = weight * influence;
                 // Get pose
-                assert (p1.poseIndex < poseList->size());
+                if (p1.poseIndex >= poseList->size())
+                    OGRE_EXCEPT(Exception::ERR_INVALIDPARAMS,
+                                "Pose animation references a pose index out of range");
                 Pose* pose = (*poseList)[p1.poseIndex];
                 // apply
                 applyPoseToVertexData(pose, data, influence);
@@ -903,7 +905,9 @@ namespace Ogre {
                     // Scale by animation weight
                     influence = weight * influence;
                     // Get pose
-                    assert (p2.poseIndex < poseList->size());
+                    if (p2.poseIndex >= poseList->size())
+                        OGRE_EXCEPT(Exception::ERR_INVALIDPARAMS,
+                                    "Pose animation references a pose index out of range");
                     const Pose* pose = (*poseList)[p2.poseIndex];
                     // apply
                     applyPoseToVertexData(pose, data, influence);
