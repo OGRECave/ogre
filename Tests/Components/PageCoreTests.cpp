@@ -32,6 +32,7 @@ THE SOFTWARE.
 #include "OgreGrid2DPageStrategy.h"
 #include "OgreGrid3DPageStrategy.h"
 #include "OgreStreamSerialiser.h"
+#include "OgreFileSystemLayer.h"
 #include "OgreBuildSettings.h"
 
 
@@ -71,12 +72,12 @@ void PageCoreTests::TearDown()
 {
     OGRE_DELETE mPageManager;
     OGRE_DELETE mRoot;
+    FileSystemLayer::removeFile("Collections_Section00000000.page");
 }
 //--------------------------------------------------------------------------
 TEST_F(PageCoreTests,SimpleCreateSaveLoadWorld)
 {
     String worldName = "MyWorld";
-    String filename = "myworld.world";
     String sectionName1 = "Section1";
     String sectionName2 = "Section2";
     PagedWorld* world = mPageManager->createWorld(worldName);
@@ -88,11 +89,13 @@ TEST_F(PageCoreTests,SimpleCreateSaveLoadWorld)
 
     p->createContentCollection("Simple");
 
-    world->save(filename);
+    DataStreamPtr stream = std::make_shared<MemoryDataStream>(4096, true);
+    world->save(stream);
 
     mPageManager->destroyWorld(world);
     world = 0;
-    world = mPageManager->loadWorld(filename);
+    stream->seek(0);
+    world = mPageManager->loadWorld(stream);
 
     EXPECT_EQ(worldName, world->getName());
     EXPECT_EQ((size_t)2, world->getSectionCount());
@@ -108,12 +111,13 @@ TEST_F(PageCoreTests, LoadSectionWithUnknownStrategy)
 {
     PagedWorld* world = mPageManager->createWorld("World");
     world->createSection("Grid2D", mSceneMgr, "Section");
-    world->save("unknownstrategy.world");
+    DataStreamPtr stream = std::make_shared<MemoryDataStream>(4096, true);
+    world->save(stream);
     mPageManager->destroyWorld(world);
 
     mPageManager->removeStrategy(mPageManager->getStrategy("Grid2D"));
 
-    auto stream = Root::openFileStream("unknownstrategy.world");
+    stream->seek(0);
     EXPECT_THROW(mPageManager->loadWorld(stream), ItemIdentityException);
 }
 //--------------------------------------------------------------------------
@@ -158,7 +162,7 @@ TEST_F(PageCoreTests, Grid3DOrigin)
     EXPECT_EQ(Vector3(1000, 0, 0), mid);
 
     // the origin survives a save / load round trip
-    DataStreamPtr stream(OGRE_NEW MemoryDataStream(1024, true));
+    DataStreamPtr stream = std::make_shared<MemoryDataStream>(1024, true);
     {
         StreamSerialiser ser(stream);
         data.save(ser);

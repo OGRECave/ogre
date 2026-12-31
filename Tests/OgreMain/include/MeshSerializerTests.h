@@ -32,6 +32,7 @@ THE SOFTWARE.
 #include <gtest/gtest.h>
 #include "OgreMesh.h"
 #include "OgreMeshSerializer.h"
+#include "OgreSkeletonSerializer.h"
 
 using namespace Ogre;
 
@@ -50,6 +51,7 @@ public:
     void SetUp() override;
     void TearDown() override;
     void testMesh(MeshVersion version);
+    void testSkeleton(SkeletonVersion version);
     void assertMeshClone(Mesh* a, Mesh* b, MeshVersion version = MESH_VERSION_LATEST);
     void assertVertexDataClone(VertexData* a, VertexData* b, MeshVersion version = MESH_VERSION_LATEST);
     void assertIndexDataClone(IndexData* a, IndexData* b, MeshVersion version = MESH_VERSION_LATEST);

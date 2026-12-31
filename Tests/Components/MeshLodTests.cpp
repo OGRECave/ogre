@@ -256,8 +256,12 @@ TEST_F(MeshLodTests,LodConfigSerializer)
     setTestLodConfig(config);
     addProfile(config);
     LodConfigSerializer serializer;
-    serializer.exportLodConfig(config, "testLodConfigSerializer.lodconfig");
-    serializer.importLodConfig(&config2, "testLodConfigSerializer.lodconfig");
+    auto stream = std::make_shared<MemoryDataStream>(
+        "testLodConfigSerializer.lodconfig", 16 * 1024, true);
+    serializer.exportLodConfig(config, stream);
+    DataStreamPtr readStream = std::make_shared<MemoryDataStream>(
+        "testLodConfigSerializer.lodconfig", stream->getPtr(), stream->tell(), false, true);
+    serializer.importLodConfig(&config2, readStream);
     EXPECT_EQ(config.mesh->getHandle(), config2.mesh->getHandle());
     EXPECT_EQ(config.strategy, config2.strategy);
     EXPECT_EQ(config.advanced.outsideWalkAngle, config.advanced.outsideWalkAngle);
