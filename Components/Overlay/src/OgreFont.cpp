@@ -337,14 +337,19 @@ namespace Ogre
 
     void* Font::_prepareFont(void* context, uint32& glyphCount, int32& max_height, int32& max_width)
     {
+        MemoryDataStream ttfchunk = MemoryDataStream(_getTTFData(), false);
+        return _prepareFont(context, glyphCount, max_height, max_width, ttfchunk);
+    }
+
+    void* Font::_prepareFont(void* context, uint32& glyphCount, int32& max_height, int32& max_width, MemoryDataStream& ttfChunk)
+    {
         float vpScale = OverlayManager::getSingleton().getPixelRatio();
-        MemoryDataStream ttfchunk(_getTTFData(), false);
 #ifdef HAVE_FREETYPE
         FT_Library ftLibrary = static_cast<FT_Library>(context);
         FT_Face face;
 
         // Load font
-        if (FT_New_Memory_Face(ftLibrary, ttfchunk.getPtr(), (FT_Long)ttfchunk.size(), 0, &face))
+        if (FT_New_Memory_Face(ftLibrary, ttfChunk.getPtr(), (FT_Long)ttfChunk.size(), 0, &face))
             OGRE_EXCEPT(Exception::ERR_INTERNAL_ERROR, "Could not open font face");
 
         // Convert our point size to freetype 26.6 fixed point format
@@ -523,6 +528,7 @@ namespace Ogre
 
         int32 max_height = 0, max_width = 0;
         uint32 glyphCount = 0;
+        MemoryDataStream ttfChunk = MemoryDataStream(_getTTFData(), true);
 #ifdef HAVE_FREETYPE
         // ManualResourceLoader implementation - load the texture
         FT_Library ftLibrary;
@@ -531,19 +537,19 @@ namespace Ogre
             OGRE_EXCEPT( Exception::ERR_INTERNAL_ERROR, "Could not init FreeType library");
 
 
-        auto face = _prepareFont(ftLibrary, glyphCount, max_height, max_width);
+        auto face = _prepareFont(ftLibrary, glyphCount, max_height, max_width, ttfChunk);
 
 #ifdef MERGE_FONT_SUPPORT
         std::vector<void*> faces;
         for (const auto& font : mMergeFonts)
         {
-            faces.push_back(font->_prepareFont(ftLibrary, glyphCount, max_height, max_width));
+            faces.push_back(font->_prepareFont(ftLibrary, glyphCount, max_height, max_width, ttfChunk));
             font->mTtfMaxBearingY = mTtfMaxBearingY = std::max(font->mTtfMaxBearingY, mTtfMaxBearingY);
         }
 #endif
 #else
         stbtt_fontinfo font;
-        auto face = _prepareFont(&font, glyphCount, max_height, max_width);
+        auto face = _prepareFont(&font, glyphCount, max_height, max_width, ttfChunk);
 #endif
         uint char_spacer = 1;
 
@@ -580,6 +586,7 @@ namespace Ogre
             mCodePointMap.insert(font->mCodePointMap.begin(), font->mCodePointMap.end());
         }
 #endif
+        ttfChunk.close();
 
 #ifdef HAVE_FREETYPE
         FT_Done_FreeType(ftLibrary);
