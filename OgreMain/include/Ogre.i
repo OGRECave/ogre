@@ -255,6 +255,17 @@ JNIEnv* OgreJNIGetEnv() {
         $1 = *reinterpret_cast<$&ltype>(argp);
     }
 }
+%typemap(directorout) Ogre::SharedPtr<TYPE > {
+    if ($input == Py_None) {
+        $result = Ogre::SharedPtr<TYPE >();
+    } else {
+        void* argp = 0;
+        int res = SWIG_ConvertPtr($input, &argp, $&descriptor, SWIG_POINTER_NO_NULL);
+        if (!SWIG_IsOK(res))
+            %dirout_fail(res, "$type");
+        $result = *reinterpret_cast<$&ltype>(argp);
+    }
+}
 %typecheck(SWIG_TYPECHECK_POINTER) const Ogre::SharedPtr<TYPE >& {
     $1 = $input == Py_None || SWIG_CheckState(SWIG_ConvertPtr($input, 0, $descriptor, SWIG_POINTER_NO_NULL));
 }

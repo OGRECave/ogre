@@ -362,6 +362,28 @@ class EmptySharedPtrTest(unittest.TestCase):
         self.assertIsNone(unit._getTexturePtr())  # by reference
         unit._setTexturePtr(unit._getTexturePtr())
 
+    def test_none_from_director_is_an_empty_result(self):
+        class Loader(Ogre.ResourceLoadingListener):
+            def __init__(self):
+                Ogre.ResourceLoadingListener.__init__(self)
+                self.calls = []
+
+            def resourceLoading(self, name, group, resource):
+                self.calls.append(name)
+                return None
+
+        rgm = Ogre.ResourceGroupManager.getSingleton()
+        group = self.id()
+        rgm.createResourceGroup(group, False)
+        loader = Loader()
+        rgm.setLoadingListener(loader)
+        try:
+            self.assertIsNone(rgm.openResource("missing.txt", group, None, False))
+            self.assertEqual(loader.calls, ["missing.txt"])
+        finally:
+            rgm.setLoadingListener(None)
+            rgm.destroyResourceGroup(group)
+
 
 if __name__ == "__main__":
     unittest.main()
