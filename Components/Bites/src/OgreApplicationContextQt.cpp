@@ -60,10 +60,15 @@ namespace OgreBites
                     out.key.keysym.sym = SDLK_RETURN;
                     break;
                 default:
-                    out.key.keysym.sym = std::tolower(key->key());
+                    out.key.keysym.sym = key->key() >= Qt::Key_A && key->key() <= Qt::Key_Z
+                                             ? std::tolower(key->key()) : key->key();
                     break;
                 }
-                // out.key.keysym.mod = key->modifiers();
+                const auto mods = key->modifiers();
+                out.key.keysym.mod = (mods & Qt::ShiftModifier ? KMOD_SHIFT : 0) |
+                                     (mods & Qt::ControlModifier ? KMOD_CTRL : 0) |
+                                     (mods & Qt::AltModifier ? KMOD_ALT : 0) |
+                                     (mods & Qt::MetaModifier ? KMOD_GUI : 0);
             }
             break;
         case QEvent::MouseButtonRelease:
