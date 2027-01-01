@@ -392,7 +392,28 @@ typedef uint8_t uint8;
 %include "OgreConfig.h"
 %ignore Ogre::AllocPolicy;
 %import "OgreMemoryAllocatorConfig.h"
+#ifdef SWIGPYTHON
+// Hash the full contiguous buffer, including embedded zeros. Keep the export until the call returns.
+%feature("autodoc", "FastHash(data: buffer, hashSoFar: int = 0) -> int\n")
+    Ogre::FastHash(const char* data, size_t len, uint32 hashSoFar);
+%typemap(in) (const char* data, size_t len) (Py_buffer view = {})
+{
+    if (PyObject_GetBuffer($input, &view, PyBUF_SIMPLE) < 0)
+        SWIG_fail;
+    $1 = static_cast<char*>(view.buf);
+    $2 = view.len;
+}
+%typemap(freearg) (const char* data, size_t len) {
+    PyBuffer_Release(&view$argnum);
+}
+%typecheck(SWIG_TYPECHECK_POINTER) (const char* data, size_t len) {
+    $1 = PyObject_CheckBuffer($input);
+}
+#endif
 %include "OgreCommon.h"
+#ifdef SWIGPYTHON
+%clear (const char* data, size_t len);
+#endif
 %template(NameValueMap) std::map<std::string, std::string>;
 %template(LightList) std::vector<Ogre::Light*>;
 %template(UnaryOptionList) std::map<std::string, bool>;
