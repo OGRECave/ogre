@@ -31,6 +31,13 @@ namespace Ogre {
 
     const uint16 HEADER_STREAM_ID = 0x1000;
     const uint16 OTHER_ENDIAN_HEADER_STREAM_ID = 0x0010;
+
+    /// read exactly size bytes or throw, so callers never see a partially filled destination
+    static void readExact(const DataStreamPtr& stream, void* pDest, size_t size)
+    {
+        if (stream->read(pDest, size) != size)
+            OGRE_EXCEPT(Exception::ERR_INTERNAL_ERROR, "Unexpected end of stream '" + stream->getName() + "'");
+    }
     //---------------------------------------------------------------------
     Serializer::Serializer() :
         mVersion("[Serializer_v1.00]"), // Version number
@@ -263,17 +270,19 @@ namespace Ogre {
         bool completeHeader = pos <= size && size - pos >= calcChunkHeaderSize();
 
         unsigned short id = 0;
-        readShorts(stream, &id, 1);
-        readInts(stream, &mCurrentstreamLen, 1);
-
         if (!completeHeader)
         {
-            // preserve eof state of the stream, but do not expose stale values
+            // do not expose stale values
             mCurrentstreamLen = 0;
             if (pos < size)
                 OGRE_EXCEPT(Exception::ERR_INTERNAL_ERROR, "Truncated chunk header");
+            // file streams only report eof() after trying to read past the end, so a short read is fine here
+            stream->read(&id, sizeof(id));
             return 0;
         }
+
+        readShorts(stream, &id, 1);
+        readInts(stream, &mCurrentstreamLen, 1);
 
         // chunk size cant be smaller than the header size, and must fit within the stream.
         // validate even if the header ends at the end of the stream, otherwise an oversized
@@ -308,7 +317,7 @@ namespace Ogre {
     void Serializer::readBools(const DataStreamPtr& stream, bool* pDest, size_t count)
     {
         static_assert(sizeof(bool) == 1, "add conversion to char for your platform");
-        stream->read(pDest, sizeof(bool) * count);
+        readExact(stream, pDest, sizeof(bool) * count);
         // Normalize raw bytes to canonical bool values (0 or 1).
         // A non-zero byte that is not exactly 1 can cause miscompile bugs later
         for (size_t i = 0; i < count; ++i)
@@ -321,34 +330,29 @@ namespace Ogre {
     //---------------------------------------------------------------------
     void Serializer::readFloats(const DataStreamPtr& stream, float* pDest, size_t count)
     {
-        stream->read(pDest, sizeof(float) * count);
+        readExact(stream, pDest, sizeof(float) * count);
         flipFromLittleEndian(pDest, sizeof(float), count);
     }
     //---------------------------------------------------------------------
     void Serializer::readFloats(const DataStreamPtr& stream, double* pDest, size_t count)
     {
         // Read from float, convert to double
-        float* tmp = OGRE_ALLOC_T(float, count, MEMCATEGORY_GENERAL);
-        float* ptmp = tmp;
-        stream->read(tmp, sizeof(float) * count);
-        flipFromLittleEndian(tmp, sizeof(float), count);
+        std::vector<float> tmp(count);
+        readExact(stream, tmp.data(), sizeof(float) * count);
+        flipFromLittleEndian(tmp.data(), sizeof(float), count);
         // Convert to doubles (no cast required)
-        while(count--)
-        {
-            *pDest++ = *ptmp++;
-        }
-        OGRE_FREE(tmp, MEMCATEGORY_GENERAL);
+        std::copy(tmp.begin(), tmp.end(), pDest);
     }
     //---------------------------------------------------------------------
     void Serializer::readShorts(const DataStreamPtr& stream, unsigned short* pDest, size_t count)
     {
-        stream->read(pDest, sizeof(unsigned short) * count);
+        readExact(stream, pDest, sizeof(unsigned short) * count);
         flipFromLittleEndian(pDest, sizeof(unsigned short), count);
     }
     //---------------------------------------------------------------------
     void Serializer::readInts(const DataStreamPtr& stream, uint32* pDest, size_t count)
     {
-        stream->read(pDest, sizeof(uint32) * count);
+        readExact(stream, pDest, sizeof(uint32) * count);
         flipFromLittleEndian(pDest, sizeof(uint32), count);
     }
     //---------------------------------------------------------------------
