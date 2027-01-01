@@ -279,8 +279,8 @@ if(OGRE_BUILD_DEPENDENCIES AND NOT EXISTS ${OGREDEPS_PATH})
     endif()
 
     message(STATUS "Building Bullet")
-    ogre_download_dependency(BULLET_SOURCE_DIR bullet3-${OGREDEPS_BULLET_VERSION}
-        https://github.com/bulletphysics/bullet3/archive/refs/tags/${OGREDEPS_BULLET_VERSION}.tar.gz)
+    ogre_download_dependency(BULLET_SOURCE_DIR bullet3-legacy-${OGREDEPS_BULLET_VERSION}
+        https://github.com/bulletphysics/bullet3-legacy/archive/refs/tags/${OGREDEPS_BULLET_VERSION}.tar.gz)
     # FindBullet requires an unsuffixed library, but also recognises _Debug.
     # Keep both variants when Debug and Release share the install directory.
     set(BULLET_DEBUG_POSTFIX "")
