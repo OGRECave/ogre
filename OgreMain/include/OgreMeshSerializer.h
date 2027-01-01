@@ -111,17 +111,17 @@ namespace Ogre {
          @param version Mesh version to write
          @param endianMode The endian mode of the written file
          */
-        void exportMesh(const Mesh* pMesh, const String& filename, MeshVersion version,
+        void exportMesh(const Mesh* pMesh, const PathString& filename, MeshVersion version,
                         Endian endianMode = ENDIAN_NATIVE);
 
         /// @overload
-        void exportMesh(const Mesh* pMesh, const String& filename, Endian endianMode = ENDIAN_NATIVE)
+        void exportMesh(const Mesh* pMesh, const PathString& filename, Endian endianMode = ENDIAN_NATIVE)
         {
             exportMesh(pMesh, filename, MESH_VERSION_LATEST, endianMode);
         }
 
         /// @overload
-        void exportMesh(const MeshPtr& pMesh, const String& filename, Endian endianMode = ENDIAN_NATIVE)
+        void exportMesh(const MeshPtr& pMesh, const PathString& filename, Endian endianMode = ENDIAN_NATIVE)
         {
             exportMesh(pMesh.get(), filename, MESH_VERSION_LATEST, endianMode);
         }

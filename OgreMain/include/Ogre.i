@@ -72,6 +72,8 @@ using namespace std;
 #define OGRE_NODISCARD
 #define OGRE_STATIC_MUTEX(arg)
 #define OGRE_MUTEX(arg)
+// SWIG does not understand the C++11 alignment specifier
+#define alignas(x)
 
 typedef long int time_t;
 
@@ -388,11 +390,51 @@ typedef uint8_t uint8;
 #endif
 
 %include "OgrePrerequisites.h"
+#ifdef SWIGPYTHON
+%typemap(in, fragment=SWIG_AsPtr_frag(std::string)) const Ogre::PathString& (Ogre::PathString temp, int res = SWIG_OLDOBJ) {
+  PyObject *path = PyOS_FSPath($input);
+  if (!path) { PyErr_Clear(); SWIG_exception_fail(SWIG_TypeError, "expected a string or path-like object"); }
+  std::string *str = 0;
+  int status = SWIG_AsPtr_std_string(path, &str);
+  Py_DECREF(path);
+  if (!SWIG_IsOK(status) || !str) SWIG_exception_fail(SWIG_TypeError, "expected a string or path-like object");
+  temp = *str;
+  if (SWIG_IsNewObj(status)) delete str;
+  $1 = &temp;
+}
+%typemap(typecheck, precedence=SWIG_TYPECHECK_STRING) const Ogre::PathString& {
+  PyObject *path = PyOS_FSPath($input);
+  $1 = path != 0;
+  Py_XDECREF(path);
+  if (!path) PyErr_Clear();
+}
+#endif
 %include "OgrePlatform.h"
 %include "OgreConfig.h"
 %ignore Ogre::AllocPolicy;
 %import "OgreMemoryAllocatorConfig.h"
+#ifdef SWIGPYTHON
+// Hash the full contiguous buffer, including embedded zeros. Keep the export until the call returns.
+%feature("autodoc", "FastHash(data: buffer, hashSoFar: int = 0) -> int\n")
+    Ogre::FastHash(const char* data, size_t len, uint32 hashSoFar);
+%typemap(in) (const char* data, size_t len) (Py_buffer view = {})
+{
+    if (PyObject_GetBuffer($input, &view, PyBUF_SIMPLE) < 0)
+        SWIG_fail;
+    $1 = static_cast<char*>(view.buf);
+    $2 = view.len;
+}
+%typemap(freearg) (const char* data, size_t len) {
+    PyBuffer_Release(&view$argnum);
+}
+%typecheck(SWIG_TYPECHECK_POINTER) (const char* data, size_t len) {
+    $1 = PyObject_CheckBuffer($input);
+}
+#endif
 %include "OgreCommon.h"
+#ifdef SWIGPYTHON
+%clear (const char* data, size_t len);
+#endif
 %template(NameValueMap) std::map<std::string, std::string>;
 %template(LightList) std::vector<Ogre::Light*>;
 %template(UnaryOptionList) std::map<std::string, bool>;
@@ -1199,6 +1241,10 @@ PTR_TRAITS(Ogre::Texture)
     %template(SubEntityList) std::vector<Ogre::SubEntity*>;
     PTR_TRAITS(Ogre::Entity)
 %template(EntitySet) std::set<Ogre::Entity*>;
+#ifdef SWIGPYTHON
+    // SceneManager owns the Entity. Let -builtin free the Python wrapper.
+    %unrefobject Ogre::Entity { }
+#endif
     %include "OgreEntity.h"
     %ignore Ogre::SubEntity::getAttachedObjectIterator;
     %ignore Ogre::SubEntity::setIndexDataStartIndex;

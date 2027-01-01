@@ -14,7 +14,7 @@
 # and provide build configuration options.
 ######################################################################
 
-cmake_minimum_required(VERSION 3.13.0)
+cmake_minimum_required(VERSION 3.18.0)
 
 set(CMAKE_CXX_STANDARD 14)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -42,6 +42,9 @@ endif()
 if(POLICY CMP0086)
   cmake_policy(SET CMP0086 NEW)
 endif()
+if(POLICY CMP0148)
+  cmake_policy(SET CMP0148 NEW)
+endif()
 
 if (APPLE AND NOT ANDROID AND NOT EMSCRIPTEN AND NOT ANDROID_PLATFORM)
   SET(CMAKE_SIZEOF_VOID_P 4)
@@ -63,7 +66,7 @@ if (APPLE AND NOT ANDROID AND NOT EMSCRIPTEN AND NOT ANDROID_PLATFORM)
   add_definitions(-D__ASSERT_MACROS_DEFINE_VERSIONS_WITHOUT_UNDERSCORES=0)
 endif ()
 
-project(OGRE VERSION 14.6.6)
+project(OGRE VERSION 14.7.0)
 
 # extra version info
 set(OGRE_VERSION_SUFFIX "")
@@ -447,9 +450,33 @@ include(ConfigureBuild)
 if (SKBUILD)
   # wheels are relocatable and provide their own $ORIGIN based RPATH
   set(CMAKE_INSTALL_RPATH_USE_LINK_PATH FALSE)
+  # scikit-build-core sets SKBUILD to 2, which option() does not recognize as ON.
+  set(OGRE_FILE_PREFIX_MAP_DEFAULT ON)
 else ()
   set(CMAKE_INSTALL_RPATH "${CMAKE_INSTALL_RPATH};${CMAKE_INSTALL_PREFIX}/${OGRE_LIB_DIRECTORY}")
   set(CMAKE_INSTALL_RPATH_USE_LINK_PATH TRUE)
+  set(OGRE_FILE_PREFIX_MAP_DEFAULT OFF)
+endif ()
+
+option(OGRE_CONFIG_FILE_PREFIX_MAP "Replace the source directory with 'ogre' in compiled file paths"
+       ${OGRE_FILE_PREFIX_MAP_DEFAULT})
+if (OGRE_CONFIG_FILE_PREFIX_MAP)
+  # Keep the build machine's checkout path out of __FILE__ in Ogre exceptions.
+  # Probe with a fixed path because check_cxx_compiler_flag splits paths containing spaces.
+  include(CheckCXXCompilerFlag)
+  if (CMAKE_CXX_COMPILER_ID STREQUAL "MSVC")
+    check_cxx_compiler_flag("/experimental:deterministic;/pathmap:C:/src=ogre" OGRE_HAS_FILE_PREFIX_MAP)
+    set(OGRE_FILE_PREFIX_FLAGS /experimental:deterministic "/pathmap:${PROJECT_SOURCE_DIR}=ogre")
+  else ()
+    check_cxx_compiler_flag("-ffile-prefix-map=/src=ogre" OGRE_HAS_FILE_PREFIX_MAP)
+    set(OGRE_FILE_PREFIX_FLAGS "-ffile-prefix-map=${PROJECT_SOURCE_DIR}=ogre")
+  endif ()
+
+  if (OGRE_HAS_FILE_PREFIX_MAP)
+    add_compile_options("$<$<NOT:$<COMPILE_LANGUAGE:RC>>:${OGRE_FILE_PREFIX_FLAGS}>")
+  else ()
+    message(STATUS "Compiler does not support file prefix mapping, keeping original paths")
+  endif ()
 endif ()
 
 ###################################################################

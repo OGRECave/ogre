@@ -560,13 +560,13 @@ namespace Ogre {
             @param readOnly whether the Archive is read only
             @see @ref Resource-Management
         */
-        void addResourceLocation(const String& name, const String& locType, 
+        void addResourceLocation(const PathString& name, const String& locType,
             const String& resGroup = DEFAULT_RESOURCE_GROUP_NAME, bool recursive = false, bool readOnly = true);
-        /** Removes a resource location from the search path. */ 
-        void removeResourceLocation(const String& name, 
+        /** Removes a resource location from the search path. */
+        void removeResourceLocation(const PathString& name,
             const String& resGroup = DEFAULT_RESOURCE_GROUP_NAME);
-        /** Verify if a resource location exists for the given group. */ 
-        bool resourceLocationExists(const String& name, 
+        /** Verify if a resource location exists for the given group. */
+        bool resourceLocationExists(const PathString& name,
             const String& resGroup = DEFAULT_RESOURCE_GROUP_NAME) const;
 
         /** Declares a resource to be a part of a resource group, allowing you 

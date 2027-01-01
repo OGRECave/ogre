@@ -160,7 +160,7 @@ namespace Ogre
             @param
                 pluginsfile The file that contains plugins information.
         */
-        void loadPlugins(const String& pluginsfile = "plugins.cfg");
+        void loadPlugins(const PathString& pluginsfile = "plugins.cfg");
         /** Initialise all loaded plugins - allows plugins to perform actions
             once the renderer is initialised.
         */
@@ -217,9 +217,9 @@ namespace Ogre
         @param logFileName The logfile to create, defaults to Ogre.log, may be
             left blank if you've already set up LogManager & Log yourself
         */
-        Root(const String& pluginFileName = "plugins.cfg",
-            const String& configFileName = "ogre.cfg",
-            const String& logFileName = "Ogre.log");
+        Root(const PathString& pluginFileName = "plugins.cfg",
+            const PathString& configFileName = "ogre.cfg",
+            const PathString& logFileName = "Ogre.log");
         ~Root();
 
         /** Saves the details of the current configuration
@@ -622,7 +622,7 @@ namespace Ogre
             It should also implement dllStopPlugin (see Root::unloadPlugin)
         @param pluginName Name of the plugin library to load
         */
-        void loadPlugin(const String& pluginName);
+        void loadPlugin(const PathString& pluginName);
 
         /** Manually unloads a Plugin contained in a DLL / DSO.
 
@@ -633,7 +633,7 @@ namespace Ogre
             Root::uninstallPlugin.
         @param pluginName Name of the plugin library to unload
         */
-        void unloadPlugin(const String& pluginName);
+        void unloadPlugin(const PathString& pluginName);
 
         /** Install a new plugin.
 

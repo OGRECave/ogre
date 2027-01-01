@@ -308,7 +308,7 @@ namespace Ogre {
             square, power of two textures with no mipmaps.  Volumetric support
             is currently limited to DDS files.
         */
-        void save(const String& filename);
+        void save(const PathString& filename);
 
         /** Encode the image and return a stream to the data. 
             @param formatextension An extension to identify the image format

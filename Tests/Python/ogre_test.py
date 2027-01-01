@@ -382,5 +382,29 @@ class EmptySharedPtrTest(unittest.TestCase):
             rgm.destroyResourceGroup(group)
 
 
+class PathLikeTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.log = Ogre.LogManager()
+        cls.log.createLog("ogre_test.log", True, False, True)
+        cls.root = Ogre.Root("", "", "")
+
+    @classmethod
+    def tearDownClass(cls):
+        del cls.root, cls.log
+
+    def test_path_arguments(self):
+        rgm = Ogre.ResourceGroupManager.getSingleton()
+        group = self.id()
+        rgm.createResourceGroup(group, False)
+        try:
+            rgm.addResourceLocation(Path.cwd(), "FileSystem", group)
+            self.assertTrue(rgm.resourceLocationExists(Path.cwd(), group))
+            with self.assertRaises(TypeError):
+                rgm.resourceLocationExists(Path.cwd(), Path.cwd())
+        finally:
+            rgm.destroyResourceGroup(group)
+
+
 if __name__ == "__main__":
     unittest.main()

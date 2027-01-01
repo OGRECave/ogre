@@ -331,6 +331,10 @@ settings have been made.
 namespace Ogre
 {
     typedef std::string String;
+    /** Marks String arguments that are filesystem paths. SWIG preserves this
+        typedef so Python bindings can accept path-like objects only for these
+        arguments without changing ordinary String conversion. */
+    typedef String PathString;
     typedef std::stringstream StringStream;
 
     template <typename T, size_t Alignment = OGRE_SIMD_ALIGNMENT>

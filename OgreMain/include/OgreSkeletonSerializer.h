@@ -81,7 +81,7 @@ namespace Ogre {
         @param ver @copydoc SkeletonVersion
         @param endianMode The endian mode to write in
         */
-        void exportSkeleton(const Skeleton* pSkeleton, const String& filename,
+        void exportSkeleton(const Skeleton* pSkeleton, const PathString& filename,
             SkeletonVersion ver = SKELETON_VERSION_LATEST, Endian endianMode = ENDIAN_NATIVE);
 
         /** Exports a skeleton to the stream specified. 
