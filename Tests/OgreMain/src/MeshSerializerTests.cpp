@@ -692,3 +692,29 @@ TEST_F(MeshSerializerTests, VertexColour)
     buf->readData(elem->getOffset(), 4, &colour);
     EXPECT_EQ(ColourValue(colour), ColourValue(1, 0, 0));
 }
+//--------------------------------------------------------------------------
+TEST_F(MeshSerializerTests, TruncatedBounds)
+{
+    auto stream = std::make_shared<MemoryDataStream>("truncated.mesh", 64, true);
+    auto writeChunk = [&stream](uint16 id, uint32 size)
+    {
+        stream->write(&id, sizeof(id));
+        stream->write(&size, sizeof(size));
+    };
+
+    const uint16 headerID = 0x1000;
+    const String version = "[MeshSerializer_v1.100]\n";
+    const bool skeletallyAnimated = false;
+    const float minX = -1;
+    stream->write(&headerID, sizeof(headerID));
+    stream->write(version.data(), version.size());
+    writeChunk(0x3000, 17); // M_MESH
+    stream->write(&skeletallyAnimated, sizeof(skeletallyAnimated));
+    writeChunk(0x9000, 10); // M_MESH_BOUNDS, holding 1 of its 7 floats
+    stream->write(&minX, sizeof(minX));
+
+    auto readStream =
+        std::make_shared<MemoryDataStream>("truncated.mesh", stream->getPtr(), stream->tell(), false, true);
+    MeshPtr mesh = MeshManager::getSingleton().createManual("truncated.mesh", RGN_DEFAULT);
+    EXPECT_THROW(MeshSerializer().importMesh(readStream, mesh.get()), InternalErrorException);
+}
