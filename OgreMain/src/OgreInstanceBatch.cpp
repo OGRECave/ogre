@@ -30,6 +30,7 @@ THE SOFTWARE.
 #include "OgreInstanceBatch.h"
 #include "OgreInstancedEntity.h"
 #include "OgreRenderQueue.h"
+#include "OgreLodStrategy.h"
 #include "OgreLodListener.h"
 
 namespace Ogre
@@ -443,7 +444,7 @@ namespace Ogre
 		Real depth = Math::Sqrt(getSquaredViewDepth(cam)) - getBoundingRadius();          
         depth = std::max( depth, Real(0) );
 
-        Real lodValue = depth * cam->_getLodBiasInverse();
+        Real lodValue = mMaterial->getLodStrategy()->transformUserValue(depth) * cam->_getLodBiasInverse();
 
         //Now calculate Material LOD
         /*const LodStrategy *materialStrategy = m_material->getLodStrategy();
