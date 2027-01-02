@@ -511,8 +511,7 @@ namespace Ogre {
     {
         if (mWorldViewProjMatrixDirty)
         {
-            // (proj*view) * world: spares a matrix multiply, if only the renderable changes
-            mWorldViewProjMatrix = getViewProjectionMatrix() * getWorldMatrix();
+            mWorldViewProjMatrix = getProjectionMatrix() * getWorldViewMatrix();
             mWorldViewProjMatrixDirty = false;
         }
         return mWorldViewProjMatrix;
