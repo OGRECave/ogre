@@ -58,6 +58,26 @@ namespace Ogre {
 			default:                return "texture";
 			}
 		}
+
+		/**
+			D3D11 requires boxes of block-compressed resources to be aligned to the
+			4x4 block size. For a whole subresource, passing nullptr updates/copies
+			the full physical mip level, including the padding of levels whose
+			logical dimensions are not a multiple of 4.
+		*/
+		const D3D11_BOX* getSubresourceBoxOrNull(const D3D11_BOX& box, const Box& region,
+			uint32 width, uint32 height, uint32 depth, TextureType textureType, PixelFormat format)
+		{
+			if (!PixelUtil::isCompressed(format) ||
+				region.left != 0 || region.top != 0 ||
+				region.right != width || region.bottom != height)
+				return &box;
+
+			if (textureType == TEX_TYPE_3D && (region.front != 0 || region.back != depth))
+				return &box;
+
+			return nullptr;
+		}
 	}
 
     //-----------------------------------------------------------------------------  
@@ -340,8 +360,11 @@ namespace Ogre {
                 srcDepthPitch = UINT(src.slicePitch * elemBytes);
             }
 
+            const D3D11_BOX* dstBoxPtr = getSubresourceBoxOrNull(
+                dstBox, dst, mWidth, mHeight, mDepth, mParentTexture->getTextureType(), src.format);
+
             mDevice.GetImmediateContext()->UpdateSubresource(
-                mParentTexture->getTextureResource(), dstSubresource, &dstBox,
+                mParentTexture->getTextureResource(), dstSubresource, dstBoxPtr,
                 src.getTopLeftFrontPixelPtr(), srcRowPitch, srcDepthPitch);
         }
 
@@ -406,10 +429,13 @@ namespace Ogre {
             hr = mDevice->CreateTexture2D(&desc, NULL, stagingTexture.ReleaseAndGetAddressOf());
             mDevice.throwIfFailed(hr, "Error creating staging texture", "D3D11HardwarePixelBuffer::blitToMemory");
 
+            const D3D11_BOX* srcBoxPtr = getSubresourceBoxOrNull(
+                srcBoxDx11, srcBox, mWidth, mHeight, mDepth, mParentTexture->getTextureType(), mFormat);
+
             // Copy our texture into the staging texture
             mDevice.GetImmediateContext()->CopySubresourceRegion(
                 stagingTexture.Get(), srcSubresource, srcBoxDx11.left, srcBoxDx11.top, srcBoxDx11.front,
-                textureNoMSAA.Get(), srcSubresource, &srcBoxDx11);
+                textureNoMSAA.Get(), srcSubresource, srcBoxPtr);
             mDevice.throwIfFailed("Error while copying to staging texture", "D3D11HardwarePixelBuffer::blitToMemory");
         }
 
