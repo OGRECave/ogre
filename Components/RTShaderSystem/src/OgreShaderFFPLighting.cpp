@@ -258,6 +258,13 @@ void FFPLighting::addGlobalIlluminationInvocation(const FunctionStageRef& stage)
             stage.add(mSurfaceEmissiveColour, mOutDiffuse, mOutDiffuse);
 		}		
 	}
+
+    // lighting only affects the colour. The alpha of the result is the material diffuse alpha,
+    // which comes from the vertex colour when diffuse vertex colour tracking is enabled.
+    if (mTrackVertexColourType & TVC_DIFFUSE)
+        stage.assign(In(mInDiffuse).w(), Out(mOutDiffuse).w());
+    else
+        stage.assign(In(mDerivedSceneColour).w(), Out(mOutDiffuse).w());
 }
 
 //-----------------------------------------------------------------------

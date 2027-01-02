@@ -1521,6 +1521,10 @@ namespace Ogre {
 
         GLSLESProgramCommon* program = NULL;
 
+        // Copy shared values before uploading this draw's uniforms.
+        if (mask & (uint16)GPV_GLOBAL)
+            params->_updateSharedParams();
+
         // Link can throw exceptions, ignore them at this point
         try
         {
@@ -1531,11 +1535,6 @@ namespace Ogre {
         catch (Exception& e)
         {
             return;
-        }
-
-        if (mask & (uint16)GPV_GLOBAL)
-        {
-            params->_updateSharedParams();
         }
     }
 

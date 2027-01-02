@@ -146,7 +146,7 @@ namespace Ogre {
                             "Compressed images must be consecutive and in the designated source format",
                             "GL3PlusTextureBuffer::upload");
 
-            GLenum format = GL3PlusPixelUtil::getGLInternalFormat(mFormat);
+            GLenum format = mGLInternalFormat;
             // Data must be consecutive and at beginning of buffer as
             // PixelStorei not allowed for compressed formats.
             switch(mTarget)
