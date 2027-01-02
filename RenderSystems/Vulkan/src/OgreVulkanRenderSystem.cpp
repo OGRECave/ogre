@@ -1556,6 +1556,14 @@ namespace Ogre
         clearPipelineCache();
     }
     //-------------------------------------------------------------------------
+    void VulkanRenderSystem::notifyRenderPassDescriptorDestroyed( VulkanRenderPassDescriptor *desc )
+    {
+        if( mActiveRenderPassDescriptor == desc )
+            endRenderPassDescriptor();
+        if( mCurrentRenderPassDescriptor == desc )
+            mCurrentRenderPassDescriptor = 0;
+    }
+    //-------------------------------------------------------------------------
     void VulkanRenderSystem::setColourBlendState(const ColourBlendState& state)
     {
         blendStates[0].blendEnable = state.blendingEnabled();
