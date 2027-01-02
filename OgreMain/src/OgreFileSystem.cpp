@@ -154,12 +154,144 @@ namespace {
         return path[0] == '/' || path[0] == '\\';
     }
     //-----------------------------------------------------------------------
+    // Split off the root prefix ("/", a Windows drive "C:/" or a UNC
+    // "//server" share root) so it can be preserved verbatim in the
+    // resolved path instead of being rebuilt as a plain "/".
+    static String split_path(const String& path, StringVector& parts)
+    {
+        size_t start = 0;
+        String prefix;
+#if OGRE_PLATFORM == OGRE_PLATFORM_WIN32 || OGRE_PLATFORM == OGRE_PLATFORM_WINRT
+        if (path.size() >= 2 && isalpha(uchar(path[0])) && path[1] == ':')
+        {
+            prefix = path.substr(0, 2);
+            start = 2;
+            if (start < path.size() && (path[start] == '/' || path[start] == '\\'))
+            {
+                prefix += '/';
+                ++start;
+            }
+        }
+        else
+#endif
+        if (path.size() >= 2 && (path[0] == '/' || path[0] == '\\') &&
+            (path[1] == '/' || path[1] == '\\'))
+        {
+            prefix = "//";
+            start = 2;
+        }
+        else if (!path.empty() && (path[0] == '/' || path[0] == '\\'))
+        {
+            prefix = "/";
+            start = 1;
+        }
+        while (start < path.size())
+        {
+            size_t end = path.find_first_of("/\\", start);
+            if (end == String::npos)
+                end = path.size();
+            if (end > start)
+                parts.push_back(path.substr(start, end - start));
+            start = end + 1;
+        }
+        return prefix;
+    }
+    //-----------------------------------------------------------------------
+    // Lexically normalise path components. The first minDepth components
+    // are protected: a ".." that would climb above them returns false,
+    // unless keepExcess is set (normalising a relative root itself, where
+    // leading ".." components are part of the root and are kept).
+    static bool normalise_path(StringVector& parts, size_t minDepth,
+                               bool keepExcess = false,
+                               bool clampExcess = false)
+    {
+        StringVector normalised;
+        for (size_t i = 0; i < parts.size(); ++i)
+        {
+            const String& part = parts[i];
+            if (part == ".")
+                continue;
+            if (part == "..")
+            {
+                if (i < minDepth)
+                    normalised.push_back(part);
+                else if (normalised.size() > minDepth && normalised.back() != "..")
+                    normalised.pop_back();
+                else if (keepExcess)
+                    normalised.push_back(part);
+                else if (!clampExcess)
+                    return false;
+            }
+            else
+                normalised.push_back(part);
+        }
+        parts = normalised;
+        return true;
+    }
+    //-----------------------------------------------------------------------
+    static bool path_part_equal(const String& a, const String& b)
+    {
+#if OGRE_PLATFORM == OGRE_PLATFORM_WIN32 || OGRE_PLATFORM == OGRE_PLATFORM_WINRT
+        String lowerA = a, lowerB = b;
+        StringUtil::toLowerCase(lowerA);
+        StringUtil::toLowerCase(lowerB);
+        return lowerA == lowerB;
+#else
+        return a == b;
+#endif
+    }
+    //-----------------------------------------------------------------------
+    // Resolve name against the archive root. An empty result means the
+    // name escapes the root (via ".." or an absolute path outside it)
+    // and must not be touched. Note this is lexical containment only;
+    // symlinks inside the root are not resolved.
     static String concatenate_path(const String& base, const String& name)
     {
-        if (base.empty() || is_absolute_path(name.c_str()))
+        if (base.empty())
             return name;
+
+        const bool baseAbsolute = is_absolute_path(base.c_str());
+        StringVector baseParts;
+        const String basePrefix = split_path(base, baseParts);
+        // A relative root may itself start with ".."; keep those. An
+        // absolute root clamps ".." at the filesystem root.
+        if (!normalise_path(baseParts, 0, !baseAbsolute, baseAbsolute))
+            return String();
+
+        StringVector parts;
+        if (is_absolute_path(name.c_str()))
+        {
+            if (!baseAbsolute)
+                return String();
+            StringVector nameParts;
+            const String namePrefix = split_path(name, nameParts);
+            if (!path_part_equal(namePrefix, basePrefix))
+                return String();
+            parts = nameParts;
+            if (!normalise_path(parts, 0, false, true) || parts.size() < baseParts.size())
+                return String();
+            for (size_t i = 0; i < baseParts.size(); ++i)
+                if (!path_part_equal(parts[i], baseParts[i]))
+                    return String();
+        }
         else
-            return base + '/' + name;
+        {
+            parts = baseParts;
+            StringVector nameParts;
+            split_path(name, nameParts);
+            parts.insert(parts.end(), nameParts.begin(), nameParts.end());
+            if (!normalise_path(parts, baseParts.size()))
+                return String();
+        }
+
+        String result = basePrefix;
+        for (size_t i = 0; i < parts.size(); ++i)
+        {
+            if (i)
+                result += '/';
+            result += parts[i];
+        }
+        return result.empty() ? "." : result;
     }
     //-----------------------------------------------------------------------
     void FileSystemArchive::findFiles(const String& pattern, bool recursive, 
@@ -182,6 +314,8 @@ namespace {
             directory = pattern.substr (0, pos1 + 1);
 
         String full_pattern = concatenate_path(mName, pattern);
+        if (full_pattern.empty())
+            return;
 
 #if OGRE_FILESYSTEM_USE_WIDECHAR
         lHandle = _wfindfirst(FileSystemUtil::toWide(full_pattern).c_str(), &tagData);
@@ -237,8 +371,8 @@ namespace {
             if (!directory.empty ())
             {
                 base_dir = concatenate_path(mName, directory);
-                // Remove the last '/'
-                base_dir.erase (base_dir.length () - 1);
+                if (base_dir.empty())
+                    return;
             }
             base_dir.append ("/*");
 
@@ -396,6 +530,11 @@ namespace {
             OGRE_EXCEPT(Exception::ERR_INVALIDPARAMS, "Cannot remove a file from a read-only archive");
         }
         String full_path = concatenate_path(mName, filename);
+        // Never remove the archive root itself ("" , "." or a name
+        // resolving back to it), and never touch an escaping name.
+        if (full_path.empty() ||
+            path_part_equal(full_path, concatenate_path(mName, "")))
+            return;
         FileSystemLayer::removeFile(full_path);
     }
     //-----------------------------------------------------------------------
@@ -444,27 +583,11 @@ namespace {
         if (filename.empty())
             return false;
 
+        // concatenate_path returns empty for names escaping the archive
+        // root, including absolute paths outside it
         String full_path = concatenate_path(mName, filename);
 
-        bool ret = FileSystemLayer::fileExists(full_path);
-
-        // the lookup will return true if the filename is absolute, but we need to
-        // check the file is actually in this archive
-        if (ret && is_absolute_path(filename.c_str()))
-        {
-            // only valid if full path starts with our base
-#if OGRE_PLATFORM == OGRE_PLATFORM_WIN32 || OGRE_PLATFORM == OGRE_PLATFORM_WINRT
-            // case insensitive on windows
-            String lowerCaseName = mName;
-            StringUtil::toLowerCase(lowerCaseName);
-            ret = Ogre::StringUtil::startsWith(full_path, lowerCaseName, true);
-#else
-            // case sensitive
-            ret = Ogre::StringUtil::startsWith(full_path, mName, false);
-#endif
-        }
-
-        return ret;
+        return !full_path.empty() && FileSystemLayer::fileExists(full_path);
     }
     //---------------------------------------------------------------------
     time_t FileSystemArchive::getModifiedTime(const String& filename) const
