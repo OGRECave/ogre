@@ -53,7 +53,11 @@ namespace Ogre
         memset( mClearValues, 0, sizeof( mClearValues ) );
     }
     //-----------------------------------------------------------------------------------
-    VulkanRenderPassDescriptor::~VulkanRenderPassDescriptor() { releaseFbo(); }
+    VulkanRenderPassDescriptor::~VulkanRenderPassDescriptor()
+    {
+        mRenderSystem->notifyRenderPassDescriptorDestroyed( this );
+        releaseFbo();
+    }
     //-----------------------------------------------------------------------------------
     void VulkanRenderPassDescriptor::calculateSharedKey( void )
     {

@@ -387,6 +387,9 @@ namespace Ogre
         if( mClosed )
             return;
 
+        // while its textures exist, as ending an open render pass updates their layouts
+        mDevice->mRenderSystem->notifyRenderPassDescriptorDestroyed( mRenderPassDescriptor.get() );
+
         destroySwapchain();
         delete mTexture;
         mTexture = 0;

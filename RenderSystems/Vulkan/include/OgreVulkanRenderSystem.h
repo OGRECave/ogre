@@ -273,6 +273,8 @@ namespace Ogre
         DepthBuffer *_createDepthBufferFor( RenderTarget* renderTarget) override;
 
         void notifySwapchainDestroyed();
+        /// Ends the render pass of desc if it is open, and forgets desc with its pending clear
+        void notifyRenderPassDescriptorDestroyed( VulkanRenderPassDescriptor *desc );
 
         VulkanDevice *getVulkanDevice() const { return mDevice; }
         void _notifyDeviceStalled();
