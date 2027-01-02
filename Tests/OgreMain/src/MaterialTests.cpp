@@ -269,3 +269,50 @@ TEST(MaterialTests, BestTechniqueKeepsMaterialLoaded)
 
     MaterialManager::getSingleton().removeListener(&resolver);
 }
+
+TEST(MaterialTests, CloneHasOwnSampler)
+{
+    Root root("");
+    DefaultTextureManager texMgr;
+    auto mat = MaterialManager::getSingleton().create("Original", RGN_DEFAULT);
+    auto tus = mat->createTechnique()->createPass()->createTextureUnitState("tex.png");
+    tus->setTextureAddressingMode(TAM_CLAMP);
+    tus->setTextureAnisotropy(4);
+
+    auto clone = mat->clone("Clone");
+    auto tus2 = clone->getTechnique(0)->getPass(0)->getTextureUnitState(0);
+    tus2->setTextureAddressingMode(TAM_MIRROR);
+
+    EXPECT_EQ(tus->getTextureAddressingMode().u, TAM_CLAMP);
+    EXPECT_EQ(tus2->getTextureAddressingMode().u, TAM_MIRROR);
+    EXPECT_EQ(tus2->getTextureAnisotropy(), 4u);
+
+    auto tus3 = clone->clone("Clone2")->getTechnique(0)->getPass(0)->getTextureUnitState(0);
+    tus3->setTextureAddressingMode(TAM_BORDER);
+    EXPECT_EQ(tus2->getTextureAddressingMode().u, TAM_MIRROR);
+}
+
+TEST(MaterialTests, ClonePreservesSamplerSharing)
+{
+    Root root("");
+    DefaultTextureManager texMgr;
+    auto mat = MaterialManager::getSingleton().create("Original", RGN_DEFAULT);
+    auto pass = mat->createTechnique()->createPass();
+    auto local = pass->createTextureUnitState("local.png");
+    local->setTextureAddressingMode(TAM_CLAMP);
+    auto shared = texMgr.createSampler("Shared");
+    pass->createTextureUnitState("shared.png")->setSampler(shared);
+    pass->createTextureUnitState("default.png");
+
+    *mat->createTechnique() = *mat->getTechnique(0);
+    EXPECT_EQ(mat->getTechnique(1)->getPass(0)->getTextureUnitState(0)->getSampler(), local->getSampler());
+
+    auto clone = mat->clone("Clone");
+    auto pass0 = clone->getTechnique(0)->getPass(0);
+    auto pass1 = clone->getTechnique(1)->getPass(0);
+    EXPECT_NE(pass0->getTextureUnitState(0)->getSampler(), local->getSampler());
+    EXPECT_EQ(pass0->getTextureUnitState(0)->getSampler(), pass1->getTextureUnitState(0)->getSampler());
+    EXPECT_EQ(pass0->getTextureUnitState(1)->getSampler(), shared);
+    EXPECT_EQ(pass1->getTextureUnitState(1)->getSampler(), shared);
+    EXPECT_TRUE(pass0->getTextureUnitState(2)->isDefaultFiltering());
+}

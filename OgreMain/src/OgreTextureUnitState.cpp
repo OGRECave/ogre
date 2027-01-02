@@ -45,6 +45,7 @@ namespace Ogre {
         , mCompareFunc(CMPF_GREATER_EQUAL)
         , mCompareEnabled(false)
         , mDirty(true)
+        , mIsLocal(false)
     {
         setAddressingMode(TAM_WRAP);
     }
@@ -1213,7 +1214,10 @@ namespace Ogre {
     const SamplerPtr& TextureUnitState::_getLocalSampler()
     {
         if(isDefaultFiltering())
+        {
             mSampler = TextureManager::getSingleton().createSampler();
+            mSampler->mIsLocal = true;
+        }
 
         return mSampler;
     }

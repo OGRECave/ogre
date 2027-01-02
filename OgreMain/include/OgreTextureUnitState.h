@@ -52,6 +52,8 @@ namespace Ogre {
         Most notably @ref FilterOptions and @ref TextureAddressingMode.
      */
     class _OgreExport Sampler {
+        friend class Material;
+        friend class TextureUnitState;
     public:
         /** Texture addressing mode for each texture coordinate. */
         struct UVWAddressingMode
@@ -222,6 +224,7 @@ namespace Ogre {
         CompareFunction mCompareFunc;
         bool mCompareEnabled : 1;
         bool mDirty : 1; // flag for derived classes to sync with implementation
+        bool mIsLocal : 1; // created by TextureUnitState::_getLocalSampler
     };
     typedef std::shared_ptr<Sampler> SamplerPtr;
 

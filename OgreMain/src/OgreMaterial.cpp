@@ -30,6 +30,7 @@ THE SOFTWARE.
 #include "OgreMaterial.h"
 #include "OgreLodStrategyManager.h"
 #include "OgreLodStrategy.h"
+#include "OgreTextureManager.h"
 
 namespace Ogre {
 
@@ -90,6 +91,29 @@ namespace Ogre {
             if (t->isSupported())
             {
                 insertSupportedTechnique(tech);
+            }
+        }
+
+        std::map<Sampler*, SamplerPtr> localSamplers;
+        for (auto *t : mTechniques)
+        {
+            for (auto *p : t->getPasses())
+            {
+                for (auto *tus : p->getTextureUnitStates())
+                {
+                    const SamplerPtr& src = tus->getSampler();
+                    if (!src->mIsLocal)
+                        continue;
+
+                    SamplerPtr& dst = localSamplers[src.get()];
+                    if (!dst)
+                    {
+                        dst = TextureManager::getSingleton().createSampler();
+                        *dst = *src;
+                        dst->mDirty = true;
+                    }
+                    tus->setSampler(dst);
+                }
             }
         }
 
