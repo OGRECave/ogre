@@ -558,6 +558,12 @@ namespace Ogre
         return mNodeWithVertexData ? mNodeWithVertexData->mVertexDataRecord : 0;
     }
     //---------------------------------------------------------------------
+    VertexData* TerrainQuadTreeNode::getCpuVertexData() const
+    {
+        const VertexDataRecord* record = getVertexDataRecord();
+        return record ? record->cpuVertexData : 0;
+    }
+    //---------------------------------------------------------------------
     void TerrainQuadTreeNode::createCpuVertexData()
     {
         if (mVertexDataRecord)
@@ -665,7 +671,7 @@ namespace Ogre
         Real uvScale = 1.0f / (mTerrain->getSize() - 1);
         const float* pBaseHeight = mTerrain->getHeightData(rect.left, rect.top);
         const float* pBaseDelta = mTerrain->getDeltaData(rect.left, rect.top);
-        uint16 rowskip = mTerrain->getSize() * inc;
+        size_t rowskip = size_t(mTerrain->getSize()) * inc;
         uint16 destPosRowSkip = 0, destDeltaRowSkip = 0;
         unsigned char* pRootPosBuf = 0;
         unsigned char* pRootDeltaBuf = 0;

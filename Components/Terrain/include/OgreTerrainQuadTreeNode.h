@@ -180,6 +180,11 @@ namespace Ogre
         */
         void assignVertexData(uint16 treeDepthStart, uint16 treeDepthEnd, uint16 resolution, uint sz);
 
+        /** Get the CPU-side vertex data owned by this node or an ancestor.
+        @return The vertex data, or null if no CPU vertex data exists.
+        */
+        VertexData* getCpuVertexData() const;
+
         /** Tell a node that it should use an anscestor's vertex data.
         @param owner
         @param treeDepthEnd The end of the depth that should use this data (exclusive)

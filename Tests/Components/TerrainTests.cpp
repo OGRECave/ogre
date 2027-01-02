@@ -249,6 +249,50 @@ TEST_F(TerrainTests, blendTextureIndex)
         EXPECT_EQ(t.getBlendTextureIndex(i), t.getLayerBlendTextureIndex(i).first);
 }
 
+TEST_F(TerrainTests, largeTerrainRowSkipNoOverflow)
+{
+    // Height depends only on the source row, so every vertex in a row has the same height.
+    const uint16 N = 4097;
+    std::vector<float> heights(size_t(N) * N);
+    for (uint16 y = 0; y < N; ++y)
+        for (uint16 x = 0; x < N; ++x)
+            heights[size_t(y) * N + x] = float(y);
+
+    Terrain::ImportData imp;
+    imp.terrainSize = N;
+    imp.maxBatchSize = 65;
+    imp.minBatchSize = 33;
+    imp.worldSize = 4096;
+    imp.inputFloat = heights.data();
+
+    Terrain t(mSceneMgr);
+    ASSERT_TRUE(t.prepare(imp));
+
+    TerrainQuadTreeNode* root = t.getQuadTree();
+    ASSERT_NE(root, nullptr);
+    const uint16 res = 65;
+    root->assignVertexData(0, 1, res, res);
+    VertexData* vd = root->getCpuVertexData();
+    ASSERT_NE(vd, nullptr);
+    HardwareVertexBufferPtr posbuf = vd->vertexBufferBinding->getBuffer(0);
+    ASSERT_NE(posbuf, nullptr);
+
+    const VertexDeclaration* dcl = vd->vertexDeclaration;
+    const bool compressed = dcl->findElementBySemantic(VES_POSITION)->getType() == VET_SHORT2;
+    const size_t stride = posbuf->getVertexSize();
+    const uint16 inc = (N - 1) / (res - 1);
+    const unsigned char* data = static_cast<const unsigned char*>(posbuf->lock(HardwareBuffer::HBL_READ_ONLY));
+    auto heightAt = [&](uint16 row) -> float
+    {
+        const unsigned char* vertex = data + size_t(row) * res * stride;
+        return compressed ? *reinterpret_cast<const float*>(vertex + 4) : reinterpret_cast<const float*>(vertex)[1];
+    };
+    const float base = heightAt(0);
+    for (uint16 row = 1; row < res; ++row)
+        EXPECT_FLOAT_EQ(heightAt(row) - base, float(row * inc)) << "row = " << row;
+    posbuf->unlock();
+}
+
 TEST_F(TerrainTests, maxBatchSizeLargerThanTerrain)
 {
     Terrain::ImportData imp;
