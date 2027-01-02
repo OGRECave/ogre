@@ -13,6 +13,9 @@ workflows:
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-python@v7.1.0'
         - 'ilammy/msvc-dev-cmd@v1.13.0'
+    '.github/workflows/plumber.yml':
+        - 'actions/checkout@v7.0.1'
+        - 'getplumber/plumber@v0.7.40'
 dependencies:
     'actions/cache@v6.1.0':
         ref: 'v6.1.0'
@@ -29,11 +32,29 @@ dependencies:
         commit: 'sha1-6d4fd22b20465ccc0f7354476588e8df7c9ca0e0'
         owner_id: 44036562
         repo_id: 192625525
+    'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9':
+        ref: 'v7.0.2'
+        commit: 'sha1-cf430e030ddbb5b0abf93d22962f4752f3646cd9'
+        owner_id: 44036562
+        repo_id: 192625955
     'emscripten-core/setup-emsdk@v16':
         ref: 'v16'
         commit: 'sha1-4528d102f7230f0e7b276855c01ea1159be0e984'
         owner_id: 46011144
         repo_id: 203863565
+    'getplumber/plumber@v0.7.40':
+        ref: 'v0.7.40'
+        commit: 'sha1-f2818a49b87f65b0b8f73c6bd5d255a4ac6f194d'
+        owner_id: 255179076
+        repo_id: 1137327132
+        uses:
+            - 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9'
+            - 'github/codeql-action@915412ff23e8b7659517e607487dbeae018f2934'
+    'github/codeql-action@915412ff23e8b7659517e607487dbeae018f2934':
+        ref: 'v4.39.5'
+        commit: 'sha1-915412ff23e8b7659517e607487dbeae018f2934'
+        owner_id: 9919
+        repo_id: 259445878
     'ilammy/msvc-dev-cmd@v1.13.0':
         ref: 'v1.13.0'
         commit: 'sha1-0b201ec74fa43914dc39ae48a89fd1d8cb592756'
